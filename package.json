@@ -1,0 +1,16 @@
+{
+  "name": "buddy-404",
+  "version": "0.1.0",
+  "private": true,
+  "description": "404: DON'T SAVE ME — haX.baby 404 Hackathon entry (Old Computer category)",
+  "type": "module",
+  "scripts": {
+    "preview": "py -3 preview.py",
+    "test": "playwright test",
+    "test:http": "playwright test tests/http.spec.js",
+    "test:routes": "playwright test tests/routes.spec.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

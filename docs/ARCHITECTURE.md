@@ -1,0 +1,67 @@
+# ARCHITECTURE.md — Technical Architecture & Contracts
+
+**Project:** 404: DON'T SAVE ME  
+**Target Host:** Netlify Static Hosting (`publish = "site"`)  
+
+---
+
+## 1. Architecture Overview
+
+Pure static multi-page architecture using semantic HTML5, modular CSS3, Vanilla JavaScript (ES Modules), and local SVG/media assets. No runtime frameworks, no build step, no backend, no database, and no external API calls.
+
+---
+
+## 2. Directory & Asset Rules
+
+- **`site/`** is the sole deployable publish root.
+- **Root-Relative References Only:** Every page—especially `site/404.html`—must load assets via root-relative URLs (`/assets/css/buddy.css`, `/assets/js/main.js`, `/favicon.ico`) so deeply nested broken URLs (`/a/b/c`, `/x/y/z/w`) resolve identically to top-level missing URLs (`/nope`).
+- **Two Independent Stylesheets:**
+  - `/assets/css/host.css` — Supporting Evergreen pages (`/`, `/about/`, `/pricing/`, `/contact/`).
+  - `/assets/css/buddy.css` — Custom 404 computer room experience (`404.html`).
+
+---
+
+## 3. HTTP Routing & 404 Compliance
+
+### Netlify (`netlify.toml`)
+```toml
+[build]
+  publish = "site"
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+```
+- Because `force` is `false` (default), Netlify serves all existing files and directory indexes (`/`, `/about/`, `/pricing/`, `/contact/`, `/assets/...`, `/favicon.ico`) with **HTTP 200**.
+- Any unmatched path (shallow or deeply nested) serves `/404.html` directly at the requested URL with **HTTP 404**—never redirecting (`301`/`302`) and never masking as `200 OK`.
+
+### Local Preview Server (`preview.py`)
+- Built with Python 3 standard library (`http.server.ThreadingHTTPServer`).
+- Handles both `GET` and `HEAD` requests accurately.
+- Explicitly sets MIME types (`.js` -> `application/javascript; charset=utf-8`, `.css` -> `text/css; charset=utf-8`, `.svg` -> `image/svg+xml`, `.ico` -> `image/x-icon`) to prevent Windows registry MIME mismatches breaking ES modules.
+- Gracefully handles malformed percent-encoding (`unquote(..., errors="replace")`), query strings, and path-traversal attempts (`..`) by returning `site/404.html` with HTTP `404` and zero server exceptions.
+
+---
+
+## 4. JavaScript Module Boundaries (Stage 0)
+
+| Module | Responsibility |
+| :--- | :--- |
+| `site/assets/js/routes.js` | Explicit `VALID_ROUTES` allowlist; pathname normalization; malformed URL safety; conservative Damerau-Levenshtein route suggestion (`suggestRoutes`, `formatDisplayPath`). |
+| `site/assets/js/i18n.js` | Locale registry (`en`, plus Stage 4 slots `ta`, `hi`) and safe dictionary lookup (`t`, `getLocale`). |
+| `site/assets/js/main.js` | Bootstraps `404.html`, reads `window.location.pathname` (excluding search/hash), renders untrusted path text strictly via `textContent`, displays confident route suggestions or honest fallback copy. |
+
+### Future Module Plan (Only Created in Their Respective Stages)
+- Stage 2: `story.js` (dialogue state machine, Evergreen intrusion view, opt-in trace timer, Decision A/stay)
+- Stage 3: `floppy.js` (1,440 KB validator, `REASON.TXT` generator with `arrival - 1s` timestamp, endings A–D, `localStorage` + `?fresh=1` reset)
+- Stage 4: `defrag.js`, `modem.js`, `audio.js` (Web Audio API + permanent mute), `terminal.js` (5 commands), expanded `i18n.js` (`en`/`ta`/`hi`).
+
+---
+
+## 5. Security & Privacy Contracts
+
+1. **Zero XSS on Arbitrary URLs:** `window.location.pathname` is never interpolated into `innerHTML`, `outerHTML`, or `insertAdjacentHTML`. Only `textContent` is used.
+2. **No Open Redirects:** Suggested `<a>` links pull `href` solely from the frozen `VALID_ROUTES` table.
+3. **Query & Hash Exclusion:** `window.location.search` and `window.location.hash` are omitted from error display (except reading `?fresh=1` strictly as a boolean flag in Stage 3).
+4. **No Real Collection/Scanning:** Contact page contains zero live tracking or transmission; Stage 2–4 trace/scan effects are purely simulated in local memory.

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--
+    Stage 0 Functional 404 Foundation
+    Visuals here are intentionally temporary. Claude will design the 1995 computer
+    room environment and Buddy CRT interface in Stage 1.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404: DON'T SAVE ME — Page Not Found</title>
+    <meta
+      name="description"
+      content="HTTP 404 Not Found. Buddy preserved this broken link instead of fabricating a false destination."
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/buddy.css" />
+    <script type="module" src="/assets/js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="buddy-header">
+      <div class="container buddy-header-inner">
+        <span class="buddy-status">HTTP 404 · PAGE NOT FOUND</span>
+        <a class="buddy-host-link" href="/">Evergreen Home</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="buddy-main">
+      <div class="container">
+        <section class="terminal-frame" aria-labelledby="error-heading">
+          <p class="error-kicker">UNIT: BUDDY-1995 // GENUINE ERROR PRESERVED</p>
+          <h1 id="error-heading">404: DON'T SAVE ME</h1>
+          <p class="tagline">The future forgot him. Will you?</p>
+
+          <div class="path-box">
+            <span class="path-label">Requested address:</span>
+            <code class="requested-path" data-requested-path>the requested address</code>
+          </div>
+
+          <p class="buddy-note">
+            This page does not exist on Evergreen. Rather than generating a fake
+            substitute, Buddy preserved the genuine 404 error. The pages people
+            wrote are still real—use the links below to get back safely.
+          </p>
+
+          <div class="primary-escape">
+            <a class="btn-home" href="/" data-home-link>Return to Evergreen Home</a>
+          </div>
+
+          <section class="suggestions-region" aria-live="polite" aria-label="Route suggestions">
+            <p class="fallback-note" data-fallback-note>
+              Select one of Evergreen’s verified human-authored pages below.
+            </p>
+            <div data-suggestions></div>
+          </section>
+
+          <nav class="directory-section" aria-label="Verified Evergreen directory">
+            <h2>VERIFIED HUMAN-AUTHORED PAGES</h2>
+            <ul class="valid-routes">
+              <li><a href="/">Home (/)</a></li>
+              <li><a href="/about/">About Evergreen (/about/)</a></li>
+              <li><a href="/pricing/">Pricing (/pricing/)</a></li>
+              <li><a href="/contact/">Contact (/contact/)</a></li>
+            </ul>
+          </nav>
+        </section>
+      </div>
+    </main>
+
+    <footer class="buddy-footer">
+      <div class="container">
+        <span>
+          Stage 0 technical foundation — interactive 1995 computer room arriving in Stage 1.
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

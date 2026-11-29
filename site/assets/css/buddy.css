@@ -1,0 +1,293 @@
+/*
+ * Stage 0 temporary structural styling for 404.html.
+ * Final 1995 computer room visual identity, SVG environment, and Buddy CRT
+ * artwork will be designed by Claude in Stage 1.
+ */
+
+:root {
+  --crt-bg: #111612;
+  --crt-panel: #19211b;
+  --crt-border: #334537;
+  --crt-ink: #e8f1e9;
+  --crt-muted: #b0c2b3;
+  --crt-phosphor: #8fe39b;
+  --crt-amber: #f2c66d;
+  --crt-focus: #9ee7ff;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.6;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--crt-bg);
+  color: var(--crt-ink);
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--crt-phosphor);
+  color: #0e1410;
+  font-weight: 700;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crt-focus);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.buddy-header {
+  border-bottom: 1px solid var(--crt-border);
+  padding-block: 0.9rem;
+}
+
+.buddy-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.buddy-status {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--crt-amber);
+}
+
+.buddy-host-link {
+  color: var(--crt-phosphor);
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.buddy-main {
+  flex: 1;
+  padding-block: 2rem 3rem;
+}
+
+.terminal-frame {
+  background-color: var(--crt-panel);
+  border: 1px solid var(--crt-border);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.error-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--crt-phosphor);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 4.5vw, 2.35rem);
+  line-height: 1.2;
+  color: var(--crt-ink);
+}
+
+.tagline {
+  margin: 0 0 1.25rem;
+  color: var(--crt-muted);
+  font-size: 1rem;
+}
+
+.path-box {
+  margin-block: 1.25rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--crt-bg);
+  border: 1px solid var(--crt-border);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.path-label {
+  display: block;
+  color: var(--crt-muted);
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.requested-path {
+  display: block;
+  color: var(--crt-amber);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.buddy-note {
+  margin: 0 0 1.5rem;
+  max-width: 65ch;
+}
+
+.primary-escape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--crt-phosphor);
+  color: #0e1410;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1px solid var(--crt-phosphor);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-home:hover {
+  background-color: #aeeeb7;
+  color: #080c09;
+}
+
+.suggestions-region {
+  margin-block: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--crt-border);
+}
+
+.fallback-note {
+  margin: 0 0 0.85rem;
+  color: var(--crt-ink);
+}
+
+.suggestion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.suggestion-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  min-height: 44px;
+  background-color: var(--crt-bg);
+  border: 1px solid var(--crt-phosphor);
+  border-radius: 3px;
+  text-decoration: none;
+  color: var(--crt-ink);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.suggestion-link:hover {
+  background-color: #18271c;
+}
+
+.suggestion-label {
+  font-weight: 700;
+  color: var(--crt-phosphor);
+}
+
+.suggestion-path {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--crt-amber);
+}
+
+.suggestion-desc {
+  font-size: 0.9rem;
+  color: var(--crt-muted);
+}
+
+.directory-section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--crt-border);
+}
+
+.directory-section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  color: var(--crt-muted);
+}
+
+.valid-routes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.valid-routes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--crt-phosphor);
+  text-underline-offset: 0.2em;
+}
+
+.valid-routes a:hover {
+  color: var(--crt-ink);
+}
+
+.buddy-footer {
+  border-top: 1px solid var(--crt-border);
+  padding-block: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--crt-muted);
+}
+
+@media (max-width: 480px) {
+  .terminal-frame {
+    padding: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
