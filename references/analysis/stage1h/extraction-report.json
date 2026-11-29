@@ -1,0 +1,89 @@
+{
+  "holePixels": 10174,
+  "holeBounds": {
+    "x": 798,
+    "y": 444,
+    "w": 149,
+    "h": 90
+  },
+  "floppyOpaquePixels": 7655,
+  "floppyEdgePixels": 245,
+  "laplaceIterations": 4000,
+  "detailBandRows": 16,
+  "floppyCheck": {
+    "width": 147,
+    "height": 81,
+    "opaqueRgbChanged": 0,
+    "opaqueRgbMaxDiff": 0,
+    "alphaChanged": 0,
+    "partialAlphaPixels": 245,
+    "partialAlphaRgbMaxDiff": 2
+  },
+  "patchCheck": {
+    "width": 158,
+    "height": 101,
+    "opaqueRgbChanged": 0,
+    "opaqueRgbMaxDiff": 0,
+    "alphaChanged": 0,
+    "partialAlphaPixels": 0,
+    "partialAlphaRgbMaxDiff": 0
+  },
+  "floppyWebpChunk": "VP8X",
+  "patchWebpChunk": "VP8X",
+  "FLOPPY": [
+    [
+      828.3,
+      448.7
+    ],
+    [
+      934.8,
+      464.1
+    ],
+    [
+      940.5,
+      468.4
+    ],
+    [
+      942,
+      476
+    ],
+    [
+      918,
+      526
+    ],
+    [
+      798,
+      512
+    ]
+  ],
+  "FLOPPY_BOX": {
+    "x": 797,
+    "y": 447,
+    "w": 147,
+    "h": 81
+  },
+  "PATCH_BOX": {
+    "x": 794,
+    "y": 439,
+    "w": 158,
+    "h": 101
+  },
+  "SHADOW_BAND": [
+    [
+      798,
+      511
+    ],
+    [
+      918,
+      525
+    ],
+    [
+      922,
+      534
+    ],
+    [
+      798,
+      521
+    ]
+  ]
+}

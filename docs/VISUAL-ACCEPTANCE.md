@@ -74,7 +74,17 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Fresh unfocused `1024 × 576` render with keyboard + telephone hotspots: `obj-20` `0 / 21,360`, `obj-21` `0 / 11,616`, `obj-22` `0 / 8,900`, full frame `0 / 589,824` changed (`max RGB diff 0`).
 - [x] Telephone polygon covers body, handset and cord and clears the mug, floppy, keyboard, storage cases and power button; zero drift at 5 viewports.
 - [x] One button "Inspect telephone connection"; focus order power → keyboard → telephone; Enter, Space, click and tap each fire one `buddy:connection-requested`; `0s` transitions under reduced motion.
-- [ ] Explicit human visual approval of Stage 1G granted before starting Stage 1H.
+- [x] Stage 1G reviewed and recommended for approval; project owner authorized starting Stage 1H (Stage 1H instructions). No separate explicit visual sign-off statement for 1G was given.
+
+## 4c. Stage 1H Verification Gate (Floppy Extraction & Desk Patch)
+
+- [x] Locked artwork SHA-256 hashes unchanged; resting room still renders the original baked floppy.
+- [x] Fresh unfocused `1024 × 576` render: `0 / 589,824` changed; after 4 lift/return cycles: `0 / 589,824` changed.
+- [x] Lifted state: `0` changed pixels outside the authorized box `784,424 170×124`.
+- [x] Extracted floppy: original pixels only (0 opaque RGB changes after lossless WebP round trip), handwriting untouched, inspected over dark, light, original desk and patch.
+- [x] One button "Select Buddy's backup disk"; focus alone does not select; click, tap, Enter and Space dispatch one `buddy:floppy-requested`; rapid activation cannot corrupt state; reduced motion switches immediately.
+- [ ] Human visual approval of the reconstructed desk patch (artistic approximation of the hidden wood) and of the lift motion.
+- [ ] Explicit human visual approval of Stage 1H granted before starting Stage 1I.
 
 ---
 

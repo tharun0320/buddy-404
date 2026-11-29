@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1G Verification Evidence
+# QA-REPORT.md — Stage 1C–1H Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -276,3 +276,64 @@ Approvals stated in the project conversation: Stage 1C (in the Stage 1D instruct
 ### 10.8 Boundary compliance
 
 No changes to artwork, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, host pages, `preview.py`, `netlify.toml`, the Stage 1C harness, or existing test files. The Stage 1F harness was extended (telephone button, annotations, separate `connectionEvents` list); its keyboard markup and behaviour are unchanged.
+
+---
+
+## 11. Stage 1H — Floppy Extraction, Desk Reconstruction & Interaction
+
+**Baseline:** `058a96ed58e7ff3de574262e2f7b2cef8d7d7b58` (Stage 1G — reviewed and recommended for approval; owner authorized Stage 1H)
+**Tools actually used:** Playwright `1.65.1` driving headless Microsoft Edge; canvas decode with `colorSpaceConversion: 'none'`; `OffscreenCanvas.convertToBlob('image/webp', quality 1)` for lossless VP8L. Python/Pillow could not be used (`_imaging` DLL blocked by Windows Application Control). No generative or AI image tools.
+**Scripts:** `references/analysis/stage1h/stage1h-extract.mjs` (assets), `stage1h-plates.mjs` (inspection plates), `stage1h-verify.mjs` (browser audit; starts `preview.py` on port 4049).
+
+### 11.1 Checksums (unchanged)
+
+All four locked files match section 7.1 exactly (`CA975031…2B2E`, `C4AD7CFA…B44B5`, `D455D922…110C`, `47AC6E00…C4`).
+
+### 11.2 Floppy measurements and extraction
+
+- Manifest `obj-26` `798,447 145×83` (includes the contact shadow); `obj-27` label `816,479 96×41`. Both left unchanged.
+- Physical silhouette (hand-traced at 5–6×): `828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512`, spanning `798..942 × 449..526`. Automatic saturation segmentation was tried and rejected: the warm grade makes the shell as saturated as the wood.
+- Alpha: anti-aliased polygon fill. `7,655` opaque px (original RGB) + `245` edge px with fractional alpha. Two refinement passes removed a wood fringe on the top edge and the rounded top-right corner. Inspected over dark, light, original desk and reconstructed patch (`floppy-extraction-plate.png`).
+- `site/assets/objects/floppy-disk.webp`: 147×81, `VP8X + ICCP + VP8L` (lossless, alpha), 13,262 B, SHA-256 `1210A9A0…583DEC`. Round trip: `0` opaque RGB changes, `0` alpha changes; the 245 partial-alpha px differ by ≤2 levels (premultiplied canvas rounding).
+
+### 11.3 Desk reconstruction (hidden-surface approximation)
+
+- `site/assets/artwork/desk-patch-floppy.webp`: box `794,439 158×101`, `VP8L` lossless, 20,750 B, SHA-256 `A69E83A5…25D922`; round trip `0` changes.
+- Reconstructed area: `10,174` px inside `798,444 149×90` = silhouette + 5 px + contact-shadow band, excluding keyboard, mug base, cord loop and storage cases (`desk-patch-hole-mask.png`). Every other patch pixel is copied unchanged from the master.
+- Method: harmonic (Laplace) brightness fill from the surrounding wood × woodgrain ratio from the real wood band directly below (rows 535–550, same columns, mirrored per row), faded in over 3 px.
+- Iterations: version 1 (per-column mirrored detail) showed a ghost outline and blocky grain; version 2 (5 px dilation, protected boundaries) removed the outline; version 3 (per-row donor ratio) made the grain continuous.
+- Honest limits: the hidden wood is invented, not recovered. Grain under the right half is flatter (donor wood there is in the soft foreground shadow), and grain repeats every 32 rows. In use only the ~16 px strip below a lifted disk is exposed.
+
+### 11.4 Browser pixel audit (`floppy-pixel-audit.json`)
+
+| State (1024×576, DPR 1, debug badge hidden) | Changed / 589,824 | Max RGB diff | Outside authorized box `784,424 170×124` |
+| :--- | ---: | ---: | ---: |
+| Resting (fresh, unfocused) | `0` | `0` | — |
+| Lifted / selected | `13,312` | `169` | `0` |
+| Returned after 4 lift/return cycles (1 API + 3 pointer) | `0` | `0` | — |
+| Switch frame (layers swapped at anchor, before motion; diagnostic) | `2,631` | `172` | `0` |
+| Keyboard focus on floppy (not selected) | `3,628` (focus ring) | `239` | `0` |
+
+The floppy region `797,447 147×81` is `0` changed between master, `room-base-clean.png`, `room-base.webp` and the resting render. The switch frame is the single frame where the patch and CSS contact shadow replace the original shadow band before the lift starts; its differences are confined to the disk's edges and the band under it.
+
+### 11.5 Responsive alignment (lifted, `?annotate=1`)
+
+Floppy object `0.77832, 0.748264, 0.143555, 0.140625` (lifted top = anchor − 16/576) and desk patch `0.775391, 0.762153, 0.154297, 0.175347` at `1024×576`, `1280×720`, `1440×810` / `1440×900` (top `0.748245`, sub-pixel rounding), `1920×1080`; keyboard and telephone boxes unchanged; `0` console errors. Resizing while lifted settles at the exact lifted anchor; release then restores the resting anchor (test).
+
+### 11.6 Interaction and accessibility (`tests/stage1h.spec.js`, 11 tests)
+
+- One button "Select Buddy's backup disk"; focus order power → keyboard → telephone → floppy; focus alone leaves the state `resting`; the focus ring traces the silhouette.
+- Click, tap, Enter and Space each dispatch exactly one `buddy:floppy-requested` (`hotspot: "floppy"`, `input: "pointer"` / `"keyboard"`).
+- Lift: both layers become visible in the same state change, then `selected`; the hit area follows the lifted disk. Return: `returning` → `resting`, both layers hidden.
+- Three rapid clicks report three events but end in `selected` (mid-lift activations ignored). `release()` mid-lift goes to `returning` → `resting`; `lift()` while returning is ignored.
+- Reduced motion: `0s` transitions; states switch immediately.
+- Clicking the keyboard, telephone, power button, mug and storage cases never moves the floppy; clicking the floppy fires neither of the other events.
+- Stage 1F/1G tests still pass on the extended harness; production `/nope` has no hotspot.
+
+### 11.7 `npm test` (single run)
+
+**66 passed, 1 failed, 0 skipped** (`1.6m`). Failure: `tests/stage1.spec.js:38`, at line `62` this run (`data-expression` expected `waking`, received `happy`). This is the known `runOpeningWake()` timer race, scheduled for Stage 1K; `stage1.spec.js` and `buddy.js` are untouched. All 30 hotspot tests (1F 10, 1G 9, 1H 11) and all 31 Stage 0 tests passed.
+
+### 11.8 Boundary compliance
+
+Locked artwork, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, host pages, `preview.py`, `netlify.toml` and existing test files are unchanged. No floppy control is on the production page. Story, file names, sizes, 1,440 KB capacity, endings and `REASON.TXT` are untouched.

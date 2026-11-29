@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1G",
+  "stage": "1H",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -205,7 +205,8 @@
     }
   },
   "stage1gTelephoneHotspot": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1h",
+    "approvalNote": "Stage 1G reviewed and recommended for approval; the project owner authorized proceeding to Stage 1H (Stage 1H instructions). No separate explicit visual approval statement for 1G.",
     "approvalReconciliation": "Stages 1C, 1D, 1E and 1F marked approved-by-project-owner: approval was stated at the start of the Stage 1D, 1E, 1F and 1G instructions respectively. Stage 1G is not yet approved.",
     "decision": "Telephone, handset and coiled cord stay inside room-base.webp (Option 2, Method A, no extraction, no modem). One semantic <button> traced to the visible telephone body, handset and cord is prepared for the Stage 4 connection inspection and exercised only in the shared dev harness; it is not on the production 404 page.",
     "reusedInfrastructure": ["site/assets/css/hotspots.css (.room-hotspot--telephone added)", "site/assets/js/room-hotspots.js (unchanged)"],
@@ -244,6 +245,64 @@
       "alignmentMatrix": "references/analysis/stage1g/telephone-alignment-matrix.png",
       "pixelAuditJson": "references/analysis/stage1g/telephone-pixel-audit.json",
       "verifyScript": "references/analysis/stage1g/stage1g-verify.mjs"
+    }
+  },
+  "stage1hFloppy": {
+    "status": "completed-awaiting-visual-approval",
+    "decision": "Resting room shows the floppy baked into room-base.webp (unchanged). On activation the desk patch and the extracted floppy appear in the same frame at the original anchor, then the floppy lifts 16 master px; on return it lands and both layers hide, restoring the pixel-identical room. Memory-backup game, capacity logic and story are untouched (1,440 KB rules stay in docs/STORY.md / docs/CONCEPT.md).",
+    "tools": "Playwright 1.65.1 + headless Microsoft Edge canvas (createImageBitmap colorSpaceConversion:none, OffscreenCanvas, convertToBlob image/webp quality 1 = VP8L lossless). Pillow is blocked by local Application Control policy, so no Python imaging was used. No generative tools.",
+    "extraction": {
+      "script": "references/analysis/stage1h/stage1h-extract.mjs",
+      "silhouettePolygonMasterPx": "828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512",
+      "silhouetteNotes": "Traced by hand at 5-6x zoom over master-reference.png (saturation segmentation failed: the warm grade makes the shell as saturated as the wood). Corners: top-left 828,449; rounded top-right 935-942,464-476; bottom-right 918,526; bottom-left 798,512 (1-2 px from the keyboard's front-right corner).",
+      "alpha": "Anti-aliased canvas fill of the polygon: 7,655 opaque px (original pixels, untouched) + 245 edge px with fractional alpha (natural AA, original RGB).",
+      "assetBoxMasterPx": { "x": 797, "y": 447, "width": 147, "height": 81 },
+      "anchor": "asset box origin 797,447 (CSS left/top); lift = translateY(-16/81 of own height) = 16 master px",
+      "measurementRefinement": "Manifest obj-26 bounds (798,447 145x83) include the contact shadow below the disk; the physical silhouette spans 798..942 x 449..526. Bounds left unchanged; refinement recorded here. obj-27 label is inside the extracted asset, not separately extracted."
+    },
+    "deskPatch": {
+      "boxMasterPx": { "x": 794, "y": 439, "width": 158, "height": 101 },
+      "reconstructedPixels": 10174,
+      "reconstructedBounds": { "x": 798, "y": 444, "width": 149, "height": 90 },
+      "holeDefinition": "silhouette dilated 5 px + contact-shadow band (798,511 918,525 922,534 798,521), clipped to x>=798, excluding keyboard (x<=797), mug base (x<=870,y<=443), cord loop (x<=962,y<=436) and storage cases (x>=948,y<=495)",
+      "method": "Harmonic (Laplace, 4000 SOR iterations) brightness fill from the surrounding wood with protected objects treated as Neumann boundaries, multiplied by a woodgrain ratio (donor / 5x5 local mean) taken from one real wood band directly below the hole (rows 535..550, same columns, mirrored per row), faded in over 3 px from the hole edge.",
+      "outsideHole": "every pixel outside the reconstructed area is copied unchanged from master-reference.png",
+      "approximation": "Hidden wood is an artistic reconstruction, not the real unseen surface. Grain under the right half is flatter because the donor wood there lies in the soft foreground shadow; grain repeats with a 32-row mirror period."
+    },
+    "assets": {
+      "site/assets/objects/floppy-disk.webp": { "format": "WebP lossless (VP8X + ICCP + VP8L) with alpha", "bytes": 13262, "sha256": "1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC", "size": "147x81", "roundTrip": "0 opaque RGB changes, 0 alpha changes; 245 partial-alpha px differ by <=2 levels (premultiplied canvas rounding)" },
+      "site/assets/artwork/desk-patch-floppy.webp": { "format": "WebP lossless (VP8X + ICCP + VP8L), opaque", "bytes": 20750, "sha256": "A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922", "size": "158x101", "roundTrip": "0 RGB changes" },
+      "references/analysis/stage1h/floppy-disk-archive.png": { "bytes": 21564, "sha256": "7BFC5AE539C7086BD12C39305B4515487194535B606AA80A2CD286C9F82ADD32" },
+      "references/analysis/stage1h/desk-patch-floppy-archive.png": { "bytes": 36442, "sha256": "7568671F34E32A11D01375F147463098B272E7AC7A1711C0749B844106D0FE5E" },
+      "references/analysis/stage1h/floppy-alpha-mask.png": { "bytes": 1406, "sha256": "C8D1E7054FF528BFFFD8C783B1D8A3E11B38146294D0BDE2403F696E3EE2137F" },
+      "references/analysis/stage1h/desk-patch-hole-mask.png": { "bytes": 1258, "sha256": "402CCF96C02E5D9B8CFE8BF01D7EE8C8E2820DEE0A1AC3A01E7912000ACBFAE6" }
+    },
+    "runtime": {
+      "css": "site/assets/css/hotspots.css (.room-objects-layer, .room-object--desk-patch-floppy, .room-object--floppy, .room-hotspot--floppy, --floppy-lift-mpx, --floppy-motion-ms)",
+      "js": "site/assets/js/floppy.js (initFloppy(stage) -> { lift, release, state, destroy })",
+      "states": "resting -> lifting -(300ms timer)-> selected -> returning -(300ms timer)-> resting, stored in .crt-stage[data-floppy-state]",
+      "rules": "Activation toggles resting->lift and selected->return; activations during lifting/returning are ignored; release() also cancels a lift in progress; timers (not transitionend) settle states; prefers-reduced-motion switches immediately; lift is a % of the disk's own height so a resize never restarts motion.",
+      "shadow": "CSS drop-shadow follows the alpha silhouette: base 0 2px 2.5px rgba(22,9,2,.45) (replaces the removed contact band), lifted -3px 18px 5px rgba(22,9,2,.5) (stays on the desk, down-left of the disk, consistent with the upper-right lamp); px are master px via 100cqi/1024."
+    },
+    "hotspot": { "accessibleName": "Select Buddy's backup disk", "polygonMasterPx": "828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512", "boxMasterPx": { "x": 797, "y": 447, "width": 147, "height": 81 }, "followsLift": true },
+    "eventContract": { "name": "buddy:floppy-requested", "dispatchedOn": "floppy hotspot <button> via room-hotspots.js, bubbles: true", "detail": { "hotspot": "floppy", "input": "pointer | keyboard" }, "inputs": ["mouse click", "touch tap", "Enter", "Space"], "guarantee": "exactly one event per activation; the physical state only changes when resting or selected", "futureListener": "Stage 3 opens the memory-backup interface; it should read stage.dataset.floppyState and call release() when the interface closes" },
+    "pixelAudit": {
+      "restingFullFrame": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "returnedAfter4CyclesFullFrame": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "liftedFullFrame": { "compared": 589824, "changed": 13312, "maxRgbDiff": 169, "authorizedRegion": { "x": 784, "y": 424, "w": 170, "h": 124 }, "changedOutsideAuthorized": 0 },
+      "switchFrame": { "note": "layers swapped at the anchor before motion (diagnostic)", "changed": 2631, "maxRgbDiff": 172, "changedOutsideAuthorized": 0 },
+      "floppyRegionMasterVsCleanWebpRest": { "compared": 11907, "changed": 0, "maxRgbDiff": 0 }
+    },
+    "mobileAlternative": "Stage 1M portrait layouts that crop or shrink the desk need a visible >=44x44 px control named \"Select Buddy's backup disk\" that dispatches the same buddy:floppy-requested event.",
+    "verificationPlates": {
+      "extraction": "references/analysis/stage1h/floppy-extraction-plate.png",
+      "deskPatch": "references/analysis/stage1h/desk-patch-before-after.png",
+      "states": "references/analysis/stage1h/floppy-states-plate.png",
+      "liftedDifference": "references/analysis/stage1h/floppy-lifted-difference.png",
+      "alignmentMatrix": "references/analysis/stage1h/floppy-alignment-matrix.png",
+      "nativeScreenshots": ["floppy-resting-1024.png", "floppy-lifted-1024.png", "floppy-returned-1024.png", "floppy-focused-1024.png"],
+      "pixelAuditJson": "references/analysis/stage1h/floppy-pixel-audit.json",
+      "scripts": ["stage1h-extract.mjs", "stage1h-plates.mjs", "stage1h-verify.mjs"]
     }
   },
   "futureAccessibilityRequirements": [
@@ -1426,7 +1485,7 @@
         "ny": 0.8472
       },
       "zIndex": 62,
-      "renderMethod": "B. Extracted raster asset (with C. clean desk background plate underneath for Stage 3 drag/select)",
+      "renderMethod": "A. Preserved in room-base.webp at rest + B. extracted lossless floppy-disk.webp (alpha) + C. desk-patch-floppy.webp, shown only when lifted",
       "material": "Matte black rigid 3.5-inch floppy plastic shell + brushed silver metal shutter",
       "textureDetails": "Angled perspective on front-right desk, bright warm metallic reflection on shutter, write-protect notch",
       "sampledColors": [
@@ -1443,9 +1502,9 @@
         "selected",
         "backup-active"
       ],
-      "animation": "Subtle lift/highlight on focus; Stage 3 backup selection interaction",
-      "accessibility": "Keyboard-accessible button/control in Stage 3",
-      "productionStatus": "specified-stage-1a",
+      "animation": "16-master-px lift/return (260ms CSS transform, silhouette drop-shadow); immediate under reduced motion",
+      "accessibility": "Single <button> named \"Select Buddy's backup disk\"; click/tap/Enter/Space dispatch buddy:floppy-requested; focus alone does not select",
+      "productionStatus": "extracted-stage-1h-dev-harness-only",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1471,7 +1530,7 @@
         "ny": 0.8663
       },
       "zIndex": 63,
-      "renderMethod": "A. Integral to extracted floppy disk asset (26)",
+      "renderMethod": "A. Original handwritten label pixels, integral to floppy-disk.webp (not redrawn)",
       "material": "Cream adhesive paper diskette label",
       "textureDetails": "Handwritten marker text reading 'Buddy' and 'v0.1' aligned in desk perspective",
       "sampledColors": [
@@ -1486,7 +1545,7 @@
       ],
       "animation": "none",
       "accessibility": "Described inside floppy disk accessible label",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "extracted-stage-1h-integral",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

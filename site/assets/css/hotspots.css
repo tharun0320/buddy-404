@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STAGE 1F — Reusable room hotspots (keyboard now; telephone/floppy later)
+   STAGE 1F-1H — Reusable room hotspots (keyboard, telephone, floppy)
    Lives inside .crt-stage, so it shares the exact room + CRT transform.
    Markup: <button class="room-hotspot" style="--hs-x/y/w/h"> wrapping an
    <svg viewBox="x y w h" preserveAspectRatio="none"> with one
@@ -20,6 +20,21 @@
   --hs-telephone-top: 52.4305556%;
   --hs-telephone-width: 17.3828125%;
   --hs-telephone-height: 23.4375%;
+
+  /* obj-26/27 floppy asset + hotspot box (x: 797, y: 447, w: 147, h: 81) */
+  --hs-floppy-left: 77.83203125%;
+  --hs-floppy-top: 77.6041667%;
+  --hs-floppy-width: 14.35546875%;
+  --hs-floppy-height: 14.0625%;
+
+  /* desk patch under the floppy (x: 794, y: 439, w: 158, h: 101) */
+  --obj-desk-patch-floppy-left: 77.5390625%;
+  --obj-desk-patch-floppy-top: 76.2152778%;
+  --obj-desk-patch-floppy-width: 15.4296875%;
+  --obj-desk-patch-floppy-height: 17.5347222%;
+
+  --floppy-lift-mpx: 16; /* lift in 1024x576 master pixels */
+  --floppy-motion-ms: 260ms;
 }
 
 .room-hotspots-layer {
@@ -56,6 +71,69 @@
   height: var(--hs-telephone-height);
 }
 
+.room-hotspot--floppy {
+  left: var(--hs-floppy-left);
+  top: var(--hs-floppy-top);
+  width: var(--hs-floppy-width);
+  height: var(--hs-floppy-height);
+  transition: transform var(--floppy-motion-ms) cubic-bezier(0.33, 0.7, 0.3, 1);
+}
+
+/* ==========================================================================
+   STAGE 1H — movable room objects (floppy). Shares the .crt-stage transform.
+   Resting: both layers hidden, so the floppy baked into room-base.webp is what
+   is seen (pixel-identical). Any other state shows patch + extracted floppy in
+   the same frame (atomic switch), then the floppy and its hit area lift.
+   1 master px = 100cqi / 1024 (.crt-stage is an inline-size container).
+   ========================================================================== */
+.room-objects-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  --mpx: calc(100cqi / 1024);
+}
+
+.room-object {
+  position: absolute;
+  display: block;
+  visibility: hidden;
+}
+
+.room-object--desk-patch-floppy {
+  left: var(--obj-desk-patch-floppy-left);
+  top: var(--obj-desk-patch-floppy-top);
+  width: var(--obj-desk-patch-floppy-width);
+  height: var(--obj-desk-patch-floppy-height);
+}
+
+.room-object--floppy {
+  left: var(--hs-floppy-left);
+  top: var(--hs-floppy-top);
+  width: var(--hs-floppy-width);
+  height: var(--hs-floppy-height);
+  /* contact shadow at the anchor: replaces the original dark band under the bottom edge (removed with the patch) */
+  filter: drop-shadow(0 calc(2 * var(--mpx)) calc(2.5 * var(--mpx)) rgba(22, 9, 2, 0.45));
+  transition:
+    transform var(--floppy-motion-ms) cubic-bezier(0.33, 0.7, 0.3, 1),
+    filter var(--floppy-motion-ms) cubic-bezier(0.33, 0.7, 0.3, 1);
+}
+
+.crt-stage:is([data-floppy-state="lifting"], [data-floppy-state="selected"], [data-floppy-state="returning"]) .room-object {
+  visibility: visible;
+}
+
+.crt-stage:is([data-floppy-state="lifting"], [data-floppy-state="selected"]) .room-object--floppy {
+  /* % of the disk's own 81-master-px height, so a viewport resize never re-triggers the transition */
+  transform: translateY(calc(-100% * var(--floppy-lift-mpx) / 81));
+  /* shadow stays on the desk under the lifted disk: offset ≈ lift, softer and lighter */
+  filter: drop-shadow(calc(-3 * var(--mpx)) calc((var(--floppy-lift-mpx) + 2) * var(--mpx)) calc(5 * var(--mpx)) rgba(22, 9, 2, 0.5));
+}
+
+.crt-stage:is([data-floppy-state="lifting"], [data-floppy-state="selected"]) .room-hotspot--floppy {
+  transform: translateY(calc(-100% * var(--floppy-lift-mpx) / 81));
+}
+
 .room-hotspot__svg {
   display: block;
   width: 100%;
@@ -86,7 +164,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room-hotspot__shape {
+  .room-hotspot__shape,
+  .room-hotspot--floppy,
+  .room-object--floppy {
     transition: none !important;
     animation: none !important;
   }

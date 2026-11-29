@@ -71,7 +71,7 @@
 - **Rollback:** Revert the Stage 1F commit (new files only; no existing production file changed).
 
 ## Stage 1G — Telephone, Modem Equipment & Cables *(Option 2 Approved by Owner)*
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — reviewed and recommended for approval; project owner authorized proceeding to Stage 1H (stated in the Stage 1H instructions).
 - **Scope:** Preserve the original beige desktop telephone (`obj-20`), cradled handset (`obj-21`), and coiled cord (`obj-22`) untouched inside `room-base.webp` (never add a separate visible dial-up modem box to the resting desk). Implement **approved Option 2** for future Stage 4 interaction: an accessible hotspot on the telephone opening a small fictional telephone-line connection inspection / close-up view without altering the resting master composition.
 - **Inputs:** `references/master-reference.png`, `room-base.webp`, approved Option 2 rule in `docs/VISUAL-LOCK.md`.
 - **Method:** **A** (preserved resting telephone/handset/cord in master) + focused Stage 4 close-up/inspection UI.
@@ -91,14 +91,18 @@
 7. **Fiction only:** no real network calls, no `navigator.onLine` / Service Worker / fetch manipulation; state lives in the game only. The resting desk in `room-base.webp` never changes and no modem is added.
 
 ## Stage 1H — Floppy Disk (`Buddy v0.1`) & Backup Assets
+- **Status:** Completed — awaiting human visual approval.
 - **Scope:** Extract the angled black 3.5-inch `"Buddy v0.1"` floppy disk (`obj-26`, `obj-27`, `798,447,145,83`) with a clean alpha mask (`site/assets/objects/floppy-disk.webp`) AND prepare a clean wooden desk patch (`site/assets/artwork/desk-patch-floppy.webp`) underneath so Stage 3 can lift, highlight, or select the floppy without leaving a ghost duplicate on the wood!
 - **Inputs:** `references/master-reference.png`, manifest `obj-26`/`obj-27`.
 - **Method:** **B** (extracted raster) + **C** (documented desk woodgrain reconstruction patch).
-- **Deliverables:** `site/assets/objects/floppy-disk.webp`, `site/assets/artwork/desk-patch-floppy.webp`.
+- **Deliverables:** `site/assets/objects/floppy-disk.webp` (147×81, lossless VP8L + alpha, 13,262 B), `site/assets/artwork/desk-patch-floppy.webp` (158×101, lossless VP8L, 20,750 B), `site/assets/js/floppy.js`, floppy layers/hotspot in `site/assets/css/hotspots.css`, shared harness + `tests/stage1h.spec.js`, archives/masks/plates/scripts in `references/analysis/stage1h/`.
+- **Extraction:** hand-traced silhouette `828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512` (5–6× zoom), anti-aliased canvas alpha; original pixels only, no redraw or upscaling.
+- **Desk reconstruction:** hole = silhouette + 5 px + contact-shadow band (10,174 px inside 798,444 149×90), protected keyboard/mug/cord/cases excluded. Harmonic brightness fill × real woodgrain ratio from the wood band below (rows 535–550). Hidden-surface approximation: right half flatter (donor in foreground shadow), 32-row grain repeat.
+- **States:** resting (original baked pixels) → lifting → selected → returning → resting via `.crt-stage[data-floppy-state]`; timer-settled, reduced-motion immediate. Lift 16 master px; silhouette drop-shadow down-left.
 - **Acceptance:** Resting floppy aligns seamlessly over the desk patch; hover/focus lift looks physically natural with shadow separation; reconstructed wood patch documented as approximation.
 - **Dependencies:** Stage 1G approved.
-- **Verification:** Rest-state diff vs master + lifted-state visual inspection.
-- **Rollback:** Revert to static master floppy region.
+- **Verification:** Fresh 1024×576 renders: resting and returned-after-4-cycles `0 / 589,824` changed; lifted `0` changes outside the authorized box `784,424 170×124`; 5-viewport alignment zero drift. `tests/stage1h.spec.js` covers pointer, touch, Enter/Space, focus-without-selection, rapid activation, release cancellation, reduced motion, resize and adjacent hotspots.
+- **Rollback:** Revert the Stage 1H commit (the resting room never depended on the new layers). Fallback if the patch is rejected: keep the static floppy and use only the hotspot event.
 
 ## Stage 1I — Desk Lamp, Lighting & Shadow Layers
 - **Scope:** Build lightweight **CSS blend-mode & radial gradient lighting overlays** (`site/assets/effects/` or pure CSS) aligned to the bronze lamp (`obj-23`, bulb `(906,126)` `obj-24`), CRT glow (`obj-08`), and power LED (`obj-12`) supporting `warm` (default matching master 1:1), `dim`, `sterile` (Stage 2), `morning` (Stage 3), and `silent` (Stage 3).

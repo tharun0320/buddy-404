@@ -71,8 +71,8 @@
 | 23 | `obj-23-desk-lamp` | Desk lamp | `(827, 0, 197, 285)` | 70 | `#3B1F14`, `#BD7A36` | **A.** Preserved master + accessible toggle hotspot | Yes |
 | 24 | `obj-24-lamp-bulb-light` | Lamp bulb & illumination | `(830, 114, 152, 32)` | 72 | `#FFFBE1`, `#F9EED0` | **E.** Controlled CSS/blend lighting overlay | Yes (states) |
 | 25 | `obj-25-calendar` | November 1995 calendar | `(786, 134, 139, 162)` | 20 | `#4F301F`, `#753420` | **A.** Preserved master | No |
-| 26 | `obj-26-floppy-disk` | 3.5" floppy disk (`Buddy v0.1`) | `(798, 447, 145, 83)` | 62 | `#5C371E`, `#D39456` | **B.** Extracted raster + **C.** clean desk patch underneath | Yes (Stage 3) |
-| 27 | `obj-27-floppy-label` | Floppy disk label (`Buddy v0.1`) | `(816, 479, 96, 41)` | 63 | `#B97B45` | **A.** Integral to extracted floppy (`26`) | No |
+| 26 | `obj-26-floppy-disk` | 3.5" floppy disk (`Buddy v0.1`) | `(798, 447, 145, 83)` | 62 | `#5C371E`, `#D39456` | **A.** at rest (baked) + **B.** `floppy-disk.webp` (lossless, alpha, polygon `828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512`) + **C.** `desk-patch-floppy.webp` when lifted (Stage 1H) | Yes (Stage 3, `buddy:floppy-requested`) |
+| 27 | `obj-27-floppy-label` | Floppy disk label (`Buddy v0.1`) | `(816, 479, 96, 41)` | 63 | `#B97B45` | **A.** Original handwriting, integral to `floppy-disk.webp` (not redrawn) | No |
 | 28 | `obj-28-storage-cases` | Stacked storage cases | `(949, 395, 75, 99)` | 58 | `#1C0C04`, `#552707` | **A.** Preserved master | No |
 | 29 | `obj-29-operator-manual` | Evergreen operator manual | `(0, 432, 260, 144)` | 64 | `#975C32`, `#46230E` | **A.** Preserved master | No |
 | 30 | `obj-30-pen-holder` | Pen holder & writing instruments | `(0, 322, 86, 128)` | 56 | `#1C0C04`, `#75431C` | **A.** Preserved master | No |

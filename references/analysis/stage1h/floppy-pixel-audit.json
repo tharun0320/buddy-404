@@ -1,0 +1,306 @@
+{
+  "dims": {
+    "rest": "1024x576",
+    "lifted": "1024x576",
+    "returned": "1024x576",
+    "focused": "1024x576",
+    "switchFrame": "1024x576"
+  },
+  "floppyRegion": {
+    "bounds": {
+      "x": 797,
+      "y": 447,
+      "w": 147,
+      "h": 81
+    },
+    "masterVsClean": {
+      "compared": 11907,
+      "changed": 0,
+      "maxRgbDiff": 0,
+      "meanMaxChannelDiff": 0,
+      "changedBounds": null
+    },
+    "masterVsWebp": {
+      "compared": 11907,
+      "changed": 0,
+      "maxRgbDiff": 0,
+      "meanMaxChannelDiff": 0,
+      "changedBounds": null
+    },
+    "masterVsRestRender": {
+      "compared": 11907,
+      "changed": 0,
+      "maxRgbDiff": 0,
+      "meanMaxChannelDiff": 0,
+      "changedBounds": null
+    }
+  },
+  "resting": {
+    "compared": 589824,
+    "changed": 0,
+    "maxRgbDiff": 0,
+    "meanMaxChannelDiff": 0,
+    "changedBounds": null
+  },
+  "lifted": {
+    "compared": 589824,
+    "changed": 13312,
+    "maxRgbDiff": 169,
+    "meanMaxChannelDiff": 1.098,
+    "changedBounds": {
+      "x": 786,
+      "y": 432,
+      "w": 165,
+      "h": 105
+    },
+    "authorizedRegion": {
+      "x": 784,
+      "y": 424,
+      "w": 170,
+      "h": 124
+    },
+    "changedOutsideAuthorized": 0,
+    "maxRgbDiffOutsideAuthorized": 0
+  },
+  "returnedAfter4Cycles": {
+    "compared": 589824,
+    "changed": 0,
+    "maxRgbDiff": 0,
+    "meanMaxChannelDiff": 0,
+    "changedBounds": null
+  },
+  "switchFrameFloppyFootprint": {
+    "compared": 11907,
+    "changed": 2289,
+    "maxRgbDiff": 172,
+    "meanMaxChannelDiff": 8.322,
+    "changedBounds": {
+      "x": 797,
+      "y": 447,
+      "w": 147,
+      "h": 81
+    }
+  },
+  "switchFrameFull": {
+    "compared": 589824,
+    "changed": 2631,
+    "maxRgbDiff": 172,
+    "meanMaxChannelDiff": 0.173,
+    "changedBounds": {
+      "x": 794,
+      "y": 444,
+      "w": 154,
+      "h": 90
+    },
+    "authorizedRegion": {
+      "x": 784,
+      "y": 424,
+      "w": 170,
+      "h": 124
+    },
+    "changedOutsideAuthorized": 0,
+    "maxRgbDiffOutsideAuthorized": 0
+  },
+  "focused": {
+    "compared": 589824,
+    "changed": 3628,
+    "maxRgbDiff": 239,
+    "meanMaxChannelDiff": 0.25,
+    "changedBounds": {
+      "x": 794,
+      "y": 444,
+      "w": 153,
+      "h": 86
+    },
+    "authorizedRegion": {
+      "x": 784,
+      "y": 424,
+      "w": 170,
+      "h": 124
+    },
+    "changedOutsideAuthorized": 0,
+    "maxRgbDiffOutsideAuthorized": 0
+  },
+  "focusedLabel": "Select Buddy's backup disk",
+  "focusedState": "resting",
+  "floppyEventsDuringCycles": 6,
+  "nativeConsoleErrors": 0,
+  "alignment": [
+    {
+      "viewport": "1024x576",
+      "floppyState": "selected",
+      "floppyObject": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "floppyBox": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "deskPatch": {
+        "left": 0.775391,
+        "top": 0.762153,
+        "width": 0.154297,
+        "height": 0.175347
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1280x720",
+      "floppyState": "selected",
+      "floppyObject": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "floppyBox": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "deskPatch": {
+        "left": 0.775391,
+        "top": 0.762153,
+        "width": 0.154297,
+        "height": 0.175326
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1440x810",
+      "floppyState": "selected",
+      "floppyObject": {
+        "left": 0.77832,
+        "top": 0.748245,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "floppyBox": {
+        "left": 0.77832,
+        "top": 0.748245,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "deskPatch": {
+        "left": 0.775391,
+        "top": 0.762153,
+        "width": 0.154297,
+        "height": 0.175328
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1440x900",
+      "floppyState": "selected",
+      "floppyObject": {
+        "left": 0.77832,
+        "top": 0.748245,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "floppyBox": {
+        "left": 0.77832,
+        "top": 0.748245,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "deskPatch": {
+        "left": 0.775391,
+        "top": 0.762153,
+        "width": 0.154297,
+        "height": 0.175328
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1920x1080",
+      "floppyState": "selected",
+      "floppyObject": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "floppyBox": {
+        "left": 0.77832,
+        "top": 0.748264,
+        "width": 0.143555,
+        "height": 0.140625
+      },
+      "deskPatch": {
+        "left": 0.775391,
+        "top": 0.762153,
+        "width": 0.154297,
+        "height": 0.175347
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "consoleErrors": 0
+    }
+  ],
+  "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData"
+}
