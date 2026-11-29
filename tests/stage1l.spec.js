@@ -47,7 +47,7 @@ test.describe('Stage 1L production assembly', () => {
     expect(res.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/a/b/c');
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-    await expect(page.locator('[data-fallback-note]')).toContainText('could not match');
+    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'curious');
   });
 
@@ -75,7 +75,8 @@ test.describe('Stage 1L production assembly', () => {
     await page.evaluate(() => { window.__stay = []; window.addEventListener('buddy:stay-requested', (e) => window.__stay.push(e.detail)); });
     const talk = page.locator('[data-talk-trigger]');
     await talk.click();
-    await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'talk');
+    await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'conversation');
+    await expect(talk).toHaveText('Finish line', { timeout: 600 });
     await talk.click(); // still typing -> completes the line, no new event
     await expect(page.locator('[data-buddy-dialogue]')).toHaveText('You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.');
     expect(await page.evaluate(() => window.__stay)).toEqual([{ step: 1, requestedPath: '/nope' }]);
@@ -83,6 +84,8 @@ test.describe('Stage 1L production assembly', () => {
     await talk.click();
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'curious');
     expect(await page.evaluate(() => window.__stay.map((d) => d.step))).toEqual([1, 2]);
+    await expect(talk).toHaveText('Finish line');
+    await talk.click();
     await expect(talk).toHaveText('Say hello again');
     await expect(page.locator('a[data-home-link]')).toBeVisible();
     await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME"); // still the page heading for assistive tech
@@ -117,14 +120,16 @@ test.describe('Stage 1L production assembly', () => {
       await page.goto('/pricng');
       const m = await page.evaluate(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
-        return { scene: r('.scene'), stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), power: r('.crt-hw-btn--power') /* physical button (Stage 1M added a mobile [data-monitor-power] control) */, overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
+        return { scene: r('.scene'), stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), glass: r('.crt-screen-viewport'), safety: r('.safety'), power: r('.crt-hw-btn--power') /* physical button (Stage 1M added a mobile [data-monitor-power] control) */, overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
       });
       expect(m.stage.width / m.stage.height).toBeCloseTo(16 / 9, 2);
       for (const k of ['x', 'y', 'width', 'height']) expect(m.controls[k]).toBeCloseTo(m.stage[k], 1);
       // Stage 1M.1: the stage is a cover-style camera cropped by the .scene window, so the readout sits below the
       // visible scene (not below the uncropped stage) and the visible room spans (almost) the full width.
-      expect(m.recovery.top).toBeGreaterThanOrEqual(m.scene.bottom - 0.5); // readout never covers the artwork
-      expect(m.recovery.bottom).toBeLessThanOrEqual(h + 0.5);
+      expect(m.recovery.top).toBeGreaterThan(m.glass.top);
+      expect(m.recovery.bottom).toBeLessThanOrEqual(m.glass.bottom);
+      expect(m.safety.top).toBeGreaterThanOrEqual(m.scene.bottom - 0.5);
+      expect(m.safety.bottom).toBeLessThanOrEqual(h + 0.5);
       expect(Math.min(m.stage.right, m.scene.right) - Math.max(m.stage.left, m.scene.left)).toBeGreaterThan(w * 0.8); // the room dominates
       expect((m.power.left - m.stage.left) / m.stage.width).toBeCloseTo(665 / 1024, 2);
       expect((m.power.top - m.stage.top) / m.stage.height).toBeCloseTo(396 / 576, 2);
@@ -171,7 +176,7 @@ test.describe('Stage 1L without JavaScript', () => {
     await expect(page.locator('[data-buddy-face-slot] img')).toBeVisible();
     await expect(page.locator('[data-fallback-note]')).toBeVisible();
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
-    for (const href of ['/', '/about/', '/pricing/', '/contact/']) await expect(page.locator(`nav a[href="${href}"]`)).toBeVisible();
+    for (const href of ['/about/', '/pricing/', '/contact/']) await expect(page.locator(`nav a[href="${href}"]`)).toBeVisible();
     for (const sel of ['[data-talk-trigger]', '.crt-hw-btn--power', '[data-lamp-toggle]', '[data-room-control="lamp"]', '[data-room-control="monitor"]']) await expect(page.locator(sel)).toBeHidden();
     await page.locator('nav a[href="/about/"]').click();
     await expect(page).toHaveURL(/\/about\/$/);

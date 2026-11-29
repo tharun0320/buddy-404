@@ -28,6 +28,12 @@ Each stage requires completion of all deliverables, passing verification evidenc
 
 ---
 
+### Stage 1O — Unified in-monitor terminal
+
+- Supersedes the external desktop dialogue strip with one native in-glass interface. Preserves the photographic foundation accepted in the Stage 1O brief.
+- Implements opening, conversation and standby. Makes room for future story layouts through the existing CRT and safety mounts.
+- The Stage 1 freeze awaits explicit visual approval. Stage 2 requires separate authorization. [Stage 1O visual gate](VISUAL-ACCEPTANCE.md#6-stage-1o-unified-crt).
+
 ## Stage 2 — Dialogue Engine, Evergreen Fabricated Page, Attack & Decision
 - **Responsible Agent:** Codex (logic) + Claude (copy & sterile Evergreen transition visuals)
 - **Objectives:**

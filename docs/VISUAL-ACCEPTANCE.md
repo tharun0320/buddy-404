@@ -1,7 +1,7 @@
 # VISUAL-ACCEPTANCE.md — Reference Verification & Quality Gates
 
 **Locked Reference:** `references/master-reference.png` (`1024 × 576`, `16:9`)  
-**Scope:** Applies to every production milestone from **Stage 1B** through **Stage 1N** (and regression-checked in Stage 5).
+**Scope:** Applies to every production milestone from **Stage 1B** through **Stage 1O** (and regression-checked in Stage 5).
 
 ---
 
@@ -154,3 +154,12 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Independent production audit covered 10 desktop and 7 emulated mobile sizes, 200% page zoom, keyboard, reduced motion, shared controls and no-JS recovery. Direct local GET/HEAD checks preserve 200 and genuine 404 statuses. [Full audit](STAGE1-FINAL-AUDIT.md).
 - [x] Final full suite passed 135/135. Selected regressions passed 130/130 across ten runs each. [Test output](../references/analysis/stage1n/test-results.txt).
 - [ ] Owner freeze sign-off on the Stage 1N result.
+
+## 6. Stage 1O unified CRT
+
+- [x] The old external desktop greeting and navigation strip have been superseded. [Before and after](../references/analysis/stage1o/old-vs-new.png).
+- [x] Opening, all three approved intro lines, genuine recovery links, directory and visible keyboard focus fit the curved glass on desktop. [CRT at 1917×918](../references/analysis/stage1o/laptop-1917x918.png), [Pricing detail](../references/analysis/stage1o/pricing-in-glass.png), [keyboard focus](../references/analysis/stage1o/keyboard-focus.png).
+- [x] The mobile close-up and room alignment survive the layout change. The single panel keeps Home and the matched destination on the initial 320px and 360px screens. [320px](../references/analysis/stage1o/320x568.png), [360px](../references/analysis/stage1o/360x740.png), [390px](../references/analysis/stage1o/390x844.png).
+- [x] Standby blanks the glass and offers real recovery. Restoration resumes the selected beat. [Standby](../references/analysis/stage1o/standby.png), [restored](../references/analysis/stage1o/restored.png).
+- [x] Headed Edge at 200% page zoom and with JavaScript disabled retained genuine route recovery. [200% zoom](../references/analysis/stage1o/zoom-200.png), [static fallback](../references/analysis/stage1o/javascript-disabled.png).
+- [ ] Owner visual approval of Stage 1O and authorization to start Stage 2.

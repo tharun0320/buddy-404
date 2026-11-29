@@ -119,3 +119,10 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Decision.** Give the verified suggestion precedence over the greeting on mobile and keep the existing desktop readout sizing. Show explicit 404 context in the readout when the monitor is in standby. Keep the live region mounted and announce each completed line atomically. Settle a pending wake to its requested expression when reduced motion becomes active.
 - **Reason.** The original suggestion was below the fold at 320×568. Standby hid the visual explanation, the empty mobile caption had `display: none`, and enabling reduced motion substituted neutral for the wake target. The audit reproduced all four issues against production.
 - **Stage boundary.** Story state will live outside the character, lighting and physical-object controllers. Explicit owner freeze sign-off remains the decision gate. [Full audit](STAGE1-FINAL-AUDIT.md).
+
+## ADR-026 — Stage 1O uses one terminal across display modes
+
+- **Decision.** Move one native recovery panel between the curved CRT and its static safety mount. Keep the visible dialogue line relocatable and the atomic live region stationary.
+- **Reason.** The former exterior greeting and navigation competed with the CRT and could show an outdated line. Direct phosphor controls make the screen the primary interface. The shared panel keeps focus, routes and dialogue consistent across sizes and power changes.
+- **Physical fit.** A compact 30 px default desktop standby dock keeps the power button at the same coordinates. The clipped room and glass use non-scrolling boundaries so keyboard focus cannot shift the visual layers. Mobile retains the close-up and uses 44 px native touch targets.
+- **Integration.** Stage 2 can give the existing display mount a story-owned mode and render new content without editing the photograph or changing the hardware event contracts.

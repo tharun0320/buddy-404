@@ -55,3 +55,11 @@ Every visual deliverable must avoid generic AI-generated tropes:
 - **Mobile (`360px`) & Desktop (`1440px`):** Responsive layout ensuring the CRT monitor and recovery controls fit comfortably without horizontal scrolling or tiny tap targets (`>= 44px`).
 - **Keyboard & Screen Reader Parity:** Every prop, dialogue option, hardware puzzle control, and terminal action must be reachable by `Tab` / `Enter` / `Arrow` keys with crisp `:focus-visible` indicators and `aria-live="polite"` narrative updates.
 - **Silent by Default:** Zero audio plays on page load; Stage 4 audio requires explicit user toggle and displays a permanent mute control.
+
+## 5. Stage 1O — Buddy's CRT is the interface
+
+The live glass holds the recognizable opening face, the original 404 title and explanation, the requested path, Home, Stay and talk, and genuine Evergreen destinations. Flat phosphor controls and underlined directory commands follow the existing VT323 typography. The former lower greeting was removed because it competed with the glass and persisted during later dialogue.
+
+The approved desktop and mobile camera formulas, curved aperture, sticky note, lighting and room artwork carry forward. The desktop default uses the CRT and a 30 px Readable view dock. When standby blanks the glass, the same dock holds the 404 message and genuine recovery links. The physical switch stays in place in the default desktop view.
+
+The mobile close-up keeps the canonical opening face and message. Native controls move below the CRT and use at least 44×44 CSS px targets. In sufficiently tall portrait views from 390 CSS px, the current conversation line can occupy the glass while touch choices stay below. Smaller and short views put that same line above the touch choices. Readable view places the single terminal and dialogue into the larger exterior layout.

@@ -123,7 +123,7 @@ test.describe('Browser 404 experience and host site checks', () => {
     const response = await page.goto('/a/b/c');
     expect(response?.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/a/b/c');
-    await expect(page.locator('[data-fallback-note]')).toContainText('could not match');
+    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
 
@@ -170,7 +170,7 @@ test.describe('Browser 404 experience and host site checks', () => {
     expect(response?.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/some/unknown/deep/path');
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-    await expect(page.locator('[data-fallback-note]')).toContainText('could not match');
+    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
     expect(failedAssetResponses).toEqual([]);
   });
 

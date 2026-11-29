@@ -43,10 +43,9 @@ test.describe('Stage 1 cinematic 1995 room & Buddy opening screen', () => {
   }) => {
     await page.goto('/pricng');
     await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME");
-    await expect(page.locator('.buddy-greeting-lead')).toContainText('Oh! There you are.');
-    // Stage 1L: the opening line lives in the recovery readout; the CRT shows the reference prompt.
-    await expect(page.locator('.buddy-greeting-lead')).toContainText('Let me find you a real way home.');
-    await expect(page.locator('[data-buddy-dialogue]')).toHaveText("The page you're looking for isn't here.");
+    await expect(page.locator('.crt-screen-viewport [data-crt-error]')).toHaveText("The page you're looking for isn't here.");
+    await expect(page.locator('[data-dialogue-line]')).toBeHidden();
+    await expect(page.locator('[data-safety-mount] .recovery')).toHaveCount(0);
     await expect(page.locator('audio, video')).toHaveCount(0);
 
     const expectedExpressions = [

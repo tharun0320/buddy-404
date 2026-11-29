@@ -10,8 +10,10 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current Stage:** Stage 1M.1 — the production 404 page fills the desktop browser edge to edge (cover-style camera that never crops the CRT, keyboard, floppy, telephone or lamp) and shows an intimate close-up of Buddy's monitor on phones, with a readable recovery readout. Works without JavaScript. Awaiting the owner's visual approval of Stage 1M / 1M.1 before Stage 1N.
-- **Upcoming Stages:** Stage 1 (1995 computer room visual identity & Buddy's first screen), Stage 2 (dialogue, Evergreen conflict, decision), Stage 3 (floppy backup, `REASON.TXT`, four endings, persistence), Stage 4 (hardware mini-interactions, sound, terminal, i18n), Stage 5 (QA/a11y/performance audit), Stage 6 (final deployment & submission). See [`docs/STAGES.md`](docs/STAGES.md).
+- **Current stage.** Stage 1O brings Buddy's dialogue, Home, genuine route suggestions and the directory into the curved CRT. Touch, browser zoom and Readable view use the same controls outside the glass. The blank monitor's standby dock and the JavaScript-disabled page keep real recovery available.
+- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng](http://127.0.0.1:4040/pricng).
+- **Next stage.** Stage 2 begins after visual approval and separate authorization. [Stage schedule](docs/STAGES.md), [visual evidence](docs/VISUAL-ACCEPTANCE.md#6-stage-1o-unified-crt).
+
 
 ---
 

@@ -62,6 +62,11 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Codex (OpenAI)** audited the production 404 page, verified the six existing artwork files, checked HTTP recovery, inspected desktop and mobile captures, and repaired four issues in recovery, standby, the live region and reduced-motion wake handling. Codex authored five regressions and the Stage 1N evidence and documentation. All artwork used by the audit came from the project.
 - **Audit tools and skills.** PowerShell and .NET System.Drawing for file checks and screenshot review, Node.js and Python preview for direct HTTP verification, and Playwright with Microsoft Edge and Chrome DevTools Protocol for browser and accessibility inspection. Codex used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers `using-superpowers`, `brainstorming`, `systematic-debugging`, `test-driven-development` and `verification-before-completion`. These tools and skills were used during development and QA.
 
+### Stage 1O — Unified in-monitor terminal
+
+- **Codex (OpenAI)** implemented the unified native CRT interface and its adaptive and standby placements, preserved the approved dialogue, added production coverage, and verified the six existing artworks and local HTTP behavior. No artwork was generated or edited.
+- **Development tools.** Playwright and Microsoft Edge (including the Chrome DevTools Protocol) for browser, screenshot and accessibility inspection, PowerShell and .NET System.Drawing for file checks and the screenshot comparison, and Node.js and Python for HTTP and preview checks. Codex used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers `using-superpowers`, `brainstorming`, `writing-plans`, `systematic-debugging`, `test-driven-development` and `verification-before-completion` guidance.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

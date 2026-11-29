@@ -1,8 +1,8 @@
 /* ==========================================================================
-   404: DON'T SAVE ME — Stage 1L production page layout
+   404: DON'T SAVE ME — Stage 1O production room and safety layout
    The photographic scene (crt.css, hotspots.css, lighting.css, buddy-display.css)
-   fills the space above a compact recovery readout. Nothing here restyles the
-   room or Buddy; it only frames them and makes the 404 recovery usable.
+   fills the available viewport. The native recovery controls mount in the glass
+   or move into the safety area when the glass is too small or off.
    ========================================================================== */
 
 @font-face {
@@ -71,6 +71,7 @@ body {
   container-type: size;
   position: relative;
   overflow: hidden;
+  overflow: clip;
   --s: min(max(100cqw / 1024, 100cqh / 576), 100cqh / 434, 100cqw / 721); /* CSS px per master px */
 }
 .scene:not(.scene--controls)::before {
@@ -104,83 +105,82 @@ body {
   top: clamp(min(var(--gy), var(--gy) / 2), calc(50cqh - 315 * var(--s)), max(0px, var(--gy) / 2));
 }
 .crt-stage--controls { pointer-events: none; }
+/* Keyboard focus can scroll an overflow:hidden ancestor and shift its visual layers. */
+.scene > .crt-stage,
+.scene .crt-screen-viewport { overflow: clip; }
 
 /* monitor standby: Buddy's display fades out, the original dark glass remains */
 .buddy-display { transition: opacity 400ms ease; }
 .crt-stage[data-monitor="standby"] .buddy-display { opacity: 0; }
 
-/* ---- recovery readout: an operator's directory slip, not a dashboard ---- */
-.recovery {
+/* The safety mount is also the progressively enhanced page's static home. */
+.safety {
   grid-row: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "readout directory" "readout actions";
-  column-gap: 24px;
-  row-gap: 4px;
-  padding: 8px max(16px, calc((100vw - 1180px) / 2)) 10px;
+  padding: 0 max(16px, calc((100% - 1180px) / 2));
   background: var(--panel);
 }
-.recovery p { margin: 0; }
-.recovery__readout { grid-area: readout; min-width: 0; }
-.recovery__actions { grid-area: actions; display: flex; gap: 8px; justify-content: flex-end; align-items: end; flex-wrap: wrap; }
-.recovery__directory { grid-area: directory; display: flex; gap: 14px; justify-content: flex-end; align-items: baseline; color: var(--ink-dim); }
-.tag { color: var(--phosphor); margin-right: 0.35em; }
+.safety:has(.recovery) { padding-block: 10px; }
+.safety .recovery { display: grid; gap: 8px; }
+.recovery p, .recovery__dialogue { margin: 0; }
+.recovery__actions, .recovery__directory, .recovery__address, .suggestion-row {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.recovery__actions { align-items: stretch; }
+.tag, .recovery__status, .recovery__dialogue { color: var(--phosphor); }
+.recovery__address { flex-wrap: nowrap; }
+.recovery__path { font-size: 14px; }
+.requested-path { min-width: 0; font: inherit; overflow-wrap: anywhere; }
+.recovery__note, .suggestion-desc { color: var(--ink-dim); }
+.recovery__suggestions { margin-top: 4px; }
+.suggestion-list { list-style: none; margin: 0; padding: 0; }
+.suggestion-desc { display: none; }
 
-.buddy-greeting-lead { color: var(--ink-dim); }
-.recovery__path { margin-top: 4px; }
-.recovery__status { display: block; color: var(--phosphor); }
+.safety a { color: var(--ink); text-underline-offset: 3px; }
+.safety a:hover { color: var(--phosphor); }
+.safety .rec-btn, .safety .suggestion-link, .room-control {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  min-height: 32px;
+  color: var(--ink); background: #1d140c; border: 1px solid #8a6a42;
+  font: 600 14px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  text-decoration: none; cursor: pointer;
+}
+.safety .rec-btn--primary, .safety .suggestion-link { color: var(--phosphor); border-color: #5d944f; }
+.safety .rec-btn:hover, .safety .suggestion-link:hover, .room-control:hover { border-color: var(--phosphor); }
+.safety .suggestion-path { color: var(--ink-dim); font: inherit; }
 
-/* mobile room controls: only in the mobile camera layout (see below) */
+.readable-toggle {
+  display: block;
+  min-height: 30px;
+  margin-inline-start: auto;
+  border: 0;
+  padding-inline: 4px;
+  color: var(--ink-dim);
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.readable-toggle:hover, .readable-toggle[aria-pressed="true"] { color: var(--phosphor); }
+
 .recovery__room-controls { display: none; }
 .room-control {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 44px; min-width: 44px; padding: 6px 12px;
-  font: 600 16px/1.2 "IBM Plex Mono", ui-monospace, monospace;
-  color: var(--ink); background: #1d140c; border: 1px solid #8a6a42; border-radius: 2px; cursor: pointer;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 16px;
 }
-/* state as text, not colour alone */
 .room-control[aria-pressed="true"]::after { content: "ON"; color: var(--phosphor); }
 .room-control[aria-pressed="false"]::after { content: "OFF"; color: var(--ink-dim); }
 .room-control[data-room-control="monitor"][aria-pressed="false"]::after { content: "STANDBY"; }
-.recovery__path { overflow-wrap: anywhere; }
-.recovery__suggestions { display: inline; }
-.requested-path { color: var(--ink); font: inherit; background: #1b130b; padding: 0 4px; border: 1px solid var(--rule); }
-.recovery__note { color: var(--ink-dim); }
-.recovery__note--compact { display: none; }
-.recovery__caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-
-.recovery a { color: var(--ink); text-underline-offset: 3px; }
-.recovery a:hover { color: var(--phosphor); }
-
-/* suggestions rendered by main.js as ul > li > a.suggestion-link */
-.suggestion-list { list-style: none; margin: 0 0 0 0.4em; padding: 0; display: inline-flex; flex-wrap: wrap; gap: 4px 16px; }
-.suggestion-link { color: var(--phosphor) !important; font-weight: 600; padding: 1px 6px; border: 1px solid #3f6b35; background: #10180c; text-decoration: none; }
-.suggestion-link:hover, .suggestion-link:focus-visible { border-color: var(--phosphor); }
-.suggestion-row { display: inline-flex; gap: 8px; }
-.suggestion-path { font: inherit; color: var(--ink-dim); }
-.suggestion-desc { display: none; }
-
-.rec-btn {
-  display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px;
-  font: 600 13px/1.2 "IBM Plex Mono", ui-monospace, monospace;
-  color: var(--ink); background: #1d140c; border: 1px solid #8a6a42; border-radius: 2px;
-  text-decoration: none; cursor: pointer;
-}
-.rec-btn:hover { border-color: var(--phosphor); color: var(--phosphor); }
-.rec-btn--primary { color: var(--phosphor); border-color: #5d944f; }
 [hidden] { display: none !important; }
 
-/* ---- Stage 1M mobile camera: a close-up of the same room, not a miniature desktop ----
-   Applies to narrow, portrait and short-landscape screens (keep in sync with main.js).
-   The scene becomes a window onto a crop of the 1024x576 master frame (--cam-*, master px).
-   Both stages (visual + controls) are sized and offset by the same formula, so the room,
-   curved CRT clip, Buddy, text, LED, floppy layers, hotspots and lighting move together;
-   cqw = the scene width, so 1 master px = 100cqw / --cam-w. */
+/* Both cameras and their shared visual/physical alignment are carried forward from Stage 1M. */
 @media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
   :root { --cam-x: 316; --cam-y: 84; --cam-w: 416; --cam-h: 416; }
   body { font-size: 16px; }
   .page { height: auto; min-height: 100vh; min-height: 100dvh; grid-template-rows: auto auto; align-content: start; }
-
   .scene {
     display: block;
     position: relative;
@@ -196,54 +196,35 @@ body {
     top: calc(-100cqw * var(--cam-y) / var(--cam-w));
   }
 
-  /* physical hotspots are cropped or too small to touch here: the readout's room controls replace
-     them, so the physical copies leave the tab order (one focusable copy per layout) */
   .scene:not(.scene--controls)::before { display: none; }
-
   .crt-stage--controls .crt-controls-layer,
   .crt-stage--controls .room-hotspots-layer { display: none; }
-
-  /* CRT text sized for reading at phone scale; long dialogue moves to the readout */
   .buddy-display__prompt { top: calc(306 / 576 * 100%); font-size: max(14px, calc(17 * var(--mpx))); }
-  .crt-stage[data-crt-mode="talk"] .buddy-display__headline { clip-path: none; }
-  .crt-stage[data-crt-mode="talk"] .buddy-display__prompt { visibility: hidden; }
 
-  /* Keep the verified route ahead of Buddy's greeting on the opening mobile screen. */
-  .recovery {
-    grid-template-columns: 100%;
-    grid-template-areas: "actions" "readout" "controls" "directory";
-    row-gap: 14px;
-    padding: 16px max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  .safety:has(.recovery) {
+    padding: 8px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
-  .recovery__actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
-  .rec-btn { justify-content: center; min-height: 44px; font-size: 16px; }
-  .recovery__readout { display: flex; flex-direction: column; }
-  .recovery__readout > .buddy-greeting-lead,
-  .recovery__readout > .recovery__caption:not(:empty) { margin-top: 10px; }
-  .buddy-greeting-lead, .recovery__caption { font-size: 16px; }
-  .recovery__path { order: -1; margin-top: 0; font-size: 14px; }
-  .recovery__note:has(+ .recovery__note--compact:not([hidden])) { display: none; }
-  .recovery__note--compact { display: inline; }
-  .recovery__suggestions { display: block; margin-top: 8px; }
-  .suggestion-list { display: flex; margin: 0; }
-  .suggestion-link { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; font-size: 16px; }
-  .suggestion-desc { display: block; color: var(--ink-dim); font-weight: 400; font-size: 14px; }
-  /* the caption is Buddy's current line; once he has spoken it replaces the opening greeting */
-  .recovery__caption:not(:empty) { position: static; width: auto; height: auto; clip: auto; white-space: normal; color: var(--phosphor); }
-  .recovery__readout:has(.recovery__caption:not(:empty)) .buddy-greeting-lead { display: none; }
-
-  .recovery__room-controls { grid-area: controls; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .recovery__directory { justify-content: flex-start; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; }
-  .recovery__directory a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .safety .recovery { gap: 8px; }
+  .safety .recovery__actions { display: grid; gap: 8px; }
+  .safety .rec-btn, .safety .suggestion-link { min-height: 44px; font-size: 16px; }
+  .safety .rec-btn { justify-content: center; }
+  .safety .suggestion-link { flex-direction: column; align-items: flex-start; justify-content: center; }
+  .safety .suggestion-desc { display: inline; font-size: 14px; font-weight: 400; }
+  .safety .recovery__dialogue { font-size: 16px; overflow-wrap: anywhere; }
+  .safety .recovery__directory { column-gap: 16px; }
+  .safety .recovery__directory a, .readable-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .safety .recovery__room-controls:has(button:not([hidden])) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 }
 
-/* small desktops: keep the readout compact but comfortably readable */
-@media (min-width: 761px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 501px) {
-  .rec-btn { min-height: 32px; }
-}
-@media (min-width: 1367px) and (orientation: landscape) {
-  body { font-size: 14px; }
-  .rec-btn { font-size: 14px; }
+/* On pointer desktops, standby uses the same 30px dock so the physical switch stays put. */
+@media (min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine) {
+  .safety:has(.recovery__status:not([hidden])):has(.readable-toggle[aria-pressed="false"]) {
+    padding-block: 0;
+    .recovery { display: flex; align-items: center; gap: 12px; min-height: 30px; }
+    .recovery__address, .recovery__note, .recovery__path:not(:has(.suggestion-link)) { display: none; }
+    .recovery__suggestions { margin: 0; }
+    .rec-btn, .suggestion-link { min-height: 26px; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

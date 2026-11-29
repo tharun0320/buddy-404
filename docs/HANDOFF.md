@@ -1,17 +1,13 @@
-# HANDOFF.md — Stage 1N -> Stage 2
+# HANDOFF.md — Stage 1O → Stage 2
 
-**Latest completed work:** Stage 1N independent acceptance audit, based on `6fde34beb477bb6a068da10f45a56945cca9b610`.
+**Stage 1O ready for visual approval.** The owner authorized Stage 1O and accepted the established photograph, Buddy character, desktop framing and mobile camera. Visual approval of the unified terminal and separate Stage 2 authorization are pending.
 
-**Verdict:** STAGE 1N CONDITIONALLY PASSED — REMAINING BLOCKERS DOCUMENTED
+- Base commit `0d6a698584625afdb4dd871d13f6820e2b7d1c69` passed 135 tests before edits. Its independent audit is preserved in [the Stage 1 acceptance record](STAGE1-FINAL-AUDIT.md).
+- `main.js` mounts one native terminal in the glass or safety layout and keeps its dialogue and focus across moves. Opening, conversation and standby are implemented. The four original recovery selectors and five `buddy:*` event contracts remain available.
+- Standby blanks the CRT, preserves genuine recovery and restores the prior expression and dialogue. A failed module or disabled JavaScript leaves the original scene, Home and the directory available.
+- [Local production preview](http://127.0.0.1:4040/pricng), [before and after](../references/analysis/stage1o/old-vs-new.png), [Stage 1O QA](QA-REPORT.md#19-stage-1o-unified-crt).
 
-- The owner authorized Stage 1N and accepted the established scene composition. Final Stage 1 freeze sign-off and separate Stage 2 authorization are pending.
-- All six artwork hashes matched. Local GET and HEAD returned 200 for the four real pages and 404 without redirects for shallow and deep missing routes. The final suite passed 135/135, and selected regression repeats passed 130/130.
-- Stage 1N put mobile route recovery ahead of the greeting, preserved visible error context in standby, kept the dialogue live region mounted and fixed the wake target on a reduced-motion preference change.
-- [Audit report](STAGE1-FINAL-AUDIT.md), [native laptop capture](../references/analysis/stage1n/laptop-1917x918.png), [360px capture](../references/analysis/stage1n/360x740.png), [evidence](../references/analysis/stage1n/).
-
-**Next stage after approval:** Stage 2 owns explicit opt-in, the fabricated destination inside `404.html`, Evergreen takeover and the first decision. Reuse the existing `buddy:stay-requested`, Buddy and lighting APIs. Preserve real Home and the directory throughout. Keep backup, `REASON.TXT`, endings and persistence on their existing stage schedule.
-
-**Local preview:** Run `py -3 preview.py` and open [the production typo route](http://127.0.0.1:4040/pricng).
+**After approval** the Stage 2 story controller should own opt-in, takeover, the fabricated destination inside `404.html`, and the visitor's first consequential choice. Reuse the content mounts, Buddy, lighting and native hardware contracts. Keep Stage 3 and Stage 4 systems on their existing schedule.
 
 ---
 

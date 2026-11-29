@@ -1,5 +1,7 @@
 # Stage 1N independent acceptance audit
 
+> The [Stage 1O follow-up](#stage-1o-follow-up) records the current unified CRT interface.
+
 **STAGE 1N CONDITIONALLY PASSED — REMAINING BLOCKERS DOCUMENTED**
 
 The local production page meets the technical gate after the repairs below. The remaining freeze gate is the project owner's explicit visual sign-off on Stage 1N. The owner authorized this audit and accepted the established photograph, character, lighting and responsive composition. That authorization covered Stage 1N. See [visual acceptance](VISUAL-ACCEPTANCE.md#5-pass--fail-acceptance-gate-stage-1n) and [handoff](HANDOFF.md).
@@ -76,3 +78,9 @@ The photographic layers, route allowlist, character, lighting and physical contr
 The four hardware requests bubble from native controls with hotspot and input detail. The stay request is emitted on `window` with step and displayed path. A future story layer can listen to these boundaries while keeping its own state. When backup activates, sync the lifted hotspot with the floppy state across the visual and controls stages. The existing lift selector expects those elements under the same `data-floppy-state` ancestor. When replay is built, reset the live readout and CRT mode along with character, room and newly versioned fictional progress. Keep deterministic capacity and ending rules in that state layer. Keep the recovered `REASON.TXT` independent of floppy capacity.
 
 Stage 2 may start after explicit Stage 1 freeze approval and Stage 2 authorization. The Stage 1N commit preserves the locked artwork and includes the requested evidence. No public deployment was performed.
+
+## Stage 1O follow-up
+
+The owner accepted the established photograph, character, desktop framing and mobile camera in the Stage 1O brief. The Stage 1N audit above remains the independent record for `0d6a698`. Stage 1O supersedes its separate desktop readout with one native terminal that moves between the glass and a fallback mount. All three existing conversation beats are carried forward verbatim. The 404 error and a separate completed-line live region retain their accessibility roles.
+
+Stage 1O is ready for owner visual review. A public Netlify check, actual phones and screen-reader speech remain outstanding verification. [Stage 1O visual gate](VISUAL-ACCEPTANCE.md#6-stage-1o-unified-crt), [Stage 1O QA results](QA-REPORT.md#19-stage-1o-unified-crt).

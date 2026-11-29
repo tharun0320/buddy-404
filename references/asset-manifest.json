@@ -1,7 +1,16 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1M.1",
+  "stage": "1O",
+  "stage1oInterface": {
+    "coordinateSpace": "1024x576 master pixels",
+    "glassViewport": { "x": 378, "y": 137, "width": 292, "height": 217 },
+    "terminal": { "x": 401, "width": 246, "openingY": 266, "conversationY": 204 },
+    "desktopOpeningFace": { "x": 457, "y": 148, "width": 114, "height": 77 },
+    "inGlassConversationFace": { "x": 475, "y": 148, "width": 80, "height": 54 },
+    "staticAndMobileOpeningFace": { "x": 440, "y": 168, "width": 148, "height": 100 },
+    "notes": "Presentation coordinates only. All six lock hashes, the curved clip and photographic camera formulas carry forward."
+  },
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",

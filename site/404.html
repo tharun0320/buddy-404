@@ -22,12 +22,12 @@
     <script type="module" src="/assets/js/main.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#recovery">Skip to 404 recovery controls</a>
+    <a class="skip-link" href="#recovery">Skip to recovery controls</a>
 
     <main id="main-content" class="page">
       <!-- 1. The photographic scene (1024x576 master coordinates; Stage 1B–1K layers) -->
       <div class="scene">
-        <div class="crt-stage" id="room-stage" data-room-stage data-monitor="on">
+        <div class="crt-stage" id="room-stage" data-room-stage data-monitor="on" data-crt-mode="opening">
           <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
             <defs>
               <clipPath id="crt-glass-clip" clipPathUnits="objectBoundingBox">
@@ -65,7 +65,9 @@
                     <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
                   </div>
                   <h1 id="error-heading" class="buddy-display__headline">404: DON'T SAVE ME</h1>
-                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-buddy-dialogue>The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-crt-error>The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+                  <div class="crt-interface" data-crt-interface></div>
+                  <div class="crt-dialogue" data-crt-dialogue-slot></div>
                 </div>
               </div>
               <div class="crt-glass-overlay" aria-hidden="true"></div>
@@ -94,29 +96,33 @@
         </div>
       </div>
 
-      <!-- 2. Recovery readout: works without JavaScript; Home is the first control -->
-      <section class="recovery" id="recovery" aria-label="Find your way">
-        <div class="recovery__actions">
-          <a class="rec-btn rec-btn--primary" href="/" data-home-link>Return home</a>
-          <button type="button" class="rec-btn" data-talk-trigger hidden>Stay and talk to Buddy</button>
+      <!-- The same native controls mount in the glass or here. This is their static home. -->
+      <div class="safety">
+        <div data-safety-mount>
+          <section class="recovery" id="recovery" aria-label="404 recovery" tabindex="-1">
+            <p class="recovery__status" data-recovery-status hidden>404 · Page not found</p>
+            <p class="recovery__dialogue" data-dialogue-line hidden><span aria-hidden="true">&gt; </span><span data-buddy-dialogue></span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+            <div class="recovery__actions">
+              <a class="rec-btn rec-btn--primary" href="/" data-home-link>Return home</a>
+              <button type="button" class="rec-btn" data-talk-trigger hidden>Stay and talk</button>
+            </div>
+            <div class="recovery__path">
+              <div class="recovery__address">
+                <span class="tag" aria-hidden="true">PATH&gt;</span>
+                <span class="sr-only">Requested address:</span>
+                <code class="requested-path" data-requested-path translate="no">the requested address</code>
+              </div>
+              <span class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript. The Evergreen directory below is available.</span>
+              <div class="recovery__suggestions" data-suggestions></div>
+            </div>
+            <nav class="recovery__directory" aria-label="Evergreen directory">
+              <span class="tag" aria-hidden="true">DIR&gt;</span>
+              <a href="/about/">About</a>
+              <a href="/pricing/">Pricing</a>
+              <a href="/contact/">Contact</a>
+            </nav>
+          </section>
         </div>
-        <div class="recovery__readout">
-          <p class="buddy-greeting-lead"><span class="tag" aria-hidden="true">BUDDY&gt;</span> “Oh! There you are. Sorry… I mean, hello! A new visitor? Looks like you’ve taken a wrong turn. Let me find you a real way home.”</p>
-          <div class="recovery__path">
-            <span class="recovery__status" data-recovery-status hidden>404 · Page not found</span>
-            <span class="tag" aria-hidden="true">PATH&gt;</span>
-            <span class="sr-only">Requested address:</span>
-            <code class="requested-path" data-requested-path translate="no">the requested address</code>
-            <span class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript, but these real Evergreen pages are safe to visit.</span>
-            <span class="recovery__note recovery__note--compact" data-compact-suggestion hidden></span>
-            <div class="recovery__suggestions" data-suggestions></div>
-          </div>
-          <p class="recovery__caption" data-buddy-live aria-live="polite" aria-atomic="true"></p>
-        </div>
-        <!-- Room controls for the mobile camera (the physical hotspots are cropped or too small there).
-             Shown only in the mobile layout; they drive the same lamp event/controller and monitor state.
-             Future: terminal / telephone / floppy reuse .room-control with their data-hotspot-event
-             contract; they stay hidden (and inert) until their stage ships. -->
         <div class="recovery__room-controls" aria-label="Room controls" role="group">
           <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" aria-pressed="true" hidden>Desk lamp</button>
           <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" aria-pressed="true" hidden>Monitor</button>
@@ -124,17 +130,12 @@
           <button type="button" class="room-control" data-room-control="telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" hidden>Telephone</button>
           <button type="button" class="room-control" data-room-control="floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" hidden>Backup disk</button>
         </div>
-        <nav class="recovery__directory" aria-label="Evergreen directory">
-          <span class="tag" aria-hidden="true">DIR&gt;</span>
-          <a href="/">Home</a>
-          <a href="/about/">About</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/contact/">Contact</a>
-        </nav>
-      </section>
+        <button class="readable-toggle" type="button" data-readable-toggle aria-pressed="false" aria-controls="recovery" hidden>Readable view</button>
+        <p class="sr-only" data-buddy-live aria-live="polite" aria-atomic="true"></p>
+      </div>
 
       <!-- 3. Physical controls: an identical stage overlaid on the scene, after the recovery
-              readout in DOM order so Home is reachable first. Deferred hotspots keep their
+              controls in DOM order so Home is reachable first. Deferred hotspots keep their
               geometry and event contracts but stay hidden until their features ship. -->
       <div class="scene scene--controls">
         <div class="crt-stage crt-stage--controls" data-room-controls>

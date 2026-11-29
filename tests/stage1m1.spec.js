@@ -2,8 +2,8 @@
 import { test, expect } from '@playwright/test';
 
 const BAND = { x0: 262, x1: 983, y0: 98, y1: 532 }; // keyboard..lamp, monitor top..keyboard/floppy (master px)
-const FULL = [[1024, 576], [1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080], [1917, 918], [2560, 1440]];
-const CAPPED = [[1366, 650], [1920, 900], [2560, 1080]]; // very short/wide: band cap -> centred room + room-image extension
+const FULL = [[1024, 576], [1280, 720], [1366, 768], [1366, 650], [1920, 900], [1440, 900], [1536, 864], [1920, 1080], [1917, 918], [2560, 1440]];
+const CAPPED = [[1366, 600], [1920, 820], [2560, 1080]]; // very short/wide: band cap -> centred room + room-image extension
 
 async function measure(page) {
   return page.evaluate(() => {
@@ -11,7 +11,7 @@ async function measure(page) {
     const before = getComputedStyle(document.querySelector('.scene:not(.scene--controls)'), '::before');
     return {
       scene: r('.scene'), stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), glass: r('.crt-screen-viewport'),
-      recovery: r('.recovery'), power: r('.crt-hw-btn--power'), lamp: r('.room-hotspot--lamp .room-hotspot__shape'),
+      recovery: r('.recovery'), safety: r('.safety'), power: r('.crt-hw-btn--power'), lamp: r('.room-hotspot--lamp .room-hotspot__shape'),
       backdrop: before.backgroundImage, scrollY: document.documentElement.scrollHeight > innerHeight, scrollX: document.documentElement.scrollWidth > innerWidth,
     };
   });
@@ -34,7 +34,7 @@ function checkBand(m) {
 
 test.describe('Stage 1M.1 desktop camera', () => {
   for (const [w, h] of FULL) {
-    test(`${w}x${h}: room fills the width edge to edge, band intact, readout visible, no scroll`, async ({ page }) => {
+    test(`${w}x${h}: room fills the width edge to edge, band intact, terminal inside the CRT, no scroll`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await page.goto('/pricng');
       await page.waitForFunction(() => window.BUDDY_STAGE1);
@@ -43,8 +43,10 @@ test.describe('Stage 1M.1 desktop camera', () => {
       expect(m.stage.left).toBeLessThanOrEqual(0.5); // no side bars
       expect(m.stage.right).toBeGreaterThanOrEqual(w - 0.5);
       checkBand(m);
-      expect(m.recovery.top).toBeGreaterThanOrEqual(m.scene.bottom - 0.5);
-      expect(m.recovery.bottom).toBeLessThanOrEqual(h + 0.5);
+      expect(m.recovery.top).toBeGreaterThan(m.glass.top);
+      expect(m.recovery.bottom).toBeLessThan(m.glass.bottom);
+      expect(m.safety.top).toBeGreaterThanOrEqual(m.scene.bottom - 0.5);
+      expect(m.safety.bottom).toBeLessThanOrEqual(h + 0.5);
       expect(m.scrollX || m.scrollY).toBe(false);
     });
   }

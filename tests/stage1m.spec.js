@@ -42,7 +42,7 @@ test.describe('Stage 1M mobile camera', () => {
       // readable without zoom
       expect(await px(page, 'h1')).toBeGreaterThanOrEqual(20);
       expect(await px(page, '.buddy-display__prompt')).toBeGreaterThanOrEqual(14);
-      expect(await px(page, '.buddy-greeting-lead')).toBeGreaterThanOrEqual(16);
+      expect(await px(page, '.recovery__dialogue')).toBeGreaterThanOrEqual(16);
       expect(await px(page, '.recovery__path')).toBeGreaterThanOrEqual(14);
       // 44x44 targets
       for (const sel of ['a[data-home-link]', '[data-talk-trigger]', '[data-room-control="lamp"]', '[data-room-control="monitor"]', '.suggestion-link', '.recovery__directory a']) {
@@ -114,10 +114,10 @@ test.describe('Stage 1M mobile camera', () => {
     await page.evaluate(() => { window.__stay = []; window.__ctl = window.BUDDY_STAGE1; window.addEventListener('buddy:stay-requested', (e) => window.__stay.push(e.detail.step)); });
     await page.locator('[data-talk-trigger]').click();
     const line = 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.';
-    await expect(page.locator('[data-buddy-live]')).toHaveText(line); // whole line at once in the readout on mobile
-    await expect(page.locator('[data-buddy-live]')).toBeVisible();
-    await expect(page.locator('.buddy-greeting-lead')).toBeHidden(); // replaced, not repeated
-    await expect(page.locator('h1')).toBeVisible(); // mobile talk keeps the CRT headline
+    await expect(page.locator('[data-buddy-live]')).toHaveText(line);
+    await expect(page.locator('.crt-screen-viewport [data-buddy-dialogue]')).toBeVisible();
+    await expect(page.locator('[data-safety-mount] [data-buddy-dialogue]')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
     for (const [w, h] of [[844, 390], [1280, 720], [360, 740]]) {
       await page.setViewportSize({ width: w, height: h });
       await expect(page.locator('[data-buddy-dialogue]')).toHaveText(line);
@@ -157,7 +157,7 @@ test.describe('Stage 1M mobile camera', () => {
     expect(stage.width / stage.height).toBeCloseTo(16 / 9, 2);
     await expect(page.getByRole('button', { name: 'Toggle desk lamp' })).toBeVisible();
     await expect(page.locator('.recovery__room-controls')).toBeHidden();
-    expect(await px(page, '.buddy-greeting-lead')).toBeGreaterThanOrEqual(13);
+    expect(await px(page, '.recovery__dialogue')).toBeGreaterThanOrEqual(13);
   });
 });
 

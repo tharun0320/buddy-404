@@ -8,12 +8,7 @@ export const SUPPORTED_LOCALES = Object.freeze(['en', 'ta', 'hi']);
 
 const MESSAGES = Object.freeze({
   en: Object.freeze({
-    suggestionFound:
-      'I found a real page on Evergreen that looks close to what you typed:',
-    suggestionFoundCompact:
-      'Closest real page on Evergreen:',
-    noMatch:
-      'I checked Evergreen’s directory and could not match that address to a real page. The pages people wrote are still safe to visit below.',
+    noMatch: 'Could not match. See directory.',
   }),
 });
 
