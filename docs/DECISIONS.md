@@ -67,6 +67,10 @@ Chronological log of Stage 0 architectural and implementation decisions.
   5. Map only the center physical pushbutton (`Button 2`, `665..678 × 396..406`) as a real semantic `<button>` with invisible resting state, high-contrast `:focus-visible` ring, and forgiving pointer hit area, keeping `Button 1` (`655..664`) and `Button 3` (`679..691`) purely decorative (with a `>= 44×44px` touch alternative deferred to Stage 1M mobile UI).
 - **Reason:** Eliminates raster duplication, fringing, and multi-resolution coordinate drift (`0.000000` normalized drift across `1024×576` through `1920×1080`, `0` changed pixels in resting mode) while keeping Stage 1C lightweight, vanilla CSS/HTML/SVG, and directly reusable in Stage 1K–1L.
 
+## ADR-014: Stage 1D Coffee Mug & Evergreen Branding Kept as Preserved Static Pixels
+- **Decision:** The coffee mug (`obj-18`) and its Evergreen logo (`obj-19`) stay inside `room-base.webp` as static environmental pixels. No `coffee-cup.webp`, transparent extraction, background patch, hotspot, Easter egg, keyboard tab stop, steam or animation. The four Evergreen branding instances (banner `obj-02`, CRT chin `obj-33`, mug `obj-19`, manual `obj-29`) are likewise preserved master pixels and are not redrawn.
+- **Reason:** Decoded RGB audit shows `0` changed pixels in every region, so the approved artwork already gives full fidelity. Extraction would add seams and file weight for no gameplay benefit, and a decorative tab stop would hurt keyboard users. Mug movement, if ever needed, requires a separate approved production task.
+
 
 
 

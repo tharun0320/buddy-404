@@ -38,14 +38,15 @@
 - **Rollback:** Revert Stage 1C commit (`site/404.html`, host pages, `routes.js`, `preview.py`, and existing tests untouched).
 
 ## Stage 1D — Coffee Cup & Evergreen Branding
-- **Scope:** Preserve the cream ceramic mug (`obj-18`, `obj-19`) directly in `room-base.webp` (avoiding unnecessary extraction blur/seams) and add a non-intrusive accessible hotspot if inspectable. *(Extract `coffee-cup.webp` + clean background patch ONLY if human requests mug movement.)*
+- **Status:** Completed — awaiting human visual approval.
+- **Scope:** Verify and lock the cream ceramic mug (`obj-18`) and its integral Evergreen logo (`obj-19`) as preserved static environmental assets rendered directly from `room-base.webp`. No hotspot, Easter egg or keyboard tab stop (the mug is a static prop). *(Extract `coffee-cup.webp` + clean background patch ONLY under a separate approved task if gameplay ever needs mug movement.)*
 - **Inputs:** `room-base.webp`, manifest `obj-18`/`obj-19`.
 - **Method:** **A** (preserved master artwork).
-- **Deliverables:** Hotspot spec verified (zero redundant raster duplication).
+- **Deliverables:** `references/analysis/stage1d/mug-branding-comparison.png`, `mug-branding-pixel-audit.json`, `stage1d-verify.mjs` (QA only, outside `site/`). No new artwork, raster, CSS or JS.
 - **Acceptance:** Mug glaze, Evergreen pine logo, rim highlight, and cast shadow remain 100% faithful to master.
 - **Dependencies:** Stage 1C approved.
-- **Verification:** Side-by-side crop comparison against master.
-- **Rollback:** Remove hotspot config.
+- **Verification:** Decoded RGB comparison (Edge canvas, no colour conversion): mug region `12,430` px and all four Evergreen branding regions `0` changed px, `max RGB diff 0` across master, `room-base-clean.png`, `room-base.webp`, and the Stage 1C empty browser render.
+- **Rollback:** Revert the Stage 1D commit (documentation and QA files only).
 
 ## Stage 1E — Flip Clock (`PM 4 04`)
 - **Scope:** Preserve the burnt-orange flip clock (`obj-15`) and dark audio base (`obj-16`) directly in `room-base.webp` for resting `PM 4 04` fidelity; prepare an optional crisp CSS/raster flap overlay strictly matching the original typography if Stage 2–3 requires a subtle flip cue.

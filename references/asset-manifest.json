@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1C",
+  "stage": "1D",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -103,6 +103,40 @@
       "desktopAlignmentMatrix": "references/analysis/stage1c/desktop-alignment-matrix.png",
       "masterSideBySide": "references/analysis/stage1c/master-side-by-side.png",
       "staticRegionDifference": "references/analysis/stage1c/static-region-difference.png"
+    }
+  },
+  "stage1dCoffeeCupBrandingLock": {
+    "status": "completed-awaiting-visual-approval",
+    "decision": "Coffee mug (obj-18) and its integral Evergreen logo (obj-19) are verified preserved static environmental assets rendered directly from room-base.webp. No coffee-cup.webp, transparent extraction, background patch, duplicate raster, hotspot, keyboard tab stop, runtime CSS or JS was created.",
+    "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
+    "browserRenderCompared": "references/analysis/stage1c/crt-empty-assembly.png (Stage 1C 1024x576 empty browser capture)",
+    "mugRegionAudit": {
+      "bounds": { "x": 753, "y": 335, "width": 113, "height": 110 },
+      "comparedPixels": 12430,
+      "masterVsRoomBaseClean": { "changed": 0, "maxRgbDiff": 0 },
+      "masterVsRoomBaseWebp": { "changed": 0, "maxRgbDiff": 0 },
+      "masterVsStage1cRender": { "changed": 0, "maxRgbDiff": 0 }
+    },
+    "sampledColourCheck": {
+      "mugHighlightFFF2BB": "exact pixel present at (806,344)",
+      "mugTone975623": "nearest #985622 at (807,340), max channel delta 1",
+      "logoInk47290C": "nearest #47280C at (801,367), max channel delta 1"
+    },
+    "boundsVerdict": "obj-18 and obj-19 measured bounds confirmed against the master; no correction applied. obj-18 encloses rim, body, bands and handle; the soft contact shadow fades just below y=445.",
+    "evergreenBranding": [
+      { "id": "obj-02-evergreen-banner", "bounds": { "x": 595, "y": 0, "width": 253, "height": 118 }, "renderMethod": "A. Preserved master artwork (room-base.webp)", "comparedPixels": 29854, "changed": 0, "maxRgbDiff": 0 },
+      { "id": "obj-33-crt-evergreen-logo", "bounds": { "x": 353, "y": 379, "width": 92, "height": 27 }, "renderMethod": "A. Preserved master artwork (integral to CRT casing 07)", "comparedPixels": 2484, "changed": 0, "maxRgbDiff": 0, "note": "Bounds clip the trailing N of EVERGREEN by a few px; documentation-only, pixels preserved in room-base.webp, not corrected." },
+      { "id": "obj-19-cup-logo", "bounds": { "x": 785, "y": 360, "width": 38, "height": 45 }, "renderMethod": "A. Preserved master artwork (integral to coffee cup 18)", "comparedPixels": 1710, "changed": 0, "maxRgbDiff": 0 },
+      { "id": "obj-29-operator-manual", "bounds": { "x": 0, "y": 432, "width": 260, "height": 144 }, "renderMethod": "A. Preserved master artwork (room-base.webp)", "comparedPixels": 37440, "changed": 0, "maxRgbDiff": 0 }
+    ],
+    "fullFrame": {
+      "roomBaseCleanVsWebp": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "webpVsStage1cRender": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 }
+    },
+    "verificationPlates": {
+      "mugBrandingComparison": "references/analysis/stage1d/mug-branding-comparison.png",
+      "pixelAuditJson": "references/analysis/stage1d/mug-branding-pixel-audit.json",
+      "verifyScript": "references/analysis/stage1d/stage1d-verify.mjs"
     }
   },
   "crtScreenAperture": {
@@ -937,8 +971,8 @@
         "ny": 0.7726
       },
       "zIndex": 52,
-      "renderMethod": "A. Preserved master artwork (or B. Extracted raster asset if interactive later)",
-      "material": "Speckled cream glazed ceramic mug",
+      "renderMethod": "A. Preserved master artwork (rendered directly from room-base.webp; no extraction)",
+      "material": "Aged glazed ceramic mug, warm cream",
       "textureDetails": "Matte-satin glaze speckles, subtle coffee rim warmth, dark-green twin horizontal stripes near base, right-facing C-handle",
       "sampledColors": [
         "#FFF2BB",
@@ -947,13 +981,13 @@
       "lighting": "Bright warm lamp specular reflection along upper-right rim and handle",
       "shadow": "Strong warm-dark cast shadow falling down-left toward CRT base",
       "occlusion": "Sits on desk right of CRT (07) and bg right chassis (35); partially overlaps telephone coiled cord (22) at right handle",
-      "interactive": true,
+      "interactive": false,
       "states": [
         "static-warm"
       ],
-      "animation": "Static by default; preserve original material and shadow",
-      "accessibility": "Optional inspectable prop (aria-label)",
-      "productionStatus": "specified-stage-1a",
+      "animation": "none (no steam, liquid or added reflections)",
+      "accessibility": "Decorative environmental prop (part of aria-hidden room-base.webp; no hotspot or tab stop)",
+      "productionStatus": "verified-preserved-stage-1d",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -994,7 +1028,7 @@
       ],
       "animation": "none",
       "accessibility": "Part of coffee cup branding (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1d",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

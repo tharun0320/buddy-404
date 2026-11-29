@@ -1,46 +1,41 @@
-# HANDOFF.md — Stage 1C -> Stage 1D
+# HANDOFF.md — Stage 1D -> Stage 1E
 
-**Last Completed Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers *(Awaiting Human Visual Approval)*  
-**Next Stage:** **Stage 1D — Coffee Cup & Evergreen Branding**  
-**Human Approval Required Before Starting Stage 1D:** **YES**
-
----
-
-## 1. Stage 1C Production & Verification Deliverables
-
-- **Reusable Production Stylesheet:**
-  - [`site/assets/css/crt.css`](../site/assets/css/crt.css) — Locked `16:9` shared-transform stage (`.crt-stage-viewport` / `.crt-stage`), curved CRT display clip region (`.crt-screen-clip` / `.crt-screen-viewport`), subtle active-only glass integration overlay (`.crt-glass-overlay`), 5-state masked power indicator (`.crt-power-led`: `normal`, `standby`, `off`, `error`, `restored`), accessible center physical pushbutton (`.crt-hw-btn--power`), and full `prefers-reduced-motion: reduce` support.
-- **Isolated Development-Only Verification Harness (Outside `site/`):**
-  - [`tests/fixtures/stage1c-crt-harness.html`](../tests/fixtures/stage1c-crt-harness.html) — Demonstrates empty screen, alignment grid, temporary green phosphor test content, sticky-note flood occlusion stress-test, 5 power LED states, keyboard `Tab`/`Enter` button focus, and reduced motion. Never deployed to `site/`.
-- **Visual Verification Plates (`references/analysis/stage1c/`, Outside `site/`):**
-  - [`crt-aperture-annotated.png`](../references/analysis/stage1c/crt-aperture-annotated.png) — Exact curved CRT clip contour, safe inset, sticky-note polygon, power LED bay, and 3 physical buttons.
-  - [`crt-empty-assembly.png`](../references/analysis/stage1c/crt-empty-assembly.png) — `1024 × 576` empty resting assembly (`0` changed pixels vs `room-base-clean.png`).
-  - [`crt-green-test-content.png`](../references/analysis/stage1c/crt-green-test-content.png) — Live curved CRT assembly with temporary green phosphor test signal.
-  - [`crt-sticky-occlusion-closeup.png`](../references/analysis/stage1c/crt-sticky-occlusion-closeup.png) — `400%` zoom sticky-note occlusion check under full-bleed bright green flood.
-  - [`crt-power-led-comparison.png`](../references/analysis/stage1c/crt-power-led-comparison.png) — `6×` zoom comparison of all 5 power LED states + keyboard `Tab` focus on Button 2.
-  - [`desktop-alignment-matrix.png`](../references/analysis/stage1c/desktop-alignment-matrix.png) — 5-viewport desktop scaling matrix (`1024×576`, `1280×720`, `1440×810`, `1440×900`, `1920×1080`).
-  - [`master-side-by-side.png`](../references/analysis/stage1c/master-side-by-side.png) — Stacked comparison of locked master reference vs live Stage 1C assembly.
-  - [`static-region-difference.png`](../references/analysis/stage1c/static-region-difference.png) — `20×` amplified pixel-difference map proving `0` changed pixels across all `589,824` pixels.
+**Last Completed Stage:** Stage 1D — Coffee Cup & Evergreen Branding Preservation *(Awaiting Human Visual Approval)*  
+**Approved Baseline:** Stage 1C `df2cbbfd4da0ea02f50ab81801f3f84d881efbd0` (approved)  
+**Next Stage:** **Stage 1E — Flip Clock (`PM 4 04`)**  
+**Human Approval Required Before Starting Stage 1E:** **YES**
 
 ---
 
-## 2. Key Technical Decisions Locked in Stage 1C (`ADR-013`)
+## 1. Stage 1D Result
 
-1. **Sticky Note Occlusion:** Preserved 100% directly inside `site/assets/artwork/room-base.webp` via curved SVG `<clipPath id="crt-glass-clip">` tucking behind the sticky note's exact left paper edge (`(655,146)->(658,172)`). `site/assets/objects/sticky-note.webp` was intentionally NOT extracted because zero-duplication clipping avoids edge fringing and double shadows.
-2. **CRT Glass & Reflections:** Stage 1B's preserved dark phosphor glass, scanlines, 8px grid, micro-grain, and warm upper-right lamp reflection serve as the primary glass material. No duplicate `crt-reflection.png` was created; `.crt-glass-overlay` activates subtly only when `[data-crt-active="true"]`.
-3. **Physical Controls:** High-zoom inspection identified 3 physical keys (`y: 396..406`): Button 2 (center, `665..678`) is implemented as a real semantic `<button>` with invisible resting state and crisp `:focus-visible` ring; Buttons 1 (`655..664`) and 3 (`679..691`) remain purely decorative. Mobile/touch `>= 44×44px` control alternative is deferred to Stage 1M.
+- The coffee mug (`obj-18-coffee-cup`, `753,335 113×110`, zIndex `52`) and its integral Evergreen logo (`obj-19-cup-logo`, `785,360 38×45`, zIndex `53`) are **verified preserved static assets** rendered directly from `site/assets/artwork/room-base.webp`. Manifest status: `verified-preserved-stage-1d`.
+- **No separate asset extraction was required.** No `coffee-cup.webp`, transparent cut-out, background patch, duplicate raster, hotspot, keyboard tab stop, steam, animation, CSS or JS was added (`ADR-014`).
+- Decoded RGB audit: mug region `12,430` px, `0` changed, `max RGB diff 0` (master vs `room-base-clean.png`, vs `room-base.webp`, vs Stage 1C empty render). All four Evergreen branding regions (`obj-02` banner, `obj-33` CRT chin, `obj-19` mug, `obj-29` manual) also `0` changed.
+- Evidence (QA only, outside `site/`):
+  - [`references/analysis/stage1d/mug-branding-comparison.png`](../references/analysis/stage1d/mug-branding-comparison.png) — mug crops (master / `room-base.webp` / Stage 1C render / ×20 diff / context) + branding crops (master vs `room-base.webp`).
+  - [`references/analysis/stage1d/mug-branding-pixel-audit.json`](../references/analysis/stage1d/mug-branding-pixel-audit.json) — raw measurements.
+  - [`references/analysis/stage1d/stage1d-verify.mjs`](../references/analysis/stage1d/stage1d-verify.mjs) — reproducible check (`node references/analysis/stage1d/stage1d-verify.mjs`).
+- Details: `docs/QA-REPORT.md` section 7.
 
----
+## 2. Must Be Preserved (unchanged in Stage 1D)
 
-## 3. Preserved Baseline & Automated Tests
+- Artwork checksums: `master-reference.png` `CA975031…2B2E`, `master-reference-source.jpg` `C4AD7CFA…B44B5`, `room-base-clean.png` `D455D922…110C`, `room-base.webp` `47AC6E00…C4`.
+- Stage 1C CRT assembly (`site/assets/css/crt.css`, `tests/fixtures/stage1c-crt-harness.html`, `references/analysis/stage1c/*`) and all `ADR-013` decisions.
+- `site/404.html`, `buddy.css`, `buddy.js`, `routes.js`, Evergreen host pages, `preview.py`, `netlify.toml`, existing tests.
 
-- **Untouched Assets:** `references/master-reference.png`, `references/analysis/room-base-clean.png`, and `site/assets/artwork/room-base.webp` retain exact Stage 1A/1B SHA-256 hashes.
-- **Stage 0 Foundation Tests:** **31 / 31 passing** (`tests/http.spec.js` 20/20, `tests/routes.spec.js` 11/11).
-- **Superseded Pre-1A `tests/stage1.spec.js`:** **5 / 6 passed, 1 failed** — known intermittent `runOpeningWake()` timer race at `tests/stage1.spec.js:63` in untouched pre-1A `site/assets/js/buddy.js` (to be replaced cleanly in Stage 1K).
+## 3. Automated Tests
 
----
+- `npm test` (single run after Stage 1D edits): **37 passed, 0 failed**.
+- The intermittent `runOpeningWake()` timer race (`tests/stage1.spec.js:38`) did not fire on this run but is **not fixed**; it remains scheduled for Stage 1K and the test is untouched.
 
-## 4. Next Action Required
+## 4. Known Limitations
 
-- **Await explicit human visual approval** of Stage 1C (`site/assets/css/crt.css`, `tests/fixtures/stage1c-crt-harness.html`, and the 8 plates in `references/analysis/stage1c/`).
-- Only after approval, proceed to **Stage 1D — Coffee Cup & Evergreen Branding**.
+- `obj-33-crt-evergreen-logo` bounds clip the trailing "N" of "EVERGREEN" by a few pixels. Documentation-only (pixels preserved in `room-base.webp`); left uncorrected.
+- The browser render compared is the Stage 1C empty capture (`references/analysis/stage1c/crt-empty-assembly.png`); no new browser capture was taken because no runtime code changed.
+
+## 5. Stage 1E Handoff
+
+- Scope per `docs/ASSET-PRODUCTION.md`: preserve the flip clock (`obj-15`, `69,252 187×92`) and base unit (`obj-16`) directly in `room-base.webp`; optional flap overlay only if Stage 2–3 needs a flip cue.
+- `references/analysis/stage1d/stage1d-verify.mjs` can be adapted for the same region audit on `obj-15`/`obj-16`.
+- **Await explicit human visual approval of Stage 1D before starting Stage 1E.**

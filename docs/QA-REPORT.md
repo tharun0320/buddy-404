@@ -1,4 +1,6 @@
-# QA-REPORT.md — Stage 1C Verification Evidence
+# QA-REPORT.md — Stage 1C & 1D Verification Evidence
+
+> Stage 1D results are in section 7. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -91,3 +93,46 @@ Executed `npm test` after all Stage 1C code and manifest edits (zero edits to Ev
 - Zero modifications to `site/404.html`, host pages, `host.css`, `routes.js`, `preview.py`, `netlify.toml`, `room-base.webp`, `master-reference.png`, or existing Playwright tests.
 - Dev harness (`tests/fixtures/stage1c-crt-harness.html`) and all 8 verification plates (`references/analysis/stage1c/*`) live strictly outside `site/`.
 - No other props extracted, no global lighting changes, no Buddy final face/dialogue/gameplay, no mobile assembly, and no external deployment performed.
+
+---
+
+## 7. Stage 1D — Coffee Cup & Evergreen Branding Verification
+
+**Approved Baseline:** `df2cbbfd4da0ea02f50ab81801f3f84d881efbd0` (Stage 1C)
+**Decoder:** Microsoft Edge (Playwright `channel: 'msedge'`), `createImageBitmap(..., { colorSpaceConversion: 'none' })` → `OffscreenCanvas.getImageData`. Script: `references/analysis/stage1d/stage1d-verify.mjs`.
+
+### 7.1 Checksums (unchanged)
+
+| File | Verified SHA-256 |
+| :--- | :--- |
+| `references/master-reference.png` | `CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E` |
+| `references/master-reference-source.jpg` | `C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5` |
+| `references/analysis/room-base-clean.png` | `D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C` |
+| `site/assets/artwork/room-base.webp` | `47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4` |
+
+### 7.2 Region pixel audit (master vs `room-base-clean.png` / `room-base.webp` / Stage 1C empty render)
+
+| Region | Bounds | Compared px | Changed px (all three pairs) | Max RGB diff |
+| :--- | :--- | ---: | ---: | ---: |
+| `obj-18-coffee-cup` | `753,335 113×110` | `12,430` | `0` | `0` |
+| `obj-19-cup-logo` | `785,360 38×45` | `1,710` | `0` | `0` |
+| `obj-02-evergreen-banner` | `595,0 253×118` | `29,854` | `0` | `0` |
+| `obj-33-crt-evergreen-logo` | `353,379 92×27` | `2,484` | `0` | `0` |
+| `obj-29-operator-manual` | `0,432 260×144` | `37,440` | `0` | `0` |
+
+Full frame: `room-base-clean.png` vs `room-base.webp` `0 / 589,824` changed; `room-base.webp` vs Stage 1C empty render (`references/analysis/stage1c/crt-empty-assembly.png`) `0 / 589,824` changed.
+
+### 7.3 Measurement and visual checks
+
+- **Sampled colours:** `#FFF2BB` present exactly at `(806,344)` on the rim highlight; `#975623` nearest `#985622` (Δ1); logo `#47290C` nearest `#47280C` at `(801,367)` (Δ1). The swatches match real pixels.
+- **Bounds:** `obj-18` encloses rim, visible interior, body, both bottom bands and the right-facing handle; `obj-19` encloses the 3-tier pine mark. No correction applied. The soft contact shadow fades just below `y=445`.
+- **Visual (plate `references/analysis/stage1d/mug-branding-comparison.png`):** silhouette, rim and interior, handle, warm upper-right lighting, glaze texture, pine logo, two dark-green bands, contact shadow, perspective, and placement right of the monitor and left of the telephone/cord are identical across master, `room-base.webp` and the Stage 1C render. No steam, liquid or added reflections.
+- **Observation:** `obj-33` bounds clip the trailing "N" of "EVERGREEN" by a few pixels. Documentation-only (pixels are preserved in `room-base.webp`); not corrected.
+
+### 7.4 `npm test` (single run, after Stage 1D edits)
+
+**37 passed, 0 failed** (`13.9s`). The known intermittent `runOpeningWake()` timer race (`tests/stage1.spec.js:38`) did not fire on this run; it is not fixed and remains scheduled for Stage 1K. The test was not hidden, disabled or weakened.
+
+### 7.5 Boundary compliance
+
+No changes to `site/`, Evergreen host pages, `preview.py`, `netlify.toml`, production artwork, the Stage 1C CRT assembly, or existing tests. QA evidence lives only in `references/analysis/stage1d/`.

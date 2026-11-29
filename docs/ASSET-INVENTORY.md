@@ -63,8 +63,8 @@
 | 15 | `obj-15-flip-clock` | Flip clock (`PM 4 04`) | `(69, 252, 187, 92)` | 38 | `#532008`, `#916646` | **A.** Preserved master (+ optional flap overlay in Stage 1E) | Optional |
 | 16 | `obj-16-clock-base-unit` | Equipment underneath clock | `(44, 332, 249, 116)` | 35 | `#1C0C04`, `#FB5F48` | **A.** Preserved master | No |
 | 17 | `obj-17-keyboard` | Vintage mechanical keyboard | `(258, 433, 540, 100)` | 60 | `#75431C`, `#5C2D0E` | **A.** Preserved master (+ accessible terminal trigger) | Yes (Stage 4) |
-| 18 | `obj-18-coffee-cup` | Coffee cup | `(753, 335, 113, 110)` | 52 | `#FFF2BB`, `#975623` | **A.** Preserved master *(extract only if moved later)* | Optional |
-| 19 | `obj-19-cup-logo` | Evergreen logo on cup | `(785, 360, 38, 45)` | 53 | `#47290C` | **A.** Integral to coffee cup (`18`) | No |
+| 18 | `obj-18-coffee-cup` | Coffee cup *(aged glazed ceramic, warm cream)* | `(753, 335, 113, 110)` | 52 | `#FFF2BB`, `#975623` | **A.** Verified preserved static asset in `room-base.webp` (Stage 1D, `0` changed px; no extraction) | No (static prop) |
+| 19 | `obj-19-cup-logo` | Evergreen logo on cup | `(785, 360, 38, 45)` | 53 | `#47290C` | **A.** Verified preserved, integral to coffee cup (`18`) (Stage 1D, `0` changed px) | No |
 | 20 | `obj-20-telephone` | Vintage desktop telephone | `(846, 302, 178, 120)` | 44 | `#73411E`, `#552707` | **A.** Preserved master + Option 2 close-up hotspot (Stage 1G/4) | Yes (Stage 4) |
 | 21 | `obj-21-handset` | Telephone handset | `(848, 302, 176, 66)` | 46 | `#73411E`, `#FFF2BB` | **A.** Preserved master (resting scene kept untouched per Option 2) | Part of `20` |
 | 22 | `obj-22-phone-cord` | Telephone coiled cable | `(859, 348, 100, 89)` | 47 | `#975623`, `#552707` | **A.** Preserved master (line-jack close-up in Stage 4 per Option 2) | Part of `20` |

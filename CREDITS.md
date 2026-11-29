@@ -36,7 +36,9 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Created isolated development-only CRT verification harness [`tests/fixtures/stage1c-crt-harness.html`](tests/fixtures/stage1c-crt-harness.html) outside `site/`, executed Playwright headless Edge multi-resolution scaling checks (`1024×576`, `1280×720`, `1440×810`, `1440×900`, `1920×1080`), keyboard focus & reduced-motion checks, and `1024×576` empty-screen pixel-preservation audit (`0` changed pixels), and produced the 8 visual verification plates in `references/analysis/stage1c/`.
 - **ChatGPT (OpenAI):**
   - Assisted with concept development, production planning, and prompt preparation across stages, in addition to generating the original approved master concept artwork (`references/master-reference-source.jpg` / `references/master-reference.png`; exact underlying image-generation model version not claimed).
-- **Claude / Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
+### Stage 1D — Coffee Cup & Evergreen Branding Verification
+- **Claude (Anthropic, via Claude Code):** Verified artwork checksums, ran the decoded RGB comparison of the mug and Evergreen branding regions in headless Edge, produced `references/analysis/stage1d/` evidence, and updated documentation. No artwork was generated or modified.
+- **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---
 
