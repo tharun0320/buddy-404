@@ -1,0 +1,49 @@
+# VISUAL-ACCEPTANCE.md — Reference Verification & Quality Gates
+
+**Locked Reference:** `references/master-reference.png` (`1024 × 576`, `16:9`)  
+**Scope:** Applies to every production milestone from **Stage 1B** through **Stage 1N** (and regression-checked in Stage 5).
+
+---
+
+## 1. Objective & Verification Methods
+
+The website must look like `references/master-reference.png` has come to life. Verification combines automated geometric/pixel checks with mandatory human inspection:
+
+1. **Same-Aspect Desktop Master Capture:** Capture rendered `site/404.html` at exact `1024 × 576` (1:1 reference scale) AND standard `16:9` desktop (`1920 × 1080`, `1280 × 720`) plus `1440 × 900`.
+2. **Side-by-Side Comparison Plate:** Generate a paired comparison image (`master-reference.png` left/top vs live desktop render right/bottom) for direct human review.
+3. **50% Transparent Overlay Alignment Check:** Blend the live `1024 × 576` render at 50% opacity directly over `references/master-reference.png` to expose even `1–2 px` drift in:
+   - CRT glass aperture (`x: 376, y: 136, w: 298, h: 221`)
+   - Sticky note overlap corner (`x: 651, y: 116, w: 71, h: 68`)
+   - Extracted floppy disk (`x: 798, y: 447, w: 145, h: 83`)
+   - Desk lamp bulb & power LED overlay (`(906, 126)` and `(672, 389)`)
+4. **Bounding-Box & DOM Alignment Audit:** Assert via Playwright `getBoundingClientRect()` normalized against the stage container that live CRT and interactive hotspots stay within `±0.5%` of `references/asset-manifest.json` normalized bounds.
+5. **Unchanged Static Region Pixel-Difference Analysis:** Compute MAE / PSNR / pixel diff specifically on the static room mask (excluding the live CRT glass interior `obj-08` and animated overlays) to confirm zero unintended blurring, tint shift, or cropping drift.
+6. **Material, Texture & Lighting Inspection:** Visually inspect 100% crops of the CRT beige bezel, Evergreen mug, November 1995 calendar, Operator's Manual, flip clock `4:04`, keyboard, and floppy label to verify zero compression artifacts or synthetic replacements.
+7. **Mandatory Human Visual Approval:** Similarity metrics inform technical QA only; **human visual sign-off is required** before advancing stages.
+
+---
+
+## 2. Explicit Scope of Unavoidable Visual Approximation
+
+We must never falsely claim exact pixel equality where physical/interactive reality requires approximation:
+
+1. **Live CRT Interior (`obj-08`, `obj-09`, `obj-10`):** Dynamic HTML/SVG face expressions, live requested URLs (`/pricng`, `/a/b/c`), route suggestion links, and accessible action buttons (`Return home`, `Stay and talk to Buddy`) intentionally differ from the static two-line text in the master image while preserving its exact green phosphor tone, scanline texture, and pixel-monitor Buddy identity.
+2. **Reconstructed Hidden Surfaces (Method C):**
+   - Cleaned dark CRT glass behind Buddy's static reference face/text (Stage 1B).
+   - Reconstructed walnut woodgrain patch underneath the extracted `"Buddy v0.1"` floppy disk (Stage 1H).
+   - Reconstructed CRT bezel corner underneath sticky note `obj-14` ONLY if the sticky note is later animated/peeled (Stage 1C).
+   - Reconstructed telephone cradle underneath handset `obj-21` ONLY if handset-lift extraction is approved (Stage 1G).
+3. **Responsive Portrait Mobile Reframing (`390px` & `360px`, Stage 1M):** Portrait phones cannot fit a `16:9` wide room at full width without making CRT text unreadable; mobile intentionally crops closer onto Buddy's CRT monitor and desk foreground using the real master textures.
+4. **Non-16:9 Desktop Viewports (e.g., `1440 × 900` `16:10`):** Handled via clean dark cinema framing / subtle background extension matching the room's dark wall/desk edges without stretching or distorting aspect ratio.
+5. **WebP Asset Compression:** Slight lossy compression variance (`< 1–2%` pixel delta) is acceptable if text (`1995 NOVEMBER`, `EVERGREEN SYSTEMS`, `Buddy v0.1`) and fine textures remain visually crisp at 100% zoom.
+
+---
+
+## 3. Pass / Fail Acceptance Gate (Stage 1N)
+
+- [ ] `references/master-reference.png` SHA-256 unchanged.
+- [ ] Static room regions visually indistinguishable from master at 100% desktop scale.
+- [ ] Live CRT aperture and sticky-note occlusion aligned within `±1–2 px` at `1024 × 576`.
+- [ ] Buddy's live face reproduces the reference pixel-monitor-head silhouette & sparkle ticks.
+- [ ] All Stage 0 HTTP `404`/`200`, route matching, no-JS Home escape, keyboard focus, `prefers-reduced-motion`, and `360px` mobile zero-overflow tests pass 100%.
+- [ ] Explicit human visual approval granted.

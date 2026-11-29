@@ -1,0 +1,84 @@
+# ASSET-INVENTORY.md — Detailed Visual Analysis & 35-Object Inventory
+
+**Reference Analyzed:** `references/master-reference.png` (`1024 × 576`, `16:9`)  
+**Annotated Guide:** [`references/analysis/master-annotated.png`](../references/analysis/master-annotated.png)  
+**Machine-Readable Manifest:** [`references/asset-manifest.json`](../references/asset-manifest.json)
+
+> **Measurement Discipline:** Pixel coordinates `(x, y, w, h)` and sampled RGB hex values are **directly measured** from `references/master-reference.png`. Focal length, color temperature (Kelvin), physical depth, and unseen hidden surfaces are **artistic estimates** clearly labeled as such.
+
+---
+
+## 1. Film-Set Visual Analysis
+
+### A. Camera & Perspective (Estimated + Measured)
+- **Camera Position & Viewing Angle (Estimated):** Seated human desk-height vantage point slightly above the keyboard plane, centered horizontally on the CRT monitor (`x ≈ 522 px`), looking straight into the screen with minimal tilt.
+- **Apparent Focal Length & Perspective (Estimated):** Natural `~35mm–45mm` full-frame equivalent — gentle, believable 1-point perspective converging slightly behind the CRT center without wide-angle barrel distortion.
+- **Depth Planes:**
+  - **Background (`zIndex 10–26`):** Dark weathered wall (`obj-01`), Evergreen fabric banner (`obj-02`), facility photograph (`obj-03`), CRT technical drawing (`obj-04`), wooden shelf & stacked media (`obj-06`), November 1995 calendar (`obj-25`), trailing plant (`obj-05`), partially occluded left/right beige hardware boxes (`obj-34`, `obj-35`).
+  - **Middle Ground (`zIndex 30–56`):** Wooden desk surface (`obj-31`), vintage receiver/tape base (`obj-16`) supporting the burnt-orange `PM 4 04` flip clock (`obj-15`), hero vintage CRT monitor (`obj-07`–`obj-13`) with yellow Buddy doodle sticky note (`obj-14`), cream Evergreen coffee cup (`obj-18`, `obj-19`), beige push-button desktop telephone + handset + coiled cord (`obj-20`–`obj-22`), and far-left wire pen holder (`obj-30`).
+  - **Foreground (`zIndex 58–80`):** Aged mechanical keyboard centered across the lower frame (`obj-17`), front-left *Evergreen Operator's Manual* (`obj-29`), front-right black 3.5-inch `"Buddy v0.1"` floppy disk (`obj-26`, `obj-27`), far-right stacked dark storage cases (`obj-28`), overhanging bronze desk lamp upper-right (`obj-23`, `obj-24`), and shallow-DOF soft dark foreground desk roll-off (`obj-32`).
+
+### B. Lighting & Sampled Color Temperature
+- **Primary Key Light (Upper-Right Desk Lamp, `obj-23`/`obj-24`):** Warm incandescent bulb centered at `(906, 126)` (sampled peak `#FFFBE1`, core `#F9EED0`, estimated `~2700K–3000K`). Casts strong diagonal warm light down-left across the calendar, sticky note (`#FFC984`), monitor right bezel (`#BD7A36`), ceramic mug rim (`#FFF2BB`), telephone handset (`#73411E`), right numpad, floppy shutter (`#D39456`), and walnut desk sheen (`#975D2F`).
+- **Secondary Emissive Accent (CRT Phosphor, `obj-08`–`obj-10`):** Restrained glowing phosphor green (`#89C975` face peak, `#96E27E` headline peak) over deep dark tinted glass (`#0C0D06`–`#0F1B09`), subtly illuminating the inner sloped bezel edges without washing out the room.
+- **Micro-Emissive Hardware Accents:** CRT lower-right green power indicator bar (`obj-12`, `#98B235`) and left audio receiver red indicator LED (`obj-16`, `#FB5F48`).
+- **Shadows & Falloff:** Deep warm-umber ambient shadows (`#3F2419` -> `#120902`) frame the left wall, shelf underside, and bottom lens edge, giving authentic chiaroscuro depth while keeping every prop silhouette legible.
+
+### C. Materials & Visual Identity
+- **Hardware Surfaces:** Scuffed, aged yellowed ABS plastic on the CRT and keyboard; curved dark phosphor glass with subtle grid/scanlines; brushed-bronze painted metal lamp dome; burnt-orange molded flip-clock casing; speckled glazed ceramic mug; matte black floppy shell + brushed silver shutter; weathered clothbound manual; matte aged paper calendar and sticky note; fine wire mesh pen cup; dark-walnut horizontal woodgrain.
+- **Consistent Brand World:** The 3-tier pine emblem + **EVERGREEN SYSTEMS** identity recurs cohesively on the wall banner (`obj-02`), CRT chin (`obj-33`), mug (`obj-19`), and manual (`obj-29`). The wall calendar marks **November 1995** with **30** circled in red ink (`#753420`).
+
+---
+
+## 2. Critical Discrepancy Report — Telephone vs Dial-Up Modem (Section 9)
+
+**Observation from `references/master-reference.png`:**
+- The right side of the desk contains a **classic beige push-button desktop telephone (`obj-20`)**, its **cradled handset (`obj-21`)**, and a **coiled beige spiral handset cord (`obj-22`)** looping onto the desk.
+- There is **NO clearly identifiable standalone external dial-up modem box or separate RJ-11 wall-jack cable** visible in the approved master image. (On the left under the flip clock sits a dark vintage audio receiver/tape deck `obj-16` with a red LED, and partially occluded beige hardware boxes `obj-34`/`obj-35` sit behind the CRT.)
+
+**Proposed Visually Consistent Solution for Later Approval (Stage 1G / Stage 4):**
+1. **Option 1 (Recommended — Zero New Objects Added to Reference):** Use the existing **vintage desktop telephone (`obj-20`/`obj-21`) and coiled cord (`obj-22`)** as the fictional acoustic-coupler / dial-up line connection—lifting the handset or unplugging/toggling the line disconnects Evergreen's fictional trace while keeping the locked desk 100% faithful to `references/master-reference.png`.
+2. **Option 2:** Reveal a subtle close-up / pop-over jack inspection when clicking the telephone base (`obj-20`) during Stage 4's modem disconnect interaction without altering the resting master desk composition.
+*(Await explicit human choice before Stage 1G/Stage 4.)*
+
+---
+
+## 3. Complete 35-Object Inventory & Rendering Methods
+
+| # | Asset ID | Object Name | Measured Bounds `(x, y, w, h)` | zIndex | Sampled Hex | Production Method | Interactive? |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
+| 01 | `obj-01-bg-wall` | Background wall | `(0, 0, 1024, 420)` | 10 | `#3F2419`, `#482510` | **A.** Preserved master | No |
+| 02 | `obj-02-evergreen-banner` | Evergreen wall banner | `(595, 0, 253, 118)` | 15 | `#16140B`, `#4A2F1F` | **A.** Preserved master | No |
+| 03 | `obj-03-bg-photo` | Background photograph | `(213, 24, 119, 115)` | 15 | `#3F2419`, `#60361B` | **A.** Preserved master | No |
+| 04 | `obj-04-tech-drawing` | Technical wall drawing | `(371, 0, 182, 99)` | 15 | `#60361B`, `#3F2419` | **A.** Preserved master | No |
+| 05 | `obj-05-hanging-plant` | Hanging plant | `(0, 0, 258, 318)` | 22 | `#120902`, `#583B11` | **A.** Preserved master | No |
+| 06 | `obj-06-shelving-equipment` | Shelving & background equipment | `(0, 62, 202, 196)` | 18 | `#120902`, `#3F2419` | **A.** Preserved master | No |
+| 07 | `obj-07-crt-casing` | Vintage CRT monitor casing | `(326, 98, 392, 332)` | 40 | `#412513`, `#60361B`, `#BD7A36` | **A.** Preserved master (+ cleaned CRT glass plate) | Yes (frame) |
+| 08 | `obj-08-crt-bezel-glass` | Monitor bevel & curved glass | `(376, 136, 298, 221)` *(bevel `369,129,311,235`)* | 45 | `#0C0D06`, `#0F1B09` | **D.** Live HTML/SVG viewport inside cleaned glass | Yes (primary) |
+| 09 | `obj-09-buddy-face` | Buddy's digital face | `(444, 170, 143, 98)` | 48 | `#89C975`, `#6B9B5C` | **D.** Live crisp pixel SVG inside CRT | Yes |
+| 10 | `obj-10-crt-text` | CRT phosphor text | `(400, 277, 256, 52)` | 49 | `#96E27E`, `#89C975` | **D.** Live semantic DOM text/controls inside CRT | Yes |
+| 11 | `obj-11-crt-vents` | Monitor ventilation slots | `(544, 382, 100, 27)` | 41 | `#60361B`, `#1C0C04` | **A.** Preserved master | No |
+| 12 | `obj-12-crt-power-led` | Monitor power indicator | `(653, 382, 38, 15)` | 50 | `#98B235`, `#A6B749` | **E.** Controlled CSS LED overlay | State-driven |
+| 13 | `obj-13-crt-buttons` | Monitor physical buttons | `(652, 396, 40, 14)` | 50 | `#BD7A36`, `#60361B` | **A.** Preserved master + accessible button hotspot | Yes (optional) |
+| 14 | `obj-14-sticky-note` | Sticky note (Buddy doodle) | `(651, 116, 71, 68)` | 55 | `#FFC984`, `#A26122` | **B.** Extracted raster overlay *(renders above live CRT corner!)* | Yes (inspect) |
+| 15 | `obj-15-flip-clock` | Flip clock (`PM 4 04`) | `(69, 252, 187, 92)` | 38 | `#532008`, `#916646` | **A.** Preserved master (+ optional flap overlay in Stage 1E) | Optional |
+| 16 | `obj-16-clock-base-unit` | Equipment underneath clock | `(44, 332, 249, 116)` | 35 | `#1C0C04`, `#FB5F48` | **A.** Preserved master | No |
+| 17 | `obj-17-keyboard` | Vintage mechanical keyboard | `(258, 433, 540, 100)` | 60 | `#75431C`, `#5C2D0E` | **A.** Preserved master (+ accessible terminal trigger) | Yes (Stage 4) |
+| 18 | `obj-18-coffee-cup` | Coffee cup | `(753, 335, 113, 110)` | 52 | `#FFF2BB`, `#975623` | **A.** Preserved master *(extract only if moved later)* | Optional |
+| 19 | `obj-19-cup-logo` | Evergreen logo on cup | `(785, 360, 38, 45)` | 53 | `#47290C` | **A.** Integral to coffee cup (`18`) | No |
+| 20 | `obj-20-telephone` | Vintage desktop telephone | `(846, 302, 178, 120)` | 44 | `#73411E`, `#552707` | **A/B.** Preserved master; extract handset/cord for Stage 4 | Yes (Stage 4) |
+| 21 | `obj-21-handset` | Telephone handset | `(848, 302, 176, 66)` | 46 | `#73411E`, `#FFF2BB` | **B.** Extracted raster (+ **C.** reconstructed cradle) when lifted | Yes (Stage 4) |
+| 22 | `obj-22-phone-cord` | Telephone coiled cable | `(859, 348, 100, 89)` | 47 | `#975623`, `#552707` | **B.** Extracted raster if detached in Stage 4 | Yes (Stage 4) |
+| 23 | `obj-23-desk-lamp` | Desk lamp | `(827, 0, 197, 285)` | 70 | `#3B1F14`, `#BD7A36` | **A.** Preserved master + accessible toggle hotspot | Yes |
+| 24 | `obj-24-lamp-bulb-light` | Lamp bulb & illumination | `(830, 114, 152, 32)` | 72 | `#FFFBE1`, `#F9EED0` | **E.** Controlled CSS/blend lighting overlay | Yes (states) |
+| 25 | `obj-25-calendar` | November 1995 calendar | `(786, 134, 139, 162)` | 20 | `#4F301F`, `#753420` | **A.** Preserved master | No |
+| 26 | `obj-26-floppy-disk` | 3.5" floppy disk (`Buddy v0.1`) | `(798, 447, 145, 83)` | 62 | `#5C371E`, `#D39456` | **B.** Extracted raster + **C.** clean desk patch underneath | Yes (Stage 3) |
+| 27 | `obj-27-floppy-label` | Floppy disk label (`Buddy v0.1`) | `(816, 479, 96, 41)` | 63 | `#B97B45` | **A.** Integral to extracted floppy (`26`) | No |
+| 28 | `obj-28-storage-cases` | Stacked storage cases | `(949, 395, 75, 99)` | 58 | `#1C0C04`, `#552707` | **A.** Preserved master | No |
+| 29 | `obj-29-operator-manual` | Evergreen operator manual | `(0, 432, 260, 144)` | 64 | `#975C32`, `#46230E` | **A.** Preserved master | No |
+| 30 | `obj-30-pen-holder` | Pen holder & writing instruments | `(0, 322, 86, 128)` | 56 | `#1C0C04`, `#75431C` | **A.** Preserved master | No |
+| 31 | `obj-31-wooden-desk` | Wooden desk | `(0, 400, 1024, 176)` | 30 | `#975D2F`, `#57220C`, `#46230E` | **A.** Preserved master (+ **C.** desk patch under `26`) | No |
+| 32 | `obj-32-foreground-shadows` | Foreground shadows & DOF edge | `(0, 520, 1024, 56)` | 80 | `#46230E`, `#1C0C04` | **A.** Preserved master | No |
+| 33 | `obj-33-crt-evergreen-logo` | Evergreen Systems monitor logo | `(353, 379, 92, 27)` | 42 | `#412513`, `#16140B` | **A.** Preserved master (integral to `07`) | No |
+| 34 | `obj-34-bg-left-chassis` | Background beige tower (left) | `(271, 194, 62, 218)` | 26 | `#412513`, `#1C0C04` | **A.** Preserved master | No |
+| 35 | `obj-35-bg-right-chassis` | Background beige box (right) | `(699, 245, 38, 164)` | 26 | `#BD7A36`, `#482510` | **A.** Preserved master | No |

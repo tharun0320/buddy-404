@@ -19,18 +19,19 @@ The 404 experience is an **original independent 2.5D point-and-click adventure**
 - **Visual Character:** Clean editorial light surface, high-contrast neutral ink, muted botanical/slate accent, generous whitespace, calm typographic hierarchy, simple grid/table pricing.
 - **Intentional Restraint:** Supporting pages are intentionally quiet so Buddy's 404 world feels like stepping behind the curtain into another era.
 
-### B. Buddy's 1995 Computer Room (`buddy.css` — Stage 1 Implemented)
-- **Stage 1 Implementation:** `site/404.html`, `site/assets/css/buddy.css`, `site/assets/js/buddy.js`, and local handcrafted SVGs under `site/assets/images/` (`keyboard.svg`, `mouse.svg`, `floppies.svg`) now render the complete opening 1995 computer room environment. See [`docs/DESIGN-RESEARCH.md`](DESIGN-RESEARCH.md) for visual principles.
-- **Environment Composition:** One consistent, cohesive 2.5D room scene grounded on a continuous grained oak wooden desk (`#49372A`):
-  - **Beige 1995 CRT monitor (`#C1BBA4` with warm `#DCD5BE` lamp highlight & `#8D8671` shading)** as the hero focal object, featuring top thermal vents, corner Phillips screws, deep sloped shadow-box bezel, curved `#101C14` CRT glass with subtle diagonal reflection & scanlines, lower chin controls (`BUDDY · 95`, thumbwheels, green power LED), and a matching pedestal with the `A:\` 3.5-inch floppy drive slot (`MODEL 404-B`).
-  - **Expressive green phosphor pixel face (`#A8DB99` / `#DBF7D1`):** Original crisp-edge pixel character (`#buddy-face-svg`) supporting 8 reusable expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`) plus restrained blinking disabled under `prefers-reduced-motion`.
-  - **Grounded Desk & Wall Hardware:** Articulated warm tungsten **desk lamp** (`#D9AA72` / `#E9D9AD`, interactive warm/dim toggle), stack of two **3.5-inch 1.44 MB floppy disks**, **wired mechanical keyboard**, **vintage 2-button wired mouse** on mousepad, **external 28.8k dial-up modem** with 6 labeled status LEDs (`HS`, `AA`, `CD`, `OH`, `RD`, `SD`) and continuous **RJ-11 telephone cord** plugged into a wall jack, **digital desk clock displaying `04:04`** resting atop the modem, and a recessed **dark rainy night window** overlooking faint distant 2094 silhouettes.
-- **Typography:** Self-hosted SIL OFL 1.1 `VT323` (CRT headers & `04:04` digits) paired with self-hosted `IBM Plex Mono` (`400`, `600`) under `/assets/fonts/` — zero runtime CDN dependencies.
-- **Parameterized Emotional Lighting Arc (`data-lighting` on `.room-stage`):**
-  1. **Arrival (`warm` — Stage 1 active; `dim` lamp toggle active):** Warm tungsten desk lamp glow across wood and beige plastic; restrained green CRT glow.
-  2. **Conflict / Evergreen Takeover (`sterile` — prepared hook for Stage 2):** Cold clinical flat lighting.
-  3. **Restoration (`morning` — prepared hook for Stage 3 Endings B & C):** Golden morning light (`#E9D9AD`).
-  4. **Darker Endings (`silent` — prepared hook for Stage 3 Endings A & D):** Dimmed room and restrained stillness.
+### B. Buddy's 1995 Computer Room (`buddy.css` — Superseded by Stage 1A Art-First Reference Lock)
+- **Visual Authority Supersession (Stage 1A):** The earlier code-first SVG room built in commit `c79ddde` did not meet visual expectations and is superseded by an **art-first, reference-driven 2.5D raster + live-CRT workflow** locked to [`references/master-reference.png`](../references/master-reference.png) (`1024 × 576`, `16:9`).
+- **Authoritative Visual Blueprint Docs:**
+  - [`docs/VISUAL-LOCK.md`](VISUAL-LOCK.md) — Non-negotiable preservation rules & safe replacement plan for `c79ddde`.
+  - [`docs/ASSET-INVENTORY.md`](ASSET-INVENTORY.md) — Detailed camera, lighting, material, and 35-object breakdown with measured coordinates and sampled hex values.
+  - [`docs/ASSET-PRODUCTION.md`](ASSET-PRODUCTION.md) — Gated Stages 1A–1N production pipeline.
+  - [`docs/VISUAL-ACCEPTANCE.md`](VISUAL-ACCEPTANCE.md) — Reference overlay, pixel-diff, and human approval verification gates.
+- **Locked Physical Elements (Strictly From `references/master-reference.png`):**
+  - Aged beige **Evergreen Systems CRT monitor** (`obj-07`–`obj-13`, `obj-33`) with yellow Buddy doodle **sticky note** (`obj-14`) overlapping its upper-right bezel corner.
+  - **Buddy's pixel-art CRT monitor-head face** (`obj-09`) with 3 top-left sparkle strokes, vertical bar eyes, curved smile, subtle grid, and glowing green phosphor terminal text (`obj-10`, `#89C975`–`#96E27E`).
+  - **Upper-right brushed-bronze desk lamp** (`obj-23`, `obj-24`, bulb `#FFFBE1`) casting warm `~2700K–3000K` light diagonally down-left across the **November 1995 calendar** (`30` circled in red, `obj-25`), cream **Evergreen coffee mug** (`obj-18`/`obj-19`), **vintage push-button telephone + handset + coiled cord** (`obj-20`–`obj-22`), **black `"Buddy v0.1"` 3.5" floppy disk** (`obj-26`/`obj-27`), and aged **mechanical keyboard** (`obj-17`).
+  - Left desk & wall context: burnt-orange **`PM 4 04` flip clock** (`obj-15`) atop dark receiver/tape deck (`obj-16`, red LED `#FB5F48`), **Evergreen Operator's Manual** (`obj-29`), wire **pen holder** (`obj-30`), hanging **pothos plant** (`obj-05`), wooden shelf (`obj-06`), facility photo (`obj-03`), CRT schematic drawing (`obj-04`), and **Evergreen Systems cloth banner** (`obj-02`).
+  - **Removed from scope (not in reference):** Window, rain animation, and computer mouse.
 
 ---
 

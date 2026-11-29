@@ -1,0 +1,1601 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "404: DON'T SAVE ME",
+  "stage": "1A",
+  "masterReference": {
+    "lockedPngPath": "references/master-reference.png",
+    "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
+    "lockedPngSizeBytes": 1124038,
+    "lockedPngSha256": "CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E",
+    "originalSourcePath": "references/master-reference-source.jpg",
+    "originalSourceFormat": "JPEG (JFIF)",
+    "originalSourceSizeBytes": 280311,
+    "originalSourceSha256": "C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5",
+    "dimensions": {
+      "width": 1024,
+      "height": 576
+    },
+    "aspectRatio": "16:9",
+    "annotatedGuidePath": "references/analysis/master-annotated.png",
+    "provenance": "User-supplied approved master concept frame (AI-generated concept art supplied by project owner; exact generator undisclosed \u2014 see CREDITS.md)"
+  },
+  "crtScreenAperture": {
+    "outerBevelBounds": {
+      "x": 369,
+      "y": 129,
+      "width": 311,
+      "height": 235
+    },
+    "innerGlassBounds": {
+      "x": 376,
+      "y": 136,
+      "width": 298,
+      "height": 221
+    },
+    "innerGlassNormalized": {
+      "x": 0.3672,
+      "y": 0.2361,
+      "width": 0.291,
+      "height": 0.3837
+    },
+    "safeContentInsetBounds": {
+      "x": 392,
+      "y": 152,
+      "width": 266,
+      "height": 189
+    },
+    "safeContentNormalized": {
+      "x": 0.3828,
+      "y": 0.2639,
+      "width": 0.2598,
+      "height": 0.3281
+    },
+    "stickyNoteOverlapRegion": {
+      "x": 651,
+      "y": 116,
+      "width": 71,
+      "height": 68
+    },
+    "notes": "Measured pixel coordinates in 1024x576 master space. Sticky note (obj-14) overlaps top-right CRT bezel corner and must sit at higher zIndex than the live CRT glass layer."
+  },
+  "lightingRegions": {
+    "primaryKeyLight": {
+      "sourceObjectId": "obj-24-lamp-bulb-light",
+      "centerPx": {
+        "x": 906,
+        "y": 126
+      },
+      "estimatedColorTempK": "2700K-3000K (estimated)",
+      "sampledBulbCoreHex": "#FFFBE1",
+      "direction": "Upper-right to lower-left diagonal cone"
+    },
+    "secondaryEmissiveSources": [
+      {
+        "id": "obj-08-crt-bezel-glass",
+        "peakHex": "#96E27E",
+        "role": "Local green CRT phosphor screen glow"
+      },
+      {
+        "id": "obj-12-crt-power-led",
+        "peakHex": "#98B235",
+        "role": "CRT lower-right green power LED"
+      },
+      {
+        "id": "obj-16-clock-base-unit",
+        "peakHex": "#FB5F48",
+        "role": "Left audio unit red standby LED"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "obj-01-bg-wall",
+      "name": "Background wall",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 420
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 0.7292
+      },
+      "anchor": {
+        "x": 512,
+        "y": 210,
+        "nx": 0.5,
+        "ny": 0.3646
+      },
+      "zIndex": 10,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Weathered dark plaster/concrete basement wall",
+      "textureDetails": "Fine mottled patina, subtle scuffs",
+      "sampledColors": [
+        "#3F2419",
+        "#482510"
+      ],
+      "lighting": "Upper-right lamp warm falloff; dark left periphery",
+      "shadow": "Receives soft cast shadows behind monitor, banner, plant, calendar",
+      "occlusion": "Occluded by wall props, shelf, CRT, lamp",
+      "interactive": false,
+      "states": [
+        "warm"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative background (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-02-evergreen-banner",
+      "name": "Evergreen wall banner",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 595,
+        "y": 0,
+        "width": 253,
+        "height": 118
+      },
+      "normalizedBounds": {
+        "x": 0.5811,
+        "y": 0.0,
+        "width": 0.2471,
+        "height": 0.2049
+      },
+      "anchor": {
+        "x": 721,
+        "y": 59,
+        "nx": 0.7041,
+        "ny": 0.1024
+      },
+      "zIndex": 15,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Dark pine-green woven cloth banner",
+      "textureDetails": "Matte textile weave, printed light pine tree and EVERGREEN SYSTEMS lettering",
+      "sampledColors": [
+        "#16140B",
+        "#4A2F1F"
+      ],
+      "lighting": "Grazed by upper-right lamp spill",
+      "shadow": "Soft edge contact shadow against back wall",
+      "occlusion": "In front of bg wall; occluded at right by desk lamp shade and lower-left by CRT top edge",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative environmental branding (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-03-bg-photo",
+      "name": "Background photograph",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 213,
+        "y": 24,
+        "width": 119,
+        "height": 115
+      },
+      "normalizedBounds": {
+        "x": 0.208,
+        "y": 0.0417,
+        "width": 0.1162,
+        "height": 0.1997
+      },
+      "anchor": {
+        "x": 272,
+        "y": 81,
+        "nx": 0.2656,
+        "ny": 0.1406
+      },
+      "zIndex": 15,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Pinned monochrome photographic print on paper",
+      "textureDetails": "Slight sepia age tone, white print border, architectural facility & pine trees",
+      "sampledColors": [
+        "#3F2419",
+        "#60361B"
+      ],
+      "lighting": "Dim ambient warm room light",
+      "shadow": "Thin paper lift shadow on wall",
+      "occlusion": "In front of bg wall; partially overlapped at left by hanging plant vine and bottom-right by CRT corner",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative background print (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-04-tech-drawing",
+      "name": "Technical wall drawing",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 371,
+        "y": 0,
+        "width": 182,
+        "height": 99
+      },
+      "normalizedBounds": {
+        "x": 0.3623,
+        "y": 0.0,
+        "width": 0.1777,
+        "height": 0.1719
+      },
+      "anchor": {
+        "x": 462,
+        "y": 49,
+        "nx": 0.4512,
+        "ny": 0.0851
+      },
+      "zIndex": 15,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Aged draft paper schematic sheet",
+      "textureDetails": "Weathered paper creases, ink lines depicting monitor/clock front schematic and notes",
+      "sampledColors": [
+        "#60361B",
+        "#3F2419"
+      ],
+      "lighting": "Soft ambient top-right spill",
+      "shadow": "Faint wall contact shadow",
+      "occlusion": "In front of bg wall; bottom edge sits just behind CRT top bezel",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative technical blueprint (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-05-hanging-plant",
+      "name": "Hanging plant",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 258,
+        "height": 318
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.252,
+        "height": 0.5521
+      },
+      "anchor": {
+        "x": 129,
+        "y": 159,
+        "nx": 0.126,
+        "ny": 0.276
+      },
+      "zIndex": 22,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Trailing pothos / heart-leaf vine",
+      "textureDetails": "Waxy dark-green leaves with subtle warm amber rim speculars",
+      "sampledColors": [
+        "#120902",
+        "#583B11"
+      ],
+      "lighting": "Back/side rim-lit by right lamp; deep left shadows",
+      "shadow": "Soft leaf shadows onto shelf and left wall",
+      "occlusion": "Overlaps shelf, background photo left edge, and upper-left equipment",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none (optional gentle ambient sway only if extracted later; keep static by default)",
+      "accessibility": "Decorative foliage (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-06-shelving-equipment",
+      "name": "Shelving and background equipment",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 62,
+        "width": 202,
+        "height": 196
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.1076,
+        "width": 0.1973,
+        "height": 0.3403
+      },
+      "anchor": {
+        "x": 101,
+        "y": 160,
+        "nx": 0.0986,
+        "ny": 0.2778
+      },
+      "zIndex": 18,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Dark stained wood shelf with stacked cassette/storage boxes",
+      "textureDetails": "Weathered wood edge, dark plastic media boxes and paper spines",
+      "sampledColors": [
+        "#120902",
+        "#3F2419"
+      ],
+      "lighting": "Low ambient left-side illumination",
+      "shadow": "Deep underside shelf shadow onto lower wall and flip clock area",
+      "occlusion": "Behind hanging plant; above flip clock",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative background shelving (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-07-crt-casing",
+      "name": "Vintage CRT monitor casing",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 326,
+        "y": 98,
+        "width": 392,
+        "height": 332
+      },
+      "normalizedBounds": {
+        "x": 0.3184,
+        "y": 0.1701,
+        "width": 0.3828,
+        "height": 0.5764
+      },
+      "anchor": {
+        "x": 522,
+        "y": 430,
+        "nx": 0.5098,
+        "ny": 0.7465
+      },
+      "zIndex": 40,
+      "renderMethod": "A. Preserved master artwork (with cleaned CRT aperture in Stage 1B/1C)",
+      "material": "Aged yellowed beige ABS thermoplastic",
+      "textureDetails": "Fine micro-pebble plastic grain, dark edge scuffs, age smudges, rounded 1980s/90s contours",
+      "sampledColors": [
+        "#412513",
+        "#60361B",
+        "#BD7A36"
+      ],
+      "lighting": "Strong warm key highlight on right bevel/flank; deep shadow on left side",
+      "shadow": "Heavy contact shadow onto desk and behind keyboard top edge",
+      "occlusion": "In front of bg left/right chassis; occluded top-right by sticky note (14) and front-bottom by keyboard (17)",
+      "interactive": true,
+      "states": [
+        "warm",
+        "attack-sterile",
+        "offline",
+        "restored-morning"
+      ],
+      "animation": "Lighting tint overlay only; physical casing stays locked",
+      "accessibility": "Primary hero hardware region framing live accessible CRT UI",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-08-crt-bezel-glass",
+      "name": "Monitor bevel and curved glass",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 376,
+        "y": 136,
+        "width": 298,
+        "height": 221
+      },
+      "normalizedBounds": {
+        "x": 0.3672,
+        "y": 0.2361,
+        "width": 0.291,
+        "height": 0.3837
+      },
+      "anchor": {
+        "x": 525,
+        "y": 246,
+        "nx": 0.5127,
+        "ny": 0.4271
+      },
+      "zIndex": 45,
+      "renderMethod": "D. Live HTML or SVG layer (aligned inside cleaned curved glass plate)",
+      "material": "Deep recessed plastic bevel + curved tinted CRT glass",
+      "textureDetails": "Subtle barrel curvature, faint horizontal scanline/grid texture, warm specular reflection upper-right",
+      "sampledColors": [
+        "#0C0D06",
+        "#0F1B09"
+      ],
+      "lighting": "Self-luminous phosphor core + subtle external lamp reflection on curved glass",
+      "shadow": "Deep inset bezel shadow lip around all four edges",
+      "occlusion": "Inside CRT casing (07); upper-right corner slightly overlapped by sticky note (14)",
+      "interactive": true,
+      "states": [
+        "live-404",
+        "dialogue",
+        "attack",
+        "rescue",
+        "endings-a-d"
+      ],
+      "animation": "Subtle CRT curvature mask, low-opacity scanlines, reflection overlay (static under reduced-motion)",
+      "accessibility": "Hosts semantic live HTML landmarks, headings, requested path, route suggestions, Home escape, and Buddy dialog",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-09-buddy-face",
+      "name": "Buddy's digital face",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 444,
+        "y": 170,
+        "width": 143,
+        "height": 98
+      },
+      "normalizedBounds": {
+        "x": 0.4336,
+        "y": 0.2951,
+        "width": 0.1396,
+        "height": 0.1701
+      },
+      "anchor": {
+        "x": 515,
+        "y": 219,
+        "nx": 0.5029,
+        "ny": 0.3802
+      },
+      "zIndex": 48,
+      "renderMethod": "D. Live HTML or SVG layer (crisp phosphor pixel SVG inside CRT)",
+      "material": "Green CRT phosphor emission on dark glass",
+      "textureDetails": "Crisp stepped pixel-art monitor-head silhouette with 3 upper-left exclamation/sparkle strokes, vertical bar eyes, curved smile, soft green halo",
+      "sampledColors": [
+        "#89C975",
+        "#6B9B5C"
+      ],
+      "lighting": "Emissive phosphor green lighting internal CRT grid",
+      "shadow": "None (emissive)",
+      "occlusion": "Lives inside CRT glass (08) above CRT text (10)",
+      "interactive": true,
+      "states": [
+        "asleep",
+        "waking",
+        "neutral",
+        "curious",
+        "happy",
+        "worried",
+        "corrupted",
+        "relieved"
+      ],
+      "animation": "Restrained blinking & expression transitions; static under prefers-reduced-motion",
+      "accessibility": "Decorative SVG (aria-hidden) paired with live text dialogue & accessible interaction button",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-10-crt-text",
+      "name": "CRT phosphor text",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 400,
+        "y": 277,
+        "width": 256,
+        "height": 52
+      },
+      "normalizedBounds": {
+        "x": 0.3906,
+        "y": 0.4809,
+        "width": 0.25,
+        "height": 0.0903
+      },
+      "anchor": {
+        "x": 528,
+        "y": 303,
+        "nx": 0.5156,
+        "ny": 0.526
+      },
+      "zIndex": 49,
+      "renderMethod": "D. Live HTML or SVG layer (live DOM text inside CRT)",
+      "material": "Glowing phosphor monospace bitmap/terminal text",
+      "textureDetails": "High-legibility green phosphor glow with subtle scanline interplay and solid block cursor",
+      "sampledColors": [
+        "#96E27E",
+        "#89C975"
+      ],
+      "lighting": "Emissive phosphor green",
+      "shadow": "Subtle phosphor text bloom only",
+      "occlusion": "Inside lower half of CRT glass (08); directly below Buddy's face (09)",
+      "interactive": true,
+      "states": [
+        "opening-404",
+        "route-suggestion",
+        "dialogue",
+        "error-fallback"
+      ],
+      "animation": "Block cursor blink (disabled under prefers-reduced-motion)",
+      "accessibility": "Real semantic H1, readable body text, [data-requested-path], [data-fallback-note], [data-suggestions], a[data-home-link]",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-11-crt-vents",
+      "name": "Monitor ventilation slots",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 544,
+        "y": 382,
+        "width": 100,
+        "height": 27
+      },
+      "normalizedBounds": {
+        "x": 0.5312,
+        "y": 0.6632,
+        "width": 0.0977,
+        "height": 0.0469
+      },
+      "anchor": {
+        "x": 594,
+        "y": 395,
+        "nx": 0.5801,
+        "ny": 0.6858
+      },
+      "zIndex": 41,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Molded aged-beige ABS plastic louvers",
+      "textureDetails": "Six horizontal dark recessed thermal slots",
+      "sampledColors": [
+        "#60361B",
+        "#1C0C04"
+      ],
+      "lighting": "Warm lamp highlight along top ridges, dark recessed interiors",
+      "shadow": "Self-shadowed recesses",
+      "occlusion": "Part of lower-right CRT casing chin (07)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative hardware detail (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-12-crt-power-led",
+      "name": "Monitor power indicator",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 653,
+        "y": 382,
+        "width": 38,
+        "height": 15
+      },
+      "normalizedBounds": {
+        "x": 0.6377,
+        "y": 0.6632,
+        "width": 0.0371,
+        "height": 0.026
+      },
+      "anchor": {
+        "x": 672,
+        "y": 389,
+        "nx": 0.6562,
+        "ny": 0.6753
+      },
+      "zIndex": 50,
+      "renderMethod": "E. Controlled lighting layer (CSS LED overlay aligned over master)",
+      "material": "Recessed translucent green LED bar",
+      "textureDetails": "Horizontal bright green-yellow emissive indicator with soft bezel spill",
+      "sampledColors": [
+        "#98B235",
+        "#A6B749"
+      ],
+      "lighting": "Self-emissive green indicator",
+      "shadow": "Casts subtle green reflection inside plastic bezel notch",
+      "occlusion": "Seated above physical buttons (13) on lower-right CRT chin",
+      "interactive": false,
+      "states": [
+        "on-green",
+        "warning-amber",
+        "off"
+      ],
+      "animation": "Steady glow; state shift during Stage 2-3 attack/endings",
+      "accessibility": "Non-essential status indicator (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-13-crt-buttons",
+      "name": "Monitor physical buttons",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 652,
+        "y": 396,
+        "width": 40,
+        "height": 14
+      },
+      "normalizedBounds": {
+        "x": 0.6367,
+        "y": 0.6875,
+        "width": 0.0391,
+        "height": 0.0243
+      },
+      "anchor": {
+        "x": 672,
+        "y": 403,
+        "nx": 0.6562,
+        "ny": 0.6997
+      },
+      "zIndex": 50,
+      "renderMethod": "A. Preserved master artwork + transparent accessible hotspot",
+      "material": "Aged beige molded plastic pushbuttons",
+      "textureDetails": "Pair of small rectangular recessed hardware keys beneath power LED",
+      "sampledColors": [
+        "#BD7A36",
+        "#60361B"
+      ],
+      "lighting": "Lit from upper-right lamp",
+      "shadow": "Tight dark button-well crevice shadow",
+      "occlusion": "Mounted on lower-right CRT bezel directly below power LED (12)",
+      "interactive": true,
+      "states": [
+        "idle",
+        "pressed"
+      ],
+      "animation": "Subtle press highlight if activated",
+      "accessibility": "Optional keyboard-accessible button hotspot (aria-label)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-14-sticky-note",
+      "name": "Sticky note",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 651,
+        "y": 116,
+        "width": 71,
+        "height": 68
+      },
+      "normalizedBounds": {
+        "x": 0.6357,
+        "y": 0.2014,
+        "width": 0.0693,
+        "height": 0.1181
+      },
+      "anchor": {
+        "x": 686,
+        "y": 150,
+        "nx": 0.6699,
+        "ny": 0.2604
+      },
+      "zIndex": 55,
+      "renderMethod": "B. Extracted raster asset (with clean CRT corner underneath if moved) or preserved overlay",
+      "material": "Warm yellow matte paper adhesive note",
+      "textureDetails": "Slight corner curl, hand-drawn dark-ink doodle of Buddy's smiling CRT face with little lines",
+      "sampledColors": [
+        "#FFC984",
+        "#A26122"
+      ],
+      "lighting": "Directly lit by nearby right desk lamp",
+      "shadow": "Crisp cast shadow onto upper-right CRT plastic bezel",
+      "occlusion": "OVERLAPS top-right corner of CRT casing (07) and outer edge of CRT bevel (08) \u2014 must render ABOVE live CRT screen!",
+      "interactive": true,
+      "states": [
+        "attached",
+        "inspected"
+      ],
+      "animation": "Optional subtle peel/hover focus",
+      "accessibility": "Accessible button with alt/description of Buddy doodle",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-15-flip-clock",
+      "name": "Flip clock",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 69,
+        "y": 252,
+        "width": 187,
+        "height": 92
+      },
+      "normalizedBounds": {
+        "x": 0.0674,
+        "y": 0.4375,
+        "width": 0.1826,
+        "height": 0.1597
+      },
+      "anchor": {
+        "x": 162,
+        "y": 344,
+        "nx": 0.1582,
+        "ny": 0.5972
+      },
+      "zIndex": 38,
+      "renderMethod": "A. Preserved master artwork (Stage 1B-1E) / B. Extracted raster + crisp flap overlay if animated",
+      "material": "Burnt-orange/amber-brown retro plastic shell + dark acrylic window + matte black flip tiles",
+      "textureDetails": "Rounded bevels, split-flap center seam, clean off-white PM 4 04 numerals",
+      "sampledColors": [
+        "#532008",
+        "#916646",
+        "#1C0C04"
+      ],
+      "lighting": "Warm specular highlight along top-right rounded rim from distant right lamp",
+      "shadow": "Dark grounded contact shadow onto audio receiver top (16)",
+      "occlusion": "Rests solidly on top of equipment underneath clock (16); left of bg left chassis (34)",
+      "interactive": true,
+      "states": [
+        "4:04-static",
+        "optional-flip-tick"
+      ],
+      "animation": "Preserve exact 4:04 typography; any future flap motion must respect reduced-motion",
+      "accessibility": "Accessible label noting clock displays 4:04 PM",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-16-clock-base-unit",
+      "name": "Equipment underneath the clock",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 44,
+        "y": 332,
+        "width": 249,
+        "height": 116
+      },
+      "normalizedBounds": {
+        "x": 0.043,
+        "y": 0.5764,
+        "width": 0.2432,
+        "height": 0.2014
+      },
+      "anchor": {
+        "x": 168,
+        "y": 448,
+        "nx": 0.1641,
+        "ny": 0.7778
+      },
+      "zIndex": 35,
+      "renderMethod": "A. Preserved master artwork (+ E. subtle red LED pulse optional)",
+      "material": "Dark charcoal-black metal/plastic vintage receiver or tape deck",
+      "textureDetails": "Perforated front speaker/vent grille, recessed tape/meter bay, glowing red LED (231,388), two dark rotary knobs",
+      "sampledColors": [
+        "#1C0C04",
+        "#FB5F48"
+      ],
+      "lighting": "Dim warm rim catch on right bezel; luminous red indicator dot",
+      "shadow": "Heavy contact shadow onto wooden desk; shadowed under flip clock (15)",
+      "occlusion": "Supports flip clock (15) on top; partially occluded at front-left by pen holder (30) and manual (29)",
+      "interactive": false,
+      "states": [
+        "standby-red-led"
+      ],
+      "animation": "None (keep red LED steady; never rapid-flash)",
+      "accessibility": "Decorative hardware (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-17-keyboard",
+      "name": "Vintage keyboard",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 258,
+        "y": 433,
+        "width": 540,
+        "height": 100
+      },
+      "normalizedBounds": {
+        "x": 0.252,
+        "y": 0.7517,
+        "width": 0.5273,
+        "height": 0.1736
+      },
+      "anchor": {
+        "x": 528,
+        "y": 533,
+        "nx": 0.5156,
+        "ny": 0.9253
+      },
+      "zIndex": 60,
+      "renderMethod": "A. Preserved master artwork (+ optional subtle key-press overlay / hotspot in Stage 1F/4)",
+      "material": "Aged beige mechanical plastic chassis & sculpted keycaps",
+      "textureDetails": "Stepped key rows, scuffs, dirt patina, numeric keypad on right, deep dark shadows between keys",
+      "sampledColors": [
+        "#75431C",
+        "#5C2D0E",
+        "#BD7A36"
+      ],
+      "lighting": "Warm lamp highlight sweeping across right numpad and key tops; darker on left",
+      "shadow": "Deep dark cast shadow along front bottom lip onto wooden desk",
+      "occlusion": "In foreground directly in front of CRT bottom bezel (07); between manual (29) on left and floppy disk (26) on right",
+      "interactive": true,
+      "states": [
+        "idle",
+        "terminal-focus"
+      ],
+      "animation": "Optional gentle key/focus feedback without distorting perspective",
+      "accessibility": "Optional shortcut trigger for Stage 4 hidden terminal (accessible keyboard control)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-18-coffee-cup",
+      "name": "Coffee cup",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 753,
+        "y": 335,
+        "width": 113,
+        "height": 110
+      },
+      "normalizedBounds": {
+        "x": 0.7354,
+        "y": 0.5816,
+        "width": 0.1104,
+        "height": 0.191
+      },
+      "anchor": {
+        "x": 804,
+        "y": 445,
+        "nx": 0.7852,
+        "ny": 0.7726
+      },
+      "zIndex": 52,
+      "renderMethod": "A. Preserved master artwork (or B. Extracted raster asset if interactive later)",
+      "material": "Speckled cream glazed ceramic mug",
+      "textureDetails": "Matte-satin glaze speckles, subtle coffee rim warmth, dark-green twin horizontal stripes near base, right-facing C-handle",
+      "sampledColors": [
+        "#FFF2BB",
+        "#975623"
+      ],
+      "lighting": "Bright warm lamp specular reflection along upper-right rim and handle",
+      "shadow": "Strong warm-dark cast shadow falling down-left toward CRT base",
+      "occlusion": "Sits on desk right of CRT (07) and bg right chassis (35); partially overlaps telephone coiled cord (22) at right handle",
+      "interactive": true,
+      "states": [
+        "static-warm"
+      ],
+      "animation": "Static by default; preserve original material and shadow",
+      "accessibility": "Optional inspectable prop (aria-label)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-19-cup-logo",
+      "name": "Evergreen logo on the cup",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 785,
+        "y": 360,
+        "width": 38,
+        "height": 45
+      },
+      "normalizedBounds": {
+        "x": 0.7666,
+        "y": 0.625,
+        "width": 0.0371,
+        "height": 0.0781
+      },
+      "anchor": {
+        "x": 804,
+        "y": 382,
+        "nx": 0.7852,
+        "ny": 0.6632
+      },
+      "zIndex": 53,
+      "renderMethod": "A. Preserved master artwork (integral to coffee cup 18)",
+      "material": "Fired ceramic print ink on glazed mug",
+      "textureDetails": "Dark pine-green 3-tier stylized evergreen tree mark curving subtly with mug cylinder",
+      "sampledColors": [
+        "#47290C"
+      ],
+      "lighting": "Matches mug surface illumination",
+      "shadow": "None (printed surface)",
+      "occlusion": "Printed on front of coffee cup (18)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Part of coffee cup branding (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-20-telephone",
+      "name": "Vintage telephone",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 846,
+        "y": 302,
+        "width": 178,
+        "height": 120
+      },
+      "normalizedBounds": {
+        "x": 0.8262,
+        "y": 0.5243,
+        "width": 0.1738,
+        "height": 0.2083
+      },
+      "anchor": {
+        "x": 935,
+        "y": 422,
+        "nx": 0.9131,
+        "ny": 0.7326
+      },
+      "zIndex": 44,
+      "renderMethod": "A. Preserved master artwork / B. Extracted raster asset (for Stage 1G/4 interaction)",
+      "material": "Aged beige-tan molded desktop telephone plastic",
+      "textureDetails": "Angled classic 1980s/90s push-button housing, 3x4 keypad grid, cradle pegs",
+      "sampledColors": [
+        "#73411E",
+        "#552707"
+      ],
+      "lighting": "Directly illuminated from above-left/top by desk lamp",
+      "shadow": "Dark grounded contact shadow onto desk; shadowed by handset and right storage cases",
+      "occlusion": "Behind floppy disk (26) and stacked cases (28); right of coffee cup (18)",
+      "interactive": true,
+      "states": [
+        "on-hook",
+        "active-line"
+      ],
+      "animation": "Planned for Stage 4 phone/line disconnect interaction (see modem discrepancy note)",
+      "accessibility": "Keyboard-accessible interactive prop in Stage 4",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-21-handset",
+      "name": "Telephone handset",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 848,
+        "y": 302,
+        "width": 176,
+        "height": 66
+      },
+      "normalizedBounds": {
+        "x": 0.8281,
+        "y": 0.5243,
+        "width": 0.1719,
+        "height": 0.1146
+      },
+      "anchor": {
+        "x": 936,
+        "y": 335,
+        "nx": 0.9141,
+        "ny": 0.5816
+      },
+      "zIndex": 46,
+      "renderMethod": "B. Extracted raster asset (when Stage 4 requires lifting/disconnecting handset)",
+      "material": "Aged beige molded handset plastic",
+      "textureDetails": "Heavy contoured receiver with bright warm specular highlight along top ridge",
+      "sampledColors": [
+        "#73411E",
+        "#FFF2BB"
+      ],
+      "lighting": "Strong direct overhead lamp highlight",
+      "shadow": "Casts deep shadow onto telephone cradle beneath",
+      "occlusion": "Rests atop vintage telephone body (20); connected at left earcup to coiled cord (22)",
+      "interactive": true,
+      "states": [
+        "cradled",
+        "lifted"
+      ],
+      "animation": "Lifting handset requires clean reconstructed cradle plate underneath (documented approximation)",
+      "accessibility": "Accessible button/toggle when interactive in Stage 4",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-22-phone-cord",
+      "name": "Telephone coiled cable",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 859,
+        "y": 348,
+        "width": 100,
+        "height": 89
+      },
+      "normalizedBounds": {
+        "x": 0.8389,
+        "y": 0.6042,
+        "width": 0.0977,
+        "height": 0.1545
+      },
+      "anchor": {
+        "x": 909,
+        "y": 392,
+        "nx": 0.8877,
+        "ny": 0.6806
+      },
+      "zIndex": 47,
+      "renderMethod": "B. Extracted raster asset (for Stage 4 disconnect/unplug interaction if approved)",
+      "material": "Coiled beige vinyl-jacketed spiral handset cord",
+      "textureDetails": "Tight helical coil reflections catching warm lamp light on top ridges",
+      "sampledColors": [
+        "#975623",
+        "#552707"
+      ],
+      "lighting": "Warm highlight along upper coil ridges, dark underside shadows",
+      "shadow": "Soft shadow ribbon onto wooden desk",
+      "occlusion": "Loops from left handset cup (21) behind coffee cup handle (18) onto desk under telephone base (20)",
+      "interactive": true,
+      "states": [
+        "connected",
+        "disconnected"
+      ],
+      "animation": "Note: Master image shows handset spiral cord, NOT a separate external dial-up modem box \u2014 see Stage 1G proposal",
+      "accessibility": "Accessible action paired with keyboard control in Stage 4",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-23-desk-lamp",
+      "name": "Desk lamp",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 827,
+        "y": 0,
+        "width": 197,
+        "height": 285
+      },
+      "normalizedBounds": {
+        "x": 0.8076,
+        "y": 0.0,
+        "width": 0.1924,
+        "height": 0.4948
+      },
+      "anchor": {
+        "x": 925,
+        "y": 128,
+        "nx": 0.9033,
+        "ny": 0.2222
+      },
+      "zIndex": 70,
+      "renderMethod": "A. Preserved master artwork + E. Controlled lighting layer",
+      "material": "Aged dark-bronze / brushed-copper painted metal dome shade & dark metal arm",
+      "textureDetails": "Warm metallic specular sheen on dome curve, subtle patina wear",
+      "sampledColors": [
+        "#3B1F14",
+        "#BD7A36"
+      ],
+      "lighting": "Self-lit from below inside shade; ambient reflection on outer bronze curve",
+      "shadow": "Casts upper-right wall shadow; illuminates entire room cone",
+      "occlusion": "Foreground-right overhanging top-right corner; overlaps Evergreen banner (02) and calendar top-right (25)",
+      "interactive": true,
+      "states": [
+        "warm-on",
+        "dim-off",
+        "attack-sterile",
+        "restored-morning"
+      ],
+      "animation": "Interactive lamp toggle controlling CSS lighting overlay layers",
+      "accessibility": "Keyboard-accessible button (aria-pressed) controlling room lighting",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-24-lamp-bulb-light",
+      "name": "Lamp bulb and illumination",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 830,
+        "y": 114,
+        "width": 152,
+        "height": 32
+      },
+      "normalizedBounds": {
+        "x": 0.8105,
+        "y": 0.1979,
+        "width": 0.1484,
+        "height": 0.0556
+      },
+      "anchor": {
+        "x": 906,
+        "y": 126,
+        "nx": 0.8848,
+        "ny": 0.2188
+      },
+      "zIndex": 72,
+      "renderMethod": "E. Controlled lighting layer (CSS/radial blend overlay over master)",
+      "material": "Frosted incandescent warm light bulb + ~2800K warm volumetric glow",
+      "textureDetails": "Luminous cream-white bulb core transitioning to golden amber spill",
+      "sampledColors": [
+        "#FFFBE1",
+        "#F9EED0"
+      ],
+      "lighting": "Primary key light source for entire frame (~2700K-3000K)",
+      "shadow": "Defines all primary cast shadow vectors (top-right to bottom-left)",
+      "occlusion": "Inside mouth of desk lamp shade (23)",
+      "interactive": true,
+      "states": [
+        "warm",
+        "dim",
+        "sterile",
+        "morning",
+        "silent"
+      ],
+      "animation": "Smooth CSS opacity/blend transition (instant under prefers-reduced-motion)",
+      "accessibility": "Non-flashing atmospheric layer (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-25-calendar",
+      "name": "November 1995 calendar",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 786,
+        "y": 134,
+        "width": 139,
+        "height": 162
+      },
+      "normalizedBounds": {
+        "x": 0.7676,
+        "y": 0.2326,
+        "width": 0.1357,
+        "height": 0.2812
+      },
+      "anchor": {
+        "x": 855,
+        "y": 215,
+        "nx": 0.835,
+        "ny": 0.3733
+      },
+      "zIndex": 20,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Matte cream printed wall paper calendar",
+      "textureDetails": "Bold dark 1995 / NOVEMBER typography, printed date grid, hand-drawn red ink circle around 30",
+      "sampledColors": [
+        "#4F301F",
+        "#753420"
+      ],
+      "lighting": "Warm direct illumination from desk lamp immediately above",
+      "shadow": "Thin paper edge shadow onto back wall",
+      "occlusion": "Mounted on wall beneath lamp shade (23); top-right corner slightly occluded by lamp shade rim",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative environmental storytelling cue (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-26-floppy-disk",
+      "name": "Floppy disk",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 798,
+        "y": 447,
+        "width": 145,
+        "height": 83
+      },
+      "normalizedBounds": {
+        "x": 0.7793,
+        "y": 0.776,
+        "width": 0.1416,
+        "height": 0.1441
+      },
+      "anchor": {
+        "x": 870,
+        "y": 488,
+        "nx": 0.8496,
+        "ny": 0.8472
+      },
+      "zIndex": 62,
+      "renderMethod": "B. Extracted raster asset (with C. clean desk background plate underneath for Stage 3 drag/select)",
+      "material": "Matte black rigid 3.5-inch floppy plastic shell + brushed silver metal shutter",
+      "textureDetails": "Angled perspective on front-right desk, bright warm metallic reflection on shutter, write-protect notch",
+      "sampledColors": [
+        "#5C371E",
+        "#D39456"
+      ],
+      "lighting": "Strongly lit from upper-right lamp across metal shutter and cream label",
+      "shadow": "Sharp dark contact shadow grounding disk to wood tabletop",
+      "occlusion": "Foreground-right wooden desk between keyboard right edge (17) and stacked cases (28)",
+      "interactive": true,
+      "states": [
+        "idle",
+        "hovered",
+        "selected",
+        "backup-active"
+      ],
+      "animation": "Subtle lift/highlight on focus; Stage 3 backup selection interaction",
+      "accessibility": "Keyboard-accessible button/control in Stage 3",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-27-floppy-label",
+      "name": "Floppy disk label",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 816,
+        "y": 479,
+        "width": 96,
+        "height": 41
+      },
+      "normalizedBounds": {
+        "x": 0.7969,
+        "y": 0.8316,
+        "width": 0.0938,
+        "height": 0.0712
+      },
+      "anchor": {
+        "x": 864,
+        "y": 499,
+        "nx": 0.8438,
+        "ny": 0.8663
+      },
+      "zIndex": 63,
+      "renderMethod": "A. Integral to extracted floppy disk asset (26)",
+      "material": "Cream adhesive paper diskette label",
+      "textureDetails": "Handwritten marker text reading 'Buddy' and 'v0.1' aligned in desk perspective",
+      "sampledColors": [
+        "#B97B45"
+      ],
+      "lighting": "Warm lamp illumination across angled paper",
+      "shadow": "None (adhered flat)",
+      "occlusion": "Mounted on front face of floppy disk (26)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Described inside floppy disk accessible label",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-28-storage-cases",
+      "name": "Stacked storage cases",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 949,
+        "y": 395,
+        "width": 75,
+        "height": 99
+      },
+      "normalizedBounds": {
+        "x": 0.9268,
+        "y": 0.6858,
+        "width": 0.0732,
+        "height": 0.1719
+      },
+      "anchor": {
+        "x": 986,
+        "y": 444,
+        "nx": 0.9629,
+        "ny": 0.7708
+      },
+      "zIndex": 58,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Dark matte black/charcoal VHS or data cartridge cases",
+      "textureDetails": "Stacked 2-3 high with faint spine edge highlights catching right lamp",
+      "sampledColors": [
+        "#1C0C04",
+        "#552707"
+      ],
+      "lighting": "Warm highlight along upper-left spine edge; dark right falloff",
+      "shadow": "Deep contact shadow onto right desk surface",
+      "occlusion": "Far right foreground desk edge partially overlapping right side of telephone base (20)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative foreground framing prop (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-29-operator-manual",
+      "name": "Evergreen operator manual",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 432,
+        "width": 260,
+        "height": 144
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.75,
+        "width": 0.2539,
+        "height": 0.25
+      },
+      "anchor": {
+        "x": 130,
+        "y": 504,
+        "nx": 0.127,
+        "ny": 0.875
+      },
+      "zIndex": 64,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Thick clothbound vintage cream/tan hardcover manual with layered page edges",
+      "textureDetails": "Printed pine tree logo, 'EVERGREEN', italic 'Operator's Manual', weathered cover patina",
+      "sampledColors": [
+        "#975C32",
+        "#46230E"
+      ],
+      "lighting": "Soft warm grazing highlight from distant right lamp across angled cover",
+      "shadow": "Thick dark contact shadow onto front-left wooden desk",
+      "occlusion": "Front-left foreground desk; in front of pen holder (30) and clock base unit (16)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative environmental lore prop (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-30-pen-holder",
+      "name": "Pen holder and writing instruments",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 322,
+        "width": 86,
+        "height": 128
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.559,
+        "width": 0.084,
+        "height": 0.2222
+      },
+      "anchor": {
+        "x": 43,
+        "y": 386,
+        "nx": 0.042,
+        "ny": 0.6701
+      },
+      "zIndex": 56,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Dark perforated wire-mesh metal cup holding wood pencils & dark pens",
+      "textureDetails": "Fine crosshatch mesh texture catching warm rim highlights along top ring and pen barrels",
+      "sampledColors": [
+        "#1C0C04",
+        "#75431C"
+      ],
+      "lighting": "Rim-lit from right lamp; dark shadow on far-left wall side",
+      "shadow": "Soft contact shadow onto desk behind operator manual",
+      "occlusion": "Far-left desk edge; overlaps lower-left corner of receiver unit (16); partially behind manual (29)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative desk clutter (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-31-wooden-desk",
+      "name": "Wooden desk",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 400,
+        "width": 1024,
+        "height": 176
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.6944,
+        "width": 1.0,
+        "height": 0.3056
+      },
+      "anchor": {
+        "x": 512,
+        "y": 487,
+        "nx": 0.5,
+        "ny": 0.8455
+      },
+      "zIndex": 30,
+      "renderMethod": "A. Preserved master artwork (+ C. clean desk patch under floppy 26 when extracted)",
+      "material": "Solid aged walnut/oak wooden tabletop",
+      "textureDetails": "Rich horizontal woodgrain, warm specular amber sheen right of center, worn scuffs",
+      "sampledColors": [
+        "#975D2F",
+        "#57220C",
+        "#46230E"
+      ],
+      "lighting": "Warm bright highlight pool beneath lamp/mug/floppy; falls off darkly toward left and front edge",
+      "shadow": "Receives contact & cast shadows from every desk object",
+      "occlusion": "Supports CRT, keyboard, manual, receiver, mug, telephone, floppy disk, pen cup, storage cases",
+      "interactive": false,
+      "states": [
+        "warm",
+        "lighting-tinted"
+      ],
+      "animation": "Receives lighting overlay transitions cleanly",
+      "accessibility": "Background surface (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-32-foreground-shadows",
+      "name": "Foreground shadows and edge vignette",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 0,
+        "y": 520,
+        "width": 1024,
+        "height": 56
+      },
+      "normalizedBounds": {
+        "x": 0.0,
+        "y": 0.9028,
+        "width": 1.0,
+        "height": 0.0972
+      },
+      "anchor": {
+        "x": 512,
+        "y": 548,
+        "nx": 0.5,
+        "ny": 0.9514
+      },
+      "zIndex": 80,
+      "renderMethod": "A. Preserved master artwork + subtle edge framing",
+      "material": "Shallow depth-of-field foreground desk blur & natural dark lens vignette",
+      "textureDetails": "Soft out-of-focus woodgrain transition at bottom border",
+      "sampledColors": [
+        "#46230E",
+        "#1C0C04"
+      ],
+      "lighting": "Low foreground edge light",
+      "shadow": "Anchors bottom composition and lens depth",
+      "occlusion": "Front-most visual framing layer along lower edge",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative cinematic framing (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-33-crt-evergreen-logo",
+      "name": "Evergreen Systems monitor branding",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 353,
+        "y": 379,
+        "width": 92,
+        "height": 27
+      },
+      "normalizedBounds": {
+        "x": 0.3447,
+        "y": 0.658,
+        "width": 0.0898,
+        "height": 0.0469
+      },
+      "anchor": {
+        "x": 399,
+        "y": 392,
+        "nx": 0.3896,
+        "ny": 0.6806
+      },
+      "zIndex": 42,
+      "renderMethod": "A. Preserved master artwork (integral to CRT casing 07)",
+      "material": "Silk-screened dark pine-green ink on aged beige plastic",
+      "textureDetails": "3-tier Evergreen pine emblem beside stacked 'EVERGREEN SYSTEMS' nameplate",
+      "sampledColors": [
+        "#412513",
+        "#16140B"
+      ],
+      "lighting": "Lower-left shaded flank of CRT bezel",
+      "shadow": "None (printed)",
+      "occlusion": "On lower-left chin of CRT casing (07)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Visual world-building branding (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-34-bg-left-chassis",
+      "name": "Partially occluded background tower (left of CRT)",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 271,
+        "y": 194,
+        "width": 62,
+        "height": 218
+      },
+      "normalizedBounds": {
+        "x": 0.2646,
+        "y": 0.3368,
+        "width": 0.0605,
+        "height": 0.3785
+      },
+      "anchor": {
+        "x": 302,
+        "y": 303,
+        "nx": 0.2949,
+        "ny": 0.526
+      },
+      "zIndex": 26,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Aged beige vertical vintage hardware casing",
+      "textureDetails": "Recessed vertical bay/slot seam in shadow",
+      "sampledColors": [
+        "#412513",
+        "#1C0C04"
+      ],
+      "lighting": "Deep shadow behind CRT monitor",
+      "shadow": "Cast shadow from CRT left flank",
+      "occlusion": "Behind CRT monitor left side (07); right of flip clock (15) and receiver (16)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative background depth prop (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    },
+    {
+      "id": "obj-35-bg-right-chassis",
+      "name": "Partially occluded background equipment (right of CRT)",
+      "source": "references/master-reference.png",
+      "sourceBounds": {
+        "x": 699,
+        "y": 245,
+        "width": 38,
+        "height": 164
+      },
+      "normalizedBounds": {
+        "x": 0.6826,
+        "y": 0.4253,
+        "width": 0.0371,
+        "height": 0.2847
+      },
+      "anchor": {
+        "x": 718,
+        "y": 327,
+        "nx": 0.7012,
+        "ny": 0.5677
+      },
+      "zIndex": 26,
+      "renderMethod": "A. Preserved master artwork",
+      "material": "Ribbed aged-beige vintage hardware box",
+      "textureDetails": "Vertical shadow vents catching warm lamp rim light",
+      "sampledColors": [
+        "#BD7A36",
+        "#482510"
+      ],
+      "lighting": "Warm right-edge lamp highlight",
+      "shadow": "Occluded shadow behind CRT right bezel",
+      "occlusion": "Behind CRT right flank (07) and behind coffee cup (18)",
+      "interactive": false,
+      "states": [
+        "static"
+      ],
+      "animation": "none",
+      "accessibility": "Decorative background depth prop (aria-hidden)",
+      "productionStatus": "specified-stage-1a",
+      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+    }
+  ]
+}

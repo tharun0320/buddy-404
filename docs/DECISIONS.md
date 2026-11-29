@@ -47,3 +47,8 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Decision:** Implement `"Stay and talk to Buddy"` as a complete 3-beat Stage 1 introductory conversation (zero development placeholders or premature Evergreen attack) that also dispatches `window` custom event `buddy:stay-requested` and exposes `window.BUDDY_STAGE1` (`setExpression`, `setLighting`, `setWhisper`).
 - **Reason:** Gives Stage 1 visitors a warm, functional interaction today while giving Stage 2 (`story.js`) a clean attach point without refactoring `404.html`.
 
+## ADR-011: Pivot to Art-First Reference-Locked 2.5D Raster Production (Stage 1A, Supersedes ADR-007)
+- **Decision:** Supersede ADR-007's pure vector SVG room with a reference-locked 2.5D production architecture driven directly by `references/master-reference.png` (`1024 × 576`, `16:9`): preserve static photographic environment pixels directly in a cleaned base artwork plate, extract only genuinely interactive/occluding objects (`sticky-note`, `floppy-disk`, optional `handset`/`cord`), overlay controlled CSS lighting layers, and align live semantic HTML + Buddy pixel SVG inside the exact CRT glass aperture (`x: 376, y: 136, w: 298, h: 221`).
+- **Reason:** Preserves cinematic photorealistic lighting, material grain, and Evergreen world craft faithfully without flat vector substitution or heavy 3D engines, while preserving Stage 0's vanilla static architecture and accessibility guarantees.
+
+

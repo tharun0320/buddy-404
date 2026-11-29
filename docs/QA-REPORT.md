@@ -1,49 +1,46 @@
-# QA-REPORT.md — Stage 1 Verification Evidence
+# QA-REPORT.md — Stage 1A Verification Evidence
 
-**Stage:** Stage 1 — Original Art Direction, Cinematic 1995 Environment & Buddy's Opening Screen  
+**Stage:** Stage 1A — Master Visual Reference Lock & Asset Production Blueprint  
 **Verification Date:** 29 November 2026  
-**Environment:** Windows, Node `v24.22.0`, npm `11.19.1`, Python `3.15.0` (`py -3`), Microsoft Edge (`channel: 'msedge'`), `@playwright/test` `1.65.1`.
+**Environment:** Windows, Node `v24.22.0`, npm `11.19.1`, Python `3.15.0` (`py -3`), Windows `.NET System.Drawing`, Microsoft Edge (`channel: 'msedge'`), `@playwright/test` `1.65.1`.
 
 ---
 
-## 1. Baseline & Final Automated Test Results (`npm test`)
+## 1. Master Reference Integrity Verification
 
-- **Baseline Check (Commit `3387bcd` before Stage 1 edits):** **31 / 31 passed** (`5.7s`).
-- **Final Stage 1 Verification (`npm test` after final visual refinement):** **37 / 37 passed** (`21.3s`, 0 skipped, 0 modified Stage 0 assertions):
-  - `tests/http.spec.js` (20 tests): `GET`/`HEAD` HTTP `200` on `/`, `/about/`, `/pricing/`, `/contact/`; genuine HTTP `404` without redirect on `/nope`, `/a/b/c`, `/pricng`, `/some/unknown/deep/path`, malformed encodings, and path-traversal attempts; HTTP `200` and verified MIME types on core assets.
-  - `tests/routes.spec.js` (11 tests): typo matching (`/pricng`, `/abut`, `/contat`), conservative unknown fallback, allowlist enforcement, safe `textContent` rendering, zero console/JS/asset errors, `360px` no-overflow host & 404 checks, keyboard `Tab` reachability to Home, and JS-disabled Home navigation.
-  - `tests/stage1.spec.js` (6 new Stage 1 tests):
-    1. All Stage 1 assets (`/assets/js/buddy.js`, `/assets/images/keyboard.svg`, `mouse.svg`, `floppies.svg`, `/assets/fonts/vt323-latin-400.woff2`, `ibm-plex-mono-latin-400.woff2`, `ibm-plex-mono-latin-600.woff2`) return `200 OK` and load with zero broken requests or `pageerror`s at nested `/a/b/c`.
-    2. Opening dialogue lines, all 8 reusable facial expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`), and zero `<audio>`/`<video>` autoplay elements verified.
-    3. `"Stay and talk to Buddy"` updates dialogue/expression cleanly and dispatches `buddy:stay-requested` hook for Stage 2.
-    4. Desk lamp toggle flips `data-lighting` (`warm` <-> `dim`) and `aria-pressed`.
-    5. Zero horizontal overflow (`scrollWidth === innerWidth`) verified across `1920x1080`, `1440x900`, `1280x720`, `390x844`, and `360x740`.
-    6. `prefers-reduced-motion: reduce` keeps Buddy awake immediately with zero wake delay or flashing.
-
----
-
-## 2. Multi-Viewport Screenshot Inspection & Critique Fixes
-
-Screenshots captured via headless Microsoft Edge (`qa-screenshots/stage1/`, gitignored local QA folder):
-- `qa-screenshots/stage1/desktop-1920x1080-pricng.png` (`1920x1080`, exact 100vh fit)
-- `qa-screenshots/stage1/desktop-1440x900-pricng.png` (`1440x900`, exact 100vh fit)
-- `qa-screenshots/stage1/desktop-1440x900-nope.png` (`1440x900`, `curious` fallback state)
-- `qa-screenshots/stage1/desktop-1440x900-talk-dim.png` (`1440x900`, `Stay and talk` + `dim` lamp lighting proof)
-- `qa-screenshots/stage1/desktop-1280x720-pricng.png` (`1280x720`, exact 100vh fit after refinement)
-- `qa-screenshots/stage1/mobile-390-pricng.png` (`390x844` full-page close-up framing)
-- `qa-screenshots/stage1/mobile-360-abc.png` (`360x740` full-page close-up framing, nested `/a/b/c`)
-
-### Defects Found in Pass 1 Visual Critique & Fixed in Pass 2
-1. **Desktop floating lamp & clock:** Initially stacked vertically in side columns, causing the lamp and clock to hover above the wooden desk line. Fixed by grounding lamp + floppy disks side-by-side on the continuous wooden desk plane and seating the `04:04` clock directly atop the external modem casing.
-2. **Disconnected modem phone cord:** Initially terminated mid-air separate from the wall jack. Fixed by integrating the wall telephone jack and continuous curved RJ-11 plug directly behind the modem.
-3. **`1280x720` bottom clipping (`764px` -> `720px`):** Compacted `max-height: 780px` spacing so Buddy, hardware, and the Evergreen directory bar fit cleanly inside `720px`.
-4. **Mobile pedestal/desk gap:** Raised mobile `--desk-plane-height` (`545px`) so Buddy's pedestal rests directly on the wooden tabletop without floating above the wood grain.
+- **Untouched Original JPEG (`references/master-reference-source.jpg`):**
+  - Dimensions: `1024 × 576` (`16:9`), Format: `JPEG / JFIF` (`FF D8 FF E0 00 10 4A 46`), Size: `280,311` bytes
+  - SHA-256: `C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5`
+- **Locked Lossless PNG (`references/master-reference.png`):**
+  - Dimensions: `1024 × 576` (`16:9`), Format: `PNG` (1:1 lossless pixel decode), Size: `1,124,038` bytes
+  - SHA-256: `CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`
+- **Annotated Production Guide (`references/analysis/master-annotated.png`):**
+  - Verified visually via direct image inspection: all 35 object bounds, CRT glass inner aperture (`376, 136, 298, 221`), sticky note overlap (`651, 116, 71, 68`), interactive anchors, warm lamp light cone, and bottom color legend render cleanly without overlapping or obscuring key image details.
+- **Asset Manifest (`references/asset-manifest.json`):**
+  - Valid JSON (`55,526` bytes) containing 35 measured objects (`obj-01` through `obj-35`) with exact normalized coordinates and sampled RGB hex values.
 
 ---
 
-## 3. Untested / Deferred Outside Stage 1 Scope
+## 2. Existing Automated Test Suite Audit (`npm test`)
 
-- **Human Visual Approval:** Required before advancing to Stage 2.
-- **Public Netlify Live Deployment & Hosted `curl -I` Check:** Intentionally deferred locally until core stages complete.
-- **Full `axe-core` & `Lighthouse` Audits:** Scheduled for Stage 5.
-- **Stage 2–4 Gameplay, Audio, Persistence & i18n:** Excluded by Stage 1 scope gate.
+Executed `npm test` against the pre-1A repository state (`c79ddde`, zero edits to `site/` or `tests/` during Stage 1A):
+- **Result:** **36 / 37 passed** (`18.3s`)
+  - `tests/http.spec.js` (Stage 0): **20 / 20 passed**
+  - `tests/routes.spec.js` (Stage 0): **11 / 11 passed**
+  - `tests/stage1.spec.js` (previous code-first Stage 1): **5 / 6 passed** — 1 intermittent failure at `tests/stage1.spec.js:63` (`locator('#buddy-face-svg .expr-asleep') expected visible, received hidden`) caused by `runOpeningWake()`'s `280ms` timer firing concurrently after the test called `setExpression('asleep')` (which did not cancel pending wake timers).
+- **Stage 0 Health:** **31 / 31 Stage 0 foundation tests pass cleanly.** The flaky wake-timer bug in the superseded code-first `site/assets/js/buddy.js` will be eliminated when `buddy.js` is replaced in Stage 1K.
+
+---
+
+## 3. Image-Processing Toolchain Audit
+
+- **Available locally without extra installs:** Windows PowerShell `.NET System.Drawing` (verified for pixel sampling, lossless PNG conversion, and annotated guide generation) + Node.js/Chromium headless Canvas via existing `@playwright/test`.
+- **Not installed locally:** Python `PIL`/`Pillow`, `cv2`, `numpy` (`ImportError`). For Stage 1B–1H WebP export and precision alpha masking, either Chromium headless Canvas (`toDataURL('image/webp', 0.92)` via existing Playwright) or a lightweight single-purpose dev tool (`sharp` or Python `Pillow`) can be evaluated when Stage 1B begins.
+
+---
+
+## 4. Stage 1A Boundary Check
+
+- Zero production site files (`site/404.html`, `site/assets/css/buddy.css`, `site/assets/js/*`, host pages) were altered during Stage 1A.
+- Zero artwork extraction, CRT clearing, or gameplay was implemented prematurely.
+- Public deployment remains intentionally deferred locally.
