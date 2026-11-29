@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1B",
+  "stage": "1C",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -20,7 +20,7 @@
     "provenance": "User-supplied approved master concept artwork generated using ChatGPT Image Generation during concept development (underlying model version not claimed; see CREDITS.md)"
   },
   "stage1bRoomBasePlate": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "approved-stage-1b",
     "losslessCleanPngPath": "references/analysis/room-base-clean.png",
     "losslessCleanPngSizeBytes": 1041757,
     "losslessCleanPngSha256": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
@@ -59,6 +59,50 @@
       "roomBeforeAfter": "references/analysis/room-before-after.png",
       "roomDifference": "references/analysis/room-difference.png",
       "crtStickyZoom": "references/analysis/crt-sticky-zoom.png"
+    }
+  },
+  "stage1cCrtAssembly": {
+    "status": "completed-awaiting-visual-approval",
+    "reusableStylesheetPath": "site/assets/css/crt.css",
+    "devOnlyTestHarnessPath": "tests/fixtures/stage1c-crt-harness.html",
+    "curvedViewportBoundsPx": { "x": 378, "y": 137, "width": 292, "height": 217 },
+    "curvedViewportNormalized": { "left": 0.369141, "top": 0.237847, "width": 0.285156, "height": 0.376736 },
+    "curvedSafeContentBoundsPx": { "x": 394, "y": 150, "width": 260, "height": 190 },
+    "curvedSvgClipPathMasterPx": "M 406 142 C 448 137, 596 137, 646 143 C 651 144, 654 148, 655 156 L 658 172 C 661 176, 665 182, 667 195 C 671 232, 671 278, 664 324 C 660 340, 651 346, 634 349 C 588 354, 462 354, 416 349 C 398 346, 390 340, 386 324 C 378 278, 378 230, 385 184 C 389 156, 395 144, 406 142 Z",
+    "stickyNoteOcclusionDecision": "Preserved 100% directly in room-base.webp without duplicate raster extraction (site/assets/objects/sticky-note.webp intentionally omitted). High-zoom inspection showed the sticky note left paper edge runs (653,115)->(655,146)->(658,172) along the upper-right glass curve; tucking the curved SVG clipPath strictly behind this edge prevents any live screen bleed while keeping original paper texture, ink doodle, and cast shadow 100% untouched.",
+    "reflectionHandlingDecision": "Preserved Stage 1B original dark CRT glass, scanlines, 8px grid, micro-grain, and upper-right warm lamp reflection directly from room-base.webp. No separate raster reflection file created; subtle active-only CSS inner vignette + low-opacity scanline integration (.crt-glass-overlay) activates strictly when [data-crt-active='true'] and stays opacity:0 when empty.",
+    "powerIndicatorRefined": {
+      "spillBayPx": { "x": 656, "y": 383, "width": 34, "height": 11 },
+      "recessedLedBarPx": { "x": 666, "y": 387, "width": 16, "height": 4.5 },
+      "states": ["normal", "standby", "off", "error", "restored"],
+      "notes": "normal keeps opacity:0 (100% original room-base.webp); off/standby/error fully mask the original green spill with sampled bezel-matched warm-brown plastic (#7F4611-#824812) before rendering the replacement lens bar. Zero rapid flashing; transitions respect prefers-reduced-motion."
+    },
+    "physicalButtonsRefined": {
+      "recessedControlBayPx": { "x": 653, "y": 380, "width": 42, "height": 27 },
+      "button1LeftDecorativePx": { "x": 655, "y": 396, "width": 9, "height": 10 },
+      "button2CenterInteractivePowerPx": { "x": 665, "y": 396, "width": 13, "height": 10 },
+      "button3RightDecorativePx": { "x": 679, "y": 396, "width": 12, "height": 10 },
+      "touchTargetNote": "Button 2 is a real semantic <button> with invisible expanded pointer hit area and high-contrast :focus-visible frame (invisible at rest). Because physical monitor pushbuttons are ~13x10px at 1024x576, Stage 1M mobile/touch UI will expose a >=44x44px accessible alternative control."
+    },
+    "browserPixelPreservationAudit": {
+      "viewport": "1024x576",
+      "comparedAgainst": "references/analysis/room-base-clean.png",
+      "changedPixelsTotal": 0,
+      "maxRgbDiff": 0,
+      "maePerChannel": 0,
+      "stickyNoteChangedPixels": 0,
+      "casingChangedPixels": 0,
+      "staticRoomChangedPixels": 0
+    },
+    "verificationPlates": {
+      "crtApertureAnnotated": "references/analysis/stage1c/crt-aperture-annotated.png",
+      "crtEmptyAssembly": "references/analysis/stage1c/crt-empty-assembly.png",
+      "crtGreenTestContent": "references/analysis/stage1c/crt-green-test-content.png",
+      "crtStickyOcclusionCloseup": "references/analysis/stage1c/crt-sticky-occlusion-closeup.png",
+      "crtPowerLedComparison": "references/analysis/stage1c/crt-power-led-comparison.png",
+      "desktopAlignmentMatrix": "references/analysis/stage1c/desktop-alignment-matrix.png",
+      "masterSideBySide": "references/analysis/stage1c/master-side-by-side.png",
+      "staticRegionDifference": "references/analysis/stage1c/static-region-difference.png"
     }
   },
   "crtScreenAperture": {
@@ -471,8 +515,8 @@
       ],
       "animation": "Subtle CRT curvature mask, low-opacity scanlines, reflection overlay (static under reduced-motion)",
       "accessibility": "Hosts semantic live HTML landmarks, headings, requested path, route suggestions, Home escape, and Buddy dialog",
-      "productionStatus": "crt-glass-cleaned-stage-1b",
-      "notes": "Stage 1B cleaned interior CRT glass into references/analysis/room-base-clean.png and lossless site/assets/artwork/room-base.webp (Method C reconstructed dark phosphor glass strictly inside crt-edit-mask.png; bevel, outer glass rim, and upper-right warm reflection preserved 1:1 from master)."
+      "productionStatus": "crt-curved-assembly-stage-1c",
+      "notes": "Stage 1B cleaned interior CRT glass into room-base-clean.png and lossless room-base.webp. Stage 1C established the exact curved SVG clipPath (378..670 x 137..354, tucking behind sticky note edge) and active-only subtle glass overlay in site/assets/css/crt.css while preserving Stage 1A bounding box (376,136,298,221)."
     },
     {
       "id": "obj-09-buddy-face",
@@ -651,8 +695,8 @@
       ],
       "animation": "Steady glow; state shift during Stage 2-3 attack/endings",
       "accessibility": "Non-essential status indicator (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "productionStatus": "implemented-reusable-states-stage-1c",
+      "notes": "Stage 1A bounding box preserved (653,382,38,15). Stage 1C high-zoom refinement measured exact green spill bay (656,383,34,11) and recessed LED bar (666,387,16,4.5); implemented 5 reusable states (normal, standby, off, error, restored) in site/assets/css/crt.css with full green-spill masking and reduced-motion compliance."
     },
     {
       "id": "obj-13-crt-buttons",
@@ -677,9 +721,9 @@
         "ny": 0.6997
       },
       "zIndex": 50,
-      "renderMethod": "A. Preserved master artwork + transparent accessible hotspot",
+      "renderMethod": "A. Preserved master artwork + semantic button hotspot on center power key (Button 2)",
       "material": "Aged beige molded plastic pushbuttons",
-      "textureDetails": "Pair of small rectangular recessed hardware keys beneath power LED",
+      "textureDetails": "Three small rectangular recessed hardware keys beneath power LED (left 655..664, center 665..678, right 679..691, y 396..406)",
       "sampledColors": [
         "#BD7A36",
         "#60361B"
@@ -692,10 +736,10 @@
         "idle",
         "pressed"
       ],
-      "animation": "Subtle press highlight if activated",
-      "accessibility": "Optional keyboard-accessible button hotspot (aria-label)",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "animation": "Subtle press highlight if activated; zero visible outline at rest; crisp :focus-visible frame",
+      "accessibility": "Center key (Button 2) implemented as real semantic <button> with aria-label and keyboard support; left & right keys (Buttons 1 & 3) remain decorative; touch-friendly >=44px alternative planned for Stage 1M.",
+      "productionStatus": "implemented-aligned-control-stage-1c",
+      "notes": "Stage 1A bounding box preserved (652,396,40,14). Stage 1C 8x zoom inspection identified 3 distinct physical keys inside y:396..406 and mapped Button 2 (665,396,13,10) in site/assets/css/crt.css."
     },
     {
       "id": "obj-14-sticky-note",
@@ -720,7 +764,7 @@
         "ny": 0.2604
       },
       "zIndex": 55,
-      "renderMethod": "B. Extracted raster asset (with clean CRT corner underneath if moved) or preserved overlay",
+      "renderMethod": "A. Preserved directly in room-base.webp via curved CRT SVG clipPath tucking behind left paper edge (no duplicate raster layer needed)",
       "material": "Warm yellow matte paper adhesive note",
       "textureDetails": "Slight corner curl, hand-drawn dark-ink doodle of Buddy's smiling CRT face with little lines",
       "sampledColors": [
@@ -729,16 +773,16 @@
       ],
       "lighting": "Directly lit by nearby right desk lamp",
       "shadow": "Crisp cast shadow onto upper-right CRT plastic bezel",
-      "occlusion": "OVERLAPS top-right corner of CRT casing (07) and outer edge of CRT bevel (08) \u2014 must render ABOVE live CRT screen!",
+      "occlusion": "OVERLAPS top-right corner of CRT casing (07) and outer edge of CRT bevel (08) — preserved 100% untouched above live CRT screen via curved clip mask!",
       "interactive": true,
       "states": [
         "attached",
         "inspected"
       ],
-      "animation": "Optional subtle peel/hover focus",
-      "accessibility": "Accessible button with alt/description of Buddy doodle",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "animation": "Static in Stage 1C (no peel/movement)",
+      "accessibility": "Accessible button with alt/description of Buddy doodle (planned in later assembly stage)",
+      "productionStatus": "occlusion-verified-via-clip-stage-1c",
+      "notes": "Stage 1C 6x zoom measurement confirmed sticky note left edge runs (653,115)->(655,146)->(658,172)->(721,181); curved CRT SVG clipPath tucks strictly behind this edge, achieving 0 changed sticky-note pixels and zero bleed without duplicate raster extraction."
     },
     {
       "id": "obj-15-flip-clock",

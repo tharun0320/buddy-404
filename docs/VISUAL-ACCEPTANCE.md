@@ -45,11 +45,23 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Programmatic pixel-difference audit on `references/analysis/room-base-clean.png`: `0` changed pixels outside `crt-edit-mask.png` (`max RGB diff = 0`), `0` changed pixels on sticky note, `0` changed pixels on outer CRT casing, `0` leaked green bloom pixels (`G - R >= 14`) outside mask.
 - [x] Lossless WebP verification on `site/assets/artwork/room-base.webp`: RIFF/WEBP `VP8X` + `ICCP` + `VP8L`, `619,602` bytes, `0` decoded pixel delta vs `room-base-clean.png` (`max RGB diff = 0`), `0` decoded pixel delta outside mask vs `references/master-reference.png`.
 - [x] Visual multi-zoom inspection passed (`100%`, `200%` CRT, `400%` sticky note + reflection corner, `3×`-gain dark glass check, `1920 × 1080`, `1440 × 810`).
-- [ ] Explicit human visual approval of Stage 1B granted before starting Stage 1C.
+- [x] Project owner reviewed Stage 1B and authorized proceeding to Stage 1C (`8654933`).
 
 ---
 
-## 4. Pass / Fail Acceptance Gate (Stage 1N)
+## 4. Stage 1C Verification Gate (Physical CRT Display, Curvature & Occlusion Layers)
+
+- [x] `references/master-reference.png`, `references/analysis/room-base-clean.png`, and `site/assets/artwork/room-base.webp` SHA-256 hashes unchanged.
+- [x] Curved CRT viewport clipped via exact normalized SVG `<clipPath>` matching all four curved glass edges and tucking behind the sticky note paper edge (`(653,115)->(655,146)->(658,172)`) — zero duplicate raster sticky note needed, zero bleed at 400% full-bleed flood zoom.
+- [x] Live `1024 × 576` empty-screen browser render (`crt-empty-assembly.png`) vs `room-base-clean.png`: **`0` changed pixels**, **`max RGB diff = 0`**, **`MAE = 0.000000`**, **`0` sticky note/casing/static-room diffs**.
+- [x] Zero normalized coordinate drift across `1024×576`, `1280×720`, `1440×810`, `1440×900` (letterboxed `16:9` at `top: 45px`), and `1920×1080`.
+- [x] Power indicator 5 states (`normal`, `standby`, `off`, `error`, `restored`) verified at `6×` zoom: `normal` untouched, `off`/`standby`/`error` fully mask green spill with zero leak, zero rapid flashing, `prefers-reduced-motion: reduce` verified (`0s` transitions).
+- [x] Physical control Button 2 keyboard `Tab` focus & `Enter` activation verified cleanly without overlapping CRT content.
+- [ ] Explicit human visual approval of Stage 1C granted before starting Stage 1D.
+
+---
+
+## 5. Pass / Fail Acceptance Gate (Stage 1N)
 
 - [ ] `references/master-reference.png` SHA-256 unchanged.
 - [ ] Static room regions visually indistinguishable from master at 100% desktop scale.

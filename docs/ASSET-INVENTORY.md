@@ -53,13 +53,13 @@
 | 05 | `obj-05-hanging-plant` | Hanging plant | `(0, 0, 258, 318)` | 22 | `#120902`, `#583B11` | **A.** Preserved master | No |
 | 06 | `obj-06-shelving-equipment` | Shelving & background equipment | `(0, 62, 202, 196)` | 18 | `#120902`, `#3F2419` | **A.** Preserved master | No |
 | 07 | `obj-07-crt-casing` | Vintage CRT monitor casing | `(326, 98, 392, 332)` | 40 | `#412513`, `#60361B`, `#BD7A36` | **A.** Preserved master (+ cleaned CRT glass plate) | Yes (frame) |
-| 08 | `obj-08-crt-bezel-glass` | Monitor bevel & curved glass | `(376, 136, 298, 221)` *(bevel `369,129,311,235`)* | 45 | `#0C0D06`, `#0F1B09` | **D.** Live HTML/SVG viewport inside cleaned glass | Yes (primary) |
-| 09 | `obj-09-buddy-face` | Buddy's digital face | `(444, 170, 143, 98)` | 48 | `#89C975`, `#6B9B5C` | **D.** Live crisp pixel SVG inside CRT | Yes |
-| 10 | `obj-10-crt-text` | CRT phosphor text | `(400, 277, 256, 52)` | 49 | `#96E27E`, `#89C975` | **D.** Live semantic DOM text/controls inside CRT | Yes |
+| 08 | `obj-08-crt-bezel-glass` | Monitor bevel & curved glass | `(376, 136, 298, 221)` *(Stage 1C curved clip `378,137,292,217`)* | 45 | `#0C0D06`, `#0F1B09` | **D.** Curved SVG-clipped live HTML viewport inside cleaned glass | Yes (primary) |
+| 09 | `obj-09-buddy-face` | Buddy's digital face | `(444, 170, 143, 98)` | 48 | `#89C975`, `#6B9B5C` | **D.** Live crisp pixel SVG inside CRT *(Stage 1K)* | Yes |
+| 10 | `obj-10-crt-text` | CRT phosphor text | `(400, 277, 256, 52)` | 49 | `#96E27E`, `#89C975` | **D.** Live semantic DOM text/controls inside CRT *(Stage 1K)* | Yes |
 | 11 | `obj-11-crt-vents` | Monitor ventilation slots | `(544, 382, 100, 27)` | 41 | `#60361B`, `#1C0C04` | **A.** Preserved master | No |
-| 12 | `obj-12-crt-power-led` | Monitor power indicator | `(653, 382, 38, 15)` | 50 | `#98B235`, `#A6B749` | **E.** Controlled CSS LED overlay | State-driven |
-| 13 | `obj-13-crt-buttons` | Monitor physical buttons | `(652, 396, 40, 14)` | 50 | `#BD7A36`, `#60361B` | **A.** Preserved master + accessible button hotspot | Yes (optional) |
-| 14 | `obj-14-sticky-note` | Sticky note (Buddy doodle) | `(651, 116, 71, 68)` | 55 | `#FFC984`, `#A26122` | **B.** Extracted raster overlay *(renders above live CRT corner!)* | Yes (inspect) |
+| 12 | `obj-12-crt-power-led` | Monitor power indicator | `(653, 382, 38, 15)` *(Stage 1C spill bay `656,383,34,11`; bar `666,387,16,4.5`)* | 50 | `#98B235`, `#A6B749` | **E.** Reusable 5-state CSS LED overlay (`normal/standby/off/error/restored`) | State-driven |
+| 13 | `obj-13-crt-buttons` | Monitor physical buttons *(3 keys)* | `(652, 396, 40, 14)` *(Btn 1 `655..664`, Btn 2 `665..678`, Btn 3 `679..691`, `y 396..406`)* | 50 | `#BD7A36`, `#60361B` | **A.** Preserved master + semantic `<button>` on center key (Btn 2); Btn 1 & 3 decorative | Btn 2 interactive |
+| 14 | `obj-14-sticky-note` | Sticky note (Buddy doodle) | `(651, 116, 71, 68)` *(left edge `653,115 -> 658,172`)* | 55 | `#FFC984`, `#A26122` | **A.** Preserved directly in `room-base.webp` via curved CRT clipPath (zero raster duplication) | Yes (inspect later) |
 | 15 | `obj-15-flip-clock` | Flip clock (`PM 4 04`) | `(69, 252, 187, 92)` | 38 | `#532008`, `#916646` | **A.** Preserved master (+ optional flap overlay in Stage 1E) | Optional |
 | 16 | `obj-16-clock-base-unit` | Equipment underneath clock | `(44, 332, 249, 116)` | 35 | `#1C0C04`, `#FB5F48` | **A.** Preserved master | No |
 | 17 | `obj-17-keyboard` | Vintage mechanical keyboard | `(258, 433, 540, 100)` | 60 | `#75431C`, `#5C2D0E` | **A.** Preserved master (+ accessible terminal trigger) | Yes (Stage 4) |

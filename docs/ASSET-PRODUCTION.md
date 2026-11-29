@@ -14,7 +14,7 @@
 - **Verification:** SHA-256 lock verified; annotated bounds visually inspected; baseline tests documented; approved by project owner.
 - **Rollback:** `git revert` Stage 1A commit (no live site files modified).
 
-## Stage 1B — Exact Master Artwork Preservation & Clean CRT Glass *(Completed — Awaiting Visual Approval)*
+## Stage 1B — Exact Master Artwork Preservation & Clean CRT Glass *(Approved — Baseline `8654933`)*
 - **Scope:** Prepare the desktop room base plate (`references/analysis/room-base-clean.png` lossless archive + `site/assets/artwork/room-base.webp` lossless production asset) from `references/master-reference.png` with **only the luminous CRT screen content (`obj-09` & `obj-10` + green phosphor bloom collar) cleanly removed** inside a targeted rounded editing mask (`references/analysis/crt-edit-mask.png`, `45,464` pixels = `7.71%`), preserving **100% of pixels outside the mask bit-for-bit identical (`changed = 0`, `max RGB diff = 0`)**.
 - **Inputs:** `references/master-reference.png` (`SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`), `references/asset-manifest.json`.
 - **Tools:** Local Python 3 (`py -3`) 2D Laplace harmonic relaxation + phase-aligned CRT scanline/8px-grid/micro-grain synthesizer, Windows `.NET System.Drawing` pixel decode/verification, and Chromium Edge headless Canvas (`toDataURL('image/webp', 1.0)` via existing `@playwright/test`) producing verified bit-exact lossless WebP (`VP8X` + `ICCP` + `VP8L`). Zero new npm or Python dependencies installed.
@@ -23,19 +23,19 @@
   - `references/analysis/room-base-clean.png` (`1,041,757` bytes, lossless PNG archive)
   - `site/assets/artwork/room-base.webp` (`619,602` bytes, verified bit-exact lossless `VP8L` WebP, `0` changed pixels vs `room-base-clean.png`)
   - `references/analysis/crt-edit-mask.png`, `crt-before-after.png`, `room-before-after.png`, `room-difference.png`, `crt-sticky-zoom.png`
-- **Verification:** Programmatic audit confirmed `0` changed pixels outside mask (`max RGB diff = 0`), `0` changed pixels on sticky note (`651..722, 116..184`), `0` changed pixels on outer casing, `0` residual CRT green bloom pixels (`G - R >= 14`) outside mask, `0` decoded WebP-vs-PNG delta across all `589,824` pixels, and multi-zoom (`100%`, `200%`, `400%`, `3×`-gain, `1920×1080`, `1440×810`) visual inspection passed.
+- **Verification:** Programmatic audit confirmed `0` changed pixels outside mask (`max RGB diff = 0`), `0` changed pixels on sticky note (`651..722, 116..184`), `0` changed pixels on outer casing, `0` residual CRT green bloom pixels (`G - R >= 14`) outside mask, `0` decoded WebP-vs-PNG delta across all `589,824` pixels, and multi-zoom (`100%`, `200%`, `400%`, `3×`-gain, `1920×1080`, `1440×810`) visual inspection passed; approved by project owner.
 - **Rollback:** Revert Stage 1B commit (zero changes made to `site/404.html`, CSS, JS, host pages, or tests).
 
-## Stage 1C — CRT Casing, Curved Glass Overlay & Sticky Note Occlusion Layer
-- **Scope:** Extract the sticky note (`obj-14`, `651,116,71,68`) with a clean alpha mask so it renders at `zIndex: 55` **above** the live CRT viewport (`zIndex: 45`), plus subtle curved CRT glass reflection/scanline overlay and aligned power LED (`obj-12`) & button hotspots (`obj-13`).
-- **Inputs:** `references/master-reference.png`, `room-base.webp`.
-- **Tools:** Precision alpha masking script + CSS `clip-path` / `border-radius` curvature matching `obj-08`.
-- **Method:** **B** (extracted `sticky-note.webp`) + **E** (LED/glass sheen overlays).
-- **Deliverables:** `site/assets/objects/sticky-note.webp`, `site/assets/effects/crt-reflection.png` (or pure CSS sheen).
-- **Acceptance:** Sticky note edge aligns to 0–1px on the CRT top-right corner with zero haloing; live CRT box aligns cleanly inside `376,136,298,221`.
-- **Dependencies:** Stage 1B approved.
-- **Verification:** Transparent overlay over `master-reference.png`.
-- **Rollback:** Revert Stage 1C files.
+## Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers *(Completed — Awaiting Visual Approval)*
+- **Scope:** Prepare the reusable physical CRT display assembly on top of lossless `site/assets/artwork/room-base.webp` in the locked `1024 × 576` (`16:9`) coordinate system: exact curved SVG `<clipPath>` viewport following all four glass curves and tucking behind the sticky note edge, active-only subtle glass overlay, 5-state masked power LED (`normal`, `standby`, `off`, `error`, `restored`), aligned semantic physical power button (Button 2 interactive; Buttons 1 & 3 decorative), and isolated development-only verification harness outside `site/`.
+- **Inputs:** `site/assets/artwork/room-base.webp`, `references/analysis/room-base-clean.png`, `references/master-reference.png`, `references/asset-manifest.json`.
+- **Method:** **A** (preserved sticky note, curved bezel, warm reflection, and physical buttons directly inside `room-base.webp` — no redundant `sticky-note.webp` or `crt-reflection.png` raster layers created) + **D** (curved SVG `objectBoundingBox` clipPath + semantic HTML viewport & power button) + **E** (reusable CSS 5-state LED & active-only subtle glass vignette/scanlines).
+- **Deliverables:**
+  - `site/assets/css/crt.css` (reusable shared-stage CRT, occlusion, LED & hardware-button styles)
+  - `tests/fixtures/stage1c-crt-harness.html` (dev-only verification harness outside `site/`)
+  - 8 verification plates in `references/analysis/stage1c/` (`crt-aperture-annotated.png`, `crt-empty-assembly.png`, `crt-green-test-content.png`, `crt-sticky-occlusion-closeup.png`, `crt-power-led-comparison.png`, `desktop-alignment-matrix.png`, `master-side-by-side.png`, `static-region-difference.png`).
+- **Verification:** Browser pixel audit at `1024 × 576` empty mode vs `room-base-clean.png`: `0` changed pixels (`max RGB diff = 0`, `MAE = 0`). Zero normalized coordinate drift across `1024×576`, `1280×720`, `1440×810`, `1440×900` (letterboxed `16:9`), and `1920×1080`. Sticky-note 400% full-bleed flood test verified zero bleed. Power LED `off`/`standby`/`error` fully mask green spill; `Tab`+`Enter` focus and `prefers-reduced-motion: reduce` (`0s` transitions) verified.
+- **Rollback:** Revert Stage 1C commit (`site/404.html`, host pages, `routes.js`, `preview.py`, and existing tests untouched).
 
 ## Stage 1D — Coffee Cup & Evergreen Branding
 - **Scope:** Preserve the cream ceramic mug (`obj-18`, `obj-19`) directly in `room-base.webp` (avoiding unnecessary extraction blur/seams) and add a non-intrusive accessible hotspot if inspectable. *(Extract `coffee-cup.webp` + clean background patch ONLY if human requests mug movement.)*

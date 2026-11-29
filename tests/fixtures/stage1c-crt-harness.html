@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stage 1C — Isolated CRT Assembly Verification Harness (Dev Only)</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/crt.css" />
+  <style>
+    @font-face {
+      font-family: "VT323";
+      src: url("/assets/fonts/vt323-latin-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("/assets/fonts/ibm-plex-mono-latin-400.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #080503;
+      overflow: hidden;
+    }
+
+    /* Dev-only alignment grid layer (shown only when ?mode=grid or ?mode=sticky-test) */
+    .harness-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: none;
+      background-image:
+        linear-gradient(to right, rgba(150, 226, 126, 0.34) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(150, 226, 126, 0.34) 1px, transparent 1px);
+      background-size: 6.25% 8.3333%;
+      box-shadow: inset 0 0 0 2px rgba(150, 226, 126, 0.72);
+    }
+
+    .harness-grid--flood {
+      background-color: rgba(114, 214, 92, 0.42);
+      background-image:
+        linear-gradient(to right, rgba(180, 255, 160, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(180, 255, 160, 0.55) 1px, transparent 1px);
+      background-size: 16px 16px;
+      box-shadow: inset 0 0 0 3px #96e27e;
+    }
+
+    .harness-grid__crosshair-h,
+    .harness-grid__crosshair-v {
+      position: absolute;
+      background: rgba(255, 226, 154, 0.7);
+    }
+    .harness-grid__crosshair-h {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+    }
+    .harness-grid__crosshair-v {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+    }
+
+    /* Dev-only green phosphor test content (shown only when ?mode=test-content) */
+    .harness-test-content {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3%;
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      color: #96e27e;
+      text-shadow: 0 0 6px rgba(137, 201, 117, 0.55);
+    }
+
+    .harness-test-badge {
+      font-family: "VT323", monospace;
+      font-size: 1.75cqi;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(150, 226, 126, 0.58);
+      padding: 0.35cqi 0.9cqi;
+      border-radius: 3px;
+      background: rgba(12, 26, 10, 0.38);
+      white-space: nowrap;
+    }
+
+    .harness-test-heading {
+      margin: 0;
+      font-family: "VT323", monospace;
+      font-size: 2.55cqi;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: #96e27e;
+      white-space: nowrap;
+    }
+
+    .harness-test-line {
+      margin: 0;
+      font-size: 0.95cqi;
+      line-height: 1.45;
+      color: #89c975;
+      white-space: nowrap;
+    }
+
+    .harness-cursor {
+      display: inline-block;
+      width: 0.54cqi;
+      height: 0.95cqi;
+      vertical-align: -0.12cqi;
+      background: #96e27e;
+      margin-left: 0.25cqi;
+    }
+
+    /* Dev-only SVG contour annotation overlay (?annotate=1) */
+    .harness-annotations {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      width: 100%;
+      height: 100%;
+      display: none;
+      pointer-events: none;
+    }
+
+    /* Visually hidden live region for accessible button state changes */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="crt-stage-viewport" aria-label="Stage 1C CRT display verification harness">
+    <div class="crt-stage" id="crt-stage">
+      <!-- Normalized objectBoundingBox SVG clip path matching exact 1024x576
+           curved CRT glass contour and tucking behind the sticky note edge -->
+      <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="crt-glass-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.396484 0.246528
+                     C 0.437500 0.237847, 0.582031 0.237847, 0.630859 0.248264
+                     C 0.635742 0.250000, 0.638672 0.256944, 0.639648 0.270833
+                     L 0.642578 0.298611
+                     C 0.645508 0.305556, 0.649414 0.315972, 0.651367 0.338542
+                     C 0.655273 0.402778, 0.655273 0.482639, 0.648438 0.562500
+                     C 0.644531 0.590278, 0.635742 0.600694, 0.619141 0.605903
+                     C 0.574219 0.614583, 0.451172 0.614583, 0.406250 0.605903
+                     C 0.388672 0.600694, 0.380859 0.590278, 0.376953 0.562500
+                     C 0.369141 0.482639, 0.369141 0.399306, 0.375977 0.319444
+                     C 0.379883 0.270833, 0.385742 0.250000, 0.396484 0.246528 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Layer 0: Locked Stage 1B lossless room base plate -->
+      <img
+        id="room-base"
+        class="crt-room-base"
+        src="/assets/artwork/room-base.webp"
+        width="1024"
+        height="576"
+        alt="1995 Evergreen computer desk room with cleaned CRT monitor"
+      />
+
+      <!-- Layer 1 & 2: Curved CRT viewport + subtle active-only glass overlay -->
+      <div class="crt-screen-clip" id="crt-screen-clip">
+        <section
+          class="crt-screen-viewport"
+          id="crt-screen-viewport"
+          data-crt-active="false"
+          aria-label="CRT display viewport"
+        >
+          <div class="harness-grid" id="harness-grid" aria-hidden="true">
+            <span class="harness-grid__crosshair-h"></span>
+            <span class="harness-grid__crosshair-v"></span>
+          </div>
+
+          <div class="crt-screen-content" id="crt-screen-content">
+            <div class="harness-test-content" id="harness-test-content">
+              <div class="harness-test-badge">CRT ALIGNMENT TEST // 1995</div>
+              <h1 class="harness-test-heading">404: DON'T SAVE ME</h1>
+              <p class="harness-test-line">&gt; Temporary green phosphor test signal.<span class="harness-cursor" aria-hidden="true"></span></p>
+              <p class="harness-test-line">SAFE AREA: 392,152 -> 658,341 | CLIP: CURVED</p>
+            </div>
+          </div>
+
+          <div class="crt-glass-overlay" aria-hidden="true"></div>
+        </section>
+      </div>
+
+      <!-- Layer 3: Reusable 5-state Power Indicator LED -->
+      <div
+        class="crt-power-led"
+        id="crt-power-led"
+        data-power-state="normal"
+        aria-hidden="true"
+      >
+        <div class="crt-power-led__mask"></div>
+        <div class="crt-power-led__bar"></div>
+      </div>
+
+      <!-- Layer 4: Physical Monitor Control Region (Center power button interactive;
+           left & right buttons remain decorative hardware in room-base.webp) -->
+      <div class="crt-controls-layer">
+        <button
+          type="button"
+          id="crt-power-button"
+          class="crt-hw-btn crt-hw-btn--power"
+          aria-label="Monitor power indicator control (normal)"
+          aria-pressed="true"
+        ></button>
+      </div>
+
+      <div id="harness-status" class="sr-only" aria-live="polite"></div>
+
+      <!-- Dev-only vector annotation overlay (visible only when ?annotate=1) -->
+      <svg
+        id="harness-annotations"
+        class="harness-annotations"
+        viewBox="0 0 1024 576"
+        aria-hidden="true"
+      >
+        <!-- Exact curved CRT clip contour -->
+        <path
+          d="M 406 142
+             C 448 137, 596 137, 646 143
+             C 651 144, 654 148, 655 156
+             L 658 172
+             C 661 176, 665 182, 667 195
+             C 671 232, 671 278, 664 324
+             C 660 340, 651 346, 634 349
+             C 588 354, 462 354, 416 349
+             C 398 346, 390 340, 386 324
+             C 378 278, 378 230, 385 184
+             C 389 156, 395 144, 406 142 Z"
+          fill="rgba(150, 226, 126, 0.10)"
+          stroke="#96e27e"
+          stroke-width="1.6"
+        />
+        <!-- Inner safe content rectangle -->
+        <rect x="394" y="150" width="260" height="190" fill="none" stroke="#ffe29a" stroke-width="1" stroke-dasharray="4 3" />
+        <!-- Sticky note paper polygon -->
+        <polygon points="653,115 712,120 721,181 660,172 655,146" fill="none" stroke="#ff9f43" stroke-width="1.4" />
+        <!-- Power LED spill bay & recessed bar -->
+        <rect x="656" y="383" width="34" height="11" fill="none" stroke="#54a0ff" stroke-width="1.2" />
+        <rect x="666" y="387" width="16" height="4.5" fill="none" stroke="#00d2d3" stroke-width="1" />
+        <!-- Physical Buttons 1 (dec), 2 (interactive power), 3 (dec) -->
+        <rect x="655" y="396" width="9" height="10" fill="none" stroke="#b2bec3" stroke-width="1" stroke-dasharray="2 2" />
+        <rect x="665" y="396" width="13" height="10" fill="none" stroke="#ffe29a" stroke-width="1.4" />
+        <rect x="679" y="396" width="12" height="10" fill="none" stroke="#b2bec3" stroke-width="1" stroke-dasharray="2 2" />
+
+        <!-- Clean labels -->
+        <g font-family="Consolas, monospace" font-size="11" font-weight="bold">
+          <rect x="378" y="114" width="246" height="16" rx="2" fill="rgba(0,0,0,0.78)" />
+          <text x="383" y="126" fill="#96e27e">Curved CRT Clip (378..670, 137..354)</text>
+
+          <rect x="728" y="126" width="192" height="16" rx="2" fill="rgba(0,0,0,0.78)" />
+          <text x="733" y="138" fill="#ff9f43">Sticky Note (untouched base)</text>
+
+          <rect x="700" y="376" width="196" height="16" rx="2" fill="rgba(0,0,0,0.78)" />
+          <text x="705" y="388" fill="#54a0ff">Power LED Bay (656..690, 383..394)</text>
+
+          <rect x="700" y="396" width="218" height="16" rx="2" fill="rgba(0,0,0,0.78)" />
+          <text x="705" y="408" fill="#ffe29a">Btn 2 Interactive | Btn 1 &amp; 3 Dec.</text>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get("mode") || "empty";
+      const powerStates = ["normal", "standby", "off", "error", "restored"];
+      let powerIndex = Math.max(0, powerStates.indexOf(params.get("power") || "normal"));
+
+      const viewport = document.getElementById("crt-screen-viewport");
+      const grid = document.getElementById("harness-grid");
+      const testContent = document.getElementById("harness-test-content");
+      const powerLed = document.getElementById("crt-power-led");
+      const powerBtn = document.getElementById("crt-power-button");
+      const statusEl = document.getElementById("harness-status");
+      const annotations = document.getElementById("harness-annotations");
+
+      function applyPower(state) {
+        powerLed.setAttribute("data-power-state", state);
+        powerBtn.setAttribute("aria-label", `Monitor power indicator control (${state})`);
+        powerBtn.setAttribute("aria-pressed", state === "off" ? "false" : "true");
+        statusEl.textContent = `Monitor power indicator state: ${state}`;
+      }
+
+      if (mode === "grid") {
+        viewport.setAttribute("data-crt-active", "true");
+        grid.style.display = "block";
+      } else if (mode === "sticky-test") {
+        viewport.setAttribute("data-crt-active", "true");
+        grid.style.display = "block";
+        grid.classList.add("harness-grid--flood");
+      } else if (mode === "test-content") {
+        viewport.setAttribute("data-crt-active", "true");
+        testContent.style.display = "flex";
+      } else {
+        viewport.setAttribute("data-crt-active", "false");
+      }
+
+      if (params.get("annotate") === "1") {
+        annotations.style.display = "block";
+      }
+
+      applyPower(powerStates[powerIndex]);
+
+      powerBtn.addEventListener("click", () => {
+        powerIndex = (powerIndex + 1) % powerStates.length;
+        applyPower(powerStates[powerIndex]);
+      });
+
+      window.STAGE1C_HARNESS = {
+        setPowerState(state) {
+          if (powerStates.includes(state)) {
+            powerIndex = powerStates.indexOf(state);
+            applyPower(state);
+          }
+        },
+        getMetrics() {
+          const stage = document.getElementById("crt-stage").getBoundingClientRect();
+          const screen = viewport.getBoundingClientRect();
+          const led = powerLed.getBoundingClientRect();
+          const btn = powerBtn.getBoundingClientRect();
+          const norm = (r) => ({
+            left: Number(((r.left - stage.left) / stage.width).toFixed(6)),
+            top: Number(((r.top - stage.top) / stage.height).toFixed(6)),
+            width: Number((r.width / stage.width).toFixed(6)),
+            height: Number((r.height / stage.height).toFixed(6)),
+          });
+          return {
+            stage: { width: stage.width, height: stage.height, left: stage.left, top: stage.top },
+            screen: norm(screen),
+            led: norm(led),
+            powerButton: norm(btn),
+            reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+            ledTransition: getComputedStyle(powerLed).transitionDuration,
+            overlayTransition: getComputedStyle(document.querySelector(".crt-glass-overlay")).transitionDuration,
+          };
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

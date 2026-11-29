@@ -1,0 +1,329 @@
+/* ==========================================================================
+   STAGE 1C — Reusable Physical CRT Display, Curvature, Occlusion & LED Layer
+   Locked Master Coordinate System: 1024 x 576 (16:9)
+   Source Foundation: /assets/artwork/room-base.webp (Stage 1B lossless VP8L)
+   ========================================================================== */
+
+:root {
+  --stage-w: 1024;
+  --stage-h: 576;
+  --stage-letterbox-bg: #080503;
+
+  /* Measured curved visible CRT glass aperture (x: 378..670, y: 137..354) */
+  --crt-glass-left: 36.9140625%;
+  --crt-glass-top: 23.7847222%;
+  --crt-glass-width: 28.515625%;
+  --crt-glass-height: 37.6736111%;
+
+  /* Measured power LED spill bay (x: 656..690, y: 383..394) */
+  --crt-led-left: 64.0625%;
+  --crt-led-top: 66.4930556%;
+  --crt-led-width: 3.3203125%;
+  --crt-led-height: 1.9097222%;
+
+  /* Measured center physical power button (Button 2: x: 665..678, y: 396..406) */
+  --crt-btn-power-left: 64.94140625%;
+  --crt-btn-power-top: 68.75%;
+  --crt-btn-power-width: 1.26953125%;
+  --crt-btn-power-height: 1.7361111%;
+
+  /* Phosphor & focus tokens */
+  --crt-phosphor-bright: #96e27e;
+  --crt-phosphor-mid: #89c975;
+  --crt-phosphor-dim: #5d944f;
+  --crt-focus-ring: #ffe29a;
+}
+
+/* Shared 16:9 letterboxed stage container — preserves exact proportions on
+   both 16:9 (1024x576, 1280x720, 1440x810, 1920x1080) and non-16:9 (1440x900) */
+.crt-stage-viewport {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--stage-letterbox-bg);
+  display: grid;
+  place-items: center;
+}
+
+.crt-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  user-select: none;
+  container-type: inline-size;
+}
+
+/* Zero-size SVG defs holder for normalized objectBoundingBox clipPath */
+.crt-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Layer 0: Locked physical room artwork (Stage 1B lossless room-base.webp) */
+.crt-room-base {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Layer 1: Curved CRT display clip layer sharing exact 1024x576 stage transform.
+   Follows all four curved glass edges and tucks strictly behind the upper-right
+   sticky note paper edge (x: 653..660, y: 148..174) so the real sticky note
+   and its cast shadow in room-base.webp remain 100% untouched. */
+.crt-screen-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  clip-path: url(#crt-glass-clip);
+  -webkit-clip-path: url(#crt-glass-clip);
+  pointer-events: none;
+}
+
+.crt-screen-viewport {
+  position: absolute;
+  left: var(--crt-glass-left);
+  top: var(--crt-glass-top);
+  width: var(--crt-glass-width);
+  height: var(--crt-glass-height);
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Safe inner content frame inside the curved CRT glass */
+.crt-screen-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 5.5% 5.5% 5.8% 5.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--crt-phosphor-bright);
+  user-select: text;
+}
+
+/* Layer 2: Subtle active-only CRT glass integration overlay.
+   Completely invisible when inactive (data-crt-active="false") so the resting
+   empty screen matches room-base.webp pixel-for-pixel. Does NOT add a second
+   strong reflection — relies on the authentic lamp reflection in room-base.webp. */
+.crt-glass-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  /* Subtle inner dark glass vignette + faint scanlines matching real CRT phase */
+  background-image:
+    radial-gradient(
+      ellipse 88% 84% at 50% 50%,
+      rgba(0, 0, 0, 0) 64%,
+      rgba(4, 7, 3, 0.34) 94%,
+      rgba(2, 4, 2, 0.58) 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 1.5px,
+      rgba(0, 0, 0, 0.14) 1.5px,
+      rgba(0, 0, 0, 0.14) 2.6px
+    );
+}
+
+.crt-screen-viewport[data-crt-active="true"] .crt-glass-overlay {
+  opacity: 1;
+}
+
+/* Layer 3: Reusable 5-State Power Indicator LED (obj-12-crt-power-led)
+   - normal:   opacity 0 (preserves original green LED in room-base.webp 1:1)
+   - off:      masks original green spill with bezel-matched warm plastic + dark lens
+   - standby:  masks original green spill + muted warm amber indicator
+   - error:    masks original green spill + restrained steady crimson indicator
+   - restored: subtle calm bright-emerald indicator */
+.crt-power-led {
+  position: absolute;
+  left: var(--crt-led-left);
+  top: var(--crt-led-top);
+  width: var(--crt-led-width);
+  height: var(--crt-led-height);
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* Warm aged-beige recessed plastic mask covering the original green spill
+   (sampled surrounding plastic: #7E4511 .. #874D14) */
+.crt-power-led__mask {
+  position: absolute;
+  inset: 0;
+  border-radius: 22% / 45%;
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    #7f4611 0%,
+    #824812 52%,
+    rgba(128, 71, 17, 0.88) 76%,
+    rgba(125, 69, 17, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+/* Recessed physical polycarbonate LED bar (x: 666..682, y: 387..391 inside bay) */
+.crt-power-led__bar {
+  position: absolute;
+  left: 27.5%;
+  top: 34%;
+  width: 49%;
+  height: 35%;
+  border-radius: 1px;
+  transition: background 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+/* State: normal — 100% original artwork preserved */
+.crt-power-led[data-power-state="normal"] {
+  opacity: 0;
+}
+
+/* State: off — original green spill completely masked, unlit dark recessed lens */
+.crt-power-led[data-power-state="off"] {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="off"] .crt-power-led__mask {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="off"] .crt-power-led__bar {
+  background: linear-gradient(180deg, #24160a 0%, #3a2715 55%, #2b1b0d 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(10, 5, 2, 0.85),
+    0 1px 0 rgba(154, 96, 42, 0.35);
+}
+
+/* State: standby — original green masked, soft muted amber glow */
+.crt-power-led[data-power-state="standby"] {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="standby"] .crt-power-led__mask {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="standby"] .crt-power-led__bar {
+  background: linear-gradient(180deg, #e5a94c 0%, #c67c22 72%, #8e5110 100%);
+  box-shadow:
+    0 0 3px rgba(224, 152, 54, 0.62),
+    0 0 7px rgba(196, 114, 24, 0.38);
+}
+
+/* State: error — original green masked, steady restrained crimson (no flashing) */
+.crt-power-led[data-power-state="error"] {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="error"] .crt-power-led__mask {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="error"] .crt-power-led__bar {
+  background: linear-gradient(180deg, #ec6a58 0%, #be3424 72%, #7e1c12 100%);
+  box-shadow:
+    0 0 3px rgba(235, 86, 68, 0.68),
+    0 0 7px rgba(182, 38, 24, 0.42);
+}
+
+/* State: restored — gentle bright emerald-mint glow over original slot */
+.crt-power-led[data-power-state="restored"] {
+  opacity: 1;
+}
+.crt-power-led[data-power-state="restored"] .crt-power-led__mask {
+  opacity: 0;
+}
+.crt-power-led[data-power-state="restored"] .crt-power-led__bar {
+  background: linear-gradient(180deg, #dff9c4 0%, #a4e478 65%, #78be50 100%);
+  box-shadow:
+    0 0 4px rgba(174, 240, 130, 0.72),
+    0 0 8px rgba(124, 206, 84, 0.42);
+}
+
+/* Layer 4: Physical Monitor Control Region (obj-13-crt-buttons)
+   Only Button 2 (center power key: x: 665..678, y: 396..406) is interactive;
+   Buttons 1 (left) and 3 (right) remain purely decorative in room-base.webp.
+   Zero visible outline at rest; crisp accessible focus frame on keyboard focus. */
+.crt-controls-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.crt-hw-btn {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.crt-hw-btn--power {
+  left: var(--crt-btn-power-left);
+  top: var(--crt-btn-power-top);
+  width: var(--crt-btn-power-width);
+  height: var(--crt-btn-power-height);
+}
+
+/* Forgiving invisible pointer hit zone without intruding on CRT screen above */
+.crt-hw-btn--power::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px -8px -4px;
+}
+
+.crt-hw-btn:hover {
+  background-color: rgba(255, 226, 154, 0.14);
+}
+
+.crt-hw-btn:active {
+  background-color: rgba(16, 8, 2, 0.28);
+}
+
+.crt-hw-btn:focus {
+  outline: none;
+}
+
+.crt-hw-btn:focus-visible {
+  outline: 2px solid var(--crt-focus-ring);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 4px rgba(10, 7, 3, 0.88),
+    0 0 8px rgba(255, 226, 154, 0.55);
+}
+
+/* Respect user reduced-motion preferences across all CRT & LED transitions */
+@media (prefers-reduced-motion: reduce) {
+  .crt-glass-overlay,
+  .crt-power-led,
+  .crt-power-led__mask,
+  .crt-power-led__bar,
+  .crt-hw-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}

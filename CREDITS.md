@@ -29,6 +29,13 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Built a local precision CRT-cleaning and pixel-audit pipeline using Python 3 (`py -3`, standard library only: 2D Laplace harmonic relaxation + real untouched CRT scanline/grid/grain synthesis) and Windows `.NET System.Drawing`.
   - Produced `references/analysis/room-base-clean.png` (`1024 × 576`, lossless PNG archive) and verified bit-exact lossless WebP production asset `site/assets/artwork/room-base.webp` (`VP8X` + `ICCP` + `VP8L`, `619,602` bytes, `0` decoded pixel delta vs PNG) via Chromium Edge headless Canvas (`toDataURL('image/webp', 1.0)` through existing `@playwright/test`).
   - Generated Stage 1B visual verification plates (`crt-edit-mask.png`, `crt-before-after.png`, `room-before-after.png`, `room-difference.png`, `crt-sticky-zoom.png`), performed programmatic zero-diff outside-mask audits and multi-zoom visual inspections (`100%`, `200%`, `400%`, `3×`-gain, `1920 × 1080`, `1440 × 810`), and updated project documentation.
+### Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Performed high-zoom (`3×`/`6×`/`8×`) contour measurements of the curved CRT glass aperture, sticky-note overlap edge, power LED spill bay, and three physical monitor pushbuttons using Windows `.NET System.Drawing`.
+  - Authored reusable production CRT display stylesheet [`site/assets/css/crt.css`](site/assets/css/crt.css) (shared `16:9` stage transform, exact curved SVG `objectBoundingBox` clip path, active-only subtle glass vignette/scanlines, 5-state masked power LED, and accessible center physical pushbutton).
+  - Created isolated development-only CRT verification harness [`tests/fixtures/stage1c-crt-harness.html`](tests/fixtures/stage1c-crt-harness.html) outside `site/`, executed Playwright headless Edge multi-resolution scaling checks (`1024×576`, `1280×720`, `1440×810`, `1440×900`, `1920×1080`), keyboard focus & reduced-motion checks, and `1024×576` empty-screen pixel-preservation audit (`0` changed pixels), and produced the 8 visual verification plates in `references/analysis/stage1c/`.
+- **ChatGPT (OpenAI):**
+  - Assisted with concept development, production planning, and prompt preparation across stages, in addition to generating the original approved master concept artwork (`references/master-reference-source.jpg` / `references/master-reference.png`; exact underlying image-generation model version not claimed).
 - **Claude / Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

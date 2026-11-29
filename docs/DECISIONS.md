@@ -58,5 +58,15 @@ Chronological log of Stage 0 architectural and implementation decisions.
   3. Lock project owner's **Option 2** decision for Telephone/Modem: preserve the original vintage desktop telephone (`obj-20`), handset (`obj-21`), and coiled cord (`obj-22`) untouched in the resting master scene without adding a separate external modem box; defer the small fictional telephone-line connection inspection / close-up interaction to future Stage 1G / Stage 4.
 - **Reason:** Achieves literal bit-for-bit preservation of the approved master artwork outside the CRT screen while cutting runtime asset weight by ~40.5% (`1,041,757` B PNG -> `619,602` B lossless WebP) with zero lossy artifacts, zero tiling seams, and zero new toolchain dependencies.
 
+## ADR-013: Stage 1C Shared-Stage Curved SVG Clipping, Clip-Preserved Sticky Note & Masked 5-State Power LED
+- **Decision:**
+  1. Lock the physical room base plate (`room-base.webp`) and all CRT display/LED/button layers inside a single `16:9` container (`.crt-stage`, `width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9`), using normalized percentage bounds and an `objectBoundingBox` SVG `<clipPath id="crt-glass-clip">` traced directly from `room-base-clean.png` at 3×/6× zoom (`x: 378..670, y: 137..354`).
+  2. Keep the yellow sticky note (`obj-14`) 100% directly inside `room-base.webp` rather than extracting a duplicate `sticky-note.webp`, because the curved SVG `<clipPath>` tucks strictly behind the sticky note's left paper edge (`(655,146)->(658,172)`) and preserves original paper grain, ink doodle, and cast shadow with zero edge fringe or double shadows.
+  3. Rely on Stage 1B's preserved glass texture and warm upper-right reflection as the primary glass material (no separate `crt-reflection.png` asset); restrict the subtle CSS `.crt-glass-overlay` (soft inner vignette + faint scanlines) strictly to `[data-crt-active="true"]` so the empty screen renders bit-identically (`0` changed pixels vs `room-base-clean.png`).
+  4. Implement 5 reusable power LED states (`normal`, `standby`, `off`, `error`, `restored`) in `site/assets/css/crt.css`, where `normal` stays `opacity: 0` and `off`/`standby`/`error` fully mask the original green spill (`656..690 × 383..394`) with sampled bezel-matched warm plastic (`#7F4611`–`#824812`) before rendering the recessed bar (`666..682 × 387..391`).
+  5. Map only the center physical pushbutton (`Button 2`, `665..678 × 396..406`) as a real semantic `<button>` with invisible resting state, high-contrast `:focus-visible` ring, and forgiving pointer hit area, keeping `Button 1` (`655..664`) and `Button 3` (`679..691`) purely decorative (with a `>= 44×44px` touch alternative deferred to Stage 1M mobile UI).
+- **Reason:** Eliminates raster duplication, fringing, and multi-resolution coordinate drift (`0.000000` normalized drift across `1024×576` through `1920×1080`, `0` changed pixels in resting mode) while keeping Stage 1C lightweight, vanilla CSS/HTML/SVG, and directly reusable in Stage 1K–1L.
+
+
 
 
