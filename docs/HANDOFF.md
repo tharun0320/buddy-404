@@ -1,60 +1,62 @@
-# HANDOFF.md — Stage 1H -> Stage 1I
+# HANDOFF.md — Stage 1I -> Stage 1J
 
-**Last Completed Stage:** Stage 1H — Original Floppy Disk Extraction, Desk Reconstruction & Physical Interaction *(Awaiting Human Visual Approval)*  
-**Baseline:** Stage 1G `058a96ed58e7ff3de574262e2f7b2cef8d7d7b58` (reviewed and recommended for approval; owner authorized Stage 1H)  
-**Next Stage:** **Stage 1I — Desk Lamp, Lighting & Shadow Layers**  
-**Human Approval Required Before Starting Stage 1I:** **YES**
+**Last Completed Stage:** Stage 1I — Original Desk Lamp, Cinematic Lighting & Shadow System *(Awaiting Human Visual Approval)*  
+**Baseline:** Stage 1H `79b5afb4b30163c5685689e50464e903cbe7a7f1` (reviewed and recommended for approval; desk patch accepted; owner authorized Stage 1I)  
+**Next Stage:** **Stage 1J — Background Plant, Calendar, Manual & Environmental Details**  
+**Human Approval Required Before Starting Stage 1J:** **YES**
 
-**Approval record (from the project conversation):** Stages 1C–1F approved by the project owner. Stage 1G reviewed and recommended for approval, with Stage 1H authorized. Stage 1H not yet approved.
+**Approval record (from the project conversation):**
+- Stages 1C–1F: approved by the project owner.
+- Stages 1G and 1H: reviewed and recommended for approval, with the next stage authorized each time.
+- Stage 1I: not yet approved.
 
 ---
 
-## 1. Stage 1H Result
+## 1. Stage 1I Result
 
-- **Resting fidelity:** the room still renders the floppy baked into `room-base.webp`. Resting and returned-after-4-cycles renders are `0 / 589,824` changed.
-- **Extracted floppy:** [`site/assets/objects/floppy-disk.webp`](../site/assets/objects/floppy-disk.webp), 147×81, lossless VP8L + alpha, 13,262 B. It is a hand-traced silhouette `828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512` containing original pixels only; the handwriting is untouched.
-- **Desk patch:** [`site/assets/artwork/desk-patch-floppy.webp`](../site/assets/artwork/desk-patch-floppy.webp), box `794,439 158×101`, lossless, 20,750 B. 10,174 reconstructed px (harmonic fill × real woodgrain from the wood below); everything else is copied from the master. It is a **hidden-surface approximation**.
-- **Runtime:**
-  - [`site/assets/js/floppy.js`](../site/assets/js/floppy.js): `initFloppy(stage)` returns `{ lift, release, state, destroy }`. States `resting → lifting → selected → returning → resting` live on `.crt-stage[data-floppy-state]`.
-  - [`site/assets/css/hotspots.css`](../site/assets/css/hotspots.css): object layers, a 16-master-px lift, a silhouette drop-shadow and the floppy hotspot.
-- **Event contract:** `buddy:floppy-requested`, dispatched on the floppy button via `room-hotspots.js`, `bubbles: true`, `detail: { hotspot: "floppy", input: "pointer" | "keyboard" }`.
-  - Exactly one event per click, tap, Enter or Space.
-  - The disk only moves when it is resting or selected.
-  - Stage 3 opens the backup UI on this event and calls `release()` when the UI closes.
-- **Harness:** `tests/fixtures/stage1f-keyboard-harness.html` (shared; now keyboard + telephone + floppy). Tests: `tests/stage1h.spec.js` (11).
-- **Evidence** (`references/analysis/stage1h/`):
-  - Inspection plates: `floppy-extraction-plate.png`, `desk-patch-before-after.png`, `floppy-states-plate.png`, `floppy-lifted-difference.png`, `floppy-alignment-matrix.png`.
-  - Native screenshots: `floppy-resting-1024.png`, `floppy-lifted-1024.png`, `floppy-returned-1024.png`, `floppy-focused-1024.png`.
-  - Lossless archives and masks: `floppy-disk-archive.png`, `desk-patch-floppy-archive.png`, `floppy-alpha-mask.png`, `desk-patch-hole-mask.png`.
-  - Data: `floppy-pixel-audit.json`, `extraction-report.json`.
-  - Scripts: `stage1h-extract.mjs`, `stage1h-plates.mjs`, `stage1h-verify.mjs`.
-- Details: `docs/QA-REPORT.md` section 11; `ADR-018`.
+- **Contract:** `.crt-stage[data-lighting="warm|dim|sterile|morning|silent"]`, plus `data-mood`, `data-lamp` and `data-lighting-ready`. **Warm is the default and is pixel-identical** to `room-base-clean.png` (0 / 589,824), including after cycling every mood, the lamp, the floppy and the CRT power states.
+- **Method** ([`lighting.css`](../site/assets/css/lighting.css)): one CSS filter shared by `.crt-room-base` and `.room-objects-layer` (so the floppy, patch and shadow match the room), plus per-mood multiply (shade) and screen (glow) overlays in two z-16 layers that cross-fade.
+  - Live CRT content is raised to z 17 and never graded.
+  - The LED (20), CRT button (25) and hotspots with their focus rings (30) stay above the grade.
+  - No raster assets, canvas or libraries.
+- **Preset values:** `references/asset-manifest.json` → `stage1iLighting.presets`.
+- **Controller** ([`room-lighting.js`](../site/assets/js/room-lighting.js)): `initRoomLighting(stage, { lampButton })` returns `{ setMood, setLampEnabled, toggleLamp, getState, reset, destroy }`.
+  - Unknown moods throw `RangeError`.
+  - A **story mood outranks the lamp**: the lamp only acts while the mood is warm (off ⇒ dim) and its preference is remembered. `reset()` ⇒ warm + lamp on.
+  - Visitor toggles are limited to one per 500 ms, with 650 ms fades enabled after load. Reduced motion makes changes instant.
+- **Lamp hotspot:** "Toggle desk lamp" (`aria-pressed`), polygon `826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120`.
+  - Event `buddy:lamp-requested` `{ hotspot: "lamp", input }` via `room-hotspots.js`.
+  - Dev harness only.
+- **Harness:** `tests/fixtures/stage1f-keyboard-harness.html`, with `?controls=1` (moods, lamp, reset, CRT power, floppy, CRT text) and `?crt=text`.
+- **Tests:** `tests/stage1i.spec.js` (10).
+- **Evidence** (`references/analysis/stage1i/`):
+  - Plates: `lighting-moods-plate.png`, `lighting-details-plate.png`, `lighting-alignment-matrix.png`.
+  - Native screenshots: `lighting-warm-1024.png`, `lighting-restored-warm-1024.png`, `lighting-lamp-focused-1024.png`.
+  - Data and script: `lighting-pixel-audit.json`, `stage1i-verify.mjs`.
+- Details: `docs/QA-REPORT.md` section 12; `ADR-019`.
 
 ## 2. Must Be Preserved
 
-- Artwork checksums: `master-reference.png` `CA975031…2B2E`, `master-reference-source.jpg` `C4AD7CFA…B44B5`, `room-base-clean.png` `D455D922…110C`, `room-base.webp` `47AC6E00…C4`.
-- ADR-013 to ADR-018 (CRT, mug, frozen clock, keyboard, telephone, floppy).
-- `site/404.html` (no hotspots or floppy layers until their features exist), `buddy.*`, `routes.js`, host pages, `preview.py`, `netlify.toml`, existing tests.
-- Story rules: 1,440 KB capacity, file list, endings and `REASON.TXT` are unchanged and not implemented.
+- Locked artwork checksums (section 7.1 of the QA report) and the Stage 1H assets `floppy-disk.webp` `1210A9A0…` and `desk-patch-floppy.webp` `A69E83A5…`.
+- ADR-013 to ADR-019. `site/404.html` has no hotspots, floppy layers or lighting until those features are integrated.
+- `buddy.*`, `routes.js`, `room-hotspots.js`, `floppy.js`, host pages, `preview.py`, `netlify.toml` and existing tests.
 
 ## 3. Automated Tests
 
-- `npm test` (single run): **66 passed, 1 failed, 0 skipped**. The failure is the known `runOpeningWake()` race (`tests/stage1.spec.js:38`, line 62 this run), scheduled for Stage 1K and untouched.
+- Final full run: **76 passed, 1 failed, 0 skipped**. The failure is the known `runOpeningWake()` race (`tests/stage1.spec.js:38`), scheduled for Stage 1K.
+- Two earlier full runs also had `page.goto` 30 s timeouts on the shared `preview.py` under heavy parallel load. These tests pass alone, and the Stage 1I tests were made lighter in response. See QA §12.7.
 
 ## 4. Known Limitations
 
-- **Desk patch:** the hidden wood is invented. Grain under the right half is flatter (its donor wood is in the soft foreground shadow) and repeats every 32 rows. Only a ~16 px strip shows under the lifted disk. **This needs human visual review.**
-- **Switch frame:** on the first frame of a lift, the CSS contact shadow and patch replace the original shadow band (2,631 px, all inside the authorized box) before motion starts.
-- **Edge pixels:** the 245 semi-transparent edge pixels carry ≤2-level rounding from premultiplied canvas encoding.
-- **Headless timing:** the first rendered frame after load can take ~1 s, so the tests wait for two animation frames before acting.
-- **Resize:** a viewport resize during motion re-times the 260 ms slide, and it settles at the exact anchor.
-- **Mobile:** Stage 1M needs a visible ≥44×44 px "Select Buddy's backup disk" control dispatching the same event.
-- **Harness name:** the harness file name still says "keyboard".
+- The presets are **colour grades**, not physical relighting. The baked bulb and reflections are scaled and tinted, not re-lit, and the sterile bulb still reads as a bright lamp.
+- The four non-warm moods still need human visual approval.
+- The shared `preview.py` can stall page loads under 6 parallel workers with many harness pages; this is out of scope here, and worth watching as the test count grows.
+- **Mobile (Stage 1M):** keep lighting on `.crt-stage` and add a visible ≥44×44 px lamp control dispatching `buddy:lamp-requested`.
+- The harness file name still says "keyboard".
 - **Future accessibility requirement:** the room description must mention the clock frozen at `PM 4:04`.
-- **Fallback:** if the patch is rejected, keep the static floppy and use only the hotspot event (remove the object layers).
 
-## 5. Stage 1I Handoff
+## 5. Stage 1J Handoff
 
-- Scope per `docs/ASSET-PRODUCTION.md`: desk lamp (`obj-23`/`obj-24`), lighting and shadow overlays.
-- Any global lighting overlay must also tint the floppy object, the desk patch and the hotspot focus ring consistently. Place lighting layers above `.room-objects-layer` (z-index 15) or apply the same filter, so a lifted floppy doesn't look unlit.
-- **Await explicit human visual approval of Stage 1H (especially the desk patch) before starting Stage 1I.**
+- Scope per `docs/ASSET-PRODUCTION.md`: background plant, calendar, manual and environmental details.
+- Any new object layers must sit inside `.room-objects-layer`, or receive `filter: var(--light-filter)`, so every mood grades them consistently. Keep new controls above z 16.
+- **Await explicit human visual approval of Stage 1I before starting Stage 1J.**

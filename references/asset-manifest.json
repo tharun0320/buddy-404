@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1H",
+  "stage": "1I",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -248,7 +248,8 @@
     }
   },
   "stage1hFloppy": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1i",
+    "approvalNote": "Stage 1H reviewed and recommended for approval; desk patch accepted for the brief lift; project owner authorized Stage 1I (Stage 1I instructions). No separate explicit visual sign-off statement.",
     "decision": "Resting room shows the floppy baked into room-base.webp (unchanged). On activation the desk patch and the extracted floppy appear in the same frame at the original anchor, then the floppy lifts 16 master px; on return it lands and both layers hide, restoring the pixel-identical room. Memory-backup game, capacity logic and story are untouched (1,440 KB rules stay in docs/STORY.md / docs/CONCEPT.md).",
     "tools": "Playwright 1.65.1 + headless Microsoft Edge canvas (createImageBitmap colorSpaceConversion:none, OffscreenCanvas, convertToBlob image/webp quality 1 = VP8L lossless). Pillow is blocked by local Application Control policy, so no Python imaging was used. No generative tools.",
     "extraction": {
@@ -303,6 +304,61 @@
       "nativeScreenshots": ["floppy-resting-1024.png", "floppy-lifted-1024.png", "floppy-returned-1024.png", "floppy-focused-1024.png"],
       "pixelAuditJson": "references/analysis/stage1h/floppy-pixel-audit.json",
       "scripts": ["stage1h-extract.mjs", "stage1h-plates.mjs", "stage1h-verify.mjs"]
+    }
+  },
+  "stage1iLighting": {
+    "status": "completed-awaiting-visual-approval",
+    "contract": ".crt-stage[data-lighting] = warm | dim | sterile | morning | silent (effective preset); also data-mood, data-lamp (on|off), data-lighting-ready (transitions enabled)",
+    "files": { "css": "site/assets/css/lighting.css", "js": "site/assets/js/room-lighting.js", "hotspot": "site/assets/css/hotspots.css (.room-hotspot--lamp)" },
+    "method": "Colour grade, not relighting: one CSS filter (var --light-filter) on .crt-room-base and .room-objects-layer, plus per-mood local overlays in two z-16 layers (multiply shade, screen glow) that cross-fade by opacity. No raster assets, canvas, WebGL or libraries. The baked lamp, reflections and shadows stay as photographed and are only scaled/tinted.",
+    "layerOrder": { "crt-room-base": 1, "room-objects-layer": 15, "room-lighting-layer--shade/--glow": 16, "crt-screen-clip": "17 (raised from 10 by lighting.css so live CRT content stays ungraded)", "crt-power-led": 20, "crt-controls-layer": 25, "room-hotspots-layer (focus rings)": 30 },
+    "presets": {
+      "warm": { "filter": "none", "overlays": "none" },
+      "dim": { "filter": "brightness(0.68) saturate(0.88)", "shade": "radial ellipse 30% x 46% at bulb 906,126: rgb(118,100,88) -> rgb(178,166,156) @40% -> rgb(226,220,214)", "glow": "radial ellipse 26% x 38% at CRT 525,246: rgba(118,205,96,.14) -> 0 @70%" },
+      "sterile": { "filter": "saturate(0.42) brightness(0.92) contrast(1.06)", "shade": "linear rgb(214,221,228) -> rgb(204,212,220)" },
+      "morning": { "filter": "brightness(1.05) saturate(1.06) contrast(0.98)", "glow": "radial ellipse 75% x 85% at bulb: rgba(255,208,146,.13) -> 0 @70%" },
+      "silent": { "filter": "saturate(0.3) brightness(0.62) contrast(0.95)", "shade": "linear rgb(200,200,205) -> rgb(192,193,200)" }
+    },
+    "transition": "650ms ease on filter and overlay opacity; enabled only after window load + 1 frame (data-lighting-ready) so a pre-stylesheet style can never fade in; none under prefers-reduced-motion",
+    "controller": {
+      "init": "initRoomLighting(stage, { lampButton }) -> { setMood(name), setLampEnabled(bool), toggleLamp(), getState(), reset(), destroy() }",
+      "validation": "setMood throws RangeError for names outside MOODS and leaves state unchanged",
+      "priority": "A non-warm story mood always wins. The lamp only changes the visible preset while mood is warm (lamp off => dim). The lamp preference is remembered across moods; setMood never changes it. reset() => mood warm + lamp on.",
+      "photosensitivity": "visitor lamp toggles are limited to one per 500 ms (<= 2 changes/s) and every change is a 650 ms fade; lighting never flashes",
+      "independence": "lighting never changes CRT power, Buddy, CRT content, dialogue or story; CRT power never changes lighting"
+    },
+    "lampHotspot": {
+      "accessibleName": "Toggle desk lamp",
+      "ariaPressed": "true when the lamp preference is on",
+      "polygonMasterPx": "826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120",
+      "boxMasterPx": { "x": 826, "y": 40, "width": 158, "height": 106 },
+      "boxNormalized": { "left": 0.806640625, "top": 0.069444444, "width": 0.154296875, "height": 0.184027778 },
+      "notes": "Traced at 4x over the bronze shade, rim and lower neck; excludes the lamp arm (x >= ~985) and the calendar below the rim. Bulb origin 906,126 confirmed (bulb mean #F9EED0 in warm).",
+      "event": { "name": "buddy:lamp-requested", "detail": { "hotspot": "lamp", "input": "pointer | keyboard" }, "dispatchedOn": "lamp hotspot via room-hotspots.js, bubbles: true", "note": "every activation is reported; the controller ignores toggles inside the 500 ms cooldown" },
+      "production": "dev harness only until lamp functionality is integrated into the production page"
+    },
+    "pixelAudit": {
+      "warmFreshUnfocused": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "restoredWarmAfterAllMoods_4LampClicks_floppyCycle_CRTPowerFullCycle": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "dim": { "changed": 589777, "maxRgbDiff": 181, "meanRGB": [35, 22, 11], "bulbMeanRGB": [80, 66, 52] },
+      "sterile": { "changed": 589822, "maxRgbDiff": 116, "meanRGB": [33, 25, 19], "bulbMeanRGB": [190, 193, 188] },
+      "morning": { "changed": 589824, "maxRgbDiff": 30, "meanRGB": [73, 43, 21], "bulbMeanRGB": [252, 248, 218] },
+      "silent": { "changed": 589824, "maxRgbDiff": 173, "meanRGB": [26, 23, 21], "bulbMeanRGB": [116, 114, 113] },
+      "warmReference": { "meanRGB": [63, 36, 17], "bulbMeanRGB": [249, 238, 208] }
+    },
+    "accessibilityMeasurements": {
+      "crtTextVsGlass": { "warm": 12.27, "dim": 11.85, "sterile": 12.93, "silent": 12.56, "morning": 11.77, "method": "brightest rendered text pixel (#96E27E) vs mean glass 430,300 180x30 in each mood" },
+      "lampFocusRingVsSurround": { "warm": 12.81, "dim": 15.53, "sterile": 14.6, "morning": 9.17, "silent": 14.7, "method": "ring #FFE29A vs the lower of wall / shade means beside the ring" },
+      "letterbox": "1440x900 dim: 57,600 letterbox pixels checked, 0 not #080503"
+    },
+    "mobileRequirements": "Stage 1M: lighting must stay on .crt-stage so a cropped portrait frame keeps the same grade; provide a visible >=44x44 px 'Toggle desk lamp' control (aria-pressed) dispatching buddy:lamp-requested when the lamp is cropped out.",
+    "verificationPlates": {
+      "moods": "references/analysis/stage1i/lighting-moods-plate.png",
+      "details": "references/analysis/stage1i/lighting-details-plate.png",
+      "alignmentMatrix": "references/analysis/stage1i/lighting-alignment-matrix.png",
+      "nativeScreenshots": ["lighting-warm-1024.png", "lighting-restored-warm-1024.png", "lighting-lamp-focused-1024.png"],
+      "pixelAuditJson": "references/analysis/stage1i/lighting-pixel-audit.json",
+      "script": "references/analysis/stage1i/stage1i-verify.mjs"
     }
   },
   "futureAccessibilityRequirements": [
@@ -1352,7 +1408,7 @@
         "ny": 0.2222
       },
       "zIndex": 70,
-      "renderMethod": "A. Preserved master artwork + E. Controlled lighting layer",
+      "renderMethod": "A. Preserved master artwork (not redrawn) + D. invisible lamp-head button hotspot (dev harness only)",
       "material": "Aged dark-bronze / brushed-copper painted metal dome shade & dark metal arm",
       "textureDetails": "Warm metallic specular sheen on dome curve, subtle patina wear",
       "sampledColors": [
@@ -1369,9 +1425,9 @@
         "attack-sterile",
         "restored-morning"
       ],
-      "animation": "Interactive lamp toggle controlling CSS lighting overlay layers",
+      "animation": "None on the lamp itself; lamp toggle switches warm <-> dim via a 650ms CSS grade fade",
       "accessibility": "Keyboard-accessible button (aria-pressed) controlling room lighting",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1i-hotspot-dev-only",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1397,7 +1453,7 @@
         "ny": 0.2188
       },
       "zIndex": 72,
-      "renderMethod": "E. Controlled lighting layer (CSS/radial blend overlay over master)",
+      "renderMethod": "A. Baked bulb in room-base.webp + E. CSS grade presets (lighting.css): filter + multiply/screen overlays centred on 906,126",
       "material": "Frosted incandescent warm light bulb + ~2800K warm volumetric glow",
       "textureDetails": "Luminous cream-white bulb core transitioning to golden amber spill",
       "sampledColors": [
@@ -1417,7 +1473,7 @@
       ],
       "animation": "Smooth CSS opacity/blend transition (instant under prefers-reduced-motion)",
       "accessibility": "Non-flashing atmospheric layer (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "lighting-presets-stage-1i",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

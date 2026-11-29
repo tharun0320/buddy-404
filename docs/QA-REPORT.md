@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1H Verification Evidence
+# QA-REPORT.md — Stage 1C–1I Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -337,3 +337,67 @@ Floppy object `0.77832, 0.748264, 0.143555, 0.140625` (lifted top = anchor − 1
 ### 11.8 Boundary compliance
 
 Locked artwork, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, host pages, `preview.py`, `netlify.toml` and existing test files are unchanged. No floppy control is on the production page. Story, file names, sizes, 1,440 KB capacity, endings and `REASON.TXT` are untouched.
+
+---
+
+## 12. Stage 1I — Desk Lamp, Cinematic Lighting & Shadow System
+
+**Baseline:** `79b5afb4b30163c5685689e50464e903cbe7a7f1` (Stage 1H — reviewed and recommended for approval; desk patch accepted; owner authorized Stage 1I)
+**Tools:** Playwright `1.65.1`, headless Microsoft Edge, section 7 decoder. Script: `references/analysis/stage1i/stage1i-verify.mjs` (starts `preview.py` on port 4050).
+
+### 12.1 Checksums (before and after)
+
+The four locked files match section 7.1, and the Stage 1H assets are unchanged: `floppy-disk.webp` `1210A9A0…583DEC`, `desk-patch-floppy.webp` `A69E83A5…25D922`.
+
+### 12.2 Lamp
+
+- `obj-23` `827,0 197×285` (z 70) and `obj-24` `830,114 152×32` (z 72) match the manifest. Bulb origin `906,126` confirmed: warm bulb mean `#F9EED0`.
+- Hotspot polygon (4× trace of shade, rim and lower neck; arm and calendar excluded): `826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120`, box `826,40 158×106`.
+
+### 12.3 Pixel audit (1024×576, debug badge hidden)
+
+| State | Changed / 589,824 | Max RGB diff | Mean RGB (warm 63,36,17) | Bulb mean (warm 249,238,208) |
+| :--- | ---: | ---: | :--- | :--- |
+| Warm, fresh, unfocused | `0` | `0` | 63,36,17 | 249,238,208 |
+| Dim | 589,777 | 181 | 35,22,11 | 80,66,52 |
+| Sterile | 589,822 | 116 | 33,25,19 | 190,193,188 |
+| Morning | 589,824 | 30 | 73,43,21 | 252,248,218 |
+| Silent | 589,824 | 173 | 26,23,21 | 116,114,113 |
+| **Restored warm** (after all 5 moods, 4 lamp clicks, a floppy lift/return, a full 5-state CRT power cycle, reset, blur) | **`0`** | **`0`** | — | — |
+
+Non-warm changes are intentional grades. `setMood('neon')` throws `RangeError` and leaves the state unchanged.
+
+### 12.4 Readability, focus and layering
+
+- Live CRT text (`#96E27E`) vs the glass: warm 12.27, dim 11.85, sterile 12.93, silent 12.56, morning 11.77 :1. CRT content sits above the grade (z 17), so the text itself is never dimmed.
+- Lamp focus ring (`#FFE29A`) vs surround (lower of wall/shade): warm 12.81, dim 15.53, sterile 14.60, morning 9.17, silent 14.70 :1. All other focus rings are also above the grade (z 30).
+- Floppy, desk patch and floppy shadow are graded by the same filter as the room (test asserts identical computed filter). The lifted floppy darkens with its surroundings (`lighting-details-plate.png`).
+- The overlays have `pointer-events: none`; every hotspot and the power button still work under `silent`.
+- Letterbox at 1440×900 in dim: 57,600 bar pixels checked, 0 not `#080503`.
+- Visual review: dim reads as a quieter, lamp-down room with a faint green CRT spill; sterile drains amber to a neutral-cool cast (not blue, not sci-fi); morning is a gentle golden lift without overexposure; silent is muted and dark with readable silhouettes. These are colour-grade approximations, not physical relighting: baked highlights such as the bulb and reflections are scaled and tinted, never re-lit.
+
+### 12.5 Responsive
+
+Lamp box `0.806641, 0.069444, 0.154297, 0.184028` and polygon at all five viewports (dim), with keyboard, telephone, floppy and power button unchanged; `0` console errors.
+
+### 12.6 Bug found and fixed during the stage
+
+If the browser resolved styles before `lighting.css` arrived, the overlays started at opacity 1 and then faded out over 650 ms, a load-time flash. Fades are now enabled only after window load plus one frame (`data-lighting-ready`). A test asserts the default overlays are exactly `0`.
+
+### 12.7 `npm test`
+
+Three full runs were made (the first two exposed test-load issues):
+
+1. **79 passed, 2 failed:**
+   - `routes.spec.js:136` — `page.goto` 30 s timeout on the preview server.
+   - `stage1i` rapid-click test — five real clicks took more than 500 ms under load. Fixed by firing them in one task.
+2. **79 passed, 2 failed:**
+   - `routes.spec.js:136` and `stage1.spec.js:102` — both `page.goto` 30 s timeouts on the preview server.
+   - Server connection aborts rose from 12 (Stage 1H) to 30+ as the new tests added parallel harness loads. Both pass when run alone. The five Stage 1I viewport tests were merged into one page that resizes in place.
+3. **76 passed, 1 failed, 0 skipped** (`1.8m`, 6 workers, 12 aborts). Failure: `tests/stage1.spec.js:38` (line 63, `.expr-asleep` hidden) — the known `runOpeningWake()` race, scheduled for Stage 1K and untouched.
+
+No existing test was skipped or weakened. Runs 1–2 show that the shared single-process `preview.py` (unchanged, out of scope) is sensitive to heavy parallel page loads; this is recorded as a known limitation.
+
+### 12.8 Boundary compliance
+
+No changes to locked artwork, Stage 1H assets, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, `floppy.js`, host pages, `preview.py`, `netlify.toml` or existing test files. `lighting.css` raises `.crt-screen-clip` to z 17 by override (clip geometry unchanged). No story, Evergreen UI or Buddy expression work.

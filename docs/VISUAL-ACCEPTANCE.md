@@ -83,8 +83,18 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Lifted state: `0` changed pixels outside the authorized box `784,424 170×124`.
 - [x] Extracted floppy: original pixels only (0 opaque RGB changes after lossless WebP round trip), handwriting untouched, inspected over dark, light, original desk and patch.
 - [x] One button "Select Buddy's backup disk"; focus alone does not select; click, tap, Enter and Space dispatch one `buddy:floppy-requested`; rapid activation cannot corrupt state; reduced motion switches immediately.
-- [ ] Human visual approval of the reconstructed desk patch (artistic approximation of the hidden wood) and of the lift motion.
-- [ ] Explicit human visual approval of Stage 1H granted before starting Stage 1I.
+- [x] Desk patch accepted as adequate for the brief lift interaction (stated in the Stage 1I instructions).
+- [x] Stage 1H reviewed and recommended for approval; project owner authorized starting Stage 1I (Stage 1I instructions). No separate explicit visual sign-off statement was given.
+
+## 4d. Stage 1I Verification Gate (Lighting)
+
+- [x] Locked artwork and Stage 1H assets: SHA-256 unchanged.
+- [x] Warm fresh render `0 / 589,824` changed; warm again after all five moods, 4 lamp clicks, a floppy lift/return and a full CRT power cycle: `0 / 589,824`.
+- [x] Dim, sterile, morning and silent captured at the same camera; silhouettes readable, no black-out, no new light source.
+- [x] Live CRT text ≥ 11.77:1 against the glass in every mood; lamp focus ring ≥ 9.17:1 against its surround; letterbox untouched.
+- [x] Lamp button "Toggle desk lamp" with `aria-pressed`; Enter/Space/click/tap; ≤ 2 toggles per second; reduced motion = instant.
+- [ ] Human visual approval of the four mood grades (colour-grade approximations, not physical relighting).
+- [ ] Explicit human visual approval of Stage 1I granted before starting Stage 1J.
 
 ---
 

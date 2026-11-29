@@ -46,6 +46,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Traced the telephone hit polygon from the master, extended the shared hotspot CSS and dev harness, wrote `tests/stage1g.spec.js` and the Stage 4 connection-inspection specification, captured verification evidence with Playwright + Microsoft Edge, and updated documentation. No artwork was generated or modified.
 ### Stage 1H — Floppy Extraction, Desk Patch & Interaction
 - **Claude (Anthropic, via Claude Code):** Traced the floppy silhouette from the master, extracted `floppy-disk.webp` and reconstructed `desk-patch-floppy.webp` with scripted canvas processing in headless Microsoft Edge (Laplace fill + real woodgrain from the same image; no generative tools), wrote `floppy.js`, the floppy CSS, harness additions and tests, captured verification evidence, and updated documentation. All floppy pixels and the handwritten label are original master pixels; the hidden desk under the disk is a documented approximation.
+### Stage 1I — Lighting System
+- **Claude (Anthropic, via Claude Code):** Wrote `lighting.css` (five CSS colour-grade presets), `room-lighting.js`, the lamp hotspot, harness controls and `tests/stage1i.spec.js`; traced the lamp polygon from the master; captured and measured the verification evidence with Playwright + Microsoft Edge. No raster artwork was created or modified.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

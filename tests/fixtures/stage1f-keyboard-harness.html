@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stage 1F/1G — Room Hotspot Verification Harness: keyboard + telephone (Dev Only)</title>
+  <title>Stage 1F–1I — Room Hotspot &amp; Lighting Verification Harness (Dev Only)</title>
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/css/crt.css" />
   <link rel="stylesheet" href="/assets/css/hotspots.css" />
+  <link rel="stylesheet" href="/assets/css/lighting.css" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #080503; overflow: hidden; }
 
@@ -22,6 +23,18 @@
       padding: 4px 8px; font: 12px/1.3 Consolas, monospace;
       color: #96e27e; background: rgba(0, 0, 0, 0.82); border: 1px solid #96e27e;
     }
+
+    /* Dev-only sample CRT text (?crt=text) to judge readability under each mood */
+    .harness-crt-text { font: 1.9cqi/1.35 "Courier New", monospace; color: #96e27e; text-shadow: 0 0 0.35cqi rgba(150, 226, 126, 0.45); align-items: flex-start; }
+    .harness-crt-text p { margin: 0; }
+    .harness-crt-text[hidden] { display: none; } /* .crt-screen-content sets display:flex */
+
+    /* Dev-only controls (?controls=1) */
+    .harness-controls {
+      position: fixed; left: 8px; bottom: 8px; z-index: 60; display: none; flex-wrap: wrap; gap: 4px; max-width: 60vw;
+      font: 12px Consolas, monospace; background: rgba(0, 0, 0, 0.8); padding: 6px; border: 1px solid #5a4a3a;
+    }
+    .harness-controls button { font: inherit; padding: 2px 6px; }
 
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -57,6 +70,12 @@
       <!-- Layer 1/2: empty curved CRT viewport (Stage 1C, unchanged) -->
       <div class="crt-screen-clip">
         <section class="crt-screen-viewport" id="crt-screen-viewport" data-crt-active="false" aria-label="CRT display viewport">
+          <div class="crt-screen-content harness-crt-text" id="harness-crt-text" hidden>
+            <p>C:\BUDDY&gt; status</p>
+            <p>BUDDY v0.1 .... ONLINE</p>
+            <p>404: page not found.</p>
+            <p>Stay a while? [Y/N]_</p>
+          </div>
           <div class="crt-glass-overlay" aria-hidden="true"></div>
         </section>
       </div>
@@ -77,6 +96,20 @@
              src="/assets/artwork/desk-patch-floppy.webp" width="158" height="101" alt="" />
         <img class="room-object room-object--floppy" id="floppy-object"
              src="/assets/objects/floppy-disk.webp" width="147" height="81" alt="" />
+      </div>
+
+      <!-- Stage 1I: per-mood lighting overlays (all transparent in "warm") -->
+      <div class="room-lighting-layer room-lighting-layer--shade" aria-hidden="true">
+        <div class="room-light room-light--dim"></div>
+        <div class="room-light room-light--sterile"></div>
+        <div class="room-light room-light--morning"></div>
+        <div class="room-light room-light--silent"></div>
+      </div>
+      <div class="room-lighting-layer room-lighting-layer--glow" aria-hidden="true">
+        <div class="room-light room-light--dim"></div>
+        <div class="room-light room-light--sterile"></div>
+        <div class="room-light room-light--morning"></div>
+        <div class="room-light room-light--silent"></div>
       </div>
 
       <!-- Stage 1F: keyboard hotspot (polygon in 1024x576 master px, inside obj-17 bounds) -->
@@ -107,6 +140,15 @@
             <polygon id="floppy-shape" class="room-hotspot__shape" points="828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512" />
           </svg>
         </button>
+        <!-- Stage 1I: lamp head (shade + lower neck); arm and calendar excluded -->
+        <button type="button" id="lamp-hotspot" class="room-hotspot room-hotspot--lamp"
+                data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested"
+                aria-label="Toggle desk lamp" aria-pressed="true">
+          <svg class="room-hotspot__svg" viewBox="826 40 158 106" preserveAspectRatio="none"
+               aria-hidden="true" focusable="false">
+            <polygon id="lamp-shape" class="room-hotspot__shape" points="826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120" />
+          </svg>
+        </button>
       </div>
 
       <div id="harness-event-log" class="harness-event-log" role="status" aria-live="polite"></div>
@@ -123,6 +165,9 @@
         <polygon points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" fill="rgba(255,226,154,0.12)" stroke="#ffe29a" stroke-width="1.5" />
         <rect x="753" y="335" width="113" height="110" fill="none" stroke="#ff6b9d" stroke-width="1" stroke-dasharray="3 2" />
         <rect x="949" y="395" width="75" height="99" fill="none" stroke="#a29bfe" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="827" y="0" width="197" height="285" fill="none" stroke="#b2bec3" stroke-width="1" stroke-dasharray="4 3" />
+        <polygon points="826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120" fill="rgba(255,226,154,0.12)" stroke="#ffe29a" stroke-width="1.5" />
+        <circle cx="906" cy="126" r="3" fill="none" stroke="#ff6b6b" stroke-width="1.2" />
         <g font-family="Consolas, monospace" font-size="11" font-weight="bold">
           <rect x="300" y="540" width="310" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
           <text x="305" y="552" fill="#ffe29a">Keyboard hit polygon | dashed = obj-17 bounds</text>
@@ -138,14 +183,26 @@
           <text x="761" y="330" fill="#ff6b9d">Mug obj-18</text>
           <rect x="950" y="496" width="72" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
           <text x="954" y="508" fill="#a29bfe">Cases 28</text>
+          <rect x="720" y="20" width="96" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="725" y="32" fill="#ffe29a">Lamp polygon</text>
         </g>
       </svg>
     </div>
   </main>
 
+  <!-- Dev-only controls (?controls=1); never part of site/ -->
+  <div class="harness-controls" id="harness-controls" aria-label="Harness controls">
+    <button data-mood="warm">warm</button><button data-mood="dim">dim</button><button data-mood="sterile">sterile</button>
+    <button data-mood="morning">morning</button><button data-mood="silent">silent</button>
+    <button data-act="lamp">lamp toggle</button><button data-act="reset">reset warm</button>
+    <button data-act="power">CRT power state</button><button data-act="floppy">floppy lift/return</button>
+    <button data-act="crt">CRT sample text</button>
+  </div>
+
   <script type="module">
     import { initRoomHotspots } from '/assets/js/room-hotspots.js';
     import { initFloppy } from '/assets/js/floppy.js';
+    import { initRoomLighting } from '/assets/js/room-lighting.js';
 
     const params = new URLSearchParams(location.search);
     const log = document.getElementById('harness-event-log');
@@ -161,6 +218,25 @@
     // events = terminal (Stage 1F), connectionEvents = telephone (Stage 1G), floppyEvents = floppy (Stage 1H)
     window.STAGE1F_HARNESS = { events: [], connectionEvents: [], floppyEvents: [] };
     window.STAGE1F_HARNESS.floppy = initFloppy(document.getElementById('crt-stage'));
+    window.STAGE1F_HARNESS.lamp = [];
+    window.STAGE1F_HARNESS.lighting = initRoomLighting(document.getElementById('crt-stage'), { lampButton: document.getElementById('lamp-hotspot') });
+    const crtText = document.getElementById('harness-crt-text'), crtView = document.getElementById('crt-screen-viewport');
+    window.STAGE1F_HARNESS.showCrtText = (on = true) => { crtText.hidden = !on; crtView.dataset.crtActive = String(on); };
+    if (params.get('crt') === 'text') window.STAGE1F_HARNESS.showCrtText(true);
+    if (params.get('controls') === '1') {
+      const panel = document.getElementById('harness-controls');
+      panel.style.display = 'flex';
+      panel.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        const H = window.STAGE1F_HARNESS;
+        if (b.dataset.mood) H.lighting.setMood(b.dataset.mood);
+        else if (b.dataset.act === 'lamp') H.lighting.toggleLamp();
+        else if (b.dataset.act === 'reset') H.lighting.reset();
+        else if (b.dataset.act === 'power') powerBtn.click();
+        else if (b.dataset.act === 'floppy') (H.floppy.state === 'resting' ? H.floppy.lift : H.floppy.release)();
+        else if (b.dataset.act === 'crt') H.showCrtText(crtText.hidden);
+      });
+    }
     const record = (list) => (e) => {
       list.push(e.detail);
       log.textContent = `${e.type} fired (${e.detail.input}) #${list.length}`;
@@ -169,6 +245,7 @@
     document.addEventListener('buddy:terminal-requested', record(window.STAGE1F_HARNESS.events));
     document.addEventListener('buddy:connection-requested', record(window.STAGE1F_HARNESS.connectionEvents));
     document.addEventListener('buddy:floppy-requested', record(window.STAGE1F_HARNESS.floppyEvents));
+    document.addEventListener('buddy:lamp-requested', record(window.STAGE1F_HARNESS.lamp));
 
     // Stage 1C behaviour kept so tests can prove the two controls do not interfere
     powerBtn.addEventListener('click', () => {
@@ -198,6 +275,9 @@
         floppyObject: norm(document.getElementById('floppy-object').getBoundingClientRect()),
         deskPatch: norm(document.getElementById('desk-patch-floppy').getBoundingClientRect()),
         floppyState: document.getElementById('crt-stage').dataset.floppyState,
+        lampBox: norm(document.getElementById('lamp-hotspot').getBoundingClientRect()),
+        lampPolygon: norm(document.getElementById('lamp-shape').getBoundingClientRect()),
+        lighting: document.getElementById('crt-stage').dataset.lighting,
         reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
         shapeTransition: getComputedStyle(document.querySelector('.room-hotspot__shape')).transitionDuration,
       };

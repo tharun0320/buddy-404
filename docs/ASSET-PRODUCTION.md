@@ -91,7 +91,7 @@
 7. **Fiction only:** no real network calls, no `navigator.onLine` / Service Worker / fetch manipulation; state lives in the game only. The resting desk in `room-base.webp` never changes and no modem is added.
 
 ## Stage 1H — Floppy Disk (`Buddy v0.1`) & Backup Assets
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — reviewed and recommended for approval; desk patch accepted for the brief lift; project owner authorized Stage 1I (Stage 1I instructions).
 - **Scope:** Extract the angled black 3.5-inch `"Buddy v0.1"` floppy disk (`obj-26`, `obj-27`, `798,447,145,83`) with a clean alpha mask (`site/assets/objects/floppy-disk.webp`) AND prepare a clean wooden desk patch (`site/assets/artwork/desk-patch-floppy.webp`) underneath so Stage 3 can lift, highlight, or select the floppy without leaving a ghost duplicate on the wood!
 - **Inputs:** `references/master-reference.png`, manifest `obj-26`/`obj-27`.
 - **Method:** **B** (extracted raster) + **C** (documented desk woodgrain reconstruction patch).
@@ -105,14 +105,17 @@
 - **Rollback:** Revert the Stage 1H commit (the resting room never depended on the new layers). Fallback if the patch is rejected: keep the static floppy and use only the hotspot event.
 
 ## Stage 1I — Desk Lamp, Lighting & Shadow Layers
+- **Status:** Completed — awaiting human visual approval.
 - **Scope:** Build lightweight **CSS blend-mode & radial gradient lighting overlays** (`site/assets/effects/` or pure CSS) aligned to the bronze lamp (`obj-23`, bulb `(906,126)` `obj-24`), CRT glow (`obj-08`), and power LED (`obj-12`) supporting `warm` (default matching master 1:1), `dim`, `sterile` (Stage 2), `morning` (Stage 3), and `silent` (Stage 3).
 - **Inputs:** `room-base.webp`, manifest `lightingRegions`.
 - **Method:** **E** (controlled lighting layers, zero replacement of the bronze lamp).
-- **Deliverables:** Parameterized lighting CSS classes & accessible lamp toggle hotspot.
+- **Deliverables:** `site/assets/css/lighting.css` (5 presets, filter + multiply/screen overlays), `site/assets/js/room-lighting.js` (`initRoomLighting`), lamp hotspot in `hotspots.css` + shared harness (`?controls=1`, `?crt=text`), `tests/stage1i.spec.js`, evidence in `references/analysis/stage1i/`. No raster assets.
+- **Layering:** room (1) and floppy objects (15) share one filter; overlays at 16; live CRT content raised to 17 so it is never graded; LED 20, CRT button 25, hotspots/focus 30.
+- **Lamp:** polygon `826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120`; story mood has priority over the lamp (lamp only acts while mood is warm); 500 ms toggle cooldown; 650 ms fades enabled after load.
 - **Acceptance:** Default `warm` state alters master color/contrast by ~0%; `dim` and future mood presets read cleanly without breaking CRT text contrast.
 - **Dependencies:** Stage 1H approved.
-- **Verification:** Screenshot matrix of `warm` vs `dim` vs master.
-- **Rollback:** Disable lighting overlay classes.
+- **Verification:** warm and restored-warm `0 / 589,824` changed; all moods captured at 1024×576; CRT text ≥ 11.77:1 and lamp focus ring ≥ 9.17:1 in every mood; 5-viewport alignment with no letterbox leakage.
+- **Rollback:** Remove `lighting.css`/`room-lighting.js` and the lamp hotspot (room renders as before).
 
 ## Stage 1J — Background Plant, Calendar, Manual & Environmental Details
 - **Scope:** Verify all static environmental props (`obj-01`–`obj-06`, `obj-25`, `obj-28`–`obj-35`) remain razor-sharp and uncompressed-artifact-free inside `room-base.webp` (no artificial redrawing or distracting loop animations).

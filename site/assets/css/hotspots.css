@@ -35,6 +35,12 @@
 
   --floppy-lift-mpx: 16; /* lift in 1024x576 master pixels */
   --floppy-motion-ms: 260ms;
+
+  /* obj-23 lamp head: shade + lower neck (x: 826, y: 40, w: 158, h: 106) */
+  --hs-lamp-left: 80.6640625%;
+  --hs-lamp-top: 6.9444444%;
+  --hs-lamp-width: 15.4296875%;
+  --hs-lamp-height: 18.4027778%;
 }
 
 .room-hotspots-layer {
@@ -55,6 +61,13 @@
   /* box is only a positioning frame; the polygon below takes the pointer */
   pointer-events: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.room-hotspot--lamp {
+  left: var(--hs-lamp-left);
+  top: var(--hs-lamp-top);
+  width: var(--hs-lamp-width);
+  height: var(--hs-lamp-height);
 }
 
 .room-hotspot--keyboard {

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   STAGE 1I — Cinematic room lighting (colour-grade presets, not relighting)
+   Contract: .crt-stage[data-lighting="warm|dim|sterile|morning|silent"]
+   (set by room-lighting.js; "warm" = the approved master, everything inactive).
+
+   Layer order inside .crt-stage (z-index):
+     1  .crt-room-base ............ graded by filter
+     15 .room-objects-layer ........ graded by the same filter (floppy, patch, floppy shadow)
+     16 .room-lighting-layer--shade . per-mood local shading, layer blends with mix-blend-mode: multiply
+     16 .room-lighting-layer--glow .. per-mood local glow, layer blends with mix-blend-mode: screen
+        (the blend mode sits on the layer itself: a z-indexed layer is an isolated group, so a blend
+         mode on its children would only see transparency; inside, moods cross-fade normally)
+     17 .crt-screen-clip ........... live CRT content stays ungraded and readable (was 10)
+     20 / 25 power LED / CRT button, 30 hotspots + focus rings: never graded
+   The room's baked lamp, reflections and shadows stay as photographed; presets only
+   scale and tint them. All values are in master-relative % so they scale with the stage.
+   ========================================================================== */
+
+:root {
+  --lighting-ms: 650ms; /* slow enough that a lamp toggle reads as a fade, never a flash */
+  --light-lamp-at: 88.4765625% 21.875%; /* bulb 906,126 */
+  --light-crt-at: 51.2695313% 42.7083333%; /* CRT glass centre 525,246 */
+}
+
+.crt-stage {
+  --light-filter: none;
+}
+
+.crt-stage .crt-screen-clip {
+  z-index: 17;
+}
+
+.crt-room-base,
+.room-objects-layer {
+  filter: var(--light-filter);
+}
+
+/* transitions only after room-lighting.js marks the stage ready (load + 1 frame): a style
+   resolved before this sheet arrived must snap to its real value, never fade from it */
+.crt-stage[data-lighting-ready] :is(.crt-room-base, .room-objects-layer) {
+  transition: filter var(--lighting-ms) ease;
+}
+
+.room-lighting-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.room-lighting-layer--shade { mix-blend-mode: multiply; }
+.room-lighting-layer--glow { mix-blend-mode: screen; }
+
+/* one element per mood so switching moods cross-fades instead of jumping */
+.room-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.crt-stage[data-lighting-ready] .room-light {
+  transition: opacity var(--lighting-ms) ease;
+}
+
+.room-lighting-layer--shade .room-light { background: var(--shade, transparent); }
+.room-lighting-layer--glow .room-light { background: var(--glow, transparent); }
+
+/* ---- dim: lamp turned down; room quieter, silhouettes kept, CRT still glows ---- */
+.crt-stage[data-lighting="dim"] { --light-filter: brightness(0.68) saturate(0.88); }
+.room-light--dim {
+  --shade: radial-gradient(ellipse 30% 46% at var(--light-lamp-at), rgb(118 100 88) 0%, rgb(178 166 156) 40%, rgb(226 220 214) 100%);
+  --glow: radial-gradient(ellipse 26% 38% at var(--light-crt-at), rgba(118, 205, 96, 0.14) 0%, rgba(118, 205, 96, 0) 70%);
+}
+
+/* ---- sterile: Evergreen; amber drained, neutral-cool cast, depth kept ---- */
+.crt-stage[data-lighting="sterile"] { --light-filter: saturate(0.42) brightness(0.92) contrast(1.06); }
+.room-light--sterile {
+  --shade: linear-gradient(rgb(214 221 228), rgb(204 212 220));
+}
+
+/* ---- morning: hopeful grade; gentle gold from the lamp side, no new light source ---- */
+.crt-stage[data-lighting="morning"] { --light-filter: brightness(1.05) saturate(1.06) contrast(0.98); }
+.room-light--morning {
+  --glow: radial-gradient(ellipse 75% 85% at var(--light-lamp-at), rgba(255, 208, 146, 0.13) 0%, rgba(255, 208, 146, 0) 70%);
+}
+
+/* ---- silent: muted and empty; silhouettes readable, never black ---- */
+.crt-stage[data-lighting="silent"] { --light-filter: saturate(0.3) brightness(0.62) contrast(0.95); }
+.room-light--silent {
+  --shade: linear-gradient(rgb(200 200 205), rgb(192 193 200));
+}
+
+.crt-stage[data-lighting="dim"] .room-light--dim,
+.crt-stage[data-lighting="sterile"] .room-light--sterile,
+.crt-stage[data-lighting="morning"] .room-light--morning,
+.crt-stage[data-lighting="silent"] .room-light--silent {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-room-base,
+  .room-objects-layer,
+  .room-light {
+    transition: none !important;
+  }
+}
