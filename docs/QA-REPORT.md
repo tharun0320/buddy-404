@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1M Verification Evidence
+# QA-REPORT.md — Stage 1C–1M.1 Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15, 1M in section 16. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15, 1M in section 16, 1M.1 in section 17. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -676,3 +676,61 @@ Locked files (§7.1) and Stage 1H assets (§12.1) are unchanged. The mobile layo
 - Safe-area insets are padded with `env()`, but the page does not opt into `viewport-fit=cover`, so on notched phones the browser keeps content inside the safe area.
 - Real-device testing was not done here (Playwright emulation in Edge only).
 - The harness file name still says "keyboard".
+
+---
+
+## 17. Stage 1M.1 — Full-Bleed Desktop Camera Correction
+
+**Baseline:** `bca8c194899e56121a9836a8492bcf34aabe0bac` (Stage 1M; mobile accepted, desktop correction requested)
+**Evidence:** the real production page via `references/analysis/stage1m1/capture.mjs` (before and after) and `plate.mjs`.
+
+### 17.1 Root cause (measured)
+
+`.scene > .crt-stage { width: min(100cqw, 100cqh × 16/9) }` contained the 16:9 room inside a scene shortened by the readout (97–104 px). At 1917×918 the scene was 1917×814, so the room was 1447 px wide, leaving **235 px black bars per side**. The owner saw about 259/256 in their own browser viewport.
+
+### 17.2 Fix
+
+The desktop now uses a cover-style camera (ADR-024):
+- one scale `--s` and clamped offsets shared by both stages;
+- an essential band (x 262–983, y 98–532) that is never cropped;
+- a blurred room-image extension at the sides only when a cap applies;
+- a gradient hand-off into the readout.
+
+Mobile is unchanged. All six artwork checksums are unchanged.
+
+### 17.3 Measurements (`/pricng`, full page)
+
+| Viewport | Side bars before (px) | Side bars after (px) | Stage after (w×h @ x, y) | Scene | Readout h | Page scroll |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1917x918 | 235.1 / 235.1 | 0 / 0 | 1917×1078.3 @ (0, -182.3) | 1917×814.8 | 103.2 | no |
+| 1366x768 | 87.8 / 87.8 | 0 / 0 | 1366×768.4 @ (0, -84.9) | 1366×670.6 | 97.4 | no |
+| 1366x650 | — | 31 / 31.1 | 1303.9×733.4 @ (31, -124.8) | 1366×552.6 | 97.4 | no |
+| 1440x900 | 12.6 / 12.6 | 0 / 0 | 1440×810 @ (0, -13.2) | 1440×796.8 | 103.2 | no |
+| 1920x1080 | 92.6 / 92.6 | 0 / 0 | 1920×1080 @ (0, -102.2) | 1920×976.8 | 103.2 | no |
+| 1920x900 | — | 20 / 20 | 1880×1057.5 @ (20, -179.9) | 1920×796.8 | 103.2 | no |
+| 2560x1080 | 412.6 / 412.6 | 127.6 / 127.7 | 2304.7×1296.4 @ (127.6, -220.6) | 2560×976.8 | 103.2 | no |
+| 2560x1440 | — | 0 / 0 | 2560×1440 @ (0, -103.2) | 2560×1336.8 | 103.2 | no |
+| 1024x576 | — | 0 / 0 | 1024×576 @ (0, -75.7) | 1024×478.6 | 97.4 | no |
+| 1280x720 | — | 0 / 0 | 1280×720 @ (0, -82.4) | 1280×622.6 | 97.4 | no |
+| 1536x864 | — | 0 / 0 | 1536×864 @ (0, -92.1) | 1536×760.8 | 103.2 | no |
+| 390x844 | 0 / 0 | 0 / 0 | 960×540 @ (-296.3, -78.8) | 390×390 | 501.4 | yes (mobile) |
+| 844x390 | — | 0 / 0 | 960×540 @ (-69.3, -78.8) | 390×390 | 394.2 | yes (mobile) |
+| 320x568 | — | 0 / 0 | 787.7×443.1 @ (-243.1, -64.6) | 320×320 | 581 | yes (mobile) |
+| 360x740 | — | 0 / 0 | 886.1×498.5 @ (-273.5, -72.7) | 360×360 | 572.6 | yes (mobile) |
+| 768x1024 | — | 0 / 0 | 1890.5×1063.4 @ (-583.4, -155.1) | 768×768 | 394.2 | yes (mobile) |
+
+### 17.4 Tests
+
+- **New:** `tests/stage1m1.spec.js` (13 tests). For every required desktop size: no bars (or a centred, capped room with the extension), the band in shot, both stages identical, the power button and lamp at their master coordinates, the readout visible and no scroll. Also: lamp, monitor and Home focus at 1917×918; dialogue, lighting and a single controller through a resize chain across the desktop, capped and mobile cameras.
+- **Updated** (intent kept, contain-fit geometry replaced):
+  - `tests/stage1l.spec.js`: "readout below the stage" became "readout below the visible scene", and "room ≥ 80% width" now measures the visible room.
+  - `tests/stage1m.spec.js`: "stage.left ≥ 0" became "the room covers the full width at desktop scale".
+- The first run of the new spec failed one test of my own: a focus check ran after a click had moved focus. Fixed by reloading before the check.
+- `npm test -- --workers=2`: **130 passed, 0 failed, 0 skipped** (30.4 s, 0 server aborts).
+- Repeats (×10, 2 workers): wake/expression **80/80**; resize/orientation/shared state **30/30**.
+
+### 17.5 Known limitations
+
+- On desktop the top of the wall and banner, part of the lamp shade above y 98, and the far foreground are cropped by design.
+- Under the capped fallback the blurred side extensions only approximate the mood grades.
+- Real-browser inspection on the owner's laptop is still needed: emulation can't reproduce their browser chrome height exactly.

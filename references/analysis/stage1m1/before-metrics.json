@@ -1,0 +1,152 @@
+{
+  "1917x918": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1917,
+      "h": 813.8
+    },
+    "stage": {
+      "x": 235.1,
+      "y": 0,
+      "w": 1446.8,
+      "h": 813.8
+    },
+    "recovery": {
+      "x": 0,
+      "y": 813.8,
+      "w": 1917,
+      "h": 104.2
+    },
+    "leftMargin": 235.1,
+    "rightMargin": 235.1,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1366x768": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 669.6
+    },
+    "stage": {
+      "x": 87.8,
+      "y": 0,
+      "w": 1190.4,
+      "h": 669.6
+    },
+    "recovery": {
+      "x": 0,
+      "y": 669.6,
+      "w": 1366,
+      "h": 98.4
+    },
+    "leftMargin": 87.8,
+    "rightMargin": 87.8,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1440x900": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 795.8
+    },
+    "stage": {
+      "x": 12.6,
+      "y": 0,
+      "w": 1414.8,
+      "h": 795.8
+    },
+    "recovery": {
+      "x": 0,
+      "y": 795.8,
+      "w": 1440,
+      "h": 104.2
+    },
+    "leftMargin": 12.6,
+    "rightMargin": 12.6,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1920x1080": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 975.8
+    },
+    "stage": {
+      "x": 92.6,
+      "y": 0,
+      "w": 1734.8,
+      "h": 975.8
+    },
+    "recovery": {
+      "x": 0,
+      "y": 975.8,
+      "w": 1920,
+      "h": 104.2
+    },
+    "leftMargin": 92.6,
+    "rightMargin": 92.6,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "2560x1080": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 2560,
+      "h": 975.8
+    },
+    "stage": {
+      "x": 412.6,
+      "y": 0,
+      "w": 1734.8,
+      "h": 975.8
+    },
+    "recovery": {
+      "x": 0,
+      "y": 975.8,
+      "w": 2560,
+      "h": 104.2
+    },
+    "leftMargin": 412.6,
+    "rightMargin": 412.6,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "390x844": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 390
+    },
+    "stage": {
+      "x": -296.3,
+      "y": -78.8,
+      "w": 960,
+      "h": 540
+    },
+    "recovery": {
+      "x": 0,
+      "y": 390,
+      "w": 390,
+      "h": 502.4
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  }
+}

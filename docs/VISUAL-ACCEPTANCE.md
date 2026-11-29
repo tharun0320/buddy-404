@@ -132,8 +132,17 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] CRT `h1` ≥ 20 CSS px, prompt ≥ 14, readout dialogue 16, path 14; every mobile target ≥ 44×44; no horizontal overflow from 320 px up.
 - [x] Mobile Desk lamp / Monitor controls share state, events and `aria-pressed` with the physical controls across resizes; physical hotspots leave the tab order on mobile.
 - [x] Desktop composition unchanged apart from a 1 px larger readout (regression plate).
-- [ ] Owner inspection on a real phone and approval of the mobile close-up.
+- [x] Mobile composition reviewed and accepted (stated in the Stage 1M.1 instructions); final Stage 1M approval pending the desktop correction below.
 - [ ] Explicit human visual approval of Stage 1M granted before starting Stage 1N.
+
+## 4i. Stage 1M.1 Verification Gate (Full-Bleed Desktop Camera)
+
+- [x] Root cause confirmed (contain fit inside a scene shortened by the readout: 235 px bars per side at 1917×918).
+- [x] Cover-style camera shared by both stages; essential band (x 262–983, y 98–532) never cropped; room never stretched.
+- [x] 0 px side bars at 1024×576, 1280×720, 1366×768, 1440×900, 1536×864, 1917×918, 1920×1080 and 2560×1440. Capped short/wide windows (1366×650, 1920×900, 2560×1080) are centred, with the blurred room-image extension at the sides (≤ 6% of the width).
+- [x] Readout fully visible with no page scroll on desktop; Home is the second Tab stop; lamp, monitor and dialogue work at 1917×918.
+- [x] Mobile camera unchanged (Stage 1M tests pass).
+- [ ] Owner re-inspection on the laptop, and explicit approval of Stage 1M / 1M.1.
 
 ---
 

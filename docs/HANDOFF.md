@@ -1,6 +1,14 @@
-# HANDOFF.md — Stage 1M -> Stage 1N
+# HANDOFF.md — Stage 1M / 1M.1 -> Stage 1N
 
-**Last Completed Stage:** Stage 1M — Cinematic Mobile Composition & Responsive Experience *(Awaiting Human Visual Approval — inspect on a phone)*  
+**Latest correction:** Stage 1M.1 — Full-Bleed Desktop Cinematic Viewport *(Awaiting Human Visual Approval — inspect on the laptop)*
+
+- **Root cause:** a contain-fit 16:9 room inside a scene shortened by the readout gave 235 px bars per side at 1917×918.
+- **Fix:** a cover-style desktop camera (`--s` on `.scene` in `buddy.css`), shared by both stages, with a protected band (x 262–983, y 98–532). Unusually wide or short windows get a centred room plus a blurred extension of the same image. The readout blends in through a gradient, and mobile is unchanged.
+- **Results:** 0 px side bars at all ordinary desktop sizes, including 1917×918.
+- **Tests:** `tests/stage1m1.spec.js`; full suite **130/130** (2 workers).
+- **Details:** ADR-024, QA §17, `references/analysis/stage1m1/`.
+
+**Last Completed Stage:** Stage 1M — Cinematic Mobile Composition & Responsive Experience *(mobile accepted; final approval pending the 1M.1 desktop correction)*  
 **Baseline:** Stage 1L `746227c20bef518a8ca0171ed4afb3c79538a4c3` (reviewed and recommended for approval; owner authorized Stage 1M)  
 **Next Stage:** **Stage 1N — Independent Visual Verification & Final Approval Gate**  
 **Human Approval Required Before Starting Stage 1N:** **YES**

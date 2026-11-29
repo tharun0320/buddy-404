@@ -117,13 +117,15 @@ test.describe('Stage 1L production assembly', () => {
       await page.goto('/pricng');
       const m = await page.evaluate(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
-        return { stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), power: r('.crt-hw-btn--power') /* physical button (Stage 1M added a mobile [data-monitor-power] control) */, overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
+        return { scene: r('.scene'), stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), power: r('.crt-hw-btn--power') /* physical button (Stage 1M added a mobile [data-monitor-power] control) */, overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
       });
       expect(m.stage.width / m.stage.height).toBeCloseTo(16 / 9, 2);
       for (const k of ['x', 'y', 'width', 'height']) expect(m.controls[k]).toBeCloseTo(m.stage[k], 1);
-      expect(m.recovery.top).toBeGreaterThanOrEqual(m.stage.bottom - 0.5); // readout never covers the artwork
+      // Stage 1M.1: the stage is a cover-style camera cropped by the .scene window, so the readout sits below the
+      // visible scene (not below the uncropped stage) and the visible room spans (almost) the full width.
+      expect(m.recovery.top).toBeGreaterThanOrEqual(m.scene.bottom - 0.5); // readout never covers the artwork
       expect(m.recovery.bottom).toBeLessThanOrEqual(h + 0.5);
-      expect(m.stage.width).toBeGreaterThan(w * 0.8); // the room dominates
+      expect(Math.min(m.stage.right, m.scene.right) - Math.max(m.stage.left, m.scene.left)).toBeGreaterThan(w * 0.8); // the room dominates
       expect((m.power.left - m.stage.left) / m.stage.width).toBeCloseTo(665 / 1024, 2);
       expect((m.power.top - m.stage.top) / m.stage.height).toBeCloseTo(396 / 576, 2);
       expect(m.overflow).toBe(false);

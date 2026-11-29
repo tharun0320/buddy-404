@@ -10,7 +10,7 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current Stage:** Stage 1M — the production 404 page is the assembled cinematic room on desktop and an intimate close-up of Buddy's monitor on phones (same photograph, one shared camera crop for every layer), with a readable recovery readout and visible Desk lamp / Monitor controls on mobile. Works without JavaScript. Awaiting visual approval before Stage 1N (independent verification and final approval gate).
+- **Current Stage:** Stage 1M.1 — the production 404 page fills the desktop browser edge to edge (cover-style camera that never crops the CRT, keyboard, floppy, telephone or lamp) and shows an intimate close-up of Buddy's monitor on phones, with a readable recovery readout. Works without JavaScript. Awaiting the owner's visual approval of Stage 1M / 1M.1 before Stage 1N.
 - **Upcoming Stages:** Stage 1 (1995 computer room visual identity & Buddy's first screen), Stage 2 (dialogue, Evergreen conflict, decision), Stage 3 (floppy backup, `REASON.TXT`, four endings, persistence), Stage 4 (hardware mini-interactions, sound, terminal, i18n), Stage 5 (QA/a11y/performance audit), Stage 6 (final deployment & submission). See [`docs/STAGES.md`](docs/STAGES.md).
 
 ---

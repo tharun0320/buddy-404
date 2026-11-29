@@ -150,7 +150,10 @@ test.describe('Stage 1M mobile camera', () => {
     await page.goto('/pricng');
     await page.waitForFunction(() => window.BUDDY_STAGE1);
     const stage = await rect(page, '[data-room-stage]');
-    expect(stage.left).toBeGreaterThanOrEqual(0);
+    // desktop camera (Stage 1M.1): the room covers the full width at desktop scale, not the mobile close-up scale
+    expect(stage.left).toBeLessThanOrEqual(0.5);
+    expect(stage.right).toBeGreaterThanOrEqual(1280 - 0.5);
+    expect(stage.width / 1280).toBeLessThan(1.2);
     expect(stage.width / stage.height).toBeCloseTo(16 / 9, 2);
     await expect(page.getByRole('button', { name: 'Toggle desk lamp' })).toBeVisible();
     await expect(page.locator('.recovery__room-controls')).toBeHidden();

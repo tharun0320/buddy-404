@@ -1,0 +1,402 @@
+{
+  "1917x918": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1917,
+      "h": 814.8
+    },
+    "stage": {
+      "x": 0,
+      "y": -182.3,
+      "w": 1917,
+      "h": 1078.3
+    },
+    "recovery": {
+      "x": 0,
+      "y": 814.8,
+      "w": 1917,
+      "h": 103.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1366x768": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 670.6
+    },
+    "stage": {
+      "x": 0,
+      "y": -84.9,
+      "w": 1366,
+      "h": 768.4
+    },
+    "recovery": {
+      "x": 0,
+      "y": 670.6,
+      "w": 1366,
+      "h": 97.4
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1366x650": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 552.6
+    },
+    "stage": {
+      "x": 31,
+      "y": -124.8,
+      "w": 1303.9,
+      "h": 733.4
+    },
+    "recovery": {
+      "x": 0,
+      "y": 552.6,
+      "w": 1366,
+      "h": 97.4
+    },
+    "leftMargin": 31,
+    "rightMargin": 31.1,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1440x900": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 796.8
+    },
+    "stage": {
+      "x": 0,
+      "y": -13.2,
+      "w": 1440,
+      "h": 810
+    },
+    "recovery": {
+      "x": 0,
+      "y": 796.8,
+      "w": 1440,
+      "h": 103.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1920x1080": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 976.8
+    },
+    "stage": {
+      "x": 0,
+      "y": -102.2,
+      "w": 1920,
+      "h": 1080
+    },
+    "recovery": {
+      "x": 0,
+      "y": 976.8,
+      "w": 1920,
+      "h": 103.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1920x900": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 796.8
+    },
+    "stage": {
+      "x": 20,
+      "y": -179.9,
+      "w": 1880,
+      "h": 1057.5
+    },
+    "recovery": {
+      "x": 0,
+      "y": 796.8,
+      "w": 1920,
+      "h": 103.2
+    },
+    "leftMargin": 20,
+    "rightMargin": 20,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "2560x1080": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 2560,
+      "h": 976.8
+    },
+    "stage": {
+      "x": 127.6,
+      "y": -220.6,
+      "w": 2304.7,
+      "h": 1296.4
+    },
+    "recovery": {
+      "x": 0,
+      "y": 976.8,
+      "w": 2560,
+      "h": 103.2
+    },
+    "leftMargin": 127.6,
+    "rightMargin": 127.7,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "2560x1440": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 2560,
+      "h": 1336.8
+    },
+    "stage": {
+      "x": 0,
+      "y": -103.2,
+      "w": 2560,
+      "h": 1440
+    },
+    "recovery": {
+      "x": 0,
+      "y": 1336.8,
+      "w": 2560,
+      "h": 103.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1024x576": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 478.6
+    },
+    "stage": {
+      "x": 0,
+      "y": -75.7,
+      "w": 1024,
+      "h": 576
+    },
+    "recovery": {
+      "x": 0,
+      "y": 478.6,
+      "w": 1024,
+      "h": 97.4
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1280x720": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 622.6
+    },
+    "stage": {
+      "x": 0,
+      "y": -82.4,
+      "w": 1280,
+      "h": 720
+    },
+    "recovery": {
+      "x": 0,
+      "y": 622.6,
+      "w": 1280,
+      "h": 97.4
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "1536x864": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 1536,
+      "h": 760.8
+    },
+    "stage": {
+      "x": 0,
+      "y": -92.1,
+      "w": 1536,
+      "h": 864
+    },
+    "recovery": {
+      "x": 0,
+      "y": 760.8,
+      "w": 1536,
+      "h": 103.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": false,
+    "overflowX": false,
+    "errors": 0
+  },
+  "390x844": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 390
+    },
+    "stage": {
+      "x": -296.3,
+      "y": -78.8,
+      "w": 960,
+      "h": 540
+    },
+    "recovery": {
+      "x": 0,
+      "y": 390,
+      "w": 390,
+      "h": 501.4
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  },
+  "844x390": {
+    "scene": {
+      "x": 227,
+      "y": 0,
+      "w": 390,
+      "h": 390
+    },
+    "stage": {
+      "x": -69.3,
+      "y": -78.8,
+      "w": 960,
+      "h": 540
+    },
+    "recovery": {
+      "x": 0,
+      "y": 390,
+      "w": 844,
+      "h": 394.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  },
+  "320x568": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 320,
+      "h": 320
+    },
+    "stage": {
+      "x": -243.1,
+      "y": -64.6,
+      "w": 787.7,
+      "h": 443.1
+    },
+    "recovery": {
+      "x": 0,
+      "y": 320,
+      "w": 320,
+      "h": 581
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  },
+  "360x740": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 360
+    },
+    "stage": {
+      "x": -273.5,
+      "y": -72.7,
+      "w": 886.1,
+      "h": 498.5
+    },
+    "recovery": {
+      "x": 0,
+      "y": 360,
+      "w": 360,
+      "h": 572.6
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  },
+  "768x1024": {
+    "scene": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 768
+    },
+    "stage": {
+      "x": -583.4,
+      "y": -155.1,
+      "w": 1890.5,
+      "h": 1063.4
+    },
+    "recovery": {
+      "x": 0,
+      "y": 768,
+      "w": 768,
+      "h": 394.2
+    },
+    "leftMargin": 0,
+    "rightMargin": 0,
+    "pageScroll": true,
+    "overflowX": false,
+    "errors": 0
+  }
+}

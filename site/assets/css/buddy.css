@@ -53,24 +53,56 @@ body {
   height: 100vh;
   height: 100dvh;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(280px, 1fr) auto; /* if zoomed text needs more room, the page scrolls instead of clipping */
   grid-template-columns: 100%;
 }
 
-/* both .scene elements share row 1, so the visual and control stages are the same size */
+/* both .scene elements share row 1, so the visual and control stages are the same size.
+   Stage 1M.1 desktop camera: the stage covers the scene (no side bars), but the scale is capped
+   so the essential band — master x 262..983 (keyboard .. lamp), y 98..532 (monitor top ..
+   keyboard/floppy) — always stays in shot; the crop is centred on that band (622, 315).
+   When the cap applies (very wide or short windows) the stage is centred and the sides show a
+   darkened, blurred extension of the same room image. Every layer lives inside the stage, so the
+   room, CRT, Buddy, LED, floppy, hotspots and lighting share this one transform. */
 .scene {
   grid-row: 1;
   grid-column: 1;
   min-height: 0;
   container-type: size;
-  display: grid;
-  place-items: center;
+  position: relative;
   overflow: hidden;
+  --s: min(max(100cqw / 1024, 100cqh / 576), 100cqh / 434, 100cqw / 721); /* CSS px per master px */
+}
+.scene:not(.scene--controls)::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  background: url("/assets/artwork/room-base.webp") 50% 55% / cover no-repeat;
+  filter: blur(28px) brightness(0.4) saturate(0.85);
+}
+.scene:has([data-lighting="dim"])::before { filter: blur(28px) brightness(0.28) saturate(0.8); }
+.scene:has([data-lighting="sterile"])::before { filter: blur(28px) brightness(0.36) saturate(0.4); }
+.scene:has([data-lighting="silent"])::before { filter: blur(28px) brightness(0.25) saturate(0.3); }
+/* soft hand-off from the photograph into the readout */
+.scene:not(.scene--controls)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(14, 9, 5, 0), var(--panel));
+  pointer-events: none;
 }
 .scene--controls { z-index: 1; pointer-events: none; }
 
-/* largest 16:9 stage that fits the scene cell; never stretched, never cropped */
-.scene > .crt-stage { width: min(100cqw, calc(100cqh * 16 / 9)); }
+.scene > .crt-stage {
+  --gx: calc(100cqw - 1024 * var(--s)); /* > 0 only when the cap leaves side space */
+  --gy: calc(100cqh - 576 * var(--s));
+  position: absolute;
+  width: calc(1024 * var(--s)); /* height follows from aspect-ratio 16/9: never stretched */
+  left: clamp(min(var(--gx), var(--gx) / 2), calc(50cqw - 622 * var(--s)), max(0px, var(--gx) / 2));
+  top: clamp(min(var(--gy), var(--gy) / 2), calc(50cqh - 315 * var(--s)), max(0px, var(--gy) / 2));
+}
 .crt-stage--controls { pointer-events: none; }
 
 /* monitor standby: Buddy's display fades out, the original dark glass remains */
@@ -87,7 +119,6 @@ body {
   row-gap: 4px;
   padding: 8px max(16px, calc((100vw - 1180px) / 2)) 10px;
   background: var(--panel);
-  border-top: 1px solid var(--rule);
 }
 .recovery p { margin: 0; }
 .recovery__readout { grid-area: readout; min-width: 0; }
@@ -165,6 +196,8 @@ body {
 
   /* physical hotspots are cropped or too small to touch here: the readout's room controls replace
      them, so the physical copies leave the tab order (one focusable copy per layout) */
+  .scene:not(.scene--controls)::before { display: none; }
+
   .crt-stage--controls .crt-controls-layer,
   .crt-stage--controls .room-hotspots-layer { display: none; }
 
