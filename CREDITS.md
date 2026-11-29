@@ -38,6 +38,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Assisted with concept development, production planning, and prompt preparation across stages, in addition to generating the original approved master concept artwork (`references/master-reference-source.jpg` / `references/master-reference.png`; exact underlying image-generation model version not claimed).
 ### Stage 1D — Coffee Cup & Evergreen Branding Verification
 - **Claude (Anthropic, via Claude Code):** Verified artwork checksums, ran the decoded RGB comparison of the mug and Evergreen branding regions in headless Edge, produced `references/analysis/stage1d/` evidence, and updated documentation. No artwork was generated or modified.
+### Stage 1E — Flip Clock & Base Unit Verification
+- **Claude (Anthropic, via Claude Code):** Verified artwork checksums, ran the decoded RGB comparison of the flip clock and base unit in headless Edge, produced `references/analysis/stage1e/` evidence, and updated documentation. No artwork was generated or modified.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

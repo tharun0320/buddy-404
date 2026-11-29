@@ -49,14 +49,15 @@
 - **Rollback:** Revert the Stage 1D commit (documentation and QA files only).
 
 ## Stage 1E — Flip Clock (`PM 4 04`)
-- **Scope:** Preserve the burnt-orange flip clock (`obj-15`) and dark audio base (`obj-16`) directly in `room-base.webp` for resting `PM 4 04` fidelity; prepare an optional crisp CSS/raster flap overlay strictly matching the original typography if Stage 2–3 requires a subtle flip cue.
+- **Status:** Completed — awaiting human visual approval.
+- **Scope:** Verify and lock the burnt-orange flip clock (`obj-15`) and dark base unit (`obj-16`) as preserved static assets in `room-base.webp`. The clock stays permanently frozen at `PM 4:04` (storytelling; never synced to visitor time). No flap overlay, animation, ticking, hotspot, CSS or JS.
 - **Inputs:** `references/master-reference.png`, manifest `obj-15`.
-- **Method:** **A** (preserved master) + optional **D/E** flap overlay.
-- **Deliverables:** Verified static alignment + optional `flip-digit` overlay spec.
+- **Method:** **A** (preserved master) only.
+- **Deliverables:** `references/analysis/stage1e/flip-clock-base-comparison.png`, `flip-clock-base-pixel-audit.json`, `stage1e-verify.mjs` (QA only, outside `site/`).
 - **Acceptance:** `PM 4 04` legibility, shell sheen, and shadow remain untouched.
 - **Dependencies:** Stage 1D approved.
-- **Verification:** Visual crop comparison.
-- **Rollback:** Remove optional flap overlay.
+- **Verification:** Decoded RGB comparison: clock `17,204` px and base `28,884` px, `0` changed, `max RGB diff 0` across master, `room-base-clean.png`, `room-base.webp`, and the Stage 1C render.
+- **Rollback:** Revert the Stage 1E commit (documentation and QA files only).
 
 ## Stage 1F — Vintage Keyboard & Physical Controls
 - **Scope:** Preserve `obj-17` directly in `room-base.webp` (maintaining exact sculpted keycaps, wear, and shadows) with an optional accessible focus/click hotspot for Stage 4's hidden terminal shortcut.

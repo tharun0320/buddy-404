@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1D",
+  "stage": "1E",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -137,6 +137,32 @@
       "mugBrandingComparison": "references/analysis/stage1d/mug-branding-comparison.png",
       "pixelAuditJson": "references/analysis/stage1d/mug-branding-pixel-audit.json",
       "verifyScript": "references/analysis/stage1d/stage1d-verify.mjs"
+    }
+  },
+  "stage1eFlipClockBaseLock": {
+    "status": "completed-awaiting-visual-approval",
+    "decision": "Flip clock (obj-15) and base unit (obj-16) are verified preserved static environmental assets rendered directly from room-base.webp. The clock is permanently frozen at PM 4:04 as environmental storytelling (Buddy's forgotten corner of the internet / the 404 itself); it is never synced to visitor time. REASON.TXT local timestamps are a separate system and unaffected. No extraction, background patch, flap overlay, animation, ticking, hotspot, CSS or JS was created.",
+    "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
+    "browserRenderCompared": "references/analysis/stage1c/crt-empty-assembly.png (Stage 1C 1024x576 empty browser capture)",
+    "regionAudit": [
+      { "id": "obj-15-flip-clock", "bounds": { "x": 69, "y": 252, "width": 187, "height": 92 }, "comparedPixels": 17204, "masterVsRoomBaseClean": { "changed": 0, "maxRgbDiff": 0 }, "masterVsRoomBaseWebp": { "changed": 0, "maxRgbDiff": 0 }, "masterVsStage1cRender": { "changed": 0, "maxRgbDiff": 0 } },
+      { "id": "obj-16-clock-base-unit", "bounds": { "x": 44, "y": 332, "width": 249, "height": 116 }, "comparedPixels": 28884, "masterVsRoomBaseClean": { "changed": 0, "maxRgbDiff": 0 }, "masterVsRoomBaseWebp": { "changed": 0, "maxRgbDiff": 0 }, "masterVsStage1cRender": { "changed": 0, "maxRgbDiff": 0 } }
+    ],
+    "sampledColourCheck": {
+      "clockShell532008": "nearest #531F07 at (110,257), max channel delta 1",
+      "clockNumeral916646": "exact pixel present at (196,300)",
+      "clockDisplay1C0C04": "nearest #1B0D04 at (194,269), max channel delta 1",
+      "baseRedLedFB5F48": "exact pixel present at (231,388)"
+    },
+    "redIndicatorLights": [
+      { "x": 230, "y": 385, "width": 4, "height": 5, "peakHex": "#FF866B", "role": "bright standby LED" },
+      { "x": 217, "y": 386, "width": 1, "height": 2, "peakHex": "#B6473C", "role": "dim secondary indicator" }
+    ],
+    "boundsVerdict": "obj-15 and obj-16 bounds confirmed against the master; no correction applied. obj-16 bounds also contain the occluding pen holder (obj-30) at left and manual (obj-29) corner at bottom, as documented.",
+    "verificationPlates": {
+      "flipClockBaseComparison": "references/analysis/stage1e/flip-clock-base-comparison.png",
+      "pixelAuditJson": "references/analysis/stage1e/flip-clock-base-pixel-audit.json",
+      "verifyScript": "references/analysis/stage1e/stage1e-verify.mjs"
     }
   },
   "crtScreenAperture": {
@@ -841,7 +867,7 @@
         "ny": 0.5972
       },
       "zIndex": 38,
-      "renderMethod": "A. Preserved master artwork (Stage 1B-1E) / B. Extracted raster + crisp flap overlay if animated",
+      "renderMethod": "A. Preserved master artwork (rendered directly from room-base.webp; no extraction or flap overlay)",
       "material": "Burnt-orange/amber-brown retro plastic shell + dark acrylic window + matte black flip tiles",
       "textureDetails": "Rounded bevels, split-flap center seam, clean off-white PM 4 04 numerals",
       "sampledColors": [
@@ -852,14 +878,14 @@
       "lighting": "Warm specular highlight along top-right rounded rim from distant right lamp",
       "shadow": "Dark grounded contact shadow onto audio receiver top (16)",
       "occlusion": "Rests solidly on top of equipment underneath clock (16); left of bg left chassis (34)",
-      "interactive": true,
+      "interactive": false,
       "states": [
         "4:04-static",
-        "optional-flip-tick"
+        "permanently-frozen"
       ],
-      "animation": "Preserve exact 4:04 typography; any future flap motion must respect reduced-motion",
-      "accessibility": "Accessible label noting clock displays 4:04 PM",
-      "productionStatus": "specified-stage-1a",
+      "animation": "none (permanently frozen at PM 4:04; no real-time sync, countdown, flip, ticking or random digits)",
+      "accessibility": "Decorative environmental prop (part of aria-hidden room-base.webp; no hotspot or tab stop)",
+      "productionStatus": "verified-preserved-stage-1e",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -885,7 +911,7 @@
         "ny": 0.7778
       },
       "zIndex": 35,
-      "renderMethod": "A. Preserved master artwork (+ E. subtle red LED pulse optional)",
+      "renderMethod": "A. Preserved master artwork (rendered directly from room-base.webp; red indicators steady, no pulse overlay)",
       "material": "Dark charcoal-black metal/plastic vintage receiver or tape deck",
       "textureDetails": "Perforated front speaker/vent grille, recessed tape/meter bay, glowing red LED (231,388), two dark rotary knobs",
       "sampledColors": [
@@ -901,7 +927,7 @@
       ],
       "animation": "None (keep red LED steady; never rapid-flash)",
       "accessibility": "Decorative hardware (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1e",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1631,6 +1657,7 @@
       "animation": "none",
       "accessibility": "Visual world-building branding (aria-hidden)",
       "productionStatus": "specified-stage-1a",
+      "measuredBoundsCorrectionStage1E": { "x": 353, "y": 379, "width": 98, "height": 27, "reason": "Dark ink of the trailing N in EVERGREEN ends at x=450 (Stage 1E column scan); original width 92 stopped at x=444. Documentation-only; sourceBounds left unchanged and no artwork modified." },
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

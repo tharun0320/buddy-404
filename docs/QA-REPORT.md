@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C & 1D Verification Evidence
+# QA-REPORT.md — Stage 1C–1E Verification Evidence
 
-> Stage 1D results are in section 7. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, Stage 1E in section 8. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -136,3 +136,39 @@ Full frame: `room-base-clean.png` vs `room-base.webp` `0 / 589,824` changed; `ro
 ### 7.5 Boundary compliance
 
 No changes to `site/`, Evergreen host pages, `preview.py`, `netlify.toml`, production artwork, the Stage 1C CRT assembly, or existing tests. QA evidence lives only in `references/analysis/stage1d/`.
+
+---
+
+## 8. Stage 1E — Flip Clock & Base Unit Verification
+
+**Approved Baseline:** `f8402fa313cd8708510b62977de0316a3d16ed5a` (Stage 1D)
+**Method:** same decoder as section 7. Script: `references/analysis/stage1e/stage1e-verify.mjs`.
+
+### 8.1 Checksums (unchanged)
+
+All four locked files match section 7.1 exactly (`CA975031…2B2E`, `C4AD7CFA…B44B5`, `D455D922…110C`, `47AC6E00…C4`).
+
+### 8.2 Region pixel audit (master vs `room-base-clean.png` / `room-base.webp` / Stage 1C empty render)
+
+| Region | Bounds | Compared px | Changed px (all three pairs) | Max RGB diff |
+| :--- | :--- | ---: | ---: | ---: |
+| `obj-15-flip-clock` | `69,252 187×92` | `17,204` | `0` | `0` |
+| `obj-16-clock-base-unit` | `44,332 249×116` | `28,884` | `0` | `0` |
+
+Full frame: `room-base-clean.png` vs `room-base.webp` and `room-base.webp` vs Stage 1C render both `0 / 589,824` changed.
+
+### 8.3 Measurement and visual checks
+
+- **Sampled colours:** clock numeral `#916646` exact at `(196,300)`; shell `#532008` nearest `#531F07` (Δ1); display `#1C0C04` nearest `#1B0D04` (Δ1); base red LED `#FB5F48` exact at `(231,388)`.
+- **Red indicators:** bright LED `230,385 4×5` (peak `#FF866B`) and a dim secondary indicator `217,386 1×2` (peak `#B6473C`). Unchanged and steady.
+- **Visual (plate `references/analysis/stage1e/flip-clock-base-comparison.png`):** burnt-orange rounded shell, dark recessed window, split-flap digits reading `PM 4 04` in warm beige, wear, upper-right lamp highlights and contact shadow onto the base are identical across master, `room-base.webp` and the Stage 1C render. The base unit's dark casing, textured grille, two knobs, recessed bay and red indicators are identical; it sits directly beneath the clock as in the master. No differences observed.
+- **Bounds:** confirmed; no correction. `obj-16` bounds also take in the pen holder (`obj-30`) at left and the manual (`obj-29`) corner at the bottom, which occlude it in the master.
+- **Stage 1D follow-up (documentation only):** column scan of `obj-33` shows the trailing "N" ink ends at `x=450`. Recorded as `measuredBoundsCorrectionStage1E` (`353,379 98×27`) in the manifest; `sourceBounds` and artwork unchanged.
+
+### 8.4 `npm test` (single run, after Stage 1E edits)
+
+**37 passed, 0 failed** (`29.9s`). The `runOpeningWake()` timer race did not fire on this run; a pass does not mean it is fixed. It remains scheduled for Stage 1K and the test is untouched.
+
+### 8.5 Boundary compliance
+
+No changes to `site/`, Evergreen host pages, `preview.py`, `netlify.toml`, production artwork, the CRT assembly, or existing tests. QA evidence lives only in `references/analysis/stage1e/`.

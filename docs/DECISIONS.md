@@ -71,6 +71,6 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Decision:** The coffee mug (`obj-18`) and its Evergreen logo (`obj-19`) stay inside `room-base.webp` as static environmental pixels. No `coffee-cup.webp`, transparent extraction, background patch, hotspot, Easter egg, keyboard tab stop, steam or animation. The four Evergreen branding instances (banner `obj-02`, CRT chin `obj-33`, mug `obj-19`, manual `obj-29`) are likewise preserved master pixels and are not redrawn.
 - **Reason:** Decoded RGB audit shows `0` changed pixels in every region, so the approved artwork already gives full fidelity. Extraction would add seams and file weight for no gameplay benefit, and a decorative tab stop would hurt keyboard users. Mug movement, if ever needed, requires a separate approved production task.
 
-
-
-
+## ADR-015: Stage 1E Flip Clock Permanently Frozen at PM 4:04; Clock & Base Kept as Preserved Pixels
+- **Decision:** The flip clock (`obj-15`) and base unit (`obj-16`) stay inside `room-base.webp` as static pixels. The clock is permanently frozen at `PM 4:04` and is never synced to the visitor's time; no countdown, flip animation, ticking, random digits, extra flashing or hotspot. `REASON.TXT` local timestamps (`docs/STORY.md`) remain a separate system.
+- **Reason:** The frozen `4:04` is environmental storytelling for Buddy's forgotten corner of the internet and the 404 itself. Decoded RGB audit shows `0` changed pixels, so the original artwork already gives full fidelity with no runtime cost.

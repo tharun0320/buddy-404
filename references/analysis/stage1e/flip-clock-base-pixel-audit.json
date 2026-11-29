@@ -1,0 +1,272 @@
+{
+  "dims": {
+    "master": "1024x576",
+    "clean": "1024x576",
+    "webp": "1024x576",
+    "render1c": "1024x576"
+  },
+  "regions": {
+    "obj-15-flip-clock": {
+      "bounds": {
+        "x": 69,
+        "y": 252,
+        "w": 187,
+        "h": 92
+      },
+      "masterVsClean": {
+        "compared": 17204,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 17204,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsRender1c": {
+        "compared": 17204,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    },
+    "obj-16-clock-base-unit": {
+      "bounds": {
+        "x": 44,
+        "y": 332,
+        "w": 249,
+        "h": 116
+      },
+      "masterVsClean": {
+        "compared": 28884,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 28884,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsRender1c": {
+        "compared": 28884,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    }
+  },
+  "full": {
+    "cleanVsWebp": {
+      "compared": 589824,
+      "changed": 0,
+      "maxRgbDiff": 0
+    },
+    "webpVsRender1c": {
+      "compared": 589824,
+      "changed": 0,
+      "maxRgbDiff": 0
+    }
+  },
+  "swatches": {
+    "clockShell532008": {
+      "target": "#532008",
+      "exactMatches": 0,
+      "nearest": {
+        "dist": 1,
+        "x": 110,
+        "y": 257,
+        "hex": "#531F07"
+      }
+    },
+    "clockNumeral916646": {
+      "target": "#916646",
+      "exactMatches": 1,
+      "nearest": {
+        "dist": 0,
+        "x": 196,
+        "y": 300,
+        "hex": "#916646"
+      }
+    },
+    "darkDisplay1C0C04": {
+      "target": "#1C0C04",
+      "exactMatches": 0,
+      "nearest": {
+        "dist": 1,
+        "x": 194,
+        "y": 269,
+        "hex": "#1B0D04"
+      }
+    },
+    "baseRedLedFB5F48": {
+      "target": "#FB5F48",
+      "exactMatches": 1,
+      "nearest": {
+        "dist": 0,
+        "x": 231,
+        "y": 388,
+        "hex": "#FB5F48"
+      }
+    }
+  },
+  "redIndicatorLights": [
+    {
+      "x": 230,
+      "y": 385,
+      "width": 4,
+      "height": 5,
+      "pixels": 15,
+      "peakHex": "#FF866B"
+    },
+    {
+      "x": 217,
+      "y": 386,
+      "width": 1,
+      "height": 2,
+      "pixels": 2,
+      "peakHex": "#B6473C"
+    }
+  ],
+  "obj33InkColumns": [
+    [
+      440,
+      8
+    ],
+    [
+      441,
+      8
+    ],
+    [
+      442,
+      5
+    ],
+    [
+      443,
+      4
+    ],
+    [
+      444,
+      10
+    ],
+    [
+      445,
+      10
+    ],
+    [
+      446,
+      5
+    ],
+    [
+      447,
+      6
+    ],
+    [
+      448,
+      6
+    ],
+    [
+      449,
+      10
+    ],
+    [
+      450,
+      9
+    ],
+    [
+      451,
+      0
+    ],
+    [
+      452,
+      0
+    ],
+    [
+      453,
+      0
+    ],
+    [
+      454,
+      0
+    ],
+    [
+      455,
+      0
+    ],
+    [
+      456,
+      0
+    ],
+    [
+      457,
+      0
+    ],
+    [
+      458,
+      0
+    ],
+    [
+      459,
+      0
+    ],
+    [
+      460,
+      0
+    ],
+    [
+      461,
+      0
+    ],
+    [
+      462,
+      0
+    ],
+    [
+      463,
+      0
+    ],
+    [
+      464,
+      0
+    ],
+    [
+      465,
+      0
+    ],
+    [
+      466,
+      0
+    ],
+    [
+      467,
+      0
+    ],
+    [
+      468,
+      0
+    ],
+    [
+      469,
+      0
+    ],
+    [
+      470,
+      0
+    ],
+    [
+      471,
+      0
+    ],
+    [
+      472,
+      0
+    ],
+    [
+      473,
+      0
+    ],
+    [
+      474,
+      0
+    ]
+  ],
+  "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
+  "render1cSource": "references/analysis/stage1c/crt-empty-assembly.png (Stage 1C 1024x576 empty browser capture)"
+}
