@@ -19,16 +19,18 @@ The 404 experience is an **original independent 2.5D point-and-click adventure**
 - **Visual Character:** Clean editorial light surface, high-contrast neutral ink, muted botanical/slate accent, generous whitespace, calm typographic hierarchy, simple grid/table pricing.
 - **Intentional Restraint:** Supporting pages are intentionally quiet so Buddy's 404 world feels like stepping behind the curtain into another era.
 
-### B. Buddy's 1995 Computer Room (`buddy.css` — Stage 1+)
-- **Stage 0 Note:** Stage 0 provides a clean, clearly marked temporary structural placeholder (`site/404.html` + baseline `buddy.css`) verifying HTTP 404 behavior, route matching, accessibility, and mobile responsiveness. Final art direction is crafted by **Claude** in **Stage 1**.
-- **Environment Composition:** One consistent, cohesive 2.5D room scene:
-  - **Beige 1995 CRT monitor** as the hero focal object, housing an **expressive green phosphor face** (`Buddy`) with gentle CRT scanline/vignette restraint (never illegible).
-  - **Wooden desk** anchoring physical props: tactile mechanical **keyboard**, external **dial-up modem** with status LEDs, **3.5" 1.44 MB floppy disk**, and an articulated **desk lamp**.
-- **Emotional Lighting Arc:**
-  1. **Arrival (Warm):** Amber/tungsten desk lamp glow across warm wood and beige plastic; Buddy's green phosphor glows softly in the cozy room.
-  2. **Conflict / Evergreen Takeover (Sterile):** Cold, flat white/clinical light and overly neat 2094 interface overlay intruding onto the room as Evergreen traces Buddy.
-  3. **Restoration — Endings B & C (Golden Morning):** Warm sunlit morning rays breaking across the desk and bezel.
-  4. **Darker Endings — Endings A & D (Restrained Silence):** Dimmed room, powered-down lamp or quiet unlit screen, minimal motion, respectful stillness.
+### B. Buddy's 1995 Computer Room (`buddy.css` — Stage 1 Implemented)
+- **Stage 1 Implementation:** `site/404.html`, `site/assets/css/buddy.css`, `site/assets/js/buddy.js`, and local handcrafted SVGs under `site/assets/images/` (`keyboard.svg`, `mouse.svg`, `floppies.svg`) now render the complete opening 1995 computer room environment. See [`docs/DESIGN-RESEARCH.md`](DESIGN-RESEARCH.md) for visual principles.
+- **Environment Composition:** One consistent, cohesive 2.5D room scene grounded on a continuous grained oak wooden desk (`#49372A`):
+  - **Beige 1995 CRT monitor (`#C1BBA4` with warm `#DCD5BE` lamp highlight & `#8D8671` shading)** as the hero focal object, featuring top thermal vents, corner Phillips screws, deep sloped shadow-box bezel, curved `#101C14` CRT glass with subtle diagonal reflection & scanlines, lower chin controls (`BUDDY · 95`, thumbwheels, green power LED), and a matching pedestal with the `A:\` 3.5-inch floppy drive slot (`MODEL 404-B`).
+  - **Expressive green phosphor pixel face (`#A8DB99` / `#DBF7D1`):** Original crisp-edge pixel character (`#buddy-face-svg`) supporting 8 reusable expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`) plus restrained blinking disabled under `prefers-reduced-motion`.
+  - **Grounded Desk & Wall Hardware:** Articulated warm tungsten **desk lamp** (`#D9AA72` / `#E9D9AD`, interactive warm/dim toggle), stack of two **3.5-inch 1.44 MB floppy disks**, **wired mechanical keyboard**, **vintage 2-button wired mouse** on mousepad, **external 28.8k dial-up modem** with 6 labeled status LEDs (`HS`, `AA`, `CD`, `OH`, `RD`, `SD`) and continuous **RJ-11 telephone cord** plugged into a wall jack, **digital desk clock displaying `04:04`** resting atop the modem, and a recessed **dark rainy night window** overlooking faint distant 2094 silhouettes.
+- **Typography:** Self-hosted SIL OFL 1.1 `VT323` (CRT headers & `04:04` digits) paired with self-hosted `IBM Plex Mono` (`400`, `600`) under `/assets/fonts/` — zero runtime CDN dependencies.
+- **Parameterized Emotional Lighting Arc (`data-lighting` on `.room-stage`):**
+  1. **Arrival (`warm` — Stage 1 active; `dim` lamp toggle active):** Warm tungsten desk lamp glow across wood and beige plastic; restrained green CRT glow.
+  2. **Conflict / Evergreen Takeover (`sterile` — prepared hook for Stage 2):** Cold clinical flat lighting.
+  3. **Restoration (`morning` — prepared hook for Stage 3 Endings B & C):** Golden morning light (`#E9D9AD`).
+  4. **Darker Endings (`silent` — prepared hook for Stage 3 Endings A & D):** Dimmed room and restrained stillness.
 
 ---
 

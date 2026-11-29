@@ -1,7 +1,7 @@
 /**
- * Minimal Stage 0 localization module.
- * Full Tamil ("ta") and Hindi ("hi") essential UI translations are scheduled
- * for Stage 4 and require native-speaker review before activation.
+ * Minimal localization module (Stage 0-1).
+ * Essential Tamil ("ta") and Hindi ("hi") navigation/error copy is scheduled
+ * for Stage 4 and requires native-speaker review before activation.
  */
 export const DEFAULT_LOCALE = 'en';
 export const SUPPORTED_LOCALES = Object.freeze(['en', 'ta', 'hi']);
@@ -9,14 +9,14 @@ export const SUPPORTED_LOCALES = Object.freeze(['en', 'ta', 'hi']);
 const MESSAGES = Object.freeze({
   en: Object.freeze({
     suggestionFound:
-      'Buddy found a close match among Evergreen’s human-written pages:',
+      'I found a real page on Evergreen that looks close to what you typed:',
     noMatch:
-      'Buddy checked Evergreen’s directory and could not match that address to a known destination. You can still reach every real page below.',
+      'I checked Evergreen’s directory and could not match that address to a real page. The pages people wrote are still safe to visit below.',
   }),
 });
 
 /**
- * Resolve active locale safely, defaulting to English in Stage 0.
+ * Resolve active locale safely, defaulting to English until Stage 4 i18n.
  * @param {string} [requested]
  * @returns {string}
  */

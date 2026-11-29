@@ -12,7 +12,13 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Authored shared project documentation (`AGENTS.md`, `CLAUDE.md`, `README.md`, `CREDITS.md`, `docs/*`).
   - Implemented the Evergreen host site pages (`/`, `/about/`, `/pricing/`, `/contact/`), Stage 0 functional `site/404.html`, conservative Damerau-Levenshtein route matcher (`site/assets/js/routes.js`), minimal i18n scaffolding (`site/assets/js/i18n.js`), local Python preview server (`preview.py`), `netlify.toml`, and Playwright test suite (`tests/http.spec.js`, `tests/routes.spec.js`).
   - Executed local verification, HTTP `GET`/`HEAD` status checks, and browser checks.
-- **Claude / Codex:** Planned for later stages per [`AGENTS.md`](AGENTS.md) (not yet invoked during Stage 0).
+### Stage 1 — Original Art Direction, 1995 Environment & Buddy's Opening Screen
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Conducted focused design research (`docs/DESIGN-RESEARCH.md`).
+  - Authored original handcrafted SVG hardware (`site/assets/images/keyboard.svg`, `mouse.svg`, `floppies.svg`, inline rainy window, articulated desk lamp, `04:04` desk clock, external 28.8k modem + RJ-11 telephone cord, and Buddy's 8-expression crisp-edge phosphor pixel face).
+  - Implemented the cinematic 2.5D 1995 computer room layout, parameterized lighting tokens, responsive reframing (`1920x1080` down to `360px`), `site/assets/js/buddy.js` expression/interaction controller, and Stage 1 Playwright integration tests (`tests/stage1.spec.js`).
+  - Captured and visually critiqued screenshots across all 5 required viewports and fixed spatial grounding and `1280x720` viewport fit issues.
+- **Claude / Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---
 
@@ -44,4 +50,9 @@ Installed inside `.agents/skills/` and `.claude/skills/` (never shipped to `site
 - **Typography:** System font stacks only in Stage 0 (no third-party font files bundled yet).
 - **Audio:** None in Stage 0 (deferred to Stage 4).
 
-*(Future stages will append any local fonts, sound effects, or visual assets here upon actual inclusion.)*
+### Stage 1
+- **Original SVG Hardware & Character Art:** `site/assets/images/keyboard.svg`, `site/assets/images/mouse.svg`, `site/assets/images/floppies.svg`, plus inline SVG room props (rainy window, articulated desk lamp, `04:04` desk clock, external dial-up modem with RJ-11 cord, and Buddy's 8-expression pixel face) authored specifically for this project (no third-party artwork or stock imagery used; no raster image generation used).
+- **Self-Hosted Fonts (Zero CDN):**
+  - **`VT323`** (`site/assets/fonts/vt323-latin-400.woff2`) by Peter Hull — **SIL Open Font License 1.1** ([`site/assets/fonts/VT323-OFL.txt`](site/assets/fonts/VT323-OFL.txt), source: [google/fonts/ofl/vt323](https://github.com/google/fonts/tree/main/ofl/vt323)).
+  - **`IBM Plex Mono`** (`site/assets/fonts/ibm-plex-mono-latin-400.woff2`, `ibm-plex-mono-latin-600.woff2`) by IBM Corp. (Mike Abbink & Bold Monday) — **SIL Open Font License 1.1** ([`site/assets/fonts/IBM-PLEX-OFL.txt`](site/assets/fonts/IBM-PLEX-OFL.txt), source: [IBM/plex](https://github.com/IBM/plex)).
+- **Audio:** None in Stage 1 (deferred to Stage 4).

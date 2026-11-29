@@ -30,3 +30,20 @@ Chronological log of Stage 0 architectural and implementation decisions.
 
 ## ADR-006: Frozen Side-Quest Scope & Translation Safety
 - **Decision:** Keep route finder (`routes.js`), muted-by-default sound (Stage 4), 5-command terminal (Stage 4), and EN/TA/HI essential UI (Stage 4); defer offline mode; remove guestbook/database/auth. In Stage 0, `i18n.js` establishes the minimal locale contract defaulting to `en` without publishing unreviewed Tamil/Hindi copy prematurely.
+
+## ADR-007: Layered Handcrafted SVG + CSS 2.5D Room Architecture (Stage 1)
+- **Decision:** Render the 1995 computer room using handcrafted layered SVG hardware + CSS lighting/materials rather than static bitmap/raster backgrounds or a WebGL/canvas engine.
+- **Reason:** Keeps Buddy's curved CRT screen a genuine semantic HTML/SVG viewport (full accessibility, text selection, responsive typography down to `360px`, zero text-in-canvas issues), guarantees sharp vector detail at any DPI with minimal asset weight, and enables Stage 2–4 lighting shifts (`data-lighting`) and interactive hardware props without regenerating raster art.
+
+## ADR-008: Self-Hosted SIL OFL 1.1 Fonts Under `/assets/fonts/` (Stage 1)
+- **Decision:** Self-host Latin WOFF2 subsets of `VT323` (`17.9 KB`) and `IBM Plex Mono` (`400`: `14.6 KB`, `600`: `15.6 KB`) locally under `site/assets/fonts/` alongside their `OFL.txt` license files.
+- **Reason:** Delivers authentic 1995 CRT display character paired with razor-sharp monospace legibility on `360px` mobile while obeying the zero runtime CDN rule and fast-load rubric.
+
+## ADR-009: Keyboard-First DOM Order with CSS Grid Spatial Placement (Stage 1)
+- **Decision:** Place Buddy's CRT unit (`a[data-home-link]`, suggested route, `Stay and talk to Buddy`) first in `<main>` DOM order while positioning the left/right desk hardware visually via CSS Grid `grid-template-areas`.
+- **Reason:** Lets keyboard and screen-reader visitors reach `Return home` within 2 `Tab` presses before stepping into optional interactive room props.
+
+## ADR-010: Clean Stage 1 -> Stage 2 Continuation Hook (`buddy:stay-requested`)
+- **Decision:** Implement `"Stay and talk to Buddy"` as a complete 3-beat Stage 1 introductory conversation (zero development placeholders or premature Evergreen attack) that also dispatches `window` custom event `buddy:stay-requested` and exposes `window.BUDDY_STAGE1` (`setExpression`, `setLighting`, `setWhisper`).
+- **Reason:** Gives Stage 1 visitors a warm, functional interaction today while giving Stage 2 (`story.js`) a clean attach point without refactoring `404.html`.
+

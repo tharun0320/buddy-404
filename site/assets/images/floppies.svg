@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 114" width="164" height="114">
+  <defs>
+    <linearGradient id="disk-bottom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e5862"/>
+      <stop offset="100%" stop-color="#303840"/>
+    </linearGradient>
+    <linearGradient id="disk-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3e4b59"/>
+      <stop offset="65%" stop-color="#2a343f"/>
+      <stop offset="100%" stop-color="#1e262e"/>
+    </linearGradient>
+    <linearGradient id="shutter-metal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b9b5aa"/>
+      <stop offset="45%" stop-color="#e3dfd4"/>
+      <stop offset="100%" stop-color="#8f8c83"/>
+    </linearGradient>
+    <linearGradient id="label-paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#efe8d5"/>
+      <stop offset="100%" stop-color="#d8cfb8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Desk contact shadow -->
+  <polygon points="10,96 146,102 158,110 18,105" fill="#17100b" opacity="0.55"/>
+
+  <!-- Lower 3.5-inch floppy disk (slightly offset underneath) -->
+  <g transform="translate(8, 12) rotate(-3 80 50)">
+    <polygon points="12,18 134,18 148,86 4,86" fill="url(#disk-bottom)" stroke="#232a30" stroke-width="1.5"/>
+    <polygon points="4,86 148,86 146,93 6,93" fill="#23292f"/>
+    <rect x="48" y="18" width="44" height="22" fill="#9a978d" stroke="#5c5a53" stroke-width="1"/>
+  </g>
+
+  <!-- Upper 3.5-inch floppy disk (hero diskette) -->
+  <g transform="translate(0, 0) rotate(2 80 50)">
+    <!-- Beveled rigid plastic shell (top-right corner cut) -->
+    <polygon points="18,14 126,14 136,24 146,84 6,84" fill="url(#disk-top)" stroke="#171d24" stroke-width="1.5"/>
+    <!-- Front edge thickness -->
+    <polygon points="6,84 146,84 144,91 8,91" fill="#1b222a"/>
+    <!-- Warm lamp rim light along left edge -->
+    <line x1="18" y1="15" x2="7" y2="83" stroke="#7d8fa1" stroke-width="1.2" opacity="0.6"/>
+
+    <!-- Brushed-metal sliding shutter -->
+    <polygon points="52,14 102,14 105,40 50,40" fill="url(#shutter-metal)" stroke="#55544f" stroke-width="1.1"/>
+    <!-- Shutter magnetic read window -->
+    <polygon points="82,18 95,18 97,36 83,36" fill="#23282e"/>
+
+    <!-- Write-protect notch & HD hole -->
+    <rect x="18" y="71" width="7" height="7" rx="1" fill="#161b21" stroke="#495766" stroke-width="0.8"/>
+    <rect x="126" y="71" width="7" height="7" rx="1" fill="#161b21" stroke="#495766" stroke-width="0.8"/>
+
+    <!-- Paper label with ruled lines & handwritten-style marking -->
+    <polygon points="28,45 124,45 130,80 22,80" fill="url(#label-paper)" stroke="#8b826d" stroke-width="1"/>
+    <!-- Ochre top stripe on label -->
+    <polygon points="28,45 124,45 125.4,52 26.8,52" fill="#c99558"/>
+    <!-- Ruled lines -->
+    <line x1="30" y1="60" x2="122" y2="60" stroke="#aba28d" stroke-width="0.9"/>
+    <line x1="28" y1="69" x2="124" y2="69" stroke="#aba28d" stroke-width="0.9"/>
+    <text x="76" y="50.5" text-anchor="middle" font-family="monospace" font-size="6.5" font-weight="700" fill="#2a1f15">1.44 MB · HD</text>
+    <text x="76" y="66.5" text-anchor="middle" font-family="monospace" font-size="7.5" font-weight="700" fill="#3a332a">BUDDY BACKUP</text>
+  </g>
+</svg>
