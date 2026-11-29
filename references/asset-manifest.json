@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1E",
+  "stage": "1F",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -165,6 +165,48 @@
       "verifyScript": "references/analysis/stage1e/stage1e-verify.mjs"
     }
   },
+  "stage1fKeyboardHotspot": {
+    "status": "completed-awaiting-visual-approval",
+    "decision": "Keyboard (obj-17) stays physically inside room-base.webp (Method A, no extraction). A single semantic <button> hotspot traced to the keyboard silhouette is prepared for the Stage 4 terminal and exercised only in a dev harness; it is not on the production 404 page.",
+    "reusableFiles": { "css": "site/assets/css/hotspots.css", "js": "site/assets/js/room-hotspots.js" },
+    "devHarness": "tests/fixtures/stage1f-keyboard-harness.html",
+    "tests": "tests/stage1f.spec.js",
+    "hotspotBoxMasterPx": { "x": 258, "y": 433, "width": 540, "height": 100 },
+    "hotspotBoxNormalized": { "left": 0.251953125, "top": 0.751736111, "width": 0.52734375, "height": 0.173611111 },
+    "hitPolygonMasterPx": "292,434 746,433 795,503 795,527 263,530 262,505",
+    "hitPolygonNotes": "Traced at 5x zoom: back edge y~433 (x 292..746), slanted sides to front corners x~262 / x~795 at y~503-505, front lip bottom y~527-530. Clears manual (obj-29, x<=260), floppy (obj-26, x>=799) and CRT power button hit area (y<=414).",
+    "accessibleName": "Open Buddy's terminal",
+    "eventContract": {
+      "name": "buddy:terminal-requested",
+      "dispatchedOn": "the hotspot <button>, bubbles: true",
+      "detail": { "hotspot": "keyboard", "input": "pointer | keyboard" },
+      "inputs": ["mouse click", "touch tap", "Enter", "Space"],
+      "status": "dev-harness only until the Stage 4 terminal exists"
+    },
+    "restingTreatment": "Polygon fill transparent, no stroke: zero pixels painted. Cursor pointer over the polygon only. No hover tint, glow or movement.",
+    "focusTreatment": ":focus-visible draws a 2px #FFE29A stroke tracing the polygon with a dark 1.5px drop-shadow halo. Transition removed under prefers-reduced-motion.",
+    "pixelAudit": {
+      "freshRender": "tests/fixtures/stage1f-keyboard-harness.html at 1024x576, DPR 1, unfocused, pointer off keyboard",
+      "keyboardRegionComparedPixels": 54000,
+      "masterVsRoomBaseClean": { "changed": 0, "maxRgbDiff": 0 },
+      "masterVsRoomBaseWebp": { "changed": 0, "maxRgbDiff": 0 },
+      "masterVsFreshRender": { "changed": 0, "maxRgbDiff": 0 },
+      "fullFrameFreshRenderVsRoomBaseClean": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 }
+    },
+    "responsiveAlignment": "Hotspot box (0.251953, 0.751736, 0.527344, 0.173611) and polygon (0.255859, 0.751736, 0.520508, 0.168403) identical at 1024x576, 1280x720, 1440x810, 1440x900 (letterboxed) and 1920x1080.",
+    "mobileAlternative": "Where the keyboard is cropped or too small to reach (Stage 1M portrait framing), expose a visible accessible terminal control that dispatches the same buddy:terminal-requested event (Stage 1M or Stage 4).",
+    "verificationPlates": {
+      "keyboardComparison": "references/analysis/stage1f/keyboard-comparison.png",
+      "interactionAnnotated": "references/analysis/stage1f/keyboard-interaction-annotated.png",
+      "focusedState": "references/analysis/stage1f/keyboard-focused-state.png",
+      "alignmentMatrix": "references/analysis/stage1f/keyboard-alignment-matrix.png",
+      "pixelAuditJson": "references/analysis/stage1f/keyboard-pixel-audit.json",
+      "verifyScript": "references/analysis/stage1f/stage1f-verify.mjs"
+    }
+  },
+  "futureAccessibilityRequirements": [
+    "Final assembly (Stage 1N or later) must give the room a concise environmental description for screen-reader users that mentions the flip clock frozen at PM 4:04."
+  ],
   "crtScreenAperture": {
     "outerBevelBounds": {
       "x": 369,
@@ -953,7 +995,7 @@
         "ny": 0.9253
       },
       "zIndex": 60,
-      "renderMethod": "A. Preserved master artwork (+ optional subtle key-press overlay / hotspot in Stage 1F/4)",
+      "renderMethod": "A. Preserved master artwork (room-base.webp) + D. invisible semantic button hotspot (site/assets/css/hotspots.css)",
       "material": "Aged beige mechanical plastic chassis & sculpted keycaps",
       "textureDetails": "Stepped key rows, scuffs, dirt patina, numeric keypad on right, deep dark shadows between keys",
       "sampledColors": [
@@ -970,8 +1012,8 @@
         "terminal-focus"
       ],
       "animation": "Optional gentle key/focus feedback without distorting perspective",
-      "accessibility": "Optional shortcut trigger for Stage 4 hidden terminal (accessible keyboard control)",
-      "productionStatus": "specified-stage-1a",
+      "accessibility": "Single <button> named \"Open Buddy's terminal\"; Enter/Space/click/tap dispatch buddy:terminal-requested; :focus-visible ring traces the silhouette; one tab stop",
+      "productionStatus": "verified-preserved-stage-1f-hotspot-dev-only",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

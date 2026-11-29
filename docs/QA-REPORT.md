@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1E Verification Evidence
+# QA-REPORT.md — Stage 1C–1F Verification Evidence
 
-> Stage 1D results are in section 7, Stage 1E in section 8. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, Stage 1E in section 8, Stage 1F in section 9. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -172,3 +172,52 @@ Full frame: `room-base-clean.png` vs `room-base.webp` and `room-base.webp` vs St
 ### 8.5 Boundary compliance
 
 No changes to `site/`, Evergreen host pages, `preview.py`, `netlify.toml`, production artwork, the CRT assembly, or existing tests. QA evidence lives only in `references/analysis/stage1e/`.
+
+---
+
+## 9. Stage 1F — Keyboard Preservation & Hotspot Verification
+
+**Approved Baseline:** `c855f836c31b9a09a5589d6cf577296ad0a1d1e1` (Stage 1E)
+**Method:** fresh capture of `tests/fixtures/stage1f-keyboard-harness.html` served by `preview.py` (route-intercepted, as in Stage 1C) in headless Edge at `1024 × 576`, DPR 1, pointer off the keyboard, nothing focused; decoded with the section 7 pipeline. Script: `references/analysis/stage1f/stage1f-verify.mjs`.
+
+### 9.1 Checksums (unchanged)
+
+All four locked files match section 7.1 exactly (`CA975031…2B2E`, `C4AD7CFA…B44B5`, `D455D922…110C`, `47AC6E00…C4`).
+
+### 9.2 Keyboard properties
+
+- `obj-17-keyboard` bounds `258,433 540×100` (zIndex 60) match the manifest; normalized `25.1953125%, 75.1736111%, 52.734375%, 17.3611111%` confirmed (`258/1024`, `433/576`, `540/1024`, `100/576`).
+- Silhouette traced at 5× zoom: hit polygon `292,434 746,433 795,503 795,527 263,530 262,505` (master px). It stays inside the `obj-17` bounds, `≥2 px` clear of the manual (`x≤260`) and floppy (`x≥799`), and `~19 px` below the CRT power button hit area (`y≤414`).
+
+### 9.3 Pixel audit (resting, hotspot present, unfocused)
+
+| Comparison | Compared px | Changed | Max RGB diff |
+| :--- | ---: | ---: | ---: |
+| Keyboard region: master vs `room-base-clean.png` | `54,000` | `0` | `0` |
+| Keyboard region: master vs `room-base.webp` | `54,000` | `0` | `0` |
+| Keyboard region: master vs fresh render | `54,000` | `0` | `0` |
+| Full frame: fresh render vs `room-base-clean.png` | `589,824` | `0` | `0` |
+| Full frame: fresh render vs `room-base.webp` | `589,824` | `0` | `0` |
+
+Focused state (expected to differ): `10,534` px changed, all along the focus ring. Visual check: keycaps, legends, numeric keypad, spacebar, wear, warm highlights, inter-key shadows and the desk contact shadow are identical; no discrepancies.
+
+### 9.4 Responsive alignment (5 viewports)
+
+Hotspot box `0.251953, 0.751736, 0.527344, 0.173611` and polygon `0.255859, 0.751736, 0.520508, 0.168403` at `1024×576`, `1280×720`, `1440×810`, `1440×900` (letterboxed) and `1920×1080`: zero drift, `0` console errors.
+
+### 9.5 Accessibility and interaction (`tests/stage1f.spec.js`, 10 tests)
+
+- One button, accessible name "Open Buddy's terminal"; Tab order: CRT power button, then keyboard (no extra tab stops).
+- Enter and Space each dispatch one `buddy:terminal-requested` (`input: "keyboard"`); mouse click (`input: "pointer"`) and touch tap both dispatch.
+- Clicks on the floppy, manual and the empty corners of the bounding box do not dispatch. The power button still cycles its LED and does not dispatch.
+- Cursor `pointer` over the polygon only. Stroke `none` at rest, focus ring on `:focus-visible`. `0s` transition under `prefers-reduced-motion: reduce`.
+- Production `/nope` has no hotspot.
+
+### 9.6 `npm test`
+
+**46 passed, 1 failed, 0 skipped** (`1.1m`). Failure: `tests/stage1.spec.js:38` (line `63`, `.expr-asleep` hidden) — the known `runOpeningWake()` timer race, unchanged and scheduled for Stage 1K; not hidden or weakened. All 10 Stage 1F tests and all 31 Stage 0 tests passed.
+Note: a typo in the command line started a second `npm test` whose output was discarded; only the run above is recorded.
+
+### 9.7 Boundary compliance
+
+No changes to `site/404.html`, `crt.css`, `buddy.css`, `buddy.js`, `routes.js`, host pages, `preview.py`, `netlify.toml`, artwork, the Stage 1C harness, or existing tests. New production-side files (`hotspots.css`, `room-hotspots.js`) are not referenced by any public page yet.

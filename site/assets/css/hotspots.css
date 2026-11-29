@@ -1,0 +1,80 @@
+/* ==========================================================================
+   STAGE 1F — Reusable room hotspots (keyboard now; telephone/floppy later)
+   Lives inside .crt-stage, so it shares the exact room + CRT transform.
+   Markup: <button class="room-hotspot" style="--hs-x/y/w/h"> wrapping an
+   <svg viewBox="x y w h" preserveAspectRatio="none"> with one
+   .room-hotspot__shape polygon in 1024x576 master pixels.
+   The polygon is the only hit area and the only focus ring; at rest it paints
+   nothing, so the artwork underneath stays pixel-identical.
+   ========================================================================== */
+
+:root {
+  /* obj-17-keyboard bounds (x: 258, y: 433, w: 540, h: 100) */
+  --hs-keyboard-left: 25.1953125%;
+  --hs-keyboard-top: 75.1736111%;
+  --hs-keyboard-width: 52.734375%;
+  --hs-keyboard-height: 17.3611111%;
+}
+
+.room-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.room-hotspot {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  /* box is only a positioning frame; the polygon below takes the pointer */
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.room-hotspot--keyboard {
+  left: var(--hs-keyboard-left);
+  top: var(--hs-keyboard-top);
+  width: var(--hs-keyboard-width);
+  height: var(--hs-keyboard-height);
+}
+
+.room-hotspot__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.room-hotspot__shape {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: manipulation;
+  vector-effect: non-scaling-stroke;
+  transition: stroke-opacity 140ms ease;
+}
+
+.room-hotspot:focus {
+  outline: none;
+}
+
+/* Restrained keyboard-only focus: warm ring tracing the physical silhouette */
+.room-hotspot:focus-visible .room-hotspot__shape {
+  stroke: var(--crt-focus-ring, #ffe29a);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(10, 7, 3, 0.95));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-hotspot__shape {
+    transition: none !important;
+    animation: none !important;
+  }
+}

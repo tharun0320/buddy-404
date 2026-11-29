@@ -60,14 +60,15 @@
 - **Rollback:** Revert the Stage 1E commit (documentation and QA files only).
 
 ## Stage 1F — Vintage Keyboard & Physical Controls
-- **Scope:** Preserve `obj-17` directly in `room-base.webp` (maintaining exact sculpted keycaps, wear, and shadows) with an optional accessible focus/click hotspot for Stage 4's hidden terminal shortcut.
+- **Status:** Completed — awaiting human visual approval.
+- **Scope:** Preserve `obj-17` directly in `room-base.webp` and prepare one accessible hotspot for Stage 4's terminal, exercised only in a dev harness (not on the production 404 page).
 - **Inputs:** `room-base.webp`, manifest `obj-17`.
 - **Method:** **A** (preserved master) + semantic keyboard-accessible trigger.
-- **Deliverables:** Aligned keyboard interactive zone spec (zero visual distortion).
+- **Deliverables:** `site/assets/css/hotspots.css` (shared hotspot styles, reusable for telephone/floppy), `site/assets/js/room-hotspots.js` (re-dispatches `data-hotspot-event`), `tests/fixtures/stage1f-keyboard-harness.html`, `tests/stage1f.spec.js`, evidence in `references/analysis/stage1f/`.
 - **Acceptance:** Zero warping, blurring, or synthetic replacement of keyboard keys.
 - **Dependencies:** Stage 1E approved.
-- **Verification:** Overlay check & keyboard Tab check.
-- **Rollback:** Revert hotspot markup.
+- **Verification:** Fresh unfocused `1024 × 576` harness render: keyboard region `54,000` px and full frame `589,824` px, `0` changed vs master / `room-base-clean.png`. Zero drift across 5 viewports. Pointer, touch, Tab, Enter, Space, power-button isolation and reduced motion covered by `tests/stage1f.spec.js`.
+- **Rollback:** Revert the Stage 1F commit (new files only; no existing production file changed).
 
 ## Stage 1G — Telephone, Modem Equipment & Cables *(Option 2 Approved by Owner)*
 - **Scope:** Preserve the original beige desktop telephone (`obj-20`), cradled handset (`obj-21`), and coiled cord (`obj-22`) untouched inside `room-base.webp` (never add a separate visible dial-up modem box to the resting desk). Implement **approved Option 2** for future Stage 4 interaction: an accessible hotspot on the telephone opening a small fictional telephone-line connection inspection / close-up view without altering the resting master composition.

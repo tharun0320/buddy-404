@@ -59,6 +59,15 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Physical control Button 2 keyboard `Tab` focus & `Enter` activation verified cleanly without overlapping CRT content.
 - [ ] Explicit human visual approval of Stage 1C granted before starting Stage 1D.
 
+## 4a. Stage 1F Verification Gate (Keyboard Hotspot)
+
+- [x] Locked artwork SHA-256 hashes unchanged.
+- [x] Fresh unfocused `1024 × 576` harness render with the hotspot present: keyboard region `0 / 54,000` changed, full frame `0 / 589,824` changed vs `room-base-clean.png` (`max RGB diff 0`).
+- [x] Hit polygon traces the keyboard silhouette and clears the manual, floppy and CRT power button; zero normalized drift at `1024×576`, `1280×720`, `1440×810`, `1440×900`, `1920×1080`.
+- [x] One tab stop named "Open Buddy's terminal"; Enter, Space, click and tap dispatch `buddy:terminal-requested`; focus ring only on `:focus-visible`; `0s` transitions under reduced motion.
+- [ ] Explicit human visual approval of Stage 1F granted before starting Stage 1G.
+- **Future requirement (final assembly):** provide a concise screen-reader environmental description of the room that mentions the flip clock frozen at `PM 4:04`.
+
 ---
 
 ## 5. Pass / Fail Acceptance Gate (Stage 1N)

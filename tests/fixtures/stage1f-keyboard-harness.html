@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stage 1F — Keyboard Hotspot Verification Harness (Dev Only)</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/crt.css" />
+  <link rel="stylesheet" href="/assets/css/hotspots.css" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #080503; overflow: hidden; }
+
+    /* Dev-only annotation overlay (?annotate=1) */
+    .harness-annotations {
+      position: absolute; inset: 0; z-index: 40; width: 100%; height: 100%;
+      display: none; pointer-events: none;
+    }
+
+    /* Dev-only confirmation; hidden until buddy:terminal-requested fires */
+    .harness-event-log {
+      position: absolute; left: 1%; top: 1%; z-index: 50; display: none;
+      padding: 4px 8px; font: 12px/1.3 Consolas, monospace;
+      color: #96e27e; background: rgba(0, 0, 0, 0.82); border: 1px solid #96e27e;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="crt-stage-viewport" aria-label="Stage 1F keyboard hotspot verification harness">
+    <div class="crt-stage" id="crt-stage">
+      <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="crt-glass-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.396484 0.246528
+                     C 0.437500 0.237847, 0.582031 0.237847, 0.630859 0.248264
+                     C 0.635742 0.250000, 0.638672 0.256944, 0.639648 0.270833
+                     L 0.642578 0.298611
+                     C 0.645508 0.305556, 0.649414 0.315972, 0.651367 0.338542
+                     C 0.655273 0.402778, 0.655273 0.482639, 0.648438 0.562500
+                     C 0.644531 0.590278, 0.635742 0.600694, 0.619141 0.605903
+                     C 0.574219 0.614583, 0.451172 0.614583, 0.406250 0.605903
+                     C 0.388672 0.600694, 0.380859 0.590278, 0.376953 0.562500
+                     C 0.369141 0.482639, 0.369141 0.399306, 0.375977 0.319444
+                     C 0.379883 0.270833, 0.385742 0.250000, 0.396484 0.246528 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <!-- Layer 0: locked room base plate -->
+      <img id="room-base" class="crt-room-base" src="/assets/artwork/room-base.webp"
+           width="1024" height="576" alt="1995 Evergreen computer desk room" />
+
+      <!-- Layer 1/2: empty curved CRT viewport (Stage 1C, unchanged) -->
+      <div class="crt-screen-clip">
+        <section class="crt-screen-viewport" id="crt-screen-viewport" data-crt-active="false" aria-label="CRT display viewport">
+          <div class="crt-glass-overlay" aria-hidden="true"></div>
+        </section>
+      </div>
+
+      <!-- Layer 3/4: Stage 1C power LED + center power button (unchanged) -->
+      <div class="crt-power-led" id="crt-power-led" data-power-state="normal" aria-hidden="true">
+        <div class="crt-power-led__mask"></div>
+        <div class="crt-power-led__bar"></div>
+      </div>
+      <div class="crt-controls-layer">
+        <button type="button" id="crt-power-button" class="crt-hw-btn crt-hw-btn--power"
+                aria-label="Monitor power indicator control (normal)" aria-pressed="true"></button>
+      </div>
+
+      <!-- Stage 1F: keyboard hotspot (polygon in 1024x576 master px, inside obj-17 bounds) -->
+      <div class="room-hotspots-layer">
+        <button type="button" id="keyboard-hotspot" class="room-hotspot room-hotspot--keyboard"
+                data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested"
+                aria-label="Open Buddy's terminal">
+          <svg class="room-hotspot__svg" viewBox="258 433 540 100" preserveAspectRatio="none"
+               aria-hidden="true" focusable="false">
+            <polygon class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="harness-event-log" class="harness-event-log" role="status" aria-live="polite"></div>
+
+      <!-- Dev-only annotations (?annotate=1) -->
+      <svg id="harness-annotations" class="harness-annotations" viewBox="0 0 1024 576" aria-hidden="true">
+        <rect x="258" y="433" width="540" height="100" fill="none" stroke="#b2bec3" stroke-width="1" stroke-dasharray="4 3" />
+        <polygon points="292,434 746,433 795,503 795,527 263,530 262,505" fill="rgba(255,226,154,0.12)" stroke="#ffe29a" stroke-width="1.5" />
+        <rect x="798" y="447" width="145" height="83" fill="none" stroke="#ff9f43" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="0" y="432" width="260" height="144" fill="none" stroke="#54a0ff" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="661" y="390" width="21" height="24" fill="none" stroke="#96e27e" stroke-width="1" />
+        <g font-family="Consolas, monospace" font-size="11" font-weight="bold">
+          <rect x="300" y="540" width="310" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="305" y="552" fill="#ffe29a">Keyboard hit polygon | dashed = obj-17 bounds</text>
+          <rect x="806" y="532" width="120" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="811" y="544" fill="#ff9f43">Floppy obj-26</text>
+          <rect x="10" y="412" width="132" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="15" y="424" fill="#54a0ff">Manual obj-29</text>
+          <rect x="690" y="404" width="150" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="695" y="416" fill="#96e27e">Power btn hit area</text>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initRoomHotspots } from '/assets/js/room-hotspots.js';
+
+    const params = new URLSearchParams(location.search);
+    const log = document.getElementById('harness-event-log');
+    const powerStates = ['normal', 'standby', 'off', 'error', 'restored'];
+    let powerIndex = 0;
+    const powerBtn = document.getElementById('crt-power-button');
+    const powerLed = document.getElementById('crt-power-led');
+
+    if (params.get('annotate') === '1') document.getElementById('harness-annotations').style.display = 'block';
+
+    initRoomHotspots(document);
+
+    window.STAGE1F_HARNESS = { events: [] };
+    document.addEventListener('buddy:terminal-requested', (e) => {
+      window.STAGE1F_HARNESS.events.push(e.detail);
+      log.textContent = `buddy:terminal-requested fired (${e.detail.input}) #${window.STAGE1F_HARNESS.events.length}`;
+      log.style.display = 'block';
+    });
+
+    // Stage 1C behaviour kept so tests can prove the two controls do not interfere
+    powerBtn.addEventListener('click', () => {
+      powerIndex = (powerIndex + 1) % powerStates.length;
+      const s = powerStates[powerIndex];
+      powerLed.setAttribute('data-power-state', s);
+      powerBtn.setAttribute('aria-label', `Monitor power indicator control (${s})`);
+    });
+
+    window.STAGE1F_HARNESS.getMetrics = () => {
+      const stage = document.getElementById('crt-stage').getBoundingClientRect();
+      const norm = (r) => ({
+        left: +((r.left - stage.left) / stage.width).toFixed(6),
+        top: +((r.top - stage.top) / stage.height).toFixed(6),
+        width: +(r.width / stage.width).toFixed(6),
+        height: +(r.height / stage.height).toFixed(6),
+      });
+      return {
+        stage: { width: stage.width, height: stage.height, left: stage.left, top: stage.top },
+        keyboardBox: norm(document.getElementById('keyboard-hotspot').getBoundingClientRect()),
+        keyboardPolygon: norm(document.querySelector('.room-hotspot__shape').getBoundingClientRect()),
+        powerButton: norm(powerBtn.getBoundingClientRect()),
+        reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        shapeTransition: getComputedStyle(document.querySelector('.room-hotspot__shape')).transitionDuration,
+      };
+    };
+  </script>
+</body>
+</html>
