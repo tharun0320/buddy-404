@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1K Verification Evidence
+# QA-REPORT.md — Stage 1C–1L Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -528,3 +528,83 @@ Lit-pixel comparison of the happy face vs the master (green-dominant bright pixe
 ### 14.8 Boundary compliance
 
 `site/404.html`, `main.js`, `routes.js`, `i18n.js`, lighting, floppy and hotspot modules, host pages, `preview.py`, `netlify.toml`, artwork and existing tests are unchanged. No Stage 2 story, Evergreen attack, games, `REASON.TXT` or endings.
+
+---
+
+## 15. Stage 1L — Production Desktop Assembly (`site/404.html`)
+
+**Baseline:** `497c09fb172d5fd4a9706ed894db9803e4f3696b` (Stage 1K — reviewed and recommended for approval; owner authorized Stage 1L)
+**Evidence:** the real production page served by `preview.py`. Script: `references/analysis/stage1l/stage1l-verify.mjs` (port 4055). No harness screenshots are used.
+
+### 15.1 Checksums
+
+Locked files (§7.1) and Stage 1H assets (§12.1) are unchanged.
+
+### 15.2 HTTP (raw fetch, redirects not followed)
+
+| Path | GET | HEAD | Location | `404: DON'T SAVE ME` in body |
+| :--- | :---: | :---: | :---: | :---: |
+| `/`, `/about/`, `/pricing/`, `/contact/` | 200 | 200 | none | (host pages) |
+| `/pricng`, `/nope`, `/a/b/c`, `/some/unknown/deep/path` | 404 | 404 | none | yes |
+| `/%E0%A4%A` (malformed), `/%3Cimg…%3E` (XSS), `/longsegment-…` ×40 | 404 | 404 | none | yes |
+
+All 20 page assets return 200 with the correct MIME type: CSS `text/css`, JS `application/javascript`, WebP `image/webp`, SVG `image/svg+xml`, fonts `font/woff2`.
+
+### 15.3 Scene preservation at native scale
+
+The viewport was sized so the stage renders at exactly 1024×576, then compared with `room-base-clean.png`:
+
+- **0** changed px outside the live CRT viewport (`378,137 292×217`), max diff 0;
+- **0** on the sticky-note paper;
+- **0** in the resting floppy region;
+- 33,637 px inside the viewport (live Buddy, text and the active glass overlay).
+
+At the native stage, the power button sits at `665,396 13×10` and the lamp polygon box at `826,40 157×105`; the floppy object is at `797,447 147×81` and resting.
+
+### 15.4 Desktop layout
+
+| Viewport | Stage (x, y, w, h) | Readout (top, height) |
+| :--- | :--- | :--- |
+| 1024×576 | 79, 0, 867×487 | 487, 89 |
+| 1280×720 | 63, 0, 1154×649 | 649, 71 |
+| 1440×810 | 84, 0, 1272×716 | 716, 94 |
+| 1440×900 | 4, 0, 1432×806 | 806, 94 |
+| 1920×1080 | 84, 0, 1752×986 | 986, 94 |
+
+Every viewport shows a 16:9 stage, the control stage exactly overlaying it, the readout fully visible below and never over the artwork, no horizontal or vertical overflow, and 0 console errors (the document's own 404 log excluded).
+
+### 15.5 Behaviour (`tests/stage1l.spec.js`, 14 tests; plates in `production-states.png`)
+
+- **Opening:** the live Stage 1K face (8 expression groups) replaces the static fallback. Only one `h1`; `initBuddy` on the face returns `window.BUDDY_STAGE1` (one controller). Buddy is happy on `/pricng` (pricing suggestion) and curious on `/a/b/c` (honest fallback, no suggestion).
+- **Focus:** skip link, then Home on the 2nd Tab. The power button and lamp are reachable; the terminal, telephone and floppy triggers are absent from the accessibility tree, and the shared dispatcher ignores them even on programmatic `click()`.
+- **Stay and talk:** a click while typing completes the line with no event; each advance dispatches exactly one `buddy:stay-requested { step, requestedPath }`; the completed line is announced once; Home stays visible; the `h1` remains.
+- **Lamp:** warm → dim, `aria-pressed` false, one `buddy:lamp-requested`.
+- **Monitor:** standby sets the LED to `standby`, fades the display, puts Buddy to sleep and keeps recovery visible; restore sets the LED to `normal` and wakes Buddy (happy). Lighting is unaffected.
+- **Reduced motion:** immediate face and dialogue.
+- **No JS:** 404 status, `h1`, static face, fallback note, Home and the About/Pricing/Contact links work; JS-only controls are hidden.
+- **Interim mobile (390/360):** no overflow, readable 26 px title, 44 px buttons.
+
+### 15.6 Tests changed (selectors only, behaviour kept)
+
+- `tests/stage1.spec.js`:
+  - The asset list swaps the deleted code-first SVGs (`keyboard.svg`, `mouse.svg`, `floppies.svg`) for the current page assets: room, static face, `buddy-face.js`, `buddy-dialogue.js`, `buddy-display.css`. Coverage grows.
+  - The opening-dialogue assertion now reads "Let me find you a real way home." from `.buddy-greeting-lead` (the readout) and additionally asserts the CRT prompt shows the reference line.
+- `tests/stage1f.spec.js` "production 404 page has no terminal hotspot yet": the old check that no hotspot element exists (now false, because the lamp ships) became three checks: the keyboard trigger is hidden, absent from the accessibility tree, and dispatches nothing on a programmatic click. The original intent is kept.
+
+### 15.7 `npm test -- --workers=2`
+
+- **Run 1:** 99 passed, 1 failed. The failure was the `stage1f` production assertion above (the page now has 4 hotspot elements).
+- **Run 2:** 99 passed, 1 failed. The updated test exposed that a hidden hotspot could still dispatch on a programmatic `click()`. Fixed in `room-hotspots.js` by ignoring `hidden` buttons.
+- **Run 3:** **100 passed, 0 failed, 0 skipped** (27.7 s, 2 workers, 0 server aborts).
+
+### 15.8 Wake-race and integration repeats
+
+`npx playwright test tests/stage1.spec.js tests/stage1k.spec.js tests/stage1l.spec.js --repeat-each=10 --workers=2` gave **290 passed / 0 failed**, both before and after the hidden-hotspot fix.
+
+### 15.9 Known limitations
+
+- Interim mobile shows the room as a small illustration (CRT text not legible at that size) with all essential information in the readout; Stage 1M art-directs portrait.
+- At 1024×576 the readout takes 89 px, so the room renders at 867×487. The 16:9 room is never cropped or stretched.
+- During the conversation the CRT headline steps aside visually so longer approved lines fit; it remains the page `h1`.
+- Intro beat 2 mentions a "28.8k modem", while Option 2 shows no modem on the desk; the approved wording was kept and flagged for the story owner.
+- The harness file name still says "keyboard".

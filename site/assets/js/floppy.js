@@ -10,7 +10,7 @@
 // Under prefers-reduced-motion the states switch immediately.
 const SETTLE_MS = 300; // CSS motion is 260ms; small buffer so the layers hide after the disk lands
 
-export function initFloppy(stage, { settleMs = SETTLE_MS } = {}) {
+export function initFloppy(stage, { settleMs = SETTLE_MS, eventRoot = stage } = {}) {
   let timer = 0;
   const state = () => stage.dataset.floppyState;
   const set = (s) => { stage.dataset.floppyState = s; };
@@ -24,11 +24,11 @@ export function initFloppy(stage, { settleMs = SETTLE_MS } = {}) {
   const onRequest = () => { if (state() === 'resting') lift(); else if (state() === 'selected') release(); };
 
   set('resting');
-  stage.addEventListener('buddy:floppy-requested', onRequest);
+  eventRoot.addEventListener('buddy:floppy-requested', onRequest); // eventRoot: where the floppy hotspot lives
   return {
     lift,
     release,
     get state() { return state(); },
-    destroy() { clearTimeout(timer); stage.removeEventListener('buddy:floppy-requested', onRequest); set('resting'); },
+    destroy() { clearTimeout(timer); eventRoot.removeEventListener('buddy:floppy-requested', onRequest); set('resting'); },
   };
 }

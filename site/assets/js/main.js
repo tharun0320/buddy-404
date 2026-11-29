@@ -1,83 +1,119 @@
+// Stage 1L — single production initialisation for site/404.html.
+// Progressive enhancement: the static page already explains the 404 and links home + the directory;
+// this only adds route recovery, Buddy, the lamp and the monitor power button.
+// Responsibilities stay in their modules: routes/i18n (recovery), buddy* (character + dialogue),
+// room-lighting (moods + lamp), floppy (physical disk), room-hotspots (hotspot events).
 import { formatDisplayPath, suggestRoutes } from './routes.js';
 import { getLocale, t } from './i18n.js';
-import { createBuddyController } from './buddy.js';
+import { initBuddy } from './buddy.js';
+import { createBuddyFace } from './buddy-face.js';
+import { initRoomHotspots } from './room-hotspots.js';
+import { initRoomLighting } from './room-lighting.js';
+import { initFloppy } from './floppy.js';
 
-function initNotFoundPage() {
+// Existing approved Stage 1 introduction (wording unchanged). Stage 2 continues from buddy:stay-requested.
+const INTRO_BEATS = Object.freeze([
+  { expression: 'happy', buttonLabel: 'Ask about this room', dialogue: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
+  { expression: 'curious', buttonLabel: 'Say hello again', dialogue: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the 28.8k modem—all of it remembers what the web used to feel like.' },
+  { expression: 'relieved', buttonLabel: 'Stay and talk to Buddy', dialogue: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
+]);
+
+/** Requested path + conservative suggestions (textContent only; allowlisted routes only). */
+function renderRecovery() {
   const pathEl = document.querySelector('[data-requested-path]');
-  const fallbackNoteEl = document.querySelector('[data-fallback-note]');
-  const suggestionsContainer = document.querySelector('[data-suggestions]');
-
-  if (!pathEl || !fallbackNoteEl || !suggestionsContainer) {
-    return;
-  }
-
+  const noteEl = document.querySelector('[data-fallback-note]');
+  const box = document.querySelector('[data-suggestions]');
+  const raw = window.location.pathname;
+  const displayPath = formatDisplayPath(raw);
   const locale = getLocale(document.documentElement.lang);
-  const rawPathname = window.location.pathname;
-  const displayPath = formatDisplayPath(rawPathname);
-
-  // Render untrusted URL pathname via textContent only (excludes query & hash).
+  const matches = suggestRoutes(raw);
   pathEl.textContent = displayPath;
-
-  const matches = suggestRoutes(rawPathname);
-  suggestionsContainer.replaceChildren();
-
-  if (matches.length === 0) {
-    fallbackNoteEl.textContent = t('noMatch', locale);
-  } else {
-    fallbackNoteEl.textContent = t('suggestionFound', locale);
-
+  box.replaceChildren();
+  noteEl.textContent = t(matches.length ? 'suggestionFound' : 'noMatch', locale);
+  if (matches.length) {
     const list = document.createElement('ul');
     list.className = 'suggestion-list';
-
     for (const match of matches) {
+      const link = Object.assign(document.createElement('a'), { href: match.path, className: 'suggestion-link' });
+      const row = Object.assign(document.createElement('span'), { className: 'suggestion-row' });
+      const label = Object.assign(document.createElement('span'), { className: 'suggestion-label', textContent: `Open ${match.label}` });
+      const code = Object.assign(document.createElement('code'), { className: 'suggestion-path', textContent: match.path });
+      code.setAttribute('translate', 'no');
+      const desc = Object.assign(document.createElement('span'), { className: 'suggestion-desc', textContent: match.description });
+      row.append(label, code);
+      link.append(row, desc);
       const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = match.path;
-      link.className = 'suggestion-link';
-
-      const mainRow = document.createElement('span');
-      mainRow.className = 'suggestion-row';
-
-      const title = document.createElement('span');
-      title.className = 'suggestion-label';
-      title.textContent = `Open ${match.label}`;
-
-      const url = document.createElement('code');
-      url.className = 'suggestion-path';
-      url.setAttribute('translate', 'no');
-      url.textContent = match.path;
-
-      mainRow.append(title, url);
-
-      const desc = document.createElement('span');
-      desc.className = 'suggestion-desc';
-      desc.textContent = match.description;
-
-      link.append(mainRow, desc);
       item.append(link);
       list.append(item);
     }
-
-    suggestionsContainer.append(list);
+    box.append(list);
   }
-
-  // Initialize Stage 1 character expressions, desk lighting, and intro hook.
-  const buddy = createBuddyController({
-    roomEl: document.querySelector('[data-room-stage]'),
-    faceEl: document.querySelector('[data-buddy-face]'),
-    dialogueEl: document.querySelector('[data-buddy-dialogue]'),
-    whisperEl: document.querySelector('[data-crt-whisper]'),
-    talkButtonEl: document.querySelector('[data-talk-trigger]'),
-    lampButtonEl: document.querySelector('[data-lamp-toggle]'),
-    faceButtonEl: document.querySelector('[data-face-trigger]'),
-    propButtons: Array.from(document.querySelectorAll('[data-inspect-note]')),
-    requestedPath: displayPath,
-  });
-
-  buddy.runOpeningWake(matches.length > 0);
-
-  // Expose Stage 1 controller cleanly for Stage 2 integration & QA testing.
-  window.BUDDY_STAGE1 = buddy;
+  return { displayPath, hasMatch: matches.length > 0 };
 }
 
-initNotFoundPage();
+function initPage() {
+  if (document.documentElement.dataset.buddyReady) return; // exactly once
+  document.documentElement.dataset.buddyReady = 'true';
+
+  const { displayPath, hasMatch } = renderRecovery();
+  const stage = document.querySelector('[data-room-stage]');
+  const controls = document.querySelector('[data-room-controls]');
+  const viewport = stage.querySelector('.crt-screen-viewport');
+  const led = stage.querySelector('[data-power-led]');
+  const powerBtn = controls.querySelector('[data-monitor-power]');
+  const lampBtn = controls.querySelector('[data-lamp-toggle]');
+  const talkBtn = document.querySelector('[data-talk-trigger]');
+
+  // Buddy: replace the static fallback face with the live one, then wake (Home is already usable).
+  const face = createBuddyFace({ id: 'buddy-face-svg', expression: 'asleep' });
+  document.querySelector('[data-buddy-face-slot]').replaceChildren(face);
+  const opening = hasMatch ? 'happy' : 'curious';
+  const buddy = initBuddy(face, {
+    dialogueEl: document.querySelector('[data-buddy-dialogue]'),
+    liveEl: document.querySelector('[data-buddy-live]'),
+    initialExpression: opening,
+  });
+  buddy.wake({ to: opening });
+
+  // Room: hotspot events come from the control stage; lighting and floppy state live on the scene stage.
+  initRoomHotspots(controls);
+  const lighting = initRoomLighting(stage, { lampButton: lampBtn, eventRoot: controls });
+  const floppy = initFloppy(stage, { eventRoot: controls }); // ready for Stage 3; its hotspot stays hidden
+
+  // Monitor power: on <-> standby. Standby only darkens the fictional CRT; recovery stays usable.
+  const setMonitor = (on) => {
+    stage.dataset.monitor = on ? 'on' : 'standby';
+    led.dataset.powerState = on ? 'normal' : 'standby';
+    viewport.dataset.crtActive = String(on);
+    powerBtn.setAttribute('aria-pressed', String(on));
+    if (on) buddy.wake({ to: 'happy' });
+    else { buddy.stopSpeaking(); buddy.sleep(); }
+  };
+  powerBtn.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
+
+  // "Stay and talk to Buddy": a click while a line is still typing completes it (no event);
+  // otherwise it advances one beat and dispatches buddy:stay-requested exactly once.
+  let step = 0;
+  talkBtn.addEventListener('click', () => {
+    if (buddy.speaking) { buddy.stopSpeaking(); return; }
+    if (stage.dataset.monitor !== 'on') setMonitor(true);
+    const beat = INTRO_BEATS[step % INTRO_BEATS.length];
+    step += 1;
+    stage.dataset.crtMode = 'talk';
+    buddy.speak(beat.dialogue, { expression: beat.expression });
+    talkBtn.textContent = beat.buttonLabel;
+    window.dispatchEvent(new CustomEvent('buddy:stay-requested', { detail: { step, requestedPath: displayPath } }));
+  });
+
+  for (const el of [powerBtn, lampBtn, talkBtn]) el.hidden = false; // JS-only controls appear once they work
+
+  window.BUDDY_STAGE1 = buddy; // character controller (tests + Stage 2 story controller)
+  window.BUDDY_ROOM = Object.freeze({ lighting, floppy, setMonitor });
+}
+
+try {
+  initPage();
+} catch (error) {
+  // The static recovery readout (Home + directory) keeps working even if enhancement fails.
+  console.error('Buddy could not start; the static recovery links still work.', error);
+}

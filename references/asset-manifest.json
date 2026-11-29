@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1K",
+  "stage": "1L",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -397,7 +397,8 @@
     "verificationPlates": { "comparison": "references/analysis/stage1j/environment-comparison-plate.png", "pixelAuditJson": "references/analysis/stage1j/environment-pixel-audit.json", "script": "references/analysis/stage1j/stage1j-verify.mjs" }
   },
   "stage1kBuddy": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1l",
+    "approvalNote": "Stage 1K visually reviewed and recommended for approval; Buddy's character, eight expressions, phosphor look and typography accepted for production integration; project owner authorized Stage 1L (Stage 1L instructions). No separate explicit sign-off statement.",
     "files": {
       "face": "site/assets/js/buddy-face.js (createBuddyFace, FACE_VIEWBOX, EXPRESSION_FEATURES)",
       "controller": "site/assets/js/buddy.js (initBuddy + legacy createBuddyController adapter)",
@@ -434,6 +435,24 @@
     "contrast": {"happy":{"headline":12.26,"prompt":9.71,"glass":[21,15,4]},"mood_dim":{"headline":12.27,"prompt":9.72,"glass":[16,16,6]},"mood_sterile":{"headline":12.94,"prompt":10.25,"glass":[8,7,3]}},
     "integrationBoundary": "Production 404 still uses its pre-1A face SVG through the adapter; Stage 1L mounts createBuddyFace + .buddy-display in the photographic CRT.",
     "verificationPlates": { "faceComparison": "references/analysis/stage1k/buddy-face-comparison.png", "expressions": "references/analysis/stage1k/buddy-expressions-sheet.png", "scenes": "references/analysis/stage1k/buddy-scenes-plate.png", "viewports": "references/analysis/stage1k/buddy-viewports.png", "screenshots": ["buddy-opening-1024.png", "buddy-dialogue-1024.png"], "audit": "references/analysis/stage1k/buddy-audit.json", "script": "references/analysis/stage1k/stage1k-verify.mjs" }
+  },
+  "stage1lProductionAssembly": {
+    "status": "completed-awaiting-visual-approval",
+    "page": "site/404.html (genuine HTTP 404 via netlify.toml / preview.py)",
+    "layout": "main.page = CSS grid: row 1 holds .scene (visual .crt-stage) and .scene--controls (an identical .crt-stage--controls overlay in the same grid cell, size-container sized: width = min(100cqw, 100cqh*16/9)); row 2 holds the .recovery readout. The visual stage never stretches or crops; on non-16:9 viewports the dark #080503 background frames it.",
+    "visualStageLayers": ["img.crt-room-base (alt = environment description) z1", ".crt-screen-clip z17 > .crt-screen-viewport > .buddy-display (face slot, h1, prompt) + .crt-glass-overlay", ".room-objects-layer z15 (floppy patch + floppy, hidden at rest)", ".room-lighting-layer--shade/--glow z16", ".crt-power-led z20"],
+    "controlStage": "after the readout in DOM order so Home is reached first; holds the CRT power button (z25) and the hotspots layer (z30). Lamp hotspot live; keyboard/telephone/floppy hotspots present but hidden (room-hotspots.js never dispatches for hidden buttons).",
+    "recoveryReadout": "BUDDY> approved opening line (.buddy-greeting-lead), PATH> [data-requested-path] + [data-fallback-note] + inline [data-suggestions]; actions: a[data-home-link] Return home, [data-talk-trigger] Stay and talk (JS only); nav DIR> Home/About/Pricing/Contact (static, works without JS); [data-buddy-live] polite caption (visually hidden on desktop, visible on narrow screens).",
+    "initialisation": "main.js initPage() once (data-buddy-ready guard): renderRecovery -> createBuddyFace + initBuddy + wake -> initRoomHotspots(controls) -> initRoomLighting(stage, {lampButton, eventRoot: controls}) -> initFloppy(stage, {eventRoot: controls}) -> monitor power + intro conversation -> reveal JS-only controls. window.BUDDY_STAGE1 = Buddy controller; window.BUDDY_ROOM = {lighting, floppy, setMonitor}. Init errors are caught; static recovery keeps working.",
+    "monitorPower": "Stage 1C button (665,396 13x10) toggles data-monitor on/standby: LED normal/standby, display fades out, Buddy sleeps; restore wakes him (happy). Lamp and monitor are independent. Other LED states (off, error, restored) kept for the story.",
+    "conversation": "Stay and talk: click while typing completes the line (no event); otherwise next approved beat via buddy.speak() in the CRT (talk layout: headline steps aside visually, stays the h1) and exactly one window 'buddy:stay-requested' { step, requestedPath }.",
+    "deferredHotspots": { "keyboard": "Stage 4 terminal: remove hidden on .room-hotspot--keyboard; listen for buddy:terminal-requested", "telephone": "Stage 4 inspection: remove hidden on .room-hotspot--telephone; listen for buddy:connection-requested", "floppy": "Stage 3 backup: remove hidden on .room-hotspot--floppy (initFloppy already listens on the control stage); mirror data-floppy-state onto [data-room-controls] so the hotspot lifts with the disk" },
+    "noJs": "HTTP 404, h1 + CRT prompt, static happy face (site/assets/character/buddy-face.svg generated from buddy-face.js geometry), Home, full directory, fallback note; JS-only controls stay hidden.",
+    "interimMobile": "max-width 760px or portrait: room at full width as an illustration, readable readout below (26px title, 15px text, 44px buttons, visible caption), page scrolls; Stage 1M art-directs portrait.",
+    "staticAudit": {"nativeStageBox":{"x":0,"y":0.21875,"width":1024,"height":576},"changedOutsideLiveCrtViewport":0,"maxRgbDiffOutside":0,"changedInsideLiveCrtViewport":33637,"changedOnStickyNotePaper":0,"changedInRestingFloppyRegion":0},
+    "hotspotsAtNativeStage": {"lampPolygon":[826,39.98,157,105],"powerButton":[665,396,13,9.98],"floppyObject":[797,447,147,81],"floppyState":"resting"},
+    "viewports": [{"viewport":"1024x576","stage":[78.7,0,866.5,487.4],"recovery":[487.4,88.6],"status":404,"errors":0},{"viewport":"1280x720","stage":[63.3,0,1153.5,648.8],"recovery":[648.8,71.2],"status":404,"errors":0},{"viewport":"1440x810","stage":[83.9,0,1272.2,715.6],"recovery":[715.6,94.4],"status":404,"errors":0},{"viewport":"1440x900","stage":[3.9,0,1432.2,805.6],"recovery":[805.6,94.4],"status":404,"errors":0},{"viewport":"1920x1080","stage":[83.9,0,1752.2,985.6],"recovery":[985.6,94.4],"status":404,"errors":0}],
+    "verificationPlates": { "masterVsProduction": "references/analysis/stage1l/master-vs-production.png", "states": "references/analysis/stage1l/production-states.png", "viewports": "references/analysis/stage1l/production-viewports.png", "screenshots": ["production-1024x576.png", "production-1920x1080.png", "production-mobile-360.png"], "audit": "references/analysis/stage1l/production-audit.json", "scripts": ["stage1l-verify.mjs", "build-static-face.mjs"] }
   },
   "environmentDescription": {
     "text": "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor.",

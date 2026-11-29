@@ -9,7 +9,7 @@
 export const MOODS = Object.freeze(['warm', 'dim', 'sterile', 'morning', 'silent']);
 const LAMP_COOLDOWN_MS = 500; // <= 2 visitor toggles per second: no flash sequence (photosensitivity)
 
-export function initRoomLighting(stage, { lampButton = null, now = () => performance.now() } = {}) {
+export function initRoomLighting(stage, { lampButton = null, eventRoot = stage, now = () => performance.now() } = {}) {
   let mood = 'warm';
   let lamp = true;
   let lastToggle = -Infinity;
@@ -35,7 +35,7 @@ export function initRoomLighting(stage, { lampButton = null, now = () => perform
   };
 
   render();
-  stage.addEventListener('buddy:lamp-requested', onRequest);
+  eventRoot.addEventListener('buddy:lamp-requested', onRequest); // eventRoot: where the lamp hotspot lives (default: the stage)
   // enable CSS fades only once the page (and lighting.css) has loaded and painted one frame
   let raf = 0;
   const markReady = () => { raf = requestAnimationFrame(() => { stage.dataset.lightingReady = 'true'; }); };
@@ -47,7 +47,7 @@ export function initRoomLighting(stage, { lampButton = null, now = () => perform
     getState: () => ({ mood, lamp, lighting: stage.dataset.lighting }),
     reset() { mood = 'warm'; lamp = true; lastToggle = -Infinity; render(); },
     destroy() {
-      stage.removeEventListener('buddy:lamp-requested', onRequest);
+      eventRoot.removeEventListener('buddy:lamp-requested', onRequest);
       window.removeEventListener('load', markReady);
       cancelAnimationFrame(raf);
     },

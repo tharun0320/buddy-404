@@ -129,7 +129,7 @@
 - **Rollback:** Not applicable (no runtime or artwork change).
 
 ## Stage 1K — Buddy's Live CRT Face & Programmable Display
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — visually reviewed and recommended for approval; character accepted for production; project owner authorized Stage 1L (Stage 1L instructions).
 - **Scope:** Recreate Buddy's **exact reference pixel-art monitor-head silhouette** (`obj-09`: rounded pixel CRT box with 3 top-left sparkle strokes, vertical bar eyes, curved smile) as a crisp live SVG (`site/assets/character/buddy-face.svg` or inline SVG component) with all 8 reusable expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`), paired with live phosphor terminal display (`obj-10`: `404: DON'T SAVE ME`, `> The page you're looking for isn't here. █`, requested pathname `[data-requested-path]`, conservative route suggestions `[data-suggestions]`, `Return home` `a[data-home-link]`, and `Stay and talk to Buddy` button).
 - **Inputs:** `references/master-reference.png` (`obj-08`–`obj-10`), `routes.js`, `i18n.js`.
 - **Method:** **D** (live semantic HTML + crisp SVG face + self-hosted phosphor fonts).
@@ -140,6 +140,8 @@
 - **Rollback:** Revert the Stage 1K commit.
 
 ## Stage 1L — Pixel-Aligned Desktop Assembly
+- **Status:** Completed — awaiting human visual approval (inspect http://127.0.0.1:4040/pricng).
+- **Result:** `site/404.html` assembles every Stage 1B–1K layer in one `16:9` stage above a compact recovery readout; an identical control stage after the readout keeps Home first in focus order. See manifest `stage1lProductionAssembly`, `ADR-022`, QA §15.
 - **Scope:** Assemble the locked `16:9` coordinate-synced desktop stage in `site/404.html` and `site/assets/css/buddy.css` using percentage coordinates directly derived from `references/asset-manifest.json` so `room-base.webp`, extracted objects (`sticky-note`, `floppy-disk`), lighting layers, and the live CRT viewport stay locked together across `1920×1080`, `1440×900`, and `1280×720`.
 - **Inputs:** All Stage 1B–1K deliverables.
 - **Method:** Percentage-mapped `aspect-ratio: 16 / 9` stage container + accessible bottom Evergreen directory slip.

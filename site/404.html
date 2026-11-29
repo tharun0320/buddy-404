@@ -3,681 +3,159 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#191612" />
+    <meta name="theme-color" content="#080503" />
     <title>404: DON'T SAVE ME — Buddy's Room</title>
     <meta
       name="description"
-      content="HTTP 404 Not Found. Inside a forgotten 1995 computer room beneath Evergreen, Buddy preserved this genuine error so you can find a real way home."
+      content="HTTP 404 Not Found. Inside a forgotten 1995 computer room beneath Evergreen, Buddy kept this genuine error page so you can find a real way home."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/assets/fonts/ibm-plex-mono-latin-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/fonts/vt323-latin-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/assets/artwork/room-base.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/assets/fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/crt.css" />
+    <link rel="stylesheet" href="/assets/css/hotspots.css" />
+    <link rel="stylesheet" href="/assets/css/lighting.css" />
+    <link rel="stylesheet" href="/assets/css/buddy-display.css" />
     <link rel="stylesheet" href="/assets/css/buddy.css" />
     <script type="module" src="/assets/js/main.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to 404 recovery controls</a>
+    <a class="skip-link" href="#recovery">Skip to 404 recovery controls</a>
 
-    <div class="room-stage" data-room-stage data-lighting="warm">
-      <!-- Layer 1 & 2: Architectural Room Back Wall, Rainy Window, Warm Lamp Cone -->
-      <div class="room-backdrop" aria-hidden="true">
-        <div class="wall-plaster"></div>
-        <div class="wall-rail"></div>
-        <div class="lamp-cone"></div>
-        <div class="crt-ambient-glow"></div>
-
-        <!-- Recessed dark rainy exterior window (upper right on desktop) -->
-        <div class="room-window">
-          <svg
-            class="window-svg"
-            viewBox="0 0 320 220"
-            width="320"
-            height="220"
-            focusable="false"
-          >
+    <main id="main-content" class="page">
+      <!-- 1. The photographic scene (1024x576 master coordinates; Stage 1B–1K layers) -->
+      <div class="scene">
+        <div class="crt-stage" id="room-stage" data-room-stage data-monitor="on">
+          <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="night-sky" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#070d14" />
-                <stop offset="58%" stop-color="#0e1a26" />
-                <stop offset="100%" stop-color="#172430" />
-              </linearGradient>
-              <linearGradient id="glass-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#d9aa72" stop-opacity="0.14" />
-                <stop offset="45%" stop-color="#a8db99" stop-opacity="0.04" />
-                <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
-              </linearGradient>
-              <clipPath id="pane-clip">
-                <rect x="20" y="18" width="280" height="174" />
+              <clipPath id="crt-glass-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.396484 0.246528
+                         C 0.437500 0.237847, 0.582031 0.237847, 0.630859 0.248264
+                         C 0.635742 0.250000, 0.638672 0.256944, 0.639648 0.270833
+                         L 0.642578 0.298611
+                         C 0.645508 0.305556, 0.649414 0.315972, 0.651367 0.338542
+                         C 0.655273 0.402778, 0.655273 0.482639, 0.648438 0.562500
+                         C 0.644531 0.590278, 0.635742 0.600694, 0.619141 0.605903
+                         C 0.574219 0.614583, 0.451172 0.614583, 0.406250 0.605903
+                         C 0.388672 0.600694, 0.380859 0.590278, 0.376953 0.562500
+                         C 0.369141 0.482639, 0.369141 0.399306, 0.375977 0.319444
+                         C 0.379883 0.270833, 0.385742 0.250000, 0.396484 0.246528 Z" />
               </clipPath>
             </defs>
-
-            <!-- Outer wooden recessed casing -->
-            <rect x="6" y="6" width="308" height="196" rx="2" fill="#2c2119" stroke="#18120e" stroke-width="2" />
-            <rect x="16" y="14" width="288" height="182" fill="#14110f" />
-
-            <!-- Night sky & faint distant 2094 city silhouettes blurred by rain -->
-            <g clip-path="url(#pane-clip)">
-              <rect x="20" y="18" width="280" height="174" fill="url(#night-sky)" />
-              <g fill="#12212e" opacity="0.88">
-                <rect x="34" y="102" width="32" height="92" />
-                <rect x="74" y="76" width="26" height="118" />
-                <rect x="116" y="114" width="42" height="80" />
-                <rect x="184" y="64" width="34" height="130" />
-                <rect x="228" y="92" width="28" height="102" />
-                <rect x="262" y="122" width="32" height="72" />
-              </g>
-              <g fill="#8ab8c9" opacity="0.28">
-                <rect x="82" y="88" width="3" height="2" />
-                <rect x="89" y="102" width="3" height="2" />
-                <rect x="193" y="78" width="4" height="2" />
-                <rect x="203" y="96" width="3" height="2" />
-                <rect x="236" y="106" width="3" height="2" />
-                <rect x="44" y="116" width="3" height="2" />
-              </g>
-
-              <!-- Gentle angled rain streaks -->
-              <g class="rain-layer" stroke="#9ec0d4" stroke-linecap="round">
-                <line class="rain-drop d1" x1="56" y1="24" x2="46" y2="54" stroke-width="1.1" opacity="0.34" />
-                <line class="rain-drop d2" x1="112" y1="42" x2="100" y2="76" stroke-width="1" opacity="0.28" />
-                <line class="rain-drop d3" x1="168" y1="20" x2="156" y2="56" stroke-width="1.1" opacity="0.32" />
-                <line class="rain-drop d1" x1="226" y1="36" x2="214" y2="72" stroke-width="1" opacity="0.3" />
-                <line class="rain-drop d2" x1="274" y1="54" x2="262" y2="90" stroke-width="1.1" opacity="0.26" />
-                <line class="rain-drop d3" x1="88" y1="116" x2="76" y2="150" stroke-width="1" opacity="0.28" />
-                <line class="rain-drop d1" x1="198" y1="110" x2="186" y2="148" stroke-width="1.1" opacity="0.3" />
-                <line class="rain-drop d2" x1="252" y1="126" x2="240" y2="162" stroke-width="1" opacity="0.26" />
-              </g>
-
-              <rect x="20" y="18" width="280" height="174" fill="url(#glass-sheen)" />
-            </g>
-
-            <!-- Wooden window mullions -->
-            <rect x="155" y="16" width="10" height="178" fill="#32261d" stroke="#18120e" stroke-width="1" />
-            <rect x="18" y="102" width="284" height="10" fill="#32261d" stroke="#18120e" stroke-width="1" />
-
-            <!-- Projecting wooden window sill -->
-            <rect x="0" y="198" width="320" height="14" rx="1.5" fill="#443326" stroke="#1a130e" stroke-width="1.5" />
-            <line x1="2" y1="200" x2="318" y2="200" stroke="#7d5d43" stroke-width="1.4" opacity="0.65" />
           </svg>
-        </div>
 
-        <!-- Grounded continuous wooden desk surface behind hardware -->
-        <div class="desk-plane-bg"></div>
+          <!-- Locked room base plate; its alt is the single environment description -->
+          <img
+            class="crt-room-base"
+            src="/assets/artwork/room-base.webp"
+            width="1024"
+            height="576"
+            fetchpriority="high"
+            alt="An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor."
+          />
+
+          <!-- Curved CRT glass (Stage 1C clip keeps the sticky note in front) with Buddy's live display -->
+          <div class="crt-screen-clip">
+            <div class="crt-screen-viewport" data-crt-active="true">
+              <div class="buddy-display" data-buddy-display>
+                <div class="buddy-display__canvas">
+                  <div class="buddy-display__face" data-buddy-face-slot>
+                    <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
+                  </div>
+                  <h1 id="error-heading" class="buddy-display__headline">404: DON'T SAVE ME</h1>
+                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-buddy-dialogue>The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+                </div>
+              </div>
+              <div class="crt-glass-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Stage 1H floppy layers: hidden at rest (the floppy stays baked into room-base.webp) -->
+          <div class="room-objects-layer" aria-hidden="true">
+            <img class="room-object room-object--desk-patch-floppy" src="/assets/artwork/desk-patch-floppy.webp" width="158" height="101" alt="" loading="lazy" />
+            <img class="room-object room-object--floppy" src="/assets/objects/floppy-disk.webp" width="147" height="81" alt="" loading="lazy" />
+          </div>
+
+          <!-- Stage 1I lighting overlays (all transparent in "warm") -->
+          <div class="room-lighting-layer room-lighting-layer--shade" aria-hidden="true">
+            <div class="room-light room-light--dim"></div><div class="room-light room-light--sterile"></div><div class="room-light room-light--morning"></div><div class="room-light room-light--silent"></div>
+          </div>
+          <div class="room-lighting-layer room-lighting-layer--glow" aria-hidden="true">
+            <div class="room-light room-light--dim"></div><div class="room-light room-light--sterile"></div><div class="room-light room-light--morning"></div><div class="room-light room-light--silent"></div>
+          </div>
+
+          <!-- Stage 1C power LED (normal = original pixels) -->
+          <div class="crt-power-led" data-power-led data-power-state="normal" aria-hidden="true">
+            <div class="crt-power-led__mask"></div>
+            <div class="crt-power-led__bar"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Layer 3, 4, 5 & 6: Unified 2.5D Desk Composition -->
-      <main id="main-content" class="room-main">
-        <!-- Mobile-only compact atmospheric header bar (rainy window pane + 04:04 clock) -->
-        <div class="mobile-room-bar">
-          <span class="mobile-rain-badge" aria-hidden="true">
-            <svg class="mini-window-svg" viewBox="0 0 28 22" width="28" height="22" focusable="false">
-              <rect x="1" y="1" width="26" height="20" rx="1.5" fill="#0d1823" stroke="#5a4331" stroke-width="2" />
-              <line x1="14" y1="2" x2="14" y2="20" stroke="#473426" stroke-width="1.5" />
-              <line x1="2" y1="11" x2="26" y2="11" stroke="#473426" stroke-width="1.5" />
-              <line x1="8" y1="4" x2="6" y2="9" stroke="#8fb8cc" stroke-width="1" opacity="0.6" />
-              <line x1="20" y1="13" x2="18" y2="18" stroke="#8fb8cc" stroke-width="1" opacity="0.55" />
-            </svg>
-            <span class="rain-pill-label">1995 · Rainy Night</span>
-          </span>
-          <span class="mobile-clock-readout" aria-label="Desk clock showing 04:04">04:04</span>
+      <!-- 2. Recovery readout: works without JavaScript; Home is the first control -->
+      <section class="recovery" id="recovery" aria-label="Find your way">
+        <div class="recovery__actions">
+          <a class="rec-btn rec-btn--primary" href="/" data-home-link>Return home</a>
+          <button type="button" class="rec-btn" data-talk-trigger hidden>Stay and talk to Buddy</button>
         </div>
+        <div class="recovery__readout">
+          <p class="recovery__title" aria-hidden="true">404: DON'T SAVE ME — The page you're looking for isn't here.</p>
+          <p class="buddy-greeting-lead"><span class="tag" aria-hidden="true">BUDDY&gt;</span> “Oh! There you are. Sorry… I mean, hello! A new visitor? Looks like you’ve taken a wrong turn. Let me find you a real way home.”</p>
+          <div class="recovery__path">
+            <span class="tag" aria-hidden="true">PATH&gt;</span>
+            <span class="sr-only">Requested address:</span>
+            <code class="requested-path" data-requested-path translate="no">the requested address</code>
+            <span class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript, but these real Evergreen pages are safe to visit.</span>
+            <div class="recovery__suggestions" data-suggestions></div>
+          </div>
+          <p class="recovery__caption" data-buddy-live aria-live="polite"></p>
+        </div>
+        <nav class="recovery__directory" aria-label="Evergreen directory">
+          <span class="tag" aria-hidden="true">DIR&gt;</span>
+          <a href="/">Home</a>
+          <a href="/about/">About</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </section>
 
-        <div class="desk-scene">
-          <!-- HERO CENTER (First in DOM order for logical keyboard focus!) -->
-          <section class="buddy-unit" aria-labelledby="error-heading">
-            <div class="crt-chassis">
-              <!-- Top thermal ventilation louver slots -->
-              <div class="crt-vents" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span>
-              </div>
-
-              <!-- Subtle molded corner Phillips screws -->
-              <span class="screw screw-tl" aria-hidden="true"></span>
-              <span class="screw screw-tr" aria-hidden="true"></span>
-              <span class="screw screw-bl" aria-hidden="true"></span>
-              <span class="screw screw-br" aria-hidden="true"></span>
-
-              <!-- Recessed curved CRT glass bezel cavity -->
-              <div class="crt-bezel-recess">
-                <div class="crt-glass">
-                  <div class="crt-scanlines" aria-hidden="true"></div>
-                  <div class="crt-reflection" aria-hidden="true"></div>
-
-                  <div class="crt-content">
-                    <!-- Authentic 1995 CRT status bar -->
-                    <header class="crt-topbar">
-                      <span class="crt-os-id" translate="no">BUDDY-95</span>
-                      <span class="crt-http-code" translate="no">HTTP 404 · NOT FOUND</span>
-                    </header>
-
-                    <!-- Buddy Protagonist Character + Greeting -->
-                    <div class="buddy-hero-row">
-                      <button
-                        type="button"
-                        class="buddy-face-btn"
-                        data-face-trigger
-                        aria-label="Interact with Buddy's screen"
-                      >
-                        <!-- Original 8-expression pixel phosphor SVG face -->
-                        <svg
-                          id="buddy-face-svg"
-                          class="buddy-face-svg"
-                          data-buddy-face
-                          data-expression="neutral"
-                          viewBox="0 0 128 56"
-                          width="128"
-                          height="56"
-                          shape-rendering="crispEdges"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          <!-- Corner phosphor alignment reticles -->
-                          <g fill="#5e8c58" opacity="0.65">
-                            <rect x="4" y="4" width="6" height="2" />
-                            <rect x="4" y="4" width="2" height="6" />
-                            <rect x="118" y="4" width="6" height="2" />
-                            <rect x="122" y="4" width="2" height="6" />
-                            <rect x="4" y="50" width="6" height="2" />
-                            <rect x="4" y="46" width="2" height="6" />
-                            <rect x="118" y="50" width="6" height="2" />
-                            <rect x="122" y="46" width="2" height="6" />
-                          </g>
-
-                          <!-- 1. ASLEEP -->
-                          <g class="expr expr-asleep">
-                            <rect x="34" y="22" width="16" height="2" fill="#89bd7e" />
-                            <rect x="36" y="24" width="12" height="2" fill="#5e8c58" />
-                            <rect x="78" y="22" width="16" height="2" fill="#89bd7e" />
-                            <rect x="80" y="24" width="12" height="2" fill="#5e8c58" />
-                            <rect x="56" y="38" width="16" height="2" fill="#89bd7e" />
-                            <g class="sleep-z" fill="#a8db99">
-                              <rect x="102" y="10" width="8" height="2" />
-                              <rect x="106" y="12" width="2" height="2" />
-                              <rect x="104" y="14" width="2" height="2" />
-                              <rect x="102" y="16" width="8" height="2" />
-                            </g>
-                          </g>
-
-                          <!-- 2. WAKING -->
-                          <g class="expr expr-waking">
-                            <rect x="34" y="20" width="16" height="6" fill="#a8db99" />
-                            <rect x="36" y="20" width="4" height="2" fill="#d5f4ca" />
-                            <rect x="34" y="18" width="16" height="2" fill="#5e8c58" />
-                            <rect x="78" y="20" width="16" height="6" fill="#a8db99" />
-                            <rect x="80" y="20" width="4" height="2" fill="#d5f4ca" />
-                            <rect x="78" y="18" width="16" height="2" fill="#5e8c58" />
-                            <rect x="60" y="36" width="8" height="2" fill="#a8db99" />
-                            <rect x="58" y="38" width="2" height="4" fill="#a8db99" />
-                            <rect x="68" y="38" width="2" height="4" fill="#a8db99" />
-                            <rect x="60" y="42" width="8" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 3. NEUTRAL -->
-                          <g class="expr expr-neutral">
-                            <g class="eyes-open">
-                              <rect x="36" y="14" width="12" height="14" fill="#a8db99" />
-                              <rect x="34" y="16" width="16" height="10" fill="#a8db99" />
-                              <rect x="38" y="16" width="4" height="4" fill="#e2fad9" />
-                              <rect x="80" y="14" width="12" height="14" fill="#a8db99" />
-                              <rect x="78" y="16" width="16" height="10" fill="#a8db99" />
-                              <rect x="82" y="16" width="4" height="4" fill="#e2fad9" />
-                            </g>
-                            <rect x="52" y="36" width="4" height="2" fill="#a8db99" />
-                            <rect x="56" y="38" width="16" height="2" fill="#a8db99" />
-                            <rect x="72" y="36" width="4" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 4. CURIOUS -->
-                          <g class="expr expr-curious">
-                            <rect x="34" y="10" width="12" height="2" fill="#77ae6d" />
-                            <rect x="80" y="12" width="12" height="2" fill="#77ae6d" />
-                            <g class="eyes-open">
-                              <rect x="36" y="14" width="12" height="14" fill="#a8db99" />
-                              <rect x="34" y="16" width="16" height="10" fill="#a8db99" />
-                              <rect x="42" y="18" width="4" height="4" fill="#e2fad9" />
-                              <rect x="80" y="16" width="12" height="12" fill="#a8db99" />
-                              <rect x="78" y="18" width="16" height="8" fill="#a8db99" />
-                              <rect x="86" y="19" width="4" height="4" fill="#e2fad9" />
-                            </g>
-                            <rect x="54" y="38" width="14" height="2" fill="#a8db99" />
-                            <rect x="68" y="36" width="6" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 5. HAPPY -->
-                          <g class="expr expr-happy">
-                            <g class="eyes-open">
-                              <rect x="36" y="16" width="12" height="2" fill="#d5f4ca" />
-                              <rect x="34" y="18" width="4" height="4" fill="#a8db99" />
-                              <rect x="46" y="18" width="4" height="4" fill="#a8db99" />
-                              <rect x="38" y="18" width="8" height="2" fill="#a8db99" />
-
-                              <rect x="80" y="16" width="12" height="2" fill="#d5f4ca" />
-                              <rect x="78" y="18" width="4" height="4" fill="#a8db99" />
-                              <rect x="90" y="18" width="4" height="4" fill="#a8db99" />
-                              <rect x="82" y="18" width="8" height="2" fill="#a8db99" />
-                            </g>
-                            <rect x="26" y="28" width="6" height="2" fill="#6ca063" />
-                            <rect x="96" y="28" width="6" height="2" fill="#6ca063" />
-                            <rect x="48" y="34" width="4" height="2" fill="#a8db99" />
-                            <rect x="52" y="36" width="4" height="2" fill="#a8db99" />
-                            <rect x="56" y="38" width="16" height="2" fill="#d5f4ca" />
-                            <rect x="72" y="36" width="4" height="2" fill="#a8db99" />
-                            <rect x="76" y="34" width="4" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 6. WORRIED -->
-                          <g class="expr expr-worried">
-                            <rect x="34" y="12" width="6" height="2" fill="#a8db99" />
-                            <rect x="40" y="10" width="8" height="2" fill="#a8db99" />
-                            <rect x="88" y="12" width="6" height="2" fill="#a8db99" />
-                            <rect x="80" y="10" width="8" height="2" fill="#a8db99" />
-                            <rect x="36" y="16" width="12" height="10" fill="#a8db99" />
-                            <rect x="38" y="18" width="4" height="4" fill="#e2fad9" />
-                            <rect x="80" y="16" width="12" height="10" fill="#a8db99" />
-                            <rect x="82" y="18" width="4" height="4" fill="#e2fad9" />
-                            <rect x="52" y="40" width="6" height="2" fill="#a8db99" />
-                            <rect x="58" y="38" width="12" height="2" fill="#a8db99" />
-                            <rect x="70" y="40" width="6" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 7. CORRUPTED -->
-                          <g class="expr expr-corrupted">
-                            <rect x="32" y="16" width="14" height="4" fill="#a8db99" />
-                            <rect x="38" y="20" width="12" height="4" fill="#6ca063" />
-                            <rect x="34" y="24" width="10" height="4" fill="#a8db99" />
-                            <rect x="78" y="16" width="4" height="4" fill="#a8db99" />
-                            <rect x="86" y="16" width="4" height="4" fill="#a8db99" />
-                            <rect x="82" y="20" width="4" height="4" fill="#d5f4ca" />
-                            <rect x="78" y="24" width="4" height="4" fill="#a8db99" />
-                            <rect x="86" y="24" width="4" height="4" fill="#a8db99" />
-                            <rect x="48" y="38" width="6" height="2" fill="#a8db99" />
-                            <rect x="54" y="36" width="6" height="2" fill="#a8db99" />
-                            <rect x="60" y="40" width="8" height="2" fill="#a8db99" />
-                            <rect x="68" y="36" width="6" height="2" fill="#a8db99" />
-                            <rect x="74" y="38" width="6" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- 8. RELIEVED -->
-                          <g class="expr expr-relieved">
-                            <rect x="34" y="20" width="4" height="2" fill="#a8db99" />
-                            <rect x="38" y="22" width="8" height="2" fill="#d5f4ca" />
-                            <rect x="46" y="20" width="4" height="2" fill="#a8db99" />
-                            <rect x="78" y="20" width="4" height="2" fill="#a8db99" />
-                            <rect x="82" y="22" width="8" height="2" fill="#d5f4ca" />
-                            <rect x="90" y="20" width="4" height="2" fill="#a8db99" />
-                            <rect x="28" y="28" width="4" height="2" fill="#6ca063" />
-                            <rect x="96" y="28" width="4" height="2" fill="#6ca063" />
-                            <rect x="52" y="36" width="4" height="2" fill="#a8db99" />
-                            <rect x="56" y="38" width="16" height="2" fill="#d5f4ca" />
-                            <rect x="72" y="36" width="4" height="2" fill="#a8db99" />
-                          </g>
-
-                          <!-- Blink eyelids overlay -->
-                          <g class="expr-blink-lids">
-                            <rect x="34" y="21" width="16" height="2" fill="#a8db99" />
-                            <rect x="78" y="21" width="16" height="2" fill="#a8db99" />
-                          </g>
-                        </svg>
-                      </button>
-
-                      <div class="buddy-heading-block">
-                        <h1 id="error-heading">404: DON'T SAVE ME</h1>
-                        <p class="buddy-greeting-lead">
-                          “Oh! There you are. Sorry… I mean, hello! A new visitor?”
-                        </p>
-                      </div>
-                    </div>
-
-                    <!-- Buddy's opening dialogue -->
-                    <p class="buddy-dialogue" data-buddy-dialogue>
-                      “Looks like you’ve taken a wrong turn. Let me find you a real way home.”
-                    </p>
-
-                    <!-- Safely displayed requested pathname -->
-                    <div class="path-readout">
-                      <span class="path-prompt" aria-hidden="true">PATH&gt;</span>
-                      <span class="sr-only">Requested address:</span>
-                      <code class="requested-path" data-requested-path translate="no">the requested address</code>
-                    </div>
-
-                    <!-- Primary immediate recovery actions -->
-                    <div class="crt-actions">
-                      <a class="crt-btn crt-btn-primary" href="/" data-home-link>
-                        Return home
-                      </a>
-                      <button
-                        type="button"
-                        class="crt-btn crt-btn-secondary"
-                        data-talk-trigger
-                        aria-expanded="false"
-                      >
-                        Stay and talk to Buddy
-                      </button>
-                    </div>
-
-                    <!-- Conservative Route Suggestion / Honest Fallback Region -->
-                    <section class="recovery-region" aria-live="polite" aria-label="Route suggestions">
-                      <p class="fallback-note" data-fallback-note>
-                        This address does not exist on Evergreen. Choose a verified human-authored page below.
-                      </p>
-                      <div data-suggestions></div>
-                    </section>
-
-                    <!-- Quiet point-and-click hardware status whisper -->
-                    <p class="crt-whisper" data-crt-whisper aria-live="polite">
-                      A forgotten 1995 monitor hums softly beneath Evergreen.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tactile Lower Monitor Chin Bezel -->
-              <div class="crt-chin" aria-hidden="true">
-                <div class="chin-controls">
-                  <span class="chin-grille"></span>
-                  <span class="dial" title="Brightness"></span>
-                  <span class="dial" title="Contrast"></span>
-                </div>
-                <span class="nameplate" translate="no">BUDDY · 95</span>
-                <div class="chin-power">
-                  <span class="power-led"></span>
-                  <span class="power-rocker"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Matching 1995 Desktop Base Unit / Floppy Drive Pedestal -->
-            <div class="crt-pedestal" aria-hidden="true">
-              <div class="pedestal-vents">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="drive-bay">
-                <span class="drive-label" translate="no">A:\</span>
-                <span class="drive-slot">
-                  <span class="drive-shutter"></span>
-                </span>
-                <span class="drive-eject"></span>
-                <span class="drive-led"></span>
-              </div>
-              <span class="pedestal-model" translate="no">MODEL 404-B</span>
-            </div>
-          </section>
-
-          <!-- LEFT DESK WING: Lamp + 3.5" Floppies grounded SIDE-BY-SIDE on wooden desk -->
-          <div class="desk-left">
-            <button
-              type="button"
-              class="prop-btn prop-lamp"
-              data-lamp-toggle
-              aria-pressed="true"
-              aria-label="Toggle warm desk lamp lighting"
-            >
-              <svg
-                class="lamp-svg"
-                viewBox="0 0 180 290"
-                width="180"
-                height="290"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <defs>
-                  <linearGradient id="lamp-shade" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#5d6856" />
-                    <stop offset="55%" stop-color="#3c4637" />
-                    <stop offset="100%" stop-color="#252c22" />
-                  </linearGradient>
-                  <linearGradient id="lamp-metal" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#9e8762" />
-                    <stop offset="50%" stop-color="#c9b086" />
-                    <stop offset="100%" stop-color="#69573b" />
-                  </linearGradient>
-                  <radialGradient id="bulb-glow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#fff4cf" />
-                    <stop offset="55%" stop-color="#e9d9ad" />
-                    <stop offset="100%" stop-color="#d9aa72" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-
-                <!-- Grounded desk contact shadow -->
-                <ellipse cx="64" cy="274" rx="46" ry="10" fill="#140d09" opacity="0.68" />
-
-                <!-- Weighted enamel lamp base -->
-                <ellipse cx="64" cy="268" rx="38" ry="12" fill="#2c3329" stroke="#181c16" stroke-width="1.5" />
-                <ellipse cx="64" cy="262" rx="32" ry="9" fill="#465041" stroke="#252b22" stroke-width="1.2" />
-                <rect x="74" y="259" width="8" height="4" rx="1.5" fill="#d9aa72" />
-
-                <!-- Articulated brass arms -->
-                <line x1="60" y1="260" x2="26" y2="152" stroke="url(#lamp-metal)" stroke-width="7" stroke-linecap="round" />
-                <line x1="68" y1="260" x2="34" y2="154" stroke="#4f422d" stroke-width="3" stroke-linecap="round" />
-                <circle cx="30" cy="150" r="9" fill="#5e4e35" stroke="#241d14" stroke-width="1.5" />
-                <circle cx="30" cy="150" r="4" fill="#d9aa72" />
-                <line x1="30" y1="150" x2="108" y2="64" stroke="url(#lamp-metal)" stroke-width="6.5" stroke-linecap="round" />
-                <line x1="36" y1="156" x2="112" y2="71" stroke="#4f422d" stroke-width="2.6" stroke-linecap="round" />
-                <circle cx="110" cy="66" r="7" fill="#5e4e35" stroke="#241d14" stroke-width="1.4" />
-
-                <!-- Warm bulb radiance -->
-                <ellipse class="lamp-bulb-aura" cx="128" cy="110" rx="46" ry="28" fill="url(#bulb-glow)" />
-
-                <!-- Flared 1990s dome shade -->
-                <path
-                  d="M 96 62 C 110 48, 134 52, 146 68 L 166 106 L 94 116 L 96 62 Z"
-                  fill="url(#lamp-shade)"
-                  stroke="#1c2119"
-                  stroke-width="1.6"
-                />
-                <ellipse cx="130" cy="111" rx="35" ry="9" transform="rotate(-8 130 111)" fill="#c99b62" stroke="#242921" stroke-width="1.4" />
-                <ellipse class="lamp-bulb-core" cx="128" cy="109" rx="14" ry="6" transform="rotate(-8 128 109)" fill="#fff4cf" />
+      <!-- 3. Physical controls: an identical stage overlaid on the scene, after the recovery
+              readout in DOM order so Home is reachable first. Deferred hotspots keep their
+              geometry and event contracts but stay hidden until their features ship. -->
+      <div class="scene scene--controls">
+        <div class="crt-stage crt-stage--controls" data-room-controls>
+          <div class="crt-controls-layer">
+            <button type="button" class="crt-hw-btn crt-hw-btn--power" data-monitor-power aria-label="Monitor power" aria-pressed="true" hidden></button>
+          </div>
+          <div class="room-hotspots-layer">
+            <button type="button" class="room-hotspot room-hotspot--lamp" data-lamp-toggle data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Toggle desk lamp" aria-pressed="true" hidden>
+              <svg class="room-hotspot__svg" viewBox="826 40 158 106" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120" />
               </svg>
-              <span class="prop-tag">Lamp</span>
             </button>
-
-            <button
-              type="button"
-              class="prop-btn prop-floppy"
-              data-inspect-note="3.5-inch HD floppy disks — 1.44 MB each. One is labeled BUDDY BACKUP."
-              data-inspect-expression="curious"
-              aria-label="Inspect stack of 3.5-inch floppy disks"
-            >
-              <img
-                src="/assets/images/floppies.svg"
-                alt=""
-                width="164"
-                height="114"
-                decoding="async"
-              />
-              <span class="prop-tag">1.44 MB</span>
+            <!-- Stage 4 terminal: remove `hidden` when the terminal exists (event buddy:terminal-requested) -->
+            <button type="button" class="room-hotspot room-hotspot--keyboard" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" hidden>
+              <svg class="room-hotspot__svg" viewBox="258 433 540 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
+              </svg>
             </button>
-          </div>
-
-          <!-- RIGHT DESK WING: External Dial-Up Modem + 04:04 Clock grounded together on desk -->
-          <div class="desk-right">
-            <div class="modem-clock-stack">
-              <!-- Digital 04:04 clock resting solidly ON TOP of the flat external modem casing -->
-              <button
-                type="button"
-                class="prop-btn prop-clock"
-                data-inspect-note="Desk clock — frozen at 04:04 since the lights went out upstairs."
-                data-inspect-expression="neutral"
-                aria-label="Inspect digital desk clock displaying 04:04"
-              >
-                <svg
-                  class="clock-svg"
-                  viewBox="0 0 154 90"
-                  width="154"
-                  height="90"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <linearGradient id="clock-body" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#3c342e" />
-                      <stop offset="100%" stop-color="#201b18" />
-                    </linearGradient>
-                  </defs>
-                  <!-- Contact shadow onto modem top -->
-                  <polygon points="10,78 146,78 152,86 4,86" fill="#140e0a" opacity="0.58" />
-                  <rect x="34" y="8" width="86" height="8" rx="2" fill="#4f453d" stroke="#1c1815" stroke-width="1.2" />
-                  <polygon points="18,16 136,16 146,78 8,78" fill="url(#clock-body)" stroke="#171310" stroke-width="1.6" />
-                  <rect x="22" y="26" width="110" height="40" rx="3" fill="#110b09" stroke="#52463d" stroke-width="1.2" />
-                  <text
-                    x="77"
-                    y="56"
-                    text-anchor="middle"
-                    class="clock-digits"
-                    fill="#e79e59"
-                    font-size="33"
-                    letter-spacing="2"
-                  >
-                    04:04
-                  </text>
-                  <circle cx="29" cy="36" r="2.2" fill="#d97b43" opacity="0.85" />
-                </svg>
-                <span class="prop-tag">04:04</span>
-              </button>
-
-              <!-- External 28.8k Dial-Up Modem + RJ-11 Telephone Cord plugged cleanly into wall jack -->
-              <button
-                type="button"
-                class="prop-btn prop-modem"
-                data-inspect-note="External 28.8k dial-up modem — telephone cord plugged into wall jack, carrier line quiet."
-                data-inspect-expression="curious"
-                aria-label="Inspect external dial-up modem and telephone cable"
-              >
-                <svg
-                  class="modem-svg"
-                  viewBox="0 0 236 126"
-                  width="236"
-                  height="126"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <defs>
-                    <linearGradient id="modem-top" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#c9c2ab" />
-                      <stop offset="65%" stop-color="#aba48d" />
-                      <stop offset="100%" stop-color="#87806c" />
-                    </linearGradient>
-                    <linearGradient id="modem-face" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stop-color="#2c2d2b" />
-                      <stop offset="100%" stop-color="#191b19" />
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Wall telephone jack plate mounted right behind modem -->
-                  <g transform="translate(198, 22)">
-                    <rect x="0" y="0" width="28" height="38" rx="2" fill="#928b78" stroke="#4d483d" stroke-width="1.4" />
-                    <rect x="9" y="14" width="10" height="10" rx="1" fill="#23201c" />
-                    <circle cx="14" cy="6" r="1.4" fill="#524d42" />
-                    <circle cx="14" cy="32" r="1.4" fill="#524d42" />
-                  </g>
-
-                  <!-- Continuous dark RJ-11 telephone cord from modem rear directly into wall jack -->
-                  <path
-                    d="M 148 64 C 174 74, 186 64, 198 50 C 204 44, 208 42, 211 41"
-                    fill="none"
-                    stroke="#171614"
-                    stroke-width="4.5"
-                    stroke-linecap="round"
-                  />
-                  <path
-                    d="M 148 64 C 174 74, 186 64, 198 50 C 204 44, 208 42, 211 41"
-                    fill="none"
-                    stroke="#4d4941"
-                    stroke-width="1.3"
-                    stroke-linecap="round"
-                  />
-                  <!-- RJ-11 modular plug seated inside jack -->
-                  <rect x="208" y="38" width="6" height="6" rx="0.8" fill="#5e5a52" />
-
-                  <!-- Grounded desk contact shadow -->
-                  <polygon points="8,108 168,108 178,118 4,118" fill="#140d09" opacity="0.65" />
-
-                  <!-- Sloped 1995 external modem top shell with thermal ribs -->
-                  <polygon points="24,46 154,46 170,82 8,82" fill="url(#modem-top)" stroke="#686252" stroke-width="1.5" />
-                  <g stroke="#857f6c" stroke-width="1.4">
-                    <line x1="34" y1="54" x2="144" y2="54" />
-                    <line x1="30" y1="61" x2="148" y2="61" />
-                    <line x1="26" y1="68" x2="152" y2="68" />
-                  </g>
-
-                  <!-- Dark charcoal front LED faceplate -->
-                  <rect x="8" y="82" width="162" height="28" rx="2" fill="url(#modem-face)" stroke="#4c4a43" stroke-width="1.2" />
-
-                  <!-- 6 authentic 1995 modem status LEDs -->
-                  <g font-family="monospace" font-size="7" fill="#b4b0a2" text-anchor="middle">
-                    <circle cx="28" cy="93" r="3" fill="#a8db99" />
-                    <text x="28" y="105">HS</text>
-
-                    <circle cx="52" cy="93" r="3" fill="#a8db99" />
-                    <text x="52" y="105">AA</text>
-
-                    <circle cx="76" cy="93" r="3" fill="#3a473a" />
-                    <text x="76" y="105">CD</text>
-
-                    <circle cx="100" cy="93" r="3" fill="#3a473a" />
-                    <text x="100" y="105">OH</text>
-
-                    <circle cx="124" cy="93" r="3" fill="#4f3e29" />
-                    <text x="124" y="105">RD</text>
-
-                    <circle cx="148" cy="93" r="3" fill="#4f3e29" />
-                    <text x="148" y="105">SD</text>
-                  </g>
-                </svg>
-                <span class="prop-tag">28.8k Modem</span>
-              </button>
-            </div>
+            <!-- Stage 4 connection inspection: remove `hidden` when it exists (event buddy:connection-requested) -->
+            <button type="button" class="room-hotspot room-hotspot--telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" hidden>
+              <svg class="room-hotspot__svg" viewBox="846 302 178 135" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" />
+              </svg>
+            </button>
+            <!-- Stage 3 backup: remove `hidden` when the backup screen exists (event buddy:floppy-requested) -->
+            <button type="button" class="room-hotspot room-hotspot--floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" hidden>
+              <svg class="room-hotspot__svg" viewBox="797 447 147 81" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512" />
+              </svg>
+            </button>
           </div>
         </div>
-
-        <!-- Foreground Peripherals & Printed Directory Slip seated on the Wooden Desk -->
-        <div class="desk-foreground">
-          <div class="desk-peripherals">
-            <div class="peripheral-keyboard" aria-hidden="true">
-              <img
-                src="/assets/images/keyboard.svg"
-                alt=""
-                width="560"
-                height="116"
-                decoding="async"
-              />
-            </div>
-            <div class="peripheral-mouse" aria-hidden="true">
-              <img
-                src="/assets/images/mouse.svg"
-                alt=""
-                width="132"
-                height="104"
-                decoding="async"
-              />
-            </div>
-          </div>
-
-          <nav class="desk-directory" aria-label="Verified Evergreen pages">
-            <span class="directory-heading">Evergreen human-authored pages:</span>
-            <ul class="valid-routes">
-              <li><a href="/">Home</a></li>
-              <li><a href="/about/">About</a></li>
-              <li><a href="/pricing/">Pricing</a></li>
-              <li><a href="/contact/">Contact</a></li>
-            </ul>
-          </nav>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   </body>
 </html>

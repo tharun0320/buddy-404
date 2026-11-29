@@ -104,6 +104,9 @@ test.describe('Stage 1F keyboard hotspot harness', () => {
 
   test('production 404 page has no terminal hotspot yet', async ({ page }) => {
     await page.goto('/nope');
-    await expect(page.locator('[data-hotspot], .room-hotspot')).toHaveCount(0);
+    // Stage 1L ships the lamp hotspot; the keyboard trigger is present for its geometry but hidden until Stage 4.
+    await expect(page.locator('.room-hotspot--keyboard')).toBeHidden();
+    await expect(page.getByRole('button', { name: "Open Buddy's terminal" })).toHaveCount(0);
+    expect(await page.evaluate(() => { let n = 0; document.addEventListener('buddy:terminal-requested', () => n++); document.querySelector('.room-hotspot--keyboard').click(); return n; })).toBe(0);
   });
 });

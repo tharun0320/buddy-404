@@ -4,7 +4,7 @@
 export const FACE_VIEWBOX = { x: 440, y: 168, w: 148, h: 100 };
 
 // [x, y, w, h] rects. Stepped outline: top / right / bottom / left runs and the corner steps between them.
-const HEAD = [
+export const HEAD = [
   [481, 192, 21, 2], [490, 189, 79, 3], [553, 192, 24, 2], [569, 194, 9, 3], [577, 196, 4, 5],
   [579, 197, 3, 13], [582, 205, 3, 42], [580, 242, 3, 13], [576, 254, 4, 6], [568, 256, 9, 5],
   [552, 259, 25, 3], [495, 261, 65, 3], [480, 258, 20, 3], [475, 254, 5, 6],

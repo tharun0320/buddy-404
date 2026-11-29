@@ -113,8 +113,17 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Opening text is live DOM (VT323): headline ≥ 12.26:1, prompt ≥ 9.71:1 on the glass in warm, dim and sterile.
 - [x] Outside the live CRT viewport: `0` changed px; sticky-note paper `0` changed px; reset returns to the identical opening frame.
 - [x] Wake race fixed and proven (deterministic test fails on the old code, passes now; 10× repeats clean).
-- [ ] Human visual approval of Buddy's recreated face, expressions and opening text (live approximation of the luminous artwork).
-- [ ] Explicit human visual approval of Stage 1K granted before starting Stage 1L.
+- [x] Buddy's character, expressions, phosphor appearance and typography accepted for production integration (stated in the Stage 1L instructions).
+- [x] Stage 1K visually reviewed and recommended for approval; project owner authorized starting Stage 1L (Stage 1L instructions). No separate explicit sign-off statement was given.
+
+## 4g. Stage 1L Verification Gate (Production Assembly)
+
+- [x] `/pricng` returns 404 and shows the photographic room, the live Buddy, the CRT text, the pricing suggestion, Home and Stay-and-talk at once.
+- [x] Native 1024×576 stage vs `room-base-clean.png`: `0` changed px outside the live CRT viewport; sticky-note paper `0`; resting floppy `0`; power button and lamp at their master coordinates.
+- [x] Undistorted 16:9 room at 1024×576, 1280×720, 1440×810, 1440×900, 1920×1080, with the readout fully visible below and never over the artwork.
+- [x] Lamp toggles warm/dim; monitor standby/restore; deferred hotspots hidden and inert; no-JS page readable with Home and the directory; interim 360/390 px layout readable.
+- [ ] Owner inspection of the live site in a browser.
+- [ ] Explicit human visual approval of Stage 1L granted before starting Stage 1M.
 
 ---
 

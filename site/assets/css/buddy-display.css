@@ -108,3 +108,14 @@
   .buddy-display__cursor { animation: none !important; }
   .buddy-face.is-blinking .eyes { transform: none; }
 }
+
+/* Stage 1L conversation layout: the 404 headline steps aside visually (it stays the page h1 for
+   assistive tech) so longer dialogue lines fit under the face inside the glass (y 274..350). */
+.crt-stage[data-crt-mode="talk"] .buddy-display__headline {
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.crt-stage[data-crt-mode="talk"] .buddy-display__prompt {
+  top: calc(274 / 576 * 100%);
+  font-size: calc(13 * var(--mpx));
+}

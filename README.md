@@ -10,7 +10,7 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current Stage:** Stage 0 — Project Initialization & Technical Foundation (Host website, custom 404 foundation, conservative route matcher, local preview server, Netlify configuration, and automated tests).
+- **Current Stage:** Stage 1L — the production 404 page is the assembled cinematic room: the locked 1995 photograph, the curved CRT with Buddy's live face and phosphor text, a working desk lamp and monitor power button, and a compact recovery readout (real requested path, conservative suggestion, Return home, Stay and talk, Evergreen directory). Works without JavaScript. Awaiting visual approval before Stage 1M (portrait/mobile art direction).
 - **Upcoming Stages:** Stage 1 (1995 computer room visual identity & Buddy's first screen), Stage 2 (dialogue, Evergreen conflict, decision), Stage 3 (floppy backup, `REASON.TXT`, four endings, persistence), Stage 4 (hardware mini-interactions, sound, terminal, i18n), Stage 5 (QA/a11y/performance audit), Stage 6 (final deployment & submission). See [`docs/STAGES.md`](docs/STAGES.md).
 
 ---
@@ -47,14 +47,17 @@ buddy-404/
 │   ├── pricing/index.html    # Genuine Evergreen Pricing (/pricing/)
 │   ├── contact/index.html    # Evergreen Contact (/contact/)
 │   └── assets/
-│       ├── css/              # host.css, buddy.css
-│       ├── js/               # main.js, routes.js, i18n.js
-│       ├── images/           # Local SVG/raster assets
-│       ├── fonts/            # Local fonts (reserved for Stage 1+)
+│       ├── artwork/          # room-base.webp (locked, lossless), desk-patch-floppy.webp
+│       ├── objects/          # floppy-disk.webp (extracted, lossless + alpha)
+│       ├── character/        # buddy-face.svg (static no-JS fallback face)
+│       ├── css/              # host.css, buddy.css (page), crt.css, hotspots.css, lighting.css, buddy-display.css
+│       ├── js/               # main.js (init), routes.js, i18n.js, buddy.js, buddy-face.js, buddy-dialogue.js,
+│       │                     # room-lighting.js, room-hotspots.js, floppy.js
+│       ├── images/           # favicon.svg
+│       ├── fonts/            # VT323 + IBM Plex Mono (SIL OFL 1.1)
 │       └── audio/            # Local audio (reserved for Stage 4)
-└── tests/                    # Automated HTTP and browser Playwright tests
-    ├── http.spec.js
-    └── routes.spec.js
+├── references/               # Locked master artwork, manifest and per-stage QA evidence (not deployed)
+└── tests/                    # Playwright: http, routes, stage1 (legacy behaviour), stage1f–1l, fixtures/ (dev harness)
 ```
 
 ---
@@ -95,8 +98,12 @@ Then open:
 ### 3. Run automated tests
 
 ```bash
-npm test
+npm test -- --workers=2
 ```
+
+Use 2 workers: the single-process `preview.py` can stall under the 6-worker default.
+
+With the server running, the 404 experience is at http://127.0.0.1:4040/pricng (or any missing path).
 
 ---
 

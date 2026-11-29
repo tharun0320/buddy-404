@@ -1,0 +1,391 @@
+{
+  "http": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/about/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/about/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/pricing/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/pricing/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/contact/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/contact/",
+      "status": 200,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/pricng",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/pricng",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/nope",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/nope",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/a/b/c",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/a/b/c",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/some/unknown/deep/path",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/some/unknown/deep/path",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/%E0%A4%A",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/%E0%A4%A",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/%3Cimg%20src=x%20onerror=alert(1)%3E",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/%3Cimg%20src=x%20onerror=alert(1)%3E",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "method": "GET",
+      "path": "/longsegment-longsegment-longsegment-longsegment-longsegm…",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8",
+      "has404Heading": true
+    },
+    {
+      "method": "HEAD",
+      "path": "/longsegment-longsegment-longsegment-longsegment-longsegm…",
+      "status": 404,
+      "location": null,
+      "type": "text/html; charset=utf-8"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/css/crt.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assets/css/hotspots.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assets/css/lighting.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assets/css/buddy-display.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assets/css/buddy.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/main.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/buddy.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/buddy-face.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/buddy-dialogue.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/room-hotspots.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/room-lighting.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/floppy.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/routes.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/js/i18n.js",
+      "status": 200,
+      "type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/artwork/room-base.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "path": "/assets/artwork/desk-patch-floppy.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "path": "/assets/objects/floppy-disk.webp",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "path": "/assets/character/buddy-face.svg",
+      "status": 200,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/assets/fonts/vt323-latin-400.woff2",
+      "status": 200,
+      "type": "font/woff2"
+    },
+    {
+      "path": "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+      "status": 200,
+      "type": "font/woff2"
+    }
+  ],
+  "viewports": [
+    {
+      "viewport": "1024x576",
+      "stage": [
+        78.7,
+        0,
+        866.5,
+        487.4
+      ],
+      "recovery": [
+        487.4,
+        88.6
+      ],
+      "status": 404,
+      "errors": 0
+    },
+    {
+      "viewport": "1280x720",
+      "stage": [
+        63.3,
+        0,
+        1153.5,
+        648.8
+      ],
+      "recovery": [
+        648.8,
+        71.2
+      ],
+      "status": 404,
+      "errors": 0
+    },
+    {
+      "viewport": "1440x810",
+      "stage": [
+        83.9,
+        0,
+        1272.2,
+        715.6
+      ],
+      "recovery": [
+        715.6,
+        94.4
+      ],
+      "status": 404,
+      "errors": 0
+    },
+    {
+      "viewport": "1440x900",
+      "stage": [
+        3.9,
+        0,
+        1432.2,
+        805.6
+      ],
+      "recovery": [
+        805.6,
+        94.4
+      ],
+      "status": 404,
+      "errors": 0
+    },
+    {
+      "viewport": "1920x1080",
+      "stage": [
+        83.9,
+        0,
+        1752.2,
+        985.6
+      ],
+      "recovery": [
+        985.6,
+        94.4
+      ],
+      "status": 404,
+      "errors": 0
+    }
+  ],
+  "staticAudit": {
+    "nativeStageBox": {
+      "x": 0,
+      "y": 0.21875,
+      "width": 1024,
+      "height": 576
+    },
+    "changedOutsideLiveCrtViewport": 0,
+    "maxRgbDiffOutside": 0,
+    "changedInsideLiveCrtViewport": 33637,
+    "changedOnStickyNotePaper": 0,
+    "changedInRestingFloppyRegion": 0
+  },
+  "hotspotsAtNativeStage": {
+    "lampPolygon": [
+      826,
+      39.98,
+      157,
+      105
+    ],
+    "powerButton": [
+      665,
+      396,
+      13,
+      9.98
+    ],
+    "floppyObject": [
+      797,
+      447,
+      147,
+      81
+    ],
+    "floppyState": "resting"
+  },
+  "meta": {
+    "welcome": 0,
+    "states": 0,
+    "nojsStatus": 404,
+    "mobile": {
+      "overflow": false,
+      "height": 740
+    }
+  }
+}

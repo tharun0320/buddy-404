@@ -5,7 +5,8 @@
 export function initRoomHotspots(root = document) {
   const onClick = (event) => {
     const button = event.target.closest('[data-hotspot-event]');
-    if (!button || !root.contains(button) || button.disabled) return;
+    // hidden = deferred hotspot (geometry kept, feature not shipped yet): never dispatch
+    if (!button || !root.contains(button) || button.disabled || button.hidden) return;
     button.dispatchEvent(
       new CustomEvent(button.dataset.hotspotEvent, {
         bubbles: true,

@@ -2,9 +2,12 @@ import { test, expect } from '@playwright/test';
 
 const STAGE1_ASSETS = [
   '/assets/js/buddy.js',
-  '/assets/images/keyboard.svg',
-  '/assets/images/mouse.svg',
-  '/assets/images/floppies.svg',
+  // Stage 1L: the code-first room SVGs (keyboard/mouse/floppies) were removed; the assembled page's assets:
+  '/assets/artwork/room-base.webp',
+  '/assets/character/buddy-face.svg',
+  '/assets/js/buddy-face.js',
+  '/assets/js/buddy-dialogue.js',
+  '/assets/css/buddy-display.css',
   '/assets/fonts/vt323-latin-400.woff2',
   '/assets/fonts/ibm-plex-mono-latin-400.woff2',
   '/assets/fonts/ibm-plex-mono-latin-600.woff2',
@@ -41,9 +44,9 @@ test.describe('Stage 1 cinematic 1995 room & Buddy opening screen', () => {
     await page.goto('/pricng');
     await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME");
     await expect(page.locator('.buddy-greeting-lead')).toContainText('Oh! There you are.');
-    await expect(page.locator('[data-buddy-dialogue]')).toContainText(
-      'Let me find you a real way home.'
-    );
+    // Stage 1L: the opening line lives in the recovery readout; the CRT shows the reference prompt.
+    await expect(page.locator('.buddy-greeting-lead')).toContainText('Let me find you a real way home.');
+    await expect(page.locator('[data-buddy-dialogue]')).toHaveText("The page you're looking for isn't here.");
     await expect(page.locator('audio, video')).toHaveCount(0);
 
     const expectedExpressions = [
