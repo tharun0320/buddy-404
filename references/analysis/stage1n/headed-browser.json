@@ -1,0 +1,30 @@
+{
+  "native": {
+    "width": 1917,
+    "height": 918,
+    "screen": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "zoomMeasurements": {
+    "actualBrowserZoom": "200%",
+    "normalWindow": {
+      "width": 671,
+      "clientWidth": 663,
+      "height": 380,
+      "scrollWidth": 663,
+      "dpr": 2,
+      "pinchScale": 1
+    },
+    "narrow": {
+      "width": 328,
+      "clientWidth": 320,
+      "height": 380,
+      "scrollWidth": 320,
+      "dpr": 2,
+      "pinchScale": 1
+    }
+  }
+}

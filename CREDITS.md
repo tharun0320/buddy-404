@@ -56,7 +56,11 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Assembled `site/404.html`, rewrote `buddy.css` and `main.js`, generated the static fallback face `site/assets/character/buddy-face.svg` from the traced geometry, added `eventRoot` options and the hidden-hotspot guard, wrote `tests/stage1l.spec.js`, updated legacy test selectors, and captured production evidence. No artwork was created or modified.
 ### Stage 1M — Mobile Camera
 - **Claude (Anthropic, via Claude Code):** Built the mobile camera (CSS-only crop of the existing room for every layer), the mobile readout and room controls, the multi-button lamp sync, the desktop readout readability tweak, the dialogue hardware-wording correction, `tests/stage1m.spec.js`, and the production evidence. No artwork was created or modified.
-- **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
+
+### Stage 1N — Independent acceptance audit
+
+- **Codex (OpenAI)** audited the production 404 page, verified the six existing artwork files, checked HTTP recovery, inspected desktop and mobile captures, and repaired four issues in recovery, standby, the live region and reduced-motion wake handling. Codex authored five regressions and the Stage 1N evidence and documentation. All artwork used by the audit came from the project.
+- **Audit tools and skills.** PowerShell and .NET System.Drawing for file checks and screenshot review, Node.js and Python preview for direct HTTP verification, and Playwright with Microsoft Edge and Chrome DevTools Protocol for browser and accessibility inspection. Codex used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers `using-superpowers`, `brainstorming`, `systematic-debugging`, `test-driven-development` and `verification-before-completion`. These tools and skills were used during development and QA.
 
 ---
 

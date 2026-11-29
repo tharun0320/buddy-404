@@ -128,6 +128,7 @@ body {
 
 .buddy-greeting-lead { color: var(--ink-dim); }
 .recovery__path { margin-top: 4px; }
+.recovery__status { display: block; color: var(--phosphor); }
 
 /* mobile room controls: only in the mobile camera layout (see below) */
 .recovery__room-controls { display: none; }
@@ -145,6 +146,7 @@ body {
 .recovery__suggestions { display: inline; }
 .requested-path { color: var(--ink); font: inherit; background: #1b130b; padding: 0 4px; border: 1px solid var(--rule); }
 .recovery__note { color: var(--ink-dim); }
+.recovery__note--compact { display: none; }
 .recovery__caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 .recovery a { color: var(--ink); text-underline-offset: 3px; }
@@ -206,7 +208,7 @@ body {
   .crt-stage[data-crt-mode="talk"] .buddy-display__headline { clip-path: none; }
   .crt-stage[data-crt-mode="talk"] .buddy-display__prompt { visibility: hidden; }
 
-  /* compact operator readout: actions first (same as focus order), then Buddy + path, room controls, directory */
+  /* Keep the verified route ahead of Buddy's greeting on the opening mobile screen. */
   .recovery {
     grid-template-columns: 100%;
     grid-template-areas: "actions" "readout" "controls" "directory";
@@ -215,16 +217,19 @@ body {
   }
   .recovery__actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .rec-btn { justify-content: center; min-height: 44px; font-size: 16px; }
-  .recovery__readout > * + * { margin-top: 10px; }
+  .recovery__readout { display: flex; flex-direction: column; }
+  .recovery__readout > .buddy-greeting-lead,
+  .recovery__readout > .recovery__caption:not(:empty) { margin-top: 10px; }
   .buddy-greeting-lead, .recovery__caption { font-size: 16px; }
-  .recovery__path { font-size: 14px; }
+  .recovery__path { order: -1; margin-top: 0; font-size: 14px; }
+  .recovery__note:has(+ .recovery__note--compact:not([hidden])) { display: none; }
+  .recovery__note--compact { display: inline; }
   .recovery__suggestions { display: block; margin-top: 8px; }
   .suggestion-list { display: flex; margin: 0; }
   .suggestion-link { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; font-size: 16px; }
   .suggestion-desc { display: block; color: var(--ink-dim); font-weight: 400; font-size: 14px; }
   /* the caption is Buddy's current line; once he has spoken it replaces the opening greeting */
-  .recovery__caption { position: static; width: auto; height: auto; clip: auto; white-space: normal; color: var(--phosphor); }
-  .recovery__caption:empty { display: none; }
+  .recovery__caption:not(:empty) { position: static; width: auto; height: auto; clip: auto; white-space: normal; color: var(--phosphor); }
   .recovery__readout:has(.recovery__caption:not(:empty)) .buddy-greeting-lead { display: none; }
 
   .recovery__room-controls { grid-area: controls; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

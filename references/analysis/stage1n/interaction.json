@@ -1,0 +1,476 @@
+{
+  "focus": {
+    "1366x768": [
+      [
+        "skip-link",
+        "Skip to 404 recovery controls",
+        8,
+        45,
+        true
+      ],
+      [
+        "rec-btn rec-btn--primary",
+        "Return home",
+        726,
+        758,
+        true
+      ],
+      [
+        "rec-btn",
+        "Stay and talk to Buddy",
+        726,
+        758,
+        true
+      ],
+      [
+        "suggestion-link",
+        "Open Pricing/pricing/Compare genuine Archive, Studio, and Li",
+        737,
+        758,
+        true
+      ],
+      [
+        "A",
+        "Home",
+        679,
+        697,
+        true
+      ],
+      [
+        "A",
+        "About",
+        679,
+        697,
+        true
+      ],
+      [
+        "A",
+        "Pricing",
+        679,
+        697,
+        true
+      ],
+      [
+        "A",
+        "Contact",
+        679,
+        697,
+        true
+      ],
+      [
+        "Monitor power",
+        "",
+        443,
+        457,
+        true
+      ],
+      [
+        "Toggle desk lamp",
+        "",
+        -32,
+        110,
+        true
+      ]
+    ],
+    "320x568": [
+      [
+        "skip-link",
+        "Skip to 404 recovery controls",
+        8,
+        49,
+        true
+      ],
+      [
+        "rec-btn rec-btn--primary",
+        "Return home",
+        336,
+        380,
+        true
+      ],
+      [
+        "rec-btn",
+        "Stay and talk to Buddy",
+        388,
+        432,
+        true
+      ],
+      [
+        "suggestion-link",
+        "Open Pricing/pricing/Compare genuine Archive, Studio, and Li",
+        495,
+        562,
+        true
+      ],
+      [
+        "Desk lamp",
+        "Desk lamp",
+        389,
+        442,
+        true
+      ],
+      [
+        "Monitor power",
+        "Monitor",
+        389,
+        442,
+        true
+      ],
+      [
+        "A",
+        "Home",
+        456,
+        500,
+        true
+      ],
+      [
+        "A",
+        "About",
+        456,
+        500,
+        true
+      ],
+      [
+        "A",
+        "Pricing",
+        456,
+        500,
+        true
+      ],
+      [
+        "A",
+        "Contact",
+        504,
+        548,
+        true
+      ]
+    ],
+    "360x740": [
+      [
+        "skip-link",
+        "Skip to 404 recovery controls",
+        8,
+        49,
+        true
+      ],
+      [
+        "rec-btn rec-btn--primary",
+        "Return home",
+        376,
+        420,
+        true
+      ],
+      [
+        "rec-btn",
+        "Stay and talk to Buddy",
+        428,
+        472,
+        true
+      ],
+      [
+        "suggestion-link",
+        "Open Pricing/pricing/Compare genuine Archive, Studio, and Li",
+        535,
+        602,
+        true
+      ],
+      [
+        "Desk lamp",
+        "Desk lamp",
+        570,
+        614,
+        true
+      ],
+      [
+        "Monitor power",
+        "Monitor",
+        570,
+        614,
+        true
+      ],
+      [
+        "A",
+        "Home",
+        628,
+        672,
+        true
+      ],
+      [
+        "A",
+        "About",
+        628,
+        672,
+        true
+      ],
+      [
+        "A",
+        "Pricing",
+        628,
+        672,
+        true
+      ],
+      [
+        "A",
+        "Contact",
+        676,
+        720,
+        true
+      ]
+    ],
+    "390x844": [
+      [
+        "skip-link",
+        "Skip to 404 recovery controls",
+        8,
+        49,
+        true
+      ],
+      [
+        "rec-btn rec-btn--primary",
+        "Return home",
+        406,
+        450,
+        true
+      ],
+      [
+        "rec-btn",
+        "Stay and talk to Buddy",
+        458,
+        502,
+        true
+      ],
+      [
+        "suggestion-link",
+        "Open Pricing/pricing/Compare genuine Archive, Studio, and Li",
+        565,
+        632,
+        true
+      ],
+      [
+        "Desk lamp",
+        "Desk lamp",
+        749,
+        793,
+        true
+      ],
+      [
+        "Monitor power",
+        "Monitor",
+        749,
+        793,
+        true
+      ],
+      [
+        "A",
+        "Home",
+        800,
+        844,
+        true
+      ],
+      [
+        "A",
+        "About",
+        800,
+        844,
+        true
+      ],
+      [
+        "A",
+        "Pricing",
+        800,
+        844,
+        true
+      ],
+      [
+        "A",
+        "Contact",
+        800,
+        844,
+        true
+      ]
+    ],
+    "844x390": [
+      [
+        "skip-link",
+        "Skip to 404 recovery controls",
+        8,
+        49,
+        true
+      ],
+      [
+        "rec-btn rec-btn--primary",
+        "Return home",
+        173,
+        217,
+        true
+      ],
+      [
+        "rec-btn",
+        "Stay and talk to Buddy",
+        225,
+        269,
+        true
+      ],
+      [
+        "suggestion-link",
+        "Open Pricing/pricing/Compare genuine Archive, Studio, and Li",
+        311,
+        359,
+        true
+      ],
+      [
+        "Desk lamp",
+        "Desk lamp",
+        268,
+        312,
+        true
+      ],
+      [
+        "Monitor power",
+        "Monitor",
+        268,
+        312,
+        true
+      ],
+      [
+        "A",
+        "Home",
+        326,
+        370,
+        true
+      ],
+      [
+        "A",
+        "About",
+        326,
+        370,
+        true
+      ],
+      [
+        "A",
+        "Pricing",
+        326,
+        370,
+        true
+      ],
+      [
+        "A",
+        "Contact",
+        326,
+        370,
+        true
+      ]
+    ]
+  },
+  "afterSkip": [
+    "#recovery",
+    "",
+    ""
+  ],
+  "failureChecks": [
+    "main.js",
+    "routes.js",
+    "buddy-face.js",
+    "room-lighting.js"
+  ],
+  "interactionEvents": [
+    [
+      "buddy:lamp-requested",
+      true,
+      {
+        "hotspot": "lamp",
+        "input": "pointer"
+      }
+    ],
+    [
+      "buddy:stay-requested",
+      false,
+      {
+        "step": 1,
+        "requestedPath": "/pricng"
+      }
+    ],
+    [
+      "buddy:stay-requested",
+      false,
+      {
+        "step": 2,
+        "requestedPath": "/pricng"
+      }
+    ],
+    [
+      "buddy:stay-requested",
+      false,
+      {
+        "step": 3,
+        "requestedPath": "/pricng"
+      }
+    ]
+  ],
+  "accessibilityRoles": [
+    [
+      "link",
+      "Skip to 404 recovery controls"
+    ],
+    [
+      "main",
+      ""
+    ],
+    [
+      "link",
+      "Return home"
+    ],
+    [
+      "button",
+      "Stay and talk to Buddy"
+    ],
+    [
+      "navigation",
+      "Evergreen directory"
+    ],
+    [
+      "image",
+      "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor."
+    ],
+    [
+      "button",
+      "Desk lamp"
+    ],
+    [
+      "button",
+      "Monitor power"
+    ],
+    [
+      "link",
+      "Home"
+    ],
+    [
+      "link",
+      "About"
+    ],
+    [
+      "link",
+      "Pricing"
+    ],
+    [
+      "link",
+      "Contact"
+    ],
+    [
+      "link",
+      "Open Pricing /pricing/ Compare genuine Archive, Studio, and Library plans."
+    ],
+    [
+      "heading",
+      "404: DON'T SAVE ME"
+    ]
+  ],
+  "captionChanges": [
+    "You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those."
+  ],
+  "syntheticVisibilityBlinkTimers": [
+    1,
+    0,
+    1
+  ],
+  "noJS": "404, static face and heading, Home and all directory destinations work, zero JS controls"
+}

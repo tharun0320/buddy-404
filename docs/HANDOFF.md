@@ -1,6 +1,23 @@
-# HANDOFF.md — Stage 1M / 1M.1 -> Stage 1N
+# HANDOFF.md — Stage 1N -> Stage 2
 
-**Latest correction:** Stage 1M.1 — Full-Bleed Desktop Cinematic Viewport *(Awaiting Human Visual Approval — inspect on the laptop)*
+**Latest completed work:** Stage 1N independent acceptance audit, based on `6fde34beb477bb6a068da10f45a56945cca9b610`.
+
+**Verdict:** STAGE 1N CONDITIONALLY PASSED — REMAINING BLOCKERS DOCUMENTED
+
+- The owner authorized Stage 1N and accepted the established scene composition. Final Stage 1 freeze sign-off and separate Stage 2 authorization are pending.
+- All six artwork hashes matched. Local GET and HEAD returned 200 for the four real pages and 404 without redirects for shallow and deep missing routes. The final suite passed 135/135, and selected regression repeats passed 130/130.
+- Stage 1N put mobile route recovery ahead of the greeting, preserved visible error context in standby, kept the dialogue live region mounted and fixed the wake target on a reduced-motion preference change.
+- [Audit report](STAGE1-FINAL-AUDIT.md), [native laptop capture](../references/analysis/stage1n/laptop-1917x918.png), [360px capture](../references/analysis/stage1n/360x740.png), [evidence](../references/analysis/stage1n/).
+
+**Next stage after approval:** Stage 2 owns explicit opt-in, the fabricated destination inside `404.html`, Evergreen takeover and the first decision. Reuse the existing `buddy:stay-requested`, Buddy and lighting APIs. Preserve real Home and the directory throughout. Keep backup, `REASON.TXT`, endings and persistence on their existing stage schedule.
+
+**Local preview:** Run `py -3 preview.py` and open [the production typo route](http://127.0.0.1:4040/pricng).
+
+---
+
+## Stage 1M and 1M.1 historical handoff
+
+**Desktop correction:** Stage 1M.1 — Full-Bleed Desktop Cinematic Viewport
 
 - **Root cause:** a contain-fit 16:9 room inside a scene shortened by the readout gave 235 px bars per side at 1917×918.
 - **Fix:** a cover-style desktop camera (`--s` on `.scene` in `buddy.css`), shared by both stages, with a protected band (x 262–983, y 98–532). Unusually wide or short windows get a centred room plus a blurred extension of the same image. The readout blends in through a gradient, and mobile is unchanged.
@@ -8,17 +25,12 @@
 - **Tests:** `tests/stage1m1.spec.js`; full suite **130/130** (2 workers).
 - **Details:** ADR-024, QA §17, `references/analysis/stage1m1/`.
 
-**Last Completed Stage:** Stage 1M — Cinematic Mobile Composition & Responsive Experience *(mobile accepted; final approval pending the 1M.1 desktop correction)*  
-**Baseline:** Stage 1L `746227c20bef518a8ca0171ed4afb3c79538a4c3` (reviewed and recommended for approval; owner authorized Stage 1M)  
-**Next Stage:** **Stage 1N — Independent Visual Verification & Final Approval Gate**  
-**Human Approval Required Before Starting Stage 1N:** **YES**
+**Stage 1M baseline:** Stage 1L `746227c20bef518a8ca0171ed4afb3c79538a4c3` (reviewed and recommended for approval, and owner authorized Stage 1M).
 
 **Approval record (from the project conversation):**
 - Stages 1C–1F: approved by the project owner.
 - Stages 1G–1L: reviewed and recommended for approval, with the next stage authorized each time.
-- Stage 1M: not yet approved.
-
-**Run it:** `py -3 preview.py`, then open http://127.0.0.1:4040/pricng. Narrow the window, or use device emulation, for the mobile close-up.
+- Stage 1M and 1M.1: reviewed and recommended for approval in the Stage 1N authorization.
 
 ---
 
@@ -67,11 +79,3 @@
 - There is no `viewport-fit=cover`.
 - The close-up intentionally crops the clock, plant, lamp and telephone.
 - The harness file name still says "keyboard".
-
-## 5. Stage 1N Handoff
-
-- Run the full independent verification in `docs/VISUAL-ACCEPTANCE.md` §5 against the production page on desktop and mobile:
-  - overlays and static-region diffs (reuse `stage1l-verify.mjs` / `stage1m-verify.mjs`);
-  - the full suite with 2 workers;
-  - a human pass on a real phone and a desktop browser.
-- **Await explicit human visual approval of Stage 1M before starting Stage 1N.**

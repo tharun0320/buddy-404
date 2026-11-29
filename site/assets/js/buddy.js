@@ -30,6 +30,7 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
   const timers = new Set();
   const wakeTimers = new Set();
   let exprToken = 0;
+  let wakeTarget = null;
   let current = initial;
   let blinkTimer = 0;
   let glitchRestore = null;
@@ -52,6 +53,7 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
     if (!EXPRESSIONS.includes(name)) throw new RangeError(`Unknown expression "${name}". Use one of: ${EXPRESSIONS.join(', ')}`);
     exprToken++; // any pending wake / glitch-restore callback is now stale
     clearBucket(wakeTimers);
+    wakeTarget = null;
     glitchRestore = null;
     apply(name);
   }
@@ -78,8 +80,9 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
     setExpression('asleep');
     const token = exprToken;
     if (reduced()) { setExpression(to); scheduleBlink(); return; }
+    wakeTarget = to;
     later(WAKE_STEPS_MS.waking, () => { if (token === exprToken) apply('waking'); }, wakeTimers);
-    later(WAKE_STEPS_MS.target, () => { if (token === exprToken) { apply(to); scheduleBlink(); } }, wakeTimers);
+    later(WAKE_STEPS_MS.target, () => { if (token === exprToken) { setExpression(to); scheduleBlink(); } }, wakeTimers);
   }
 
   function sleep() { setExpression('asleep'); }
@@ -111,8 +114,7 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
   const onVisibility = () => { if (document.hidden) { clearTimeout(blinkTimer); timers.delete(blinkTimer); } else scheduleBlink(); };
   const onMotion = () => {
     if (reduced()) {
-      clearBucket(wakeTimers);
-      if (current === 'asleep' || current === 'waking') setExpression('neutral');
+      if (wakeTarget !== null) setExpression(wakeTarget);
       clearTimeout(blinkTimer); timers.delete(blinkTimer);
       stopSpeaking();
     } else scheduleBlink();

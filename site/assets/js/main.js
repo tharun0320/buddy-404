@@ -22,6 +22,7 @@ const INTRO_BEATS = Object.freeze([
 function renderRecovery() {
   const pathEl = document.querySelector('[data-requested-path]');
   const noteEl = document.querySelector('[data-fallback-note]');
+  const compactNote = document.querySelector('[data-compact-suggestion]');
   const box = document.querySelector('[data-suggestions]');
   const raw = window.location.pathname;
   const displayPath = formatDisplayPath(raw);
@@ -31,6 +32,8 @@ function renderRecovery() {
   box.replaceChildren();
   noteEl.textContent = t(matches.length ? 'suggestionFound' : 'noMatch', locale);
   if (matches.length) {
+    compactNote.textContent = t('suggestionFoundCompact', locale);
+    compactNote.hidden = false;
     const list = document.createElement('ul');
     list.className = 'suggestion-list';
     for (const match of matches) {
@@ -60,6 +63,7 @@ function initPage() {
   const controls = document.querySelector('[data-room-controls]');
   const viewport = stage.querySelector('.crt-screen-viewport');
   const led = stage.querySelector('[data-power-led]');
+  const recoveryStatus = document.querySelector('[data-recovery-status]');
   const page = document.querySelector('main.page');
   const powerBtns = [...document.querySelectorAll('[data-monitor-power]')]; // physical button + mobile control
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
@@ -89,6 +93,7 @@ function initPage() {
     stage.dataset.monitor = on ? 'on' : 'standby';
     led.dataset.powerState = on ? 'normal' : 'standby';
     viewport.dataset.crtActive = String(on);
+    recoveryStatus.hidden = on;
     for (const b of powerBtns) b.setAttribute('aria-pressed', String(on));
     if (on) buddy.wake({ to: 'happy' });
     else { buddy.stopSpeaking(); buddy.sleep(); }

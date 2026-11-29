@@ -103,13 +103,15 @@
         <div class="recovery__readout">
           <p class="buddy-greeting-lead"><span class="tag" aria-hidden="true">BUDDY&gt;</span> “Oh! There you are. Sorry… I mean, hello! A new visitor? Looks like you’ve taken a wrong turn. Let me find you a real way home.”</p>
           <div class="recovery__path">
+            <span class="recovery__status" data-recovery-status hidden>404 · Page not found</span>
             <span class="tag" aria-hidden="true">PATH&gt;</span>
             <span class="sr-only">Requested address:</span>
             <code class="requested-path" data-requested-path translate="no">the requested address</code>
             <span class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript, but these real Evergreen pages are safe to visit.</span>
+            <span class="recovery__note recovery__note--compact" data-compact-suggestion hidden></span>
             <div class="recovery__suggestions" data-suggestions></div>
           </div>
-          <p class="recovery__caption" data-buddy-live aria-live="polite"></p>
+          <p class="recovery__caption" data-buddy-live aria-live="polite" aria-atomic="true"></p>
         </div>
         <!-- Room controls for the mobile camera (the physical hotspots are cropped or too small there).
              Shown only in the mobile layout; they drive the same lamp event/controller and monitor state.

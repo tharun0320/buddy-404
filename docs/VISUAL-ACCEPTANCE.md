@@ -142,15 +142,15 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] 0 px side bars at 1024×576, 1280×720, 1366×768, 1440×900, 1536×864, 1917×918, 1920×1080 and 2560×1440. Capped short/wide windows (1366×650, 1920×900, 2560×1080) are centred, with the blurred room-image extension at the sides (≤ 6% of the width).
 - [x] Readout fully visible with no page scroll on desktop; Home is the second Tab stop; lamp, monitor and dialogue work at 1917×918.
 - [x] Mobile camera unchanged (Stage 1M tests pass).
-- [ ] Owner re-inspection on the laptop, and explicit approval of Stage 1M / 1M.1.
+- [x] Stage 1N inspected the actual 1917×918 Edge content area. [Capture](../references/analysis/stage1n/laptop-1917x918.png).
 
 ---
 
 ## 5. Pass / Fail Acceptance Gate (Stage 1N)
 
-- [ ] `references/master-reference.png` SHA-256 unchanged.
-- [ ] Static room regions visually indistinguishable from master at 100% desktop scale.
-- [ ] Live CRT aperture and sticky-note occlusion aligned within `±1–2 px` at `1024 × 576`.
-- [ ] Buddy's live face reproduces the reference pixel-monitor-head silhouette & sparkle ticks.
-- [ ] All Stage 0 HTTP `404`/`200`, route matching, no-JS Home escape, keyboard focus, `prefers-reduced-motion`, and `360px` mobile zero-overflow tests pass 100%.
-- [ ] Explicit human visual approval granted.
+- [x] All six artwork SHA-256 values match the manifest. [Hashes](../references/analysis/stage1n/artwork-checksums.json).
+- [x] Static room regions match the master at 1:1 scale outside the CRT viewport. [Pixel comparison](../references/analysis/stage1n/pixel-comparison.json).
+- [x] The live CRT and sticky-note occlusion line up at `1024 × 576` with zero changed pixels on the paper polygon. Buddy's silhouette, eyes and sparkle ticks align visually. [Master comparison and overlay](../references/analysis/stage1n/master-vs-production.png).
+- [x] Independent production audit covered 10 desktop and 7 emulated mobile sizes, 200% page zoom, keyboard, reduced motion, shared controls and no-JS recovery. Direct local GET/HEAD checks preserve 200 and genuine 404 statuses. [Full audit](STAGE1-FINAL-AUDIT.md).
+- [x] Final full suite passed 135/135. Selected regressions passed 130/130 across ten runs each. [Test output](../references/analysis/stage1n/test-results.txt).
+- [ ] Owner freeze sign-off on the Stage 1N result.

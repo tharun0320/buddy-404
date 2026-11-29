@@ -1,0 +1,44 @@
+[
+  {
+    "path": "references/master-reference.png",
+    "bytes": 1124038,
+    "actual": "CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E",
+    "expected": "CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E",
+    "match": true
+  },
+  {
+    "path": "references/master-reference-source.jpg",
+    "bytes": 280311,
+    "actual": "C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5",
+    "expected": "C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5",
+    "match": true
+  },
+  {
+    "path": "references/analysis/room-base-clean.png",
+    "bytes": 1041757,
+    "actual": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
+    "expected": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
+    "match": true
+  },
+  {
+    "path": "site/assets/artwork/room-base.webp",
+    "bytes": 619602,
+    "actual": "47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4",
+    "expected": "47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4",
+    "match": true
+  },
+  {
+    "path": "site/assets/objects/floppy-disk.webp",
+    "bytes": 13262,
+    "actual": "1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC",
+    "expected": "1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC",
+    "match": true
+  },
+  {
+    "path": "site/assets/artwork/desk-patch-floppy.webp",
+    "bytes": 20750,
+    "actual": "A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922",
+    "expected": "A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922",
+    "match": true
+  }
+]

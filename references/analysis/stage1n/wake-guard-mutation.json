@@ -1,0 +1,34 @@
+[
+  {
+    "mutation": false,
+    "starting": "asleep",
+    "explicitExpression": "neutral",
+    "advanceMs": 2000,
+    "observed": "neutral",
+    "protected": true
+  },
+  {
+    "mutation": false,
+    "starting": "asleep",
+    "explicitExpression": "asleep",
+    "advanceMs": 300,
+    "observed": "asleep",
+    "protected": true
+  },
+  {
+    "mutation": true,
+    "starting": "asleep",
+    "explicitExpression": "neutral",
+    "advanceMs": 2000,
+    "observed": "happy",
+    "protected": false
+  },
+  {
+    "mutation": true,
+    "starting": "asleep",
+    "explicitExpression": "asleep",
+    "advanceMs": 300,
+    "observed": "waking",
+    "protected": false
+  }
+]

@@ -1,4 +1,4 @@
-# QA-REPORT.md — Stage 1C–1M.1 Verification Evidence
+# QA-REPORT.md — Stage 1C–1N Verification Evidence
 
 > Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15, 1M in section 16, 1M.1 in section 17. Sections 1–6 are the unchanged Stage 1C record.
 
@@ -734,3 +734,13 @@ Mobile is unchanged. All six artwork checksums are unchanged.
 - On desktop the top of the wall and banner, part of the lamp shade above y 98, and the far foreground are cropped by design.
 - Under the capped fallback the blurred side extensions only approximate the mood grades.
 - Real-browser inspection on the owner's laptop is still needed: emulation can't reproduce their browser chrome height exactly.
+
+## 18. Stage 1N independent acceptance audit
+
+- The final status is conditional on explicit owner freeze sign-off. The technical gate passed locally. [Full audit](STAGE1-FINAL-AUDIT.md).
+- Six manifest hashes matched. At 1:1 master scale, decoded RGB was identical outside the live CRT viewport and on the sticky-note paper polygon. [Artwork and pixel evidence](../references/analysis/stage1n/artwork-checksums.json), [comparison](../references/analysis/stage1n/master-vs-production.png).
+- Real local GET and HEAD checks passed for the four genuine host routes, six missing routes, malformed encodings, an 8,192-character segment and encoded markup. Nested assets loaded with the expected MIME types. [HTTP evidence](../references/analysis/stage1n/http.json).
+- Ten desktop viewports, seven emulated mobile viewports, a headed laptop capture at 1917×918 and actual 200% Edge zoom were checked. The matched recovery link moved from y641–709 to y495–562 at 320×568 and from y681–749 to y535–602 at 360×740. [Viewport metrics](../references/analysis/stage1n/viewports.json), [headed metrics](../references/analysis/stage1n/headed-browser.json).
+- Repairs cover the narrow first screen, standby error context, the first mobile dialogue live-region update and reduced-motion changes during wake. Five new regression cases failed before the repairs and passed after. [Regression tests](../tests/stage1n.spec.js).
+- Baseline full suite 130/130. Final full suite **135/135**. Selected character, wake, resize and shared-state tests, ten repetitions apiece, **130/130**. [Raw Playwright output](../references/analysis/stage1n/test-results.txt).
+- Public Netlify status, actual phones and assistive-technology speech remain unverified.
