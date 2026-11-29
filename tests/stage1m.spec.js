@@ -43,9 +43,10 @@ test.describe('Stage 1M mobile camera', () => {
       expect(await px(page, 'h1')).toBeGreaterThanOrEqual(20);
       expect(await px(page, '.buddy-display__prompt')).toBeGreaterThanOrEqual(14);
       expect(await px(page, '.recovery__dialogue')).toBeGreaterThanOrEqual(16);
-      expect(await px(page, '.recovery__path')).toBeGreaterThanOrEqual(14);
-      // 44x44 targets
-      for (const sel of ['a[data-home-link]', '[data-talk-trigger]', '[data-room-control="lamp"]', '[data-room-control="monitor"]', '.suggestion-link', '.recovery__directory a']) {
+      expect(await px(page, '.recovery__details')).toBeGreaterThanOrEqual(14);
+      // 44x44 targets, including the optional directory links after disclosure.
+      await page.locator('[data-recovery-details] summary').click();
+      for (const sel of ['a[data-home-link]', '[data-talk-trigger]', '[data-room-control="lamp"]', '[data-room-control="monitor"]', '.suggestion-link', '[data-recovery-details] summary', '.recovery__directory a']) {
         const b = await rect(page, sel);
         expect(b.height, sel).toBeGreaterThanOrEqual(44);
         expect(b.width, sel).toBeGreaterThanOrEqual(44);
@@ -132,6 +133,7 @@ test.describe('Stage 1M mobile camera', () => {
     await page.waitForFunction(() => window.BUDDY_STAGE1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     await expect(page.locator('a[data-home-link]')).toBeVisible();
+    await page.locator('[data-recovery-details] summary').click();
     await expect(page.locator('[data-requested-path]')).toBeVisible();
   });
 

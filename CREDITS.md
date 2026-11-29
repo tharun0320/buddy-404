@@ -67,6 +67,11 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Codex (OpenAI)** implemented the unified native CRT interface and its adaptive and standby placements, preserved the approved dialogue, added production coverage, and verified the six existing artworks and local HTTP behavior. No artwork was generated or edited.
 - **Development tools.** Playwright and Microsoft Edge (including the Chrome DevTools Protocol) for browser, screenshot and accessibility inspection, PowerShell and .NET System.Drawing for file checks and the screenshot comparison, and Node.js and Python for HTTP and preview checks. Codex used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers `using-superpowers`, `brainstorming`, `writing-plans`, `systematic-debugging`, `test-driven-development` and `verification-before-completion` guidance.
 
+### Stage 1O.1 — Character-first CRT
+
+- **Codex (OpenAI)** refined the existing phosphor hierarchy, enlarged the established SVG at its original aspect ratio, added recovery disclosure, and updated the regression coverage and QA evidence. It used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers planning, debugging, test-driven development and verification guidance.
+- **Verification tools.** Playwright, Microsoft Edge and Chrome DevTools Protocol for production browser and accessibility checks. Node.js and PowerShell for local HTTP and SHA-256 checks, and .NET System.Drawing for the screenshot comparison. The six locked files came from the existing project.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

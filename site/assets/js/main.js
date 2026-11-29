@@ -12,7 +12,7 @@ import { initFloppy } from './floppy.js';
 const INTRO_BEATS = Object.freeze([
   { expression: 'happy', buttonLabel: 'Ask about this room', dialogue: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
   { expression: 'curious', buttonLabel: 'Say hello again', dialogue: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.' },
-  { expression: 'relieved', buttonLabel: 'Stay and talk', dialogue: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
+  { expression: 'relieved', buttonLabel: 'Stay with Buddy', dialogue: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
 ]);
 
 /** Requested path + conservative suggestions (textContent only; allowlisted routes only). */
@@ -23,30 +23,19 @@ function renderRecovery() {
   const raw = window.location.pathname;
   const displayPath = formatDisplayPath(raw);
   const locale = getLocale(document.documentElement.lang);
-  const matches = suggestRoutes(raw);
+  const [match] = suggestRoutes(raw);
   pathEl.textContent = displayPath;
-  box.replaceChildren();
-  noteEl.hidden = matches.length > 0;
+  pathEl.parentElement.hidden = false;
+  noteEl.hidden = Boolean(match);
   noteEl.textContent = t('noMatch', locale);
-  if (matches.length) {
-    const list = document.createElement('ul');
-    list.className = 'suggestion-list';
-    for (const match of matches) {
-      const link = Object.assign(document.createElement('a'), { href: match.path, className: 'suggestion-link' });
-      const row = Object.assign(document.createElement('span'), { className: 'suggestion-row' });
-      const label = Object.assign(document.createElement('span'), { className: 'suggestion-label', textContent: `Open ${match.label}` });
-      const code = Object.assign(document.createElement('code'), { className: 'suggestion-path', textContent: match.path });
-      code.setAttribute('translate', 'no');
-      const desc = Object.assign(document.createElement('span'), { className: 'suggestion-desc', textContent: match.description });
-      row.append(label, code);
-      link.append(row, desc);
-      const item = document.createElement('li');
-      item.append(link);
-      list.append(item);
-    }
-    box.append(list);
+  if (match) {
+    box.append(Object.assign(document.createElement('a'), {
+      href: match.path,
+      className: 'suggestion-link',
+      textContent: `Open ${match.label}`,
+    }));
   }
-  return { displayPath, hasMatch: matches.length > 0 };
+  return { displayPath, hasMatch: Boolean(match) };
 }
 
 function initPage() {
@@ -63,6 +52,9 @@ function initPage() {
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
   const talkBtn = document.querySelector('[data-talk-trigger]');
   const panel = document.querySelector('#recovery');
+  const details = panel.querySelector('[data-recovery-details]');
+  const suggestions = panel.querySelector('[data-suggestions]');
+  const homeLink = panel.querySelector('[data-home-link]');
   const screenMount = document.querySelector('[data-crt-interface]');
   const safetyMount = document.querySelector('[data-safety-mount]');
   const dialogueLine = document.querySelector('[data-dialogue-line]');
@@ -94,6 +86,7 @@ function initPage() {
   let mode = 'opening';
   let readable = false;
   let resumeExpression = opening;
+  details.open = false;
 
   /** The physical glass stays mounted. Future story modes can replace terminal content here. */
   function renderDisplay() {
@@ -112,12 +105,14 @@ function initPage() {
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
+    details.hidden = inGlass;
+    suggestions.hidden = !hasMatch || (talking && !readable);
     talkBtn.hidden = !on;
     dialogueLine.hidden = !talking;
     readableToggle.hidden = !(on && (terminalFits.matches || dialogueFits.matches));
     readableToggle.setAttribute('aria-pressed', String(readable));
-    if (focused && document.activeElement !== focused) {
-      (focused.hidden ? panel.querySelector('[data-home-link]') : focused).focus();
+    if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
+      (focused.closest('[hidden]') ? homeLink : focused).focus();
     }
   }
 
@@ -140,6 +135,7 @@ function initPage() {
   for (const query of [terminalFits, dialogueFits]) query.addEventListener('change', renderDisplay);
   readableToggle.addEventListener('click', () => {
     readable = !readable;
+    details.open = readable;
     renderDisplay();
   });
 

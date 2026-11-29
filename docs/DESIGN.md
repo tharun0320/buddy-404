@@ -63,3 +63,9 @@ The live glass holds the recognizable opening face, the original 404 title and e
 The approved desktop and mobile camera formulas, curved aperture, sticky note, lighting and room artwork carry forward. The desktop default uses the CRT and a 30 px Readable view dock. When standby blanks the glass, the same dock holds the 404 message and genuine recovery links. The physical switch stays in place in the default desktop view.
 
 The mobile close-up keeps the canonical opening face and message. Native controls move below the CRT and use at least 44×44 CSS px targets. In sufficiently tall portrait views from 390 CSS px, the current conversation line can occupy the glass while touch choices stay below. Smaller and short views put that same line above the touch choices. Readable view places the single terminal and dialogue into the larger exterior layout.
+
+### Stage 1O.1 — Buddy comes first
+
+The opening gives the traced face more space, keeps the original title and short 404 line, and offers Return home, Stay with Buddy, and one genuine suggestion when available. The desktop opening face grows from 114 to 138 master pixels wide, at its original aspect ratio. The locked master uses 148 pixels. The opening after a matching typo uses Buddy's happy expression. An unmatched path keeps the curious expression and the usual escape.
+
+In conversation a 106-master-pixel face, the current approved line and the current choice occupy the glass. Home stays available, while the opening copy and suggested link yield to the conversation. On mobile the same recovery panel uses paired choices and an underlined link with 44 px touch targets. The pathname and native Evergreen directory are secondary through Readable view or Directory and page details. The room, glass, lighting and camera are the accepted foundation.

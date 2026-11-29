@@ -145,6 +145,8 @@ test.describe('Stage 1L production assembly', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
       // Stage 1M: the mobile camera shows the CRT h1 at reading size (the duplicate readout title was removed)
       await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('[data-requested-path]')).toBeHidden();
+      await page.locator('[data-recovery-details] summary').click();
       await expect(page.locator('[data-requested-path]')).toBeVisible();
       for (const sel of ['a[data-home-link]', '[data-talk-trigger]']) {
         await expect(page.locator(sel)).toBeVisible();

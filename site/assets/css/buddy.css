@@ -21,7 +21,6 @@
   --ink-dim: #b9a888;
   --phosphor: #96e27e;
   --panel: #0e0905;      /* warm charcoal */
-  --rule: #3b2a1a;
   --focus: #ffe29a;
   color-scheme: dark;
 }
@@ -122,18 +121,17 @@ body {
 .safety:has(.recovery) { padding-block: 10px; }
 .safety .recovery { display: grid; gap: 8px; }
 .recovery p, .recovery__dialogue { margin: 0; }
-.recovery__actions, .recovery__directory, .recovery__address, .suggestion-row {
+.recovery__actions, .recovery__directory {
   display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
 }
 .recovery__actions { align-items: stretch; }
-.tag, .recovery__status, .recovery__dialogue { color: var(--phosphor); }
-.recovery__address { flex-wrap: nowrap; }
-.recovery__path { font-size: 14px; }
-.requested-path { min-width: 0; font: inherit; overflow-wrap: anywhere; }
-.recovery__note, .suggestion-desc { color: var(--ink-dim); }
-.recovery__suggestions { margin-top: 4px; }
-.suggestion-list { list-style: none; margin: 0; padding: 0; }
-.suggestion-desc { display: none; }
+.recovery__status, .recovery__dialogue { color: var(--phosphor); }
+.recovery__details { font-size: 14px; }
+.recovery__details summary { width: fit-content; color: var(--ink-dim); cursor: pointer; }
+.safety .recovery__details[open] > :not(summary) { margin-top: 6px; }
+.recovery__address span { display: block; color: var(--ink-dim); }
+.requested-path { font: inherit; overflow-wrap: anywhere; }
+.recovery__note { color: var(--ink-dim); }
 
 .safety a { color: var(--ink); text-underline-offset: 3px; }
 .safety a:hover { color: var(--phosphor); }
@@ -146,7 +144,6 @@ body {
 }
 .safety .rec-btn--primary, .safety .suggestion-link { color: var(--phosphor); border-color: #5d944f; }
 .safety .rec-btn:hover, .safety .suggestion-link:hover, .room-control:hover { border-color: var(--phosphor); }
-.safety .suggestion-path { color: var(--ink-dim); font: inherit; }
 
 .readable-toggle {
   display: block;
@@ -205,11 +202,16 @@ body {
     padding: 8px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   .safety .recovery { gap: 8px; }
-  .safety .recovery__actions { display: grid; gap: 8px; }
+  .safety .recovery__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
+  .safety .recovery__actions:has([data-talk-trigger][hidden]) .rec-btn--primary { grid-column: 1 / -1; }
   .safety .rec-btn, .safety .suggestion-link { min-height: 44px; font-size: 16px; }
-  .safety .rec-btn { justify-content: center; }
-  .safety .suggestion-link { flex-direction: column; align-items: flex-start; justify-content: center; }
-  .safety .suggestion-desc { display: inline; font-size: 14px; font-weight: 400; }
+  .safety .rec-btn, .safety .suggestion-link { justify-content: center; text-align: center; }
+  .safety .rec-btn { padding-inline: 6px; }
+  .safety .suggestion-link {
+    width: 100%; border: 0; background: none;
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  .safety .recovery__details summary { min-height: 44px; padding-block: 11px; }
   .safety .recovery__dialogue { font-size: 16px; overflow-wrap: anywhere; }
   .safety .recovery__directory { column-gap: 16px; }
   .safety .recovery__directory a, .readable-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
@@ -218,11 +220,9 @@ body {
 
 /* On pointer desktops, standby uses the same 30px dock so the physical switch stays put. */
 @media (min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine) {
-  .safety:has(.recovery__status:not([hidden])):has(.readable-toggle[aria-pressed="false"]) {
+  .safety:has(.recovery__status:not([hidden])):not(:has(.recovery__details[open])):has(.readable-toggle[aria-pressed="false"]) {
     padding-block: 0;
     .recovery { display: flex; align-items: center; gap: 12px; min-height: 30px; }
-    .recovery__address, .recovery__note, .recovery__path:not(:has(.suggestion-link)) { display: none; }
-    .recovery__suggestions { margin: 0; }
     .rec-btn, .suggestion-link { min-height: 26px; }
   }
 }

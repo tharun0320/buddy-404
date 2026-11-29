@@ -1,13 +1,12 @@
-# HANDOFF.md — Stage 1O → Stage 2
+# HANDOFF.md — Stage 1O.1 → Stage 2
 
-**Stage 1O ready for visual approval.** The owner authorized Stage 1O and accepted the established photograph, Buddy character, desktop framing and mobile camera. Visual approval of the unified terminal and separate Stage 2 authorization are pending.
+**Stage 1O.1 ready for visual approval.** The owner accepted the Stage 1O in-monitor architecture and requested a quieter opening that puts Buddy first. The Stage 1O.1 presentation awaits visual approval. Stage 2 requires separate authorization.
 
-- Base commit `0d6a698584625afdb4dd871d13f6820e2b7d1c69` passed 135 tests before edits. Its independent audit is preserved in [the Stage 1 acceptance record](STAGE1-FINAL-AUDIT.md).
-- `main.js` mounts one native terminal in the glass or safety layout and keeps its dialogue and focus across moves. Opening, conversation and standby are implemented. The four original recovery selectors and five `buddy:*` event contracts remain available.
-- Standby blanks the CRT, preserves genuine recovery and restores the prior expression and dialogue. A failed module or disabled JavaScript leaves the original scene, Home and the directory available.
-- [Local production preview](http://127.0.0.1:4040/pricng), [before and after](../references/analysis/stage1o/old-vs-new.png), [Stage 1O QA](QA-REPORT.md#19-stage-1o-unified-crt).
+- Stage 1O baseline `f1a58b3030697d0d9528cc2fbc253fd8a39d7c74` passed 145 tests. The refinement preserves the room, original face geometry, camera and the existing recovery and Buddy event contracts.
+- The opening keeps a larger Buddy, the 404 title and error line, Return home, Stay with Buddy and one genuine suggestion. Readable view or the native details summary reveal the requested address and real directory. The approved introduction proceeds in the same conversation state, with only the current beat and choices prominent.
+- Use [the local production preview](http://127.0.0.1:4040/pricng), [the CRT comparison](../references/analysis/stage1o1/before-after.png), and [Stage 1O.1 QA](QA-REPORT.md#20-stage-1o1-character-first-crt).
 
-**After approval** the Stage 2 story controller should own opt-in, takeover, the fabricated destination inside `404.html`, and the visitor's first consequential choice. Reuse the content mounts, Buddy, lighting and native hardware contracts. Keep Stage 3 and Stage 4 systems on their existing schedule.
+**After approval** reuse the CRT mounts, story opt-in event, Buddy and lighting controllers for the Stage 2 takeover and visitor choice. Stage 3 and 4 systems have their own gates.
 
 ---
 

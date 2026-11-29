@@ -34,6 +34,10 @@ Each stage requires completion of all deliverables, passing verification evidenc
 - Implements opening, conversation and standby. Makes room for future story layouts through the existing CRT and safety mounts.
 - The Stage 1 freeze awaits explicit visual approval. Stage 2 requires separate authorization. [Stage 1O visual gate](VISUAL-ACCEPTANCE.md#6-stage-1o-unified-crt).
 
+### Stage 1O.1 — Character-first CRT
+
+The owner authorized a refinement of the unified CRT. Promote Buddy and the immediate choice, disclose the address and directory on demand, and preserve the frozen scene and Stage 0 recovery contracts. Stage 1O.1 visual sign-off and separate Stage 2 authorization are pending. [Visual gate](VISUAL-ACCEPTANCE.md#7-stage-1o1-character-first-crt).
+
 ## Stage 2 — Dialogue Engine, Evergreen Fabricated Page, Attack & Decision
 - **Responsible Agent:** Codex (logic) + Claude (copy & sterile Evergreen transition visuals)
 - **Objectives:**

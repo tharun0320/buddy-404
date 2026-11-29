@@ -1,7 +1,7 @@
 # VISUAL-ACCEPTANCE.md — Reference Verification & Quality Gates
 
 **Locked Reference:** `references/master-reference.png` (`1024 × 576`, `16:9`)  
-**Scope:** Applies to every production milestone from **Stage 1B** through **Stage 1O** (and regression-checked in Stage 5).
+**Scope:** Applies to every production milestone from **Stage 1B** through **Stage 1O.1** (and regression-checked in Stage 5).
 
 ---
 
@@ -163,3 +163,10 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Standby blanks the glass and offers real recovery. Restoration resumes the selected beat. [Standby](../references/analysis/stage1o/standby.png), [restored](../references/analysis/stage1o/restored.png).
 - [x] Headed Edge at 200% page zoom and with JavaScript disabled retained genuine route recovery. [200% zoom](../references/analysis/stage1o/zoom-200.png), [static fallback](../references/analysis/stage1o/javascript-disabled.png).
 - [ ] Owner visual approval of Stage 1O and authorization to start Stage 2.
+
+## 7. Stage 1O.1 character-first CRT
+
+- [x] The face leads the opening, and the visible choices fit the curved glass. [CRT comparison](../references/analysis/stage1o1/before-after.png), [laptop opening](../references/analysis/stage1o1/laptop-1917x918.png), [unknown route](../references/analysis/stage1o1/unknown-route.png).
+- [x] Conversation shows the current beat. The real directory and pathname are available in secondary recovery. [Conversation](../references/analysis/stage1o1/conversation.png), [Readable view](../references/analysis/stage1o1/readable-view.png), [standby](../references/analysis/stage1o1/standby.png).
+- [x] Touch, zoom, keyboard and static recovery retain their place in the existing layout. [360px](../references/analysis/stage1o1/360x740.png), [390px](../references/analysis/stage1o1/390x844.png), [QA](QA-REPORT.md#20-stage-1o1-character-first-crt).
+- [ ] Owner visual approval and separate Stage 2 authorization.

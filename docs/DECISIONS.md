@@ -126,3 +126,9 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Reason.** The former exterior greeting and navigation competed with the CRT and could show an outdated line. Direct phosphor controls make the screen the primary interface. The shared panel keeps focus, routes and dialogue consistent across sizes and power changes.
 - **Physical fit.** A compact 30 px default desktop standby dock keeps the power button at the same coordinates. The clipped room and glass use non-scrolling boundaries so keyboard focus cannot shift the visual layers. Mobile retains the close-up and uses 44 px native touch targets.
 - **Integration.** Stage 2 can give the existing display mount a story-owned mode and render new content without editing the photograph or changing the hardware event contracts.
+
+## ADR-027 — Stage 1O.1 character-first hierarchy
+
+- **Decision.** Enlarge the desktop face, shorten the opening to a welcome-sized 404 presentation with one genuine suggestion, and disclose the requested address and directory in the shared recovery panel.
+- **Reason.** Keeping the path and full directory beside the conversation choices made the first impression read like a sitemap. Each presentation gives Buddy and the immediate decision its own space.
+- **Recovery.** Readable view, native details and the static fallback preserve the real links. The single live region, hardware events and story mount remain in place.

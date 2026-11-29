@@ -109,19 +109,19 @@
   .buddy-face.is-blinking .eyes { transform: none; }
 }
 
-/* Stage 1O production mounts. Keep the Stage 1K default geometry for the static and narrow scenes. */
-#room-stage:is([data-terminal-placement="screen"], [data-crt-mode="conversation"][data-dialogue-placement="screen"]) .buddy-display__face {
-  left: calc(457 / 1024 * 100%);
+/* Character-first CRT mounts. Keep the Stage 1K default geometry for the static and narrow scenes. */
+#room-stage[data-terminal-placement="screen"] .buddy-display__face {
+  left: calc(445 / 1024 * 100%);
   top: calc(148 / 576 * 100%);
-  width: calc(114 / 1024 * 100%);
-  height: calc(77 / 576 * 100%);
+  width: calc(138 / 1024 * 100%);
+  height: calc((138 * 100 / 148) / 576 * 100%);
 }
 #room-stage[data-terminal-placement="screen"] .buddy-display__headline {
-  top: calc(222 / 576 * 100%);
+  top: calc(241 / 576 * 100%);
   font-size: calc(27 * var(--mpx));
 }
 #room-stage[data-terminal-placement="screen"] .buddy-display__prompt {
-  top: calc(247 / 576 * 100%);
+  top: calc(268 / 576 * 100%);
   font-size: calc(14 * var(--mpx));
   line-height: 1;
   letter-spacing: 0;
@@ -129,16 +129,15 @@
   white-space: nowrap;
 }
 #room-stage[data-crt-mode="conversation"][data-dialogue-placement="screen"] .buddy-display__face {
-  left: calc(475 / 1024 * 100%);
+  left: calc(461 / 1024 * 100%);
   top: calc(148 / 576 * 100%);
-  width: calc(80 / 1024 * 100%);
-  height: calc(54 / 576 * 100%);
+  width: calc(106 / 1024 * 100%);
+  height: calc((106 * 100 / 148) / 576 * 100%);
 }
 #room-stage[data-crt-mode="conversation"][data-dialogue-placement="screen"] .buddy-display__headline {
   clip-path: inset(50%); /* one logical heading while the glass shows Buddy's current line */
 }
-#room-stage[data-crt-mode="conversation"][data-dialogue-placement="screen"] .buddy-display__prompt,
-#room-stage[data-crt-mode="conversation"] .buddy-display__prompt .buddy-display__cursor {
+#room-stage[data-crt-mode="conversation"] .buddy-display__prompt {
   visibility: hidden;
 }
 
@@ -150,20 +149,11 @@
   color: var(--phosphor-face);
   pointer-events: auto;
 }
-.crt-interface { top: calc(266 / 576 * 100%); }
-[data-crt-mode="conversation"] .crt-interface, .crt-dialogue { top: calc(204 / 576 * 100%); }
-.crt-interface .recovery { display: grid; gap: calc(2 * var(--mpx)); }
-.crt-interface .recovery__actions { gap: calc(6 * var(--mpx)); }
-.crt-interface .recovery__path, .crt-interface a, .crt-interface button { font: inherit; }
-.crt-interface .recovery__address { gap: calc(5 * var(--mpx)); }
-.crt-interface .requested-path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.crt-interface .recovery__note { color: #a4bc95; }
-.crt-interface .recovery__suggestions { margin-top: 0; }
-.crt-interface .suggestion-list { display: flex; flex-wrap: wrap; column-gap: calc(6 * var(--mpx)); }
-.crt-interface .suggestion-list:has(li + li) .suggestion-path { display: none; }
-.crt-interface .suggestion-row { gap: calc(4 * var(--mpx)); }
-.crt-interface .suggestion-path { color: #a4bc95; font: inherit; }
-.crt-interface .recovery__directory { gap: calc(8 * var(--mpx)); }
+.crt-interface { top: calc(291 / 576 * 100%); }
+[data-crt-mode="conversation"] .crt-interface, .crt-dialogue { top: calc(224 / 576 * 100%); }
+.crt-interface .recovery { display: grid; justify-items: center; gap: calc(7 * var(--mpx)); }
+.crt-interface .recovery__actions { justify-content: center; gap: calc(9 * var(--mpx)); }
+.crt-interface a, .crt-interface button { font: inherit; }
 .crt-interface :is(a, button) {
   color: var(--phosphor-head);
   text-underline-offset: calc(2 * var(--mpx));
@@ -180,9 +170,9 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.crt-interface .rec-btn--primary { border-color: #739368; }
-.crt-interface .suggestion-link::before { content: "> "; }
-.crt-interface .suggestion-link { display: inline-flex; align-items: baseline; gap: calc(4 * var(--mpx)); }
+.crt-interface .rec-btn--primary { background: transparent; }
+.crt-interface .suggestion-link { display: inline-block; }
+[data-crt-mode="conversation"] .crt-interface .recovery { gap: calc(3 * var(--mpx)); }
 .crt-interface :is(a,button):hover,
 .crt-interface :is(a,button):focus-visible {
   color: #c7f9b6;
@@ -197,14 +187,13 @@
   color: var(--phosphor-head);
 }
 .crt-interface .recovery__dialogue {
+  justify-self: stretch;
   max-height: calc(86 * var(--mpx));
   overflow: auto;
   scrollbar-width: thin;
 }
-[data-crt-mode="conversation"] .crt-interface .recovery__address { display: none; }
-[data-crt-mode="conversation"] .crt-interface .recovery__note { display: none; }
 .crt-dialogue .recovery__dialogue {
-  max-height: calc(128 * var(--mpx));
+  max-height: calc(112 * var(--mpx));
   overflow: auto;
   scrollbar-width: thin;
 }

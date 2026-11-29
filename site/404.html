@@ -104,23 +104,22 @@
             <p class="recovery__dialogue" data-dialogue-line hidden><span aria-hidden="true">&gt; </span><span data-buddy-dialogue></span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
             <div class="recovery__actions">
               <a class="rec-btn rec-btn--primary" href="/" data-home-link>Return home</a>
-              <button type="button" class="rec-btn" data-talk-trigger hidden>Stay and talk</button>
+              <button type="button" class="rec-btn" data-talk-trigger hidden>Stay with Buddy</button>
             </div>
-            <div class="recovery__path">
-              <div class="recovery__address">
-                <span class="tag" aria-hidden="true">PATH&gt;</span>
-                <span class="sr-only">Requested address:</span>
-                <code class="requested-path" data-requested-path translate="no">the requested address</code>
-              </div>
-              <span class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript. The Evergreen directory below is available.</span>
-              <div class="recovery__suggestions" data-suggestions></div>
-            </div>
-            <nav class="recovery__directory" aria-label="Evergreen directory">
-              <span class="tag" aria-hidden="true">DIR&gt;</span>
-              <a href="/about/">About</a>
-              <a href="/pricing/">Pricing</a>
-              <a href="/contact/">Contact</a>
-            </nav>
+            <div class="recovery__suggestions" data-suggestions hidden></div>
+            <details class="recovery__details" data-recovery-details open>
+              <summary>Directory and page details</summary>
+              <p class="recovery__address" hidden>
+                <span>Requested address</span>
+                <code class="requested-path" data-requested-path translate="no"></code>
+              </p>
+              <p class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript. The Evergreen directory below is available.</p>
+              <nav class="recovery__directory" aria-label="Evergreen directory">
+                <a href="/about/">About</a>
+                <a href="/pricing/">Pricing</a>
+                <a href="/contact/">Contact</a>
+              </nav>
+            </details>
           </section>
         </div>
         <div class="recovery__room-controls" aria-label="Room controls" role="group">
