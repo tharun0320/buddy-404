@@ -48,6 +48,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Traced the floppy silhouette from the master, extracted `floppy-disk.webp` and reconstructed `desk-patch-floppy.webp` with scripted canvas processing in headless Microsoft Edge (Laplace fill + real woodgrain from the same image; no generative tools), wrote `floppy.js`, the floppy CSS, harness additions and tests, captured verification evidence, and updated documentation. All floppy pixels and the handwritten label are original master pixels; the hidden desk under the disk is a documented approximation.
 ### Stage 1I — Lighting System
 - **Claude (Anthropic, via Claude Code):** Wrote `lighting.css` (five CSS colour-grade presets), `room-lighting.js`, the lamp hotspot, harness controls and `tests/stage1i.spec.js`; traced the lamp polygon from the master; captured and measured the verification evidence with Playwright + Microsoft Edge. No raster artwork was created or modified.
+### Stage 1J — Static Environment Audit
+- **Claude (Anthropic, via Claude Code):** Ran the decoded RGB audit of all remaining static regions (Playwright + Microsoft Edge), produced the comparison plate and audit JSON, drafted the room description, and updated documentation. No artwork was created or modified.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1I Verification Evidence
+# QA-REPORT.md — Stage 1C–1J Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -401,3 +401,62 @@ No existing test was skipped or weakened. Runs 1–2 show that the shared single
 ### 12.8 Boundary compliance
 
 No changes to locked artwork, Stage 1H assets, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, `floppy.js`, host pages, `preview.py`, `netlify.toml` or existing test files. `lighting.css` raises `.crt-screen-clip` to z 17 by override (clip geometry unchanged). No story, Evergreen UI or Buddy expression work.
+
+---
+
+## 13. Stage 1J — Static Environment Preservation & Quality Audit
+
+**Baseline:** `7c004ec33567e352eb384b6067b7dc5c968c5619` (Stage 1I — reviewed and recommended for approval; presets accepted; owner authorized Stage 1J)
+**Method:** section 7 decoder. One fresh warm, unfocused capture of the shared harness at 1024×576 (lighting warm, lamp on, floppy resting, focus on `<body>`) and one dim capture. The Stage 1B CRT-cleaning mask `crt-edit-mask.png` is excluded only from master-vs-clean. Script: `references/analysis/stage1j/stage1j-verify.mjs` (preview on port 4051).
+
+### 13.1 Checksums
+
+Locked files match section 7.1; the Stage 1H assets match section 12.1. `room-base.webp` chunks are `VP8X:10 ICCP:456 VP8L:619100` (lossless), and it was not re-exported.
+
+### 13.2 Static regions (manifest bounds, unchanged)
+
+| Region | Compared px | Master vs clean (outside CRT mask) | Clean vs WebP | WebP vs warm render | Dim / warm luminance |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `obj-01` wall `0,0 1024×420` | 430,080 | 0 (45,464 mask px excluded) | 0 | 0 | 0.589 |
+| `obj-02` banner | 29,854 | 0 | 0 | 0 | 0.512 |
+| `obj-03` photo | 13,685 | 0 | 0 | 0 | 0.591 |
+| `obj-04` schematic | 18,018 | 0 | 0 | 0 | 0.591 |
+| `obj-05` plant | 82,044 | 0 | 0 | 0 | 0.591 |
+| `obj-06` shelving | 39,592 | 0 | 0 | 0 | 0.591 |
+| `obj-11` CRT vents | 2,700 | 0 | 0 | 0 | 0.596 |
+| `obj-14` sticky note | 4,828 | 0 | 0 | 0 | 0.531 |
+| `obj-25` calendar | 22,518 | 0 | 0 | 0 | 0.439 |
+| `obj-28` storage cases | 7,425 | 0 | 0 | 0 | 0.591 |
+| `obj-29` manual | 37,440 | 0 | 0 | 0 | 0.591 |
+| `obj-30` pen holder | 11,008 | 0 | 0 | 0 | 0.590 |
+| `obj-31` desk `0,400 1024×176` | 180,224 | 0 | 0 | 0 | 0.591 |
+| `obj-32` foreground | 57,344 | 0 | 0 | 0 | 0.591 |
+| `obj-33` CRT logo | 2,484 | 0 | 0 | 0 | 0.591 |
+| `obj-34` left chassis | 13,516 | 0 | 0 | 0 | 0.590 |
+| `obj-35` right chassis | 6,232 | 0 | 0 | 0 | 0.575 |
+
+All maximum RGB differences are `0`. The broad wall and desk boxes overlap other objects; the desk box also covers the floppy, which is baked at rest, so its `0` confirms the Stage 1H layers are hidden in warm.
+
+### 13.3 Full frame
+
+Master vs clean outside the CRT mask: `0 / 544,360`. Inside the mask, 44,152 of 45,464 px changed, matching the Stage 1B record exactly. Clean vs WebP `0 / 589,824`. Clean vs fresh warm render `0 / 589,824`. `0` console errors.
+
+### 13.4 Image quality (visual, `environment-comparison-plate.png`)
+
+Plant, banner, calendar (1995 · NOVEMBER · red circled 30), schematic, manual (Evergreen logo, Operator's Manual title), pen holder, storage cases and desk are identical between master and production at native scale. The softness and foreground depth-of-field blur are the master's own and were not sharpened. There are no compression artifacts: the asset is lossless and decodes bit-exactly.
+
+### 13.5 Lighting consistency
+
+All audited objects are part of `.crt-room-base`, so each mood grades them with one filter. In dim, every region falls to 0.44–0.60 of its warm luminance, darker near the lamp because of the dim shade's radial falloff. Warm is unchanged (13.3). No object-specific filter was added and the presets were not changed.
+
+### 13.6 Accessibility description (for Stage 1L)
+
+"An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor." It is recorded in the manifest as `environmentDescription`; decorative objects get no tab stops.
+
+### 13.7 `npm test -- --workers=2`
+
+**77 passed, 0 failed, 0 skipped** (`45.8s`, 2 workers, 0 server connection aborts). The `runOpeningWake()` race happened not to fire on this run. It is **not fixed**, and Stage 1K must repair it. No test was changed, skipped or weakened, and no timeout was raised.
+
+### 13.8 Boundary compliance
+
+Only documentation, the manifest and `references/analysis/stage1j/` changed. No artwork, runtime code, lighting presets, floppy assets, hotspots or tests were modified.

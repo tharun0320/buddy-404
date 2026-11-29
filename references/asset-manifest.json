@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1I",
+  "stage": "1J",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -307,7 +307,8 @@
     }
   },
   "stage1iLighting": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1j",
+    "approvalNote": "Stage 1I reviewed and recommended for approval; the five lighting presets accepted; project owner authorized Stage 1J (Stage 1J instructions). No separate explicit visual sign-off statement.",
     "contract": ".crt-stage[data-lighting] = warm | dim | sterile | morning | silent (effective preset); also data-mood, data-lamp (on|off), data-lighting-ready (transitions enabled)",
     "files": { "css": "site/assets/css/lighting.css", "js": "site/assets/js/room-lighting.js", "hotspot": "site/assets/css/hotspots.css (.room-hotspot--lamp)" },
     "method": "Colour grade, not relighting: one CSS filter (var --light-filter) on .crt-room-base and .room-objects-layer, plus per-mood local overlays in two z-16 layers (multiply shade, screen glow) that cross-fade by opacity. No raster assets, canvas, WebGL or libraries. The baked lamp, reflections and shadows stay as photographed and are only scaled/tinted.",
@@ -361,8 +362,45 @@
       "script": "references/analysis/stage1i/stage1i-verify.mjs"
     }
   },
+  "stage1jEnvironmentAudit": {
+    "status": "completed-awaiting-visual-approval",
+    "decision": "All remaining static environmental objects stay as original pixels inside room-base.webp. No extraction, hotspot, animation, object-specific filter or re-export. Static environment production is closed.",
+    "roomBaseWebp": "verified lossless (VP8X:10 ICCP:456 VP8L:619100); decoded = room-base-clean.png at 0 / 589,824; not re-exported",
+    "authorizedMask": "references/analysis/crt-edit-mask.png: 45,464 px excluded from master-vs-clean (44,152 changed inside it, as recorded in Stage 1B)",
+    "regions": {
+      "obj-01-bg-wall": { "bounds": {"x":0,"y":0,"width":1024,"height":420}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 45464, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 430080, "dimToWarmLuminance": 0.589 },
+      "obj-02-evergreen-banner": { "bounds": {"x":595,"y":0,"width":253,"height":118}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 29854, "dimToWarmLuminance": 0.512 },
+      "obj-03-bg-photo": { "bounds": {"x":213,"y":24,"width":119,"height":115}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 13685, "dimToWarmLuminance": 0.591 },
+      "obj-04-tech-drawing": { "bounds": {"x":371,"y":0,"width":182,"height":99}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 18018, "dimToWarmLuminance": 0.591 },
+      "obj-05-hanging-plant": { "bounds": {"x":0,"y":0,"width":258,"height":318}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 82044, "dimToWarmLuminance": 0.591 },
+      "obj-06-shelving-equipment": { "bounds": {"x":0,"y":62,"width":202,"height":196}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 39592, "dimToWarmLuminance": 0.591 },
+      "obj-11-crt-vents": { "bounds": {"x":544,"y":382,"width":100,"height":27}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 2700, "dimToWarmLuminance": 0.596 },
+      "obj-14-sticky-note": { "bounds": {"x":651,"y":116,"width":71,"height":68}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 4828, "dimToWarmLuminance": 0.531 },
+      "obj-25-calendar": { "bounds": {"x":786,"y":134,"width":139,"height":162}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 22518, "dimToWarmLuminance": 0.439 },
+      "obj-28-storage-cases": { "bounds": {"x":949,"y":395,"width":75,"height":99}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 7425, "dimToWarmLuminance": 0.591 },
+      "obj-29-operator-manual": { "bounds": {"x":0,"y":432,"width":260,"height":144}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 37440, "dimToWarmLuminance": 0.591 },
+      "obj-30-pen-holder": { "bounds": {"x":0,"y":322,"width":86,"height":128}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 11008, "dimToWarmLuminance": 0.59 },
+      "obj-31-wooden-desk": { "bounds": {"x":0,"y":400,"width":1024,"height":176}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 180224, "dimToWarmLuminance": 0.591 },
+      "obj-32-foreground-shadows": { "bounds": {"x":0,"y":520,"width":1024,"height":56}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 57344, "dimToWarmLuminance": 0.591 },
+      "obj-33-crt-evergreen-logo": { "bounds": {"x":353,"y":379,"width":92,"height":27}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 2484, "dimToWarmLuminance": 0.591 },
+      "obj-34-bg-left-chassis": { "bounds": {"x":271,"y":194,"width":62,"height":218}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 13516, "dimToWarmLuminance": 0.59 },
+      "obj-35-bg-right-chassis": { "bounds": {"x":699,"y":245,"width":38,"height":164}, "masterVsCleanOutsideCrtMask": 0, "crtMaskPixelsExcluded": 0, "cleanVsWebp": 0, "webpVsWarmRender": 0, "maxRgbDiff": 0, "comparedPixels": 6232, "dimToWarmLuminance": 0.575 }
+    },
+    "fullFrame": {
+      "masterVsCleanOutsideCrtMask": { "compared": 544360, "changed": 0, "maxRgbDiff": 0 },
+      "cleanVsWebp": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "cleanVsFreshWarmRender": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 }
+    },
+    "lightingConsistency": "All audited regions sit in .crt-room-base, so every mood grades them with the same filter; dim/warm luminance 0.439-0.596 (lowest near the dimmed lamp: calendar 0.439, banner 0.512, sticky note 0.531). Warm unchanged.",
+    "storyDetails": "Calendar shows 1995 / NOVEMBER with 30 circled in red; it is environmental storytelling and is never synced to the visitor's date.",
+    "verificationPlates": { "comparison": "references/analysis/stage1j/environment-comparison-plate.png", "pixelAuditJson": "references/analysis/stage1j/environment-pixel-audit.json", "script": "references/analysis/stage1j/stage1j-verify.mjs" }
+  },
+  "environmentDescription": {
+    "text": "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor.",
+    "use": "Single concise text alternative for the decorative room in Stage 1L assembly (e.g. the room image alt or one visually hidden paragraph). Decorative objects get no individual tab stops; only the real controls (CRT power, keyboard, telephone, floppy, lamp) are focusable."
+  },
   "futureAccessibilityRequirements": [
-    "Final assembly (Stage 1N or later) must give the room a concise environmental description for screen-reader users that mentions the flip clock frozen at PM 4:04."
+    "Final assembly (Stage 1L/1N) must give the room the concise environmental description in environmentDescription.text (it mentions the flip clock frozen at 4:04 PM)."
   ],
   "crtScreenAperture": {
     "outerBevelBounds": {
@@ -472,7 +510,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative background (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -514,7 +552,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative environmental branding (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -556,7 +594,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative background print (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -598,7 +636,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative technical blueprint (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -640,7 +678,7 @@
       ],
       "animation": "none (optional gentle ambient sway only if extracted later; keep static by default)",
       "accessibility": "Decorative foliage (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -682,7 +720,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative background shelving (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -910,7 +948,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative hardware detail (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1515,7 +1553,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative environmental storytelling cue (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1643,7 +1681,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative foreground framing prop (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1685,7 +1723,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative environmental lore prop (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1727,7 +1765,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative desk clutter (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1771,7 +1809,7 @@
       ],
       "animation": "Receives lighting overlay transitions cleanly",
       "accessibility": "Background surface (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1813,7 +1851,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative cinematic framing (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1855,7 +1893,7 @@
       ],
       "animation": "none",
       "accessibility": "Visual world-building branding (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "measuredBoundsCorrectionStage1E": { "x": 353, "y": 379, "width": 98, "height": 27, "reason": "Dark ink of the trailing N in EVERGREEN ends at x=450 (Stage 1E column scan); original width 92 stopped at x=444. Documentation-only; sourceBounds left unchanged and no artwork modified." },
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
@@ -1898,7 +1936,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative background depth prop (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1940,7 +1978,7 @@
       ],
       "animation": "none",
       "accessibility": "Decorative background depth prop (aria-hidden)",
-      "productionStatus": "specified-stage-1a",
+      "productionStatus": "verified-preserved-stage-1j",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     }
   ]

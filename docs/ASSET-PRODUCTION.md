@@ -105,7 +105,7 @@
 - **Rollback:** Revert the Stage 1H commit (the resting room never depended on the new layers). Fallback if the patch is rejected: keep the static floppy and use only the hotspot event.
 
 ## Stage 1I — Desk Lamp, Lighting & Shadow Layers
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — reviewed and recommended for approval; five presets accepted; project owner authorized Stage 1J (Stage 1J instructions).
 - **Scope:** Build lightweight **CSS blend-mode & radial gradient lighting overlays** (`site/assets/effects/` or pure CSS) aligned to the bronze lamp (`obj-23`, bulb `(906,126)` `obj-24`), CRT glow (`obj-08`), and power LED (`obj-12`) supporting `warm` (default matching master 1:1), `dim`, `sterile` (Stage 2), `morning` (Stage 3), and `silent` (Stage 3).
 - **Inputs:** `room-base.webp`, manifest `lightingRegions`.
 - **Method:** **E** (controlled lighting layers, zero replacement of the bronze lamp).
@@ -118,14 +118,15 @@
 - **Rollback:** Remove `lighting.css`/`room-lighting.js` and the lamp hotspot (room renders as before).
 
 ## Stage 1J — Background Plant, Calendar, Manual & Environmental Details
+- **Status:** Completed — awaiting human visual approval. Static environment production closed.
 - **Scope:** Verify all static environmental props (`obj-01`–`obj-06`, `obj-25`, `obj-28`–`obj-35`) remain razor-sharp and uncompressed-artifact-free inside `room-base.webp` (no artificial redrawing or distracting loop animations).
 - **Inputs:** `room-base.webp`.
 - **Method:** **A** (preserved master artwork).
-- **Deliverables:** Quality audit pass on WebP compression level (`q >= 88`–`92` lossless/near-lossless check for `November 1995` calendar, `Operator's Manual`, and banner text legibility).
+- **Deliverables:** Audit only — `references/analysis/stage1j/environment-comparison-plate.png`, `environment-pixel-audit.json`, `stage1j-verify.mjs`. `room-base.webp` is already lossless VP8L, so no quality re-export was done (the earlier q88–92 plan is superseded).
 - **Acceptance:** Calendar `1995 NOVEMBER` & circled `30`, manual title, and Evergreen banner text remain crisp and legible.
 - **Dependencies:** Stage 1I approved.
-- **Verification:** 100% zoom crop inspection vs `references/master-reference.png`.
-- **Rollback:** Re-export `room-base.webp` at higher quality.
+- **Verification:** 17 static regions: `0` changed px master vs clean (outside the authorized CRT mask), clean vs WebP, and WebP vs a fresh warm render; full frame clean vs render `0 / 589,824`; dim grades every region consistently.
+- **Rollback:** Not applicable (no runtime or artwork change).
 
 ## Stage 1K — Buddy's Live CRT Face & Programmable Display
 - **Scope:** Recreate Buddy's **exact reference pixel-art monitor-head silhouette** (`obj-09`: rounded pixel CRT box with 3 top-left sparkle strokes, vertical bar eyes, curved smile) as a crisp live SVG (`site/assets/character/buddy-face.svg` or inline SVG component) with all 8 reusable expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`), paired with live phosphor terminal display (`obj-10`: `404: DON'T SAVE ME`, `> The page you're looking for isn't here. █`, requested pathname `[data-requested-path]`, conservative route suggestions `[data-suggestions]`, `Return home` `a[data-home-link]`, and `Stay and talk to Buddy` button).

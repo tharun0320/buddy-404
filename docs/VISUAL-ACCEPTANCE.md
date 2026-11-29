@@ -93,8 +93,17 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Dim, sterile, morning and silent captured at the same camera; silhouettes readable, no black-out, no new light source.
 - [x] Live CRT text ≥ 11.77:1 against the glass in every mood; lamp focus ring ≥ 9.17:1 against its surround; letterbox untouched.
 - [x] Lamp button "Toggle desk lamp" with `aria-pressed`; Enter/Space/click/tap; ≤ 2 toggles per second; reduced motion = instant.
-- [ ] Human visual approval of the four mood grades (colour-grade approximations, not physical relighting).
-- [ ] Explicit human visual approval of Stage 1I granted before starting Stage 1J.
+- [x] Five lighting presets accepted (stated in the Stage 1J instructions).
+- [x] Stage 1I reviewed and recommended for approval; project owner authorized starting Stage 1J (Stage 1J instructions). No separate explicit visual sign-off statement was given.
+
+## 4e. Stage 1J Verification Gate (Static Environment)
+
+- [x] Locked artwork and Stage 1H assets: SHA-256 unchanged; `room-base.webp` still lossless VP8L (not re-exported).
+- [x] 17 static regions (wall, banner, photo, schematic, plant, shelving, CRT vents, sticky note, calendar, cases, manual, pen holder, desk, foreground, CRT logo, both chassis): `0` changed px in every comparison, CRT-cleaning mask excluded only where authorized.
+- [x] Fresh warm 1024×576 render vs `room-base-clean.png`: `0 / 589,824`.
+- [x] Calendar 1995 · NOVEMBER · circled 30 intact; foreground blur and photographic softness preserved (no sharpening).
+- [x] Environment description recorded for Stage 1L.
+- [ ] Explicit human visual approval of Stage 1J granted before starting Stage 1K.
 
 ---
 

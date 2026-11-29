@@ -81,3 +81,9 @@
 | 33 | `obj-33-crt-evergreen-logo` | Evergreen Systems monitor logo | `(353, 379, 92, 27)` | 42 | `#412513`, `#16140B` | **A.** Preserved master (integral to `07`) | No |
 | 34 | `obj-34-bg-left-chassis` | Background beige tower (left) | `(271, 194, 62, 218)` | 26 | `#412513`, `#1C0C04` | **A.** Preserved master | No |
 | 35 | `obj-35-bg-right-chassis` | Background beige box (right) | `(699, 245, 38, 164)` | 26 | `#BD7A36`, `#482510` | **A.** Preserved master | No |
+
+## Stage 1J — Static Environment Verification
+
+All remaining static objects are **verified preserved static assets** inside `room-base.webp` (original pixels; no extraction, hotspot, animation or object-specific filter): `obj-01`–`obj-06`, `obj-11` CRT vents, `obj-14` sticky note (Stage 1C clip occlusion kept), `obj-25` calendar (1995 · NOVEMBER · 30 circled), `obj-28`–`obj-35`. Each region: `0` changed px master vs `room-base-clean.png` outside the authorized CRT mask, `0` clean vs `room-base.webp`, `0` WebP vs a fresh warm browser render. Evidence: `references/analysis/stage1j/`.
+
+**Environment description (for Stage 1L assembly):** "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor."
