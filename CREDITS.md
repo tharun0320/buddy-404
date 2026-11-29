@@ -50,6 +50,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Wrote `lighting.css` (five CSS colour-grade presets), `room-lighting.js`, the lamp hotspot, harness controls and `tests/stage1i.spec.js`; traced the lamp polygon from the master; captured and measured the verification evidence with Playwright + Microsoft Edge. No raster artwork was created or modified.
 ### Stage 1J — Static Environment Audit
 - **Claude (Anthropic, via Claude Code):** Ran the decoded RGB audit of all remaining static regions (Playwright + Microsoft Edge), produced the comparison plate and audit JSON, drafted the room description, and updated documentation. No artwork was created or modified.
+### Stage 1K — Buddy's Live Character
+- **Claude (Anthropic, via Claude Code):** Traced Buddy's face from the master into `buddy-face.js` (eight expressions), rewrote `buddy.js` (`initBuddy`, wake-race fix, legacy adapter), wrote `buddy-dialogue.js`, `buddy-display.css`, the harness controls and `tests/stage1k.spec.js`, and captured the verification evidence. Buddy's design is the project's original character from the approved master; no third-party character or generated artwork was used.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

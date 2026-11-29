@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1J",
+  "stage": "1K",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -363,7 +363,8 @@
     }
   },
   "stage1jEnvironmentAudit": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1k",
+    "approvalNote": "Stage 1J reviewed and recommended for approval; static environment considered finished; project owner authorized Stage 1K (Stage 1K instructions). No separate explicit visual sign-off statement.",
     "decision": "All remaining static environmental objects stay as original pixels inside room-base.webp. No extraction, hotspot, animation, object-specific filter or re-export. Static environment production is closed.",
     "roomBaseWebp": "verified lossless (VP8X:10 ICCP:456 VP8L:619100); decoded = room-base-clean.png at 0 / 589,824; not re-exported",
     "authorizedMask": "references/analysis/crt-edit-mask.png: 45,464 px excluded from master-vs-clean (44,152 changed inside it, as recorded in Stage 1B)",
@@ -394,6 +395,45 @@
     "lightingConsistency": "All audited regions sit in .crt-room-base, so every mood grades them with the same filter; dim/warm luminance 0.439-0.596 (lowest near the dimmed lamp: calendar 0.439, banner 0.512, sticky note 0.531). Warm unchanged.",
     "storyDetails": "Calendar shows 1995 / NOVEMBER with 30 circled in red; it is environmental storytelling and is never synced to the visitor's date.",
     "verificationPlates": { "comparison": "references/analysis/stage1j/environment-comparison-plate.png", "pixelAuditJson": "references/analysis/stage1j/environment-pixel-audit.json", "script": "references/analysis/stage1j/stage1j-verify.mjs" }
+  },
+  "stage1kBuddy": {
+    "status": "completed-awaiting-visual-approval",
+    "files": {
+      "face": "site/assets/js/buddy-face.js (createBuddyFace, FACE_VIEWBOX, EXPRESSION_FEATURES)",
+      "controller": "site/assets/js/buddy.js (initBuddy + legacy createBuddyController adapter)",
+      "dialogue": "site/assets/js/buddy-dialogue.js (createDialogueRenderer)",
+      "styles": "site/assets/css/buddy-display.css"
+    },
+    "faceGeometry": {
+      "method": "Integer pixel rects traced from master-reference.png at 7x and checked with a rect overlay; SVG viewBox 440,168 148x100 in master px, shape-rendering crispEdges",
+      "head": "stepped outline x 471..585, y 189..264 (18 runs/steps, 2-3 px strokes)",
+      "eyes": "5x20 at 501,212 and 5x21 at 552,212",
+      "smile": "stepped curve x 512..545, y 240..249",
+      "sparkles": "three strokes: 464,172->471,184; 448,180->463,191; 443..459 x 197..201",
+      "alignment": { "masterLitPixelsWithin1pxOfRender": 0.994, "iouOfLitMasks": 0.673, "masterLitBounds": [444, 172, 585, 264], "renderLitBounds": [443, 172, 584, 263], "note": "render strokes are slightly fuller than the soft original (IoU < 1); 99.4% of the original's lit pixels are covered within 1 px" },
+      "colours": { "face": "#89C975", "sparklesAndHeadline": "#96E27E", "secondary": "#6B9B5C", "glow": "drop-shadow 1.6 master px rgba(137,201,117,.55)" }
+    },
+    "openingText": {
+      "headline": "404: DON'T SAVE ME — VT323 29 master px, letter-spacing 0.6, centred in 400..656, measured text box 418..638 (master 418..637)",
+      "prompt": "> The page you're looking for isn't here. + block cursor — VT323 14 master px, letter-spacing 0.2, from x 402",
+      "fonts": "self-hosted VT323 (SIL OFL 1.1, site/assets/fonts/VT323-OFL.txt)",
+      "note": "Headline uses a straight apostrophe to keep the production h1 contract; the master shows a typographic one."
+    },
+    "expressions": ["asleep", "waking", "neutral", "curious", "happy", "worried", "corrupted", "relieved"],
+    "canonicalExpression": "happy",
+    "animation": "wake asleep->waking (280 ms)->target (820 ms); blink 140 ms every 4.2-6.8 s for open-eyed expressions, stopped while the tab is hidden; mouth steps only while a line is being typed; 140 ms phosphor settle on expression change; glitch() shows a static corrupted face then restores; cursor ~0.9 Hz; all off under prefers-reduced-motion (states still change).",
+    "controller": "initBuddy(faceEl, { dialogueEl, liveEl, initialExpression }) -> { setExpression, getExpression, wake({to}), sleep, blink, glitch(ms), speak(text,{expression,typewriter}), stopSpeaking({complete}), speaking, reset, destroy, pendingTimers }; duplicate init on the same face returns the same instance; invalid names throw RangeError",
+    "dialogue": "createDialogueRenderer({ textEl, liveEl }) -> { show(text,{typewriter}) : Promise<'done'|'completed'|'replaced'|'cancelled'>, complete(), cancel(), typing }; textContent only; completed lines announced once in a polite live region; a new line replaces the old one",
+    "raceFix": {
+      "rootCause": "createBuddyController.setExpression() (window.BUDDY_STAGE1) never cleared the runOpeningWake() timers, so the 280 ms ('waking') and 820 ms (target) callbacks overwrote a newer explicit expression (test line 63: asleep -> waking; line 62: neutral -> happy).",
+      "repair": "single authoritative expression state; every explicit setExpression bumps a generation token and clears the wake timer bucket; scheduled callbacks run only if their token is current; all timers in one Set cleared by reset()/destroy()",
+      "proof": "tests/stage1k.spec.js production-race tests (paused Playwright clock) fail on the pre-1K buddy.js with exactly 'happy' and 'waking' and pass after the fix; stage1.spec.js + stage1k.spec.js --repeat-each=10: 150/150"
+    },
+    "compatibility": "createBuddyController keeps its options and returned API (setExpression, setLighting, setWhisper, runOpeningWake, getExpression, EXPRESSIONS) for main.js and window.BUDDY_STAGE1; buddy:stay-requested unchanged (window, detail {step, requestedPath}); site/404.html and main.js unchanged",
+    "roomPreservation": {"opening":{"changedOutsideLiveCrtViewport":0,"maxRgbDiffOutside":0,"changedInsideLiveCrtViewport":33681,"changedOnStickyNotePaper":0},"dialogue":{"changedOutsideLiveCrtViewport":0,"maxRgbDiffOutside":0,"changedInsideLiveCrtViewport":34513,"changedOnStickyNotePaper":0},"corrupted":{"changedOutsideLiveCrtViewport":0,"maxRgbDiffOutside":0,"changedInsideLiveCrtViewport":33355,"changedOnStickyNotePaper":0}},
+    "contrast": {"happy":{"headline":12.26,"prompt":9.71,"glass":[21,15,4]},"mood_dim":{"headline":12.27,"prompt":9.72,"glass":[16,16,6]},"mood_sterile":{"headline":12.94,"prompt":10.25,"glass":[8,7,3]}},
+    "integrationBoundary": "Production 404 still uses its pre-1A face SVG through the adapter; Stage 1L mounts createBuddyFace + .buddy-display in the photographic CRT.",
+    "verificationPlates": { "faceComparison": "references/analysis/stage1k/buddy-face-comparison.png", "expressions": "references/analysis/stage1k/buddy-expressions-sheet.png", "scenes": "references/analysis/stage1k/buddy-scenes-plate.png", "viewports": "references/analysis/stage1k/buddy-viewports.png", "screenshots": ["buddy-opening-1024.png", "buddy-dialogue-1024.png"], "audit": "references/analysis/stage1k/buddy-audit.json", "script": "references/analysis/stage1k/stage1k-verify.mjs" }
   },
   "environmentDescription": {
     "text": "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor.",
@@ -861,7 +901,7 @@
       ],
       "animation": "Restrained blinking & expression transitions; static under prefers-reduced-motion",
       "accessibility": "Decorative SVG (aria-hidden) paired with live text dialogue & accessible interaction button",
-      "productionStatus": "removed-from-base-plate-stage-1b",
+      "productionStatus": "live-svg-stage-1k (buddy-face.js; Stage 1L mounts it in production)",
       "notes": "Static embedded Buddy face and 3 sparkle strokes cleanly removed from room-base-clean.png / room-base.webp in Stage 1B; live interactive SVG face to be implemented in Stage 1K."
     },
     {
@@ -906,7 +946,7 @@
       ],
       "animation": "Block cursor blink (disabled under prefers-reduced-motion)",
       "accessibility": "Real semantic H1, readable body text, [data-requested-path], [data-fallback-note], [data-suggestions], a[data-home-link]",
-      "productionStatus": "removed-from-base-plate-stage-1b",
+      "productionStatus": "live-dom-text-stage-1k (buddy-display.css)",
       "notes": "Static embedded '404: DON'T SAVE ME', prompt line, and block cursor cleanly removed from room-base-clean.png / room-base.webp in Stage 1B; live semantic DOM display to be implemented in Stage 1K."
     },
     {

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stage 1F–1I — Room Hotspot &amp; Lighting Verification Harness (Dev Only)</title>
+  <title>Stage 1F–1K — Room, Lighting &amp; Buddy Verification Harness (Dev Only)</title>
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/css/crt.css" />
   <link rel="stylesheet" href="/assets/css/hotspots.css" />
   <link rel="stylesheet" href="/assets/css/lighting.css" />
+  <link rel="stylesheet" href="/assets/css/buddy-display.css" />
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #080503; overflow: hidden; }
 
@@ -76,6 +77,15 @@
             <p>404: page not found.</p>
             <p>Stay a while? [Y/N]_</p>
           </div>
+          <!-- Stage 1K: Buddy's live display (?buddy=1); placed in master px, clipped by the curved glass -->
+          <div class="buddy-display" id="buddy-display" data-buddy-display hidden>
+            <div class="buddy-display__canvas">
+              <div class="buddy-display__face" id="buddy-face-slot"></div>
+              <h1 class="buddy-display__headline">404: DON'T SAVE ME</h1>
+              <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-buddy-dialogue id="buddy-dialogue">The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+            </div>
+          </div>
+          <p class="sr-only" id="buddy-live" data-buddy-live aria-live="polite"></p>
           <div class="crt-glass-overlay" aria-hidden="true"></div>
         </section>
       </div>
@@ -197,12 +207,21 @@
     <button data-act="lamp">lamp toggle</button><button data-act="reset">reset warm</button>
     <button data-act="power">CRT power state</button><button data-act="floppy">floppy lift/return</button>
     <button data-act="crt">CRT sample text</button>
+    <span style="color:#96e27e">Buddy:</span>
+    <button data-expr="asleep">asleep</button><button data-expr="waking">waking</button><button data-expr="neutral">neutral</button>
+    <button data-expr="curious">curious</button><button data-expr="happy">happy</button><button data-expr="worried">worried</button>
+    <button data-expr="corrupted">corrupted</button><button data-expr="relieved">relieved</button>
+    <button data-buddy="wake">wake</button><button data-buddy="sleep">sleep</button><button data-buddy="blink">blink</button>
+    <button data-buddy="glitch">glitch</button><button data-buddy="say">next line</button><button data-buddy="interrupt">interrupt</button>
+    <button data-buddy="skip">complete line</button><button data-buddy="reset">reset</button><button data-buddy="race">race scenario</button>
   </div>
 
   <script type="module">
     import { initRoomHotspots } from '/assets/js/room-hotspots.js';
     import { initFloppy } from '/assets/js/floppy.js';
     import { initRoomLighting } from '/assets/js/room-lighting.js';
+    import { initBuddy } from '/assets/js/buddy.js';
+    import { createBuddyFace } from '/assets/js/buddy-face.js';
 
     const params = new URLSearchParams(location.search);
     const log = document.getElementById('harness-event-log');
@@ -223,6 +242,27 @@
     const crtText = document.getElementById('harness-crt-text'), crtView = document.getElementById('crt-screen-viewport');
     window.STAGE1F_HARNESS.showCrtText = (on = true) => { crtText.hidden = !on; crtView.dataset.crtActive = String(on); };
     if (params.get('crt') === 'text') window.STAGE1F_HARNESS.showCrtText(true);
+
+    // Stage 1K: Buddy inside the real CRT (?buddy=1). Dialogue uses existing approved wording only.
+    const LINES = [
+      ['curious', 'Oh! There you are. Sorry… I mean, hello! A new visitor?'],
+      ['happy', 'Looks like you’ve taken a wrong turn. Let me find you a real way home.'],
+      ['relieved', 'The pages people wrote are still real. Stick to those.'],
+    ];
+    let line = 0;
+    window.STAGE1F_HARNESS.mountBuddy = ({ wake = false } = {}) => {
+      const display = document.getElementById('buddy-display');
+      const slot = document.getElementById('buddy-face-slot');
+      if (!slot.firstChild) slot.append(createBuddyFace({ id: 'buddy-face', expression: 'happy' }));
+      display.hidden = false;
+      crtView.dataset.crtActive = 'true';
+      const buddy = initBuddy(document.getElementById('buddy-face'), { dialogueEl: document.getElementById('buddy-dialogue'), liveEl: document.getElementById('buddy-live'), initialExpression: 'happy' });
+      if (wake) buddy.wake({ to: 'happy' });
+      window.STAGE1F_HARNESS.buddy = buddy;
+      return buddy;
+    };
+    window.STAGE1F_HARNESS.sayNext = () => { const [e, t] = LINES[line++ % LINES.length]; return window.STAGE1F_HARNESS.buddy.speak(t, { expression: e }); };
+    if (params.get('buddy') === '1') window.STAGE1F_HARNESS.mountBuddy({ wake: params.get('wake') === '1' });
     if (params.get('controls') === '1') {
       const panel = document.getElementById('harness-controls');
       panel.style.display = 'flex';
@@ -235,6 +275,20 @@
         else if (b.dataset.act === 'power') powerBtn.click();
         else if (b.dataset.act === 'floppy') (H.floppy.state === 'resting' ? H.floppy.lift : H.floppy.release)();
         else if (b.dataset.act === 'crt') H.showCrtText(crtText.hidden);
+        else if (b.dataset.expr || b.dataset.buddy) {
+          const B = H.buddy || H.mountBuddy();
+          const a = b.dataset.buddy;
+          if (b.dataset.expr) B.setExpression(b.dataset.expr);
+          else if (a === 'wake') B.wake();
+          else if (a === 'sleep') B.sleep();
+          else if (a === 'blink') B.blink();
+          else if (a === 'glitch') B.glitch();
+          else if (a === 'say') H.sayNext();
+          else if (a === 'interrupt') B.speak('…hold on.', { expression: 'worried' });
+          else if (a === 'skip') B.stopSpeaking();
+          else if (a === 'reset') B.reset();
+          else if (a === 'race') { B.wake(); B.setExpression('neutral'); } // old race: wake timers must not override
+        }
       });
     }
     const record = (list) => (e) => {

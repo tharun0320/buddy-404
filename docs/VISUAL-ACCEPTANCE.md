@@ -103,7 +103,18 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Fresh warm 1024×576 render vs `room-base-clean.png`: `0 / 589,824`.
 - [x] Calendar 1995 · NOVEMBER · circled 30 intact; foreground blur and photographic softness preserved (no sharpening).
 - [x] Environment description recorded for Stage 1L.
-- [ ] Explicit human visual approval of Stage 1J granted before starting Stage 1K.
+- [x] Stage 1J reviewed and recommended for approval; project owner authorized starting Stage 1K (Stage 1K instructions). No separate explicit visual sign-off statement was given.
+
+## 4f. Stage 1K Verification Gate (Buddy)
+
+- [x] Locked artwork and floppy assets unchanged; no environment, lighting-preset or CRT-geometry change.
+- [x] Canonical happy face traced from the master: lit-pixel bounds 443..584 × 172..263 vs master 444..585 × 172..264; 99.4% of master lit pixels within 1 px.
+- [x] Eight expressions share one head and coordinate system; corrupted is static (no flashing).
+- [x] Opening text is live DOM (VT323): headline ≥ 12.26:1, prompt ≥ 9.71:1 on the glass in warm, dim and sterile.
+- [x] Outside the live CRT viewport: `0` changed px; sticky-note paper `0` changed px; reset returns to the identical opening frame.
+- [x] Wake race fixed and proven (deterministic test fails on the old code, passes now; 10× repeats clean).
+- [ ] Human visual approval of Buddy's recreated face, expressions and opening text (live approximation of the luminous artwork).
+- [ ] Explicit human visual approval of Stage 1K granted before starting Stage 1L.
 
 ---
 

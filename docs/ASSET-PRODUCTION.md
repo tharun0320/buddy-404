@@ -118,7 +118,7 @@
 - **Rollback:** Remove `lighting.css`/`room-lighting.js` and the lamp hotspot (room renders as before).
 
 ## Stage 1J — Background Plant, Calendar, Manual & Environmental Details
-- **Status:** Completed — awaiting human visual approval. Static environment production closed.
+- **Status:** Completed — reviewed and recommended for approval; static environment considered finished; project owner authorized Stage 1K (Stage 1K instructions).
 - **Scope:** Verify all static environmental props (`obj-01`–`obj-06`, `obj-25`, `obj-28`–`obj-35`) remain razor-sharp and uncompressed-artifact-free inside `room-base.webp` (no artificial redrawing or distracting loop animations).
 - **Inputs:** `room-base.webp`.
 - **Method:** **A** (preserved master artwork).
@@ -129,14 +129,15 @@
 - **Rollback:** Not applicable (no runtime or artwork change).
 
 ## Stage 1K — Buddy's Live CRT Face & Programmable Display
+- **Status:** Completed — awaiting human visual approval.
 - **Scope:** Recreate Buddy's **exact reference pixel-art monitor-head silhouette** (`obj-09`: rounded pixel CRT box with 3 top-left sparkle strokes, vertical bar eyes, curved smile) as a crisp live SVG (`site/assets/character/buddy-face.svg` or inline SVG component) with all 8 reusable expression states (`asleep`, `waking`, `neutral`, `curious`, `happy`, `worried`, `corrupted`, `relieved`), paired with live phosphor terminal display (`obj-10`: `404: DON'T SAVE ME`, `> The page you're looking for isn't here. █`, requested pathname `[data-requested-path]`, conservative route suggestions `[data-suggestions]`, `Return home` `a[data-home-link]`, and `Stay and talk to Buddy` button).
 - **Inputs:** `references/master-reference.png` (`obj-08`–`obj-10`), `routes.js`, `i18n.js`.
 - **Method:** **D** (live semantic HTML + crisp SVG face + self-hosted phosphor fonts).
-- **Deliverables:** Updated `site/assets/js/buddy.js`, live CRT display markup & styles.
+- **Deliverables:** `buddy-face.js` (traced face, 8 expressions), `buddy.js` (`initBuddy` + legacy adapter, race fixed), `buddy-dialogue.js`, `buddy-display.css`, harness `?buddy=1&controls=1`, `tests/stage1k.spec.js`, evidence in `references/analysis/stage1k/`. Production `404.html`/`main.js` unchanged (adapter).
 - **Acceptance:** Opening screen matches the reference's green phosphor character, tone, and proportions while exposing immediate accessible 404 recovery and passing all Stage 0 contracts (including JS-disabled Home escape).
 - **Dependencies:** Stage 1J approved.
-- **Verification:** CRT crop overlay vs `master-reference.png` + Playwright expression/accessibility checks.
-- **Rollback:** Revert Stage 1K edits.
+- **Verification:** 50% overlay + lit-pixel alignment (99.4% within 1 px); room outside the live viewport and sticky-note paper `0` changed px; contrast ≥ 9.7:1; deterministic race tests + `--repeat-each=10` 150/150; full suite 86/86 with 2 workers.
+- **Rollback:** Revert the Stage 1K commit.
 
 ## Stage 1L — Pixel-Aligned Desktop Assembly
 - **Scope:** Assemble the locked `16:9` coordinate-synced desktop stage in `site/404.html` and `site/assets/css/buddy.css` using percentage coordinates directly derived from `references/asset-manifest.json` so `room-base.webp`, extracted objects (`sticky-note`, `floppy-disk`), lighting layers, and the live CRT viewport stay locked together across `1920×1080`, `1440×900`, and `1280×720`.

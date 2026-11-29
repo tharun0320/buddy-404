@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1J Verification Evidence
+# QA-REPORT.md — Stage 1C–1K Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -460,3 +460,71 @@ All audited objects are part of `.crt-room-base`, so each mood grades them with 
 ### 13.8 Boundary compliance
 
 Only documentation, the manifest and `references/analysis/stage1j/` changed. No artwork, runtime code, lighting presets, floppy assets, hotspots or tests were modified.
+
+---
+
+## 14. Stage 1K — Buddy's Live Character & Programmable CRT Display
+
+**Baseline:** `1389caa6655231fc70799d2fbdfa53892fa30de3` (Stage 1J — reviewed and recommended for approval; environment finished; owner authorized Stage 1K)
+**Tools:** Playwright `1.65.1` (including `page.clock`), headless Microsoft Edge, section 7 decoder. Evidence script: `references/analysis/stage1k/stage1k-verify.mjs` (preview on port 4053).
+
+### 14.1 Checksums
+
+Locked files (section 7.1) and Stage 1H assets (section 12.1) are unchanged.
+
+### 14.2 Face geometry (traced at 7×, master px)
+
+Head: stepped outline x 471–585, y 189–264, 2–3 px strokes. Eyes 5×20 @ 501,212 and 5×21 @ 552,212. Smile: stepped curve x 512–545, y 240–249. Sparkles 464,172→471,184; 448,180→463,191; 443–459 × 197–201. SVG viewBox `440,168 148×100`, rendered at exactly 440,168 148×100 at 1024, 1280, 1440×900 and 1920 (normalized, ≤0.01 px).
+
+Lit-pixel comparison of the happy face vs the master (green-dominant bright pixels): master bounds 444–585 × 172–264, render 443–584 × 172–263. **99.4%** of the master's 1,233 lit pixels lie within 1 px of a rendered lit pixel. IoU is 0.673 because the rendered strokes are crisper and slightly fuller (1,631 px) than the soft, bloomed original. See `buddy-face-comparison.png` (original | live | 50% overlay).
+
+### 14.3 Live opening display and preservation
+
+- Headline `404: DON'T SAVE ME` in VT323 (OFL, self-hosted): measured 418–638 × 276–305 vs master 418–637 × 280–298. Prompt `> The page you're looking for isn't here.` + block cursor from x 402.
+- Outside the live CRT viewport (`378,137 292×217`): **0** changed px vs `room-base-clean.png` for the opening, dialogue and corrupted states. Sticky-note paper (Stage 1C polygon): **0** changed px. The changed pixels inside the viewport are the live content plus the existing active-only glass overlay.
+- `reset()` (with lighting reset) returns to a frame identical to the opening (0 px).
+- Contrast on the glass: warm headline 12.26 / prompt 9.71; dim 12.27 / 9.72; sterile 12.94 / 10.25 (:1).
+- `0` console errors. The live display is an intentional approximation of the luminous artwork; no pixel-equality claim is made inside the CRT.
+
+### 14.4 Wake-timer race
+
+- **Root cause (verified in code):** the old `createBuddyController.setExpression()`, exposed as `window.BUDDY_STAGE1.setExpression`, did not clear the `runOpeningWake()` timers. When a test (or any caller) set an expression within ~820 ms of load, the 280 ms callback re-applied `waking` (line 63: `.expr-asleep` hidden) or the 820 ms callback applied the target (line 62: `happy` instead of `neutral`). The inner blink timeout was also untracked.
+- **Repair:**
+  - There is one expression state. Every explicit `setExpression` increments a generation token and clears the wake-timer bucket, and every scheduled expression callback checks the token it was created under.
+  - All timers live in one `Set`, which `reset()` and `destroy()` clear.
+  - Duplicate `initBuddy` calls on the same face return the same instance.
+  - Under reduced motion, states apply immediately.
+  - No delay was lengthened.
+- **Deterministic proof:** `tests/stage1k.spec.js` pauses the Playwright clock before navigating, so the wake timers are scheduled but cannot fire. The test then sets an expression and advances time. Against the pre-1K `buddy.js` it fails with exactly `Expected "neutral" / Received "happy"` and `Expected "asleep" / Received "waking"`; with the fix it passes.
+- **Repeats:** `npx playwright test tests/stage1.spec.js tests/stage1k.spec.js --repeat-each=10 --workers=2` gave **150 passed / 0 failed**, including the formerly flaky expression test 10/10.
+
+### 14.5 Behaviour covered by `tests/stage1k.spec.js` (9 tests)
+
+- Canonical happy face at master placement.
+- Exactly one visible group per expression for all 8; invalid names throw `RangeError`.
+- Wake timeline at 280 / 820 ms; sleep during a wake; rapid changes (the last one wins); glitch restore, and a newer command beating the restore.
+- `reset` and `destroy` cancel all timers (0 pending); re-initialization after destroy works; duplicate init returns the same controller.
+- Dialogue:
+  - a replaced line resolves `replaced` and is never announced;
+  - the completed line is announced once;
+  - `stopSpeaking()` completes instantly;
+  - hostile text stays literal (no `<img>`, no script).
+- Reduced motion: immediate wake and text, no mouth, blink or cursor animation.
+- The keyboard hotspot and CRT power button still work with Buddy on screen; the display has `pointer-events: none`.
+
+### 14.6 `npm test -- --workers=2`
+
+**86 passed, 0 failed, 0 skipped** (24.6 s, 0 server aborts). This includes the Stage 0 contracts (HTTP 404, route suggestions for `/pricng`, `/abut`, `/contat`, no invented suggestion for `/a/b/c`, safe path display, JS-disabled Home) and the legacy `stage1.spec.js`, now passing reliably.
+
+### 14.7 Accessibility
+
+- The face SVG is `aria-hidden`; meaning lives in the dialogue text.
+- The opening headline is an `h1`.
+- Dialogue updates use `textContent`; one polite announcement per completed line; no per-character announcements.
+- Home is visible and usable before any animation finishes (regression test with a paused clock).
+- No flashing: the corrupted face is static and the cursor blinks at about 0.9 Hz.
+- Reduced motion is honoured.
+
+### 14.8 Boundary compliance
+
+`site/404.html`, `main.js`, `routes.js`, `i18n.js`, lighting, floppy and hotspot modules, host pages, `preview.py`, `netlify.toml`, artwork and existing tests are unchanged. No Stage 2 story, Evergreen attack, games, `REASON.TXT` or endings.

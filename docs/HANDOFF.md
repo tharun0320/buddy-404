@@ -1,45 +1,64 @@
-# HANDOFF.md — Stage 1J -> Stage 1K
+# HANDOFF.md — Stage 1K -> Stage 1L
 
-**Last Completed Stage:** Stage 1J — Final Static Environment Preservation & Quality Audit *(Awaiting Human Visual Approval)*  
-**Baseline:** Stage 1I `7c004ec33567e352eb384b6067b7dc5c968c5619` (reviewed and recommended for approval; presets accepted; owner authorized Stage 1J)  
-**Next Stage:** **Stage 1K — Buddy's Live CRT Face & Programmable Display**  
-**Human Approval Required Before Starting Stage 1K:** **YES**
+**Last Completed Stage:** Stage 1K — Buddy's Live Animated Character & Programmable CRT Display *(Awaiting Human Visual Approval)*  
+**Baseline:** Stage 1J `1389caa6655231fc70799d2fbdfa53892fa30de3` (reviewed and recommended for approval; owner authorized Stage 1K)  
+**Next Stage:** **Stage 1L — Pixel-Aligned Desktop Assembly**  
+**Human Approval Required Before Starting Stage 1L:** **YES**
 
 **Approval record (from the project conversation):**
 - Stages 1C–1F: approved by the project owner.
-- Stages 1G, 1H and 1I: reviewed and recommended for approval, with the next stage authorized each time.
-- Stage 1J: not yet approved.
+- Stages 1G–1J: reviewed and recommended for approval, with the next stage authorized each time.
+- Stage 1K: not yet approved.
 
 ---
 
-## 1. Stage 1J Result
+## 1. Stage 1K Result
 
-- **Static environment production is closed.** Wall, banner, photo, schematic, plant, shelving, CRT vents, sticky note, calendar, storage cases, manual, pen holder, desk, foreground, CRT logo and both chassis are verified preserved original pixels in the lossless `room-base.webp` (`VP8L`, not re-exported). Manifest status: `verified-preserved-stage-1j`; the sticky note keeps its Stage 1C occlusion status.
-- **Audit:** every region has `0` changed px for master vs clean (outside the authorized CRT mask), clean vs WebP, and WebP vs a fresh warm render. Full frame clean vs render is `0 / 589,824`. In dim, every region is graded consistently by the existing lighting.
-- **Room description for Stage 1L** (manifest `environmentDescription`): "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor." It is one description; decorative objects get no tab stops.
-- **Evidence:** `references/analysis/stage1j/environment-comparison-plate.png`, `environment-pixel-audit.json` and `stage1j-verify.mjs`. Details: `docs/QA-REPORT.md` section 13; `ADR-020`.
+- **Face** ([`buddy-face.js`](../site/assets/js/buddy-face.js)): `createBuddyFace({ id, expression })` builds an `aria-hidden` SVG from integer pixel rects traced off the master (viewBox `440,168 148×100` in master px).
+  - Expressions: `asleep`, `waking`, `neutral`, `curious`, `happy` (canonical), `worried`, `corrupted`, `relieved`; all share one head.
+  - 99.4% of the original's lit pixels are within 1 px of the recreation.
+- **Display** ([`buddy-display.css`](../site/assets/css/buddy-display.css)): `.buddy-display` → `.buddy-display__canvas` re-creates the 1024×576 frame inside `.crt-screen-viewport`, holding the face slot, `h1.buddy-display__headline` and `p.buddy-display__prompt` with the cursor. Text is VT323 (OFL), and glow, blink, speaking mouth and reduced motion are handled in CSS.
+- **Controller** ([`buddy.js`](../site/assets/js/buddy.js)): `initBuddy(faceEl, { dialogueEl, liveEl, initialExpression })` returns `{ setExpression, getExpression, wake({to}), sleep, blink, glitch(ms), speak(text,{expression,typewriter}), stopSpeaking({complete}), speaking, reset, destroy, pendingTimers }`.
+  - **Wake race fixed:** a generation token plus one timer set. A deterministic paused-clock test fails on the old code and passes now; 10× repeats came back 150/150.
+  - `createBuddyController` remains as a thin adapter for the current `main.js` and `window.BUDDY_STAGE1`.
+- **Dialogue** ([`buddy-dialogue.js`](../site/assets/js/buddy-dialogue.js)): `createDialogueRenderer({ textEl, liveEl })` returns `{ show, complete, cancel, typing }`. It uses `textContent` only, makes one polite announcement per completed line, and a new line replaces the old.
+- **Harness:** `tests/fixtures/stage1f-keyboard-harness.html?buddy=1&controls=1` (`&wake=1` runs the wake).
+  - Controls: all expressions, wake, sleep, blink, glitch, next line (approved wording only), interrupt, complete line, reset, race scenario, plus the lighting, floppy and CRT-power controls.
+- **Tests:** `tests/stage1k.spec.js` (9).
+- **Evidence** (`references/analysis/stage1k/`):
+  - Plates: `buddy-face-comparison.png`, `buddy-expressions-sheet.png`, `buddy-scenes-plate.png`, `buddy-viewports.png`.
+  - Native screenshots: `buddy-opening-1024.png`, `buddy-dialogue-1024.png`.
+  - Data and script: `buddy-audit.json`, `stage1k-verify.mjs`.
+- Details: QA §14; `ADR-021`.
 
 ## 2. Must Be Preserved
 
-- Locked artwork (QA §7.1), the Stage 1H floppy assets (QA §12.1), and ADR-013 to ADR-020.
-- `site/404.html`, host pages, `routes.js`, `preview.py`, `netlify.toml` and the Stage 0 navigation contracts (including JS-disabled Home).
+- Locked artwork (QA §7.1), floppy assets (QA §12.1), and ADR-013 to ADR-021.
+- Stage 0 contracts: HTTP 404, `[data-requested-path]`, `[data-fallback-note]`, `[data-suggestions]`, `a[data-home-link]`, conservative routes, safe path display, JS-disabled Home, root-relative assets.
+- Events: `buddy:stay-requested` (window, `{ step, requestedPath }`), `buddy:terminal-requested`, `buddy:connection-requested`, `buddy:floppy-requested`, `buddy:lamp-requested`.
 
 ## 3. Automated Tests
 
-- `npm test -- --workers=2`: **77 passed, 0 failed, 0 skipped** (45.8 s, 0 server aborts).
-- The `runOpeningWake()` timer race did not fire on this run but is **not fixed**.
-- Recommended for future full runs: `--workers=2`. The 6-worker default stalled the single `preview.py` in Stage 1I.
+- `npm test -- --workers=2`: **86 passed, 0 failed, 0 skipped**. Use 2 workers for full runs.
 
 ## 4. Known Limitations
 
-- Bounding boxes are coarse, and some overlap: the wall and desk boxes cover other objects, and the plant box includes the shelf and clock. The audit uses them as given.
-- The sticky note stays baked in the room image; the Stage 1C clip handles occlusion.
+- Production `404.html` still shows its pre-1A face (driven by the adapter). The traced face appears only in the harness until Stage 1L.
+- The rendered strokes are crisper and slightly fuller than the bloomed original (IoU 0.673).
+- The prompt font is VT323, which is close to but not identical with the master's thin terminal font.
+- The headline uses a straight apostrophe to keep the existing `h1` contract.
+- Long dialogue wraps within the prompt width; anything longer than about 3 lines needs the Stage 1L recovery presentation.
 - The harness file name still says "keyboard".
-- Phones (Stage 1M) need visible controls for the terminal, connection, floppy and lamp.
 
-## 5. Stage 1K Handoff
+## 5. Stage 1L Handoff
 
-- Scope per `docs/ASSET-PRODUCTION.md`: Buddy's live CRT face and programmable display in the curved CRT viewport (Stage 1C). The live content sits at z 17 above the lighting grade (`lighting.css`).
-- **Mandatory:** replace the superseded `site/assets/js/buddy.js` opening-wake logic and fix the `runOpeningWake()` race (`tests/stage1.spec.js:38`, failing at line 62 or 63) properly, without weakening the test.
-- Keep the Stage 0 contracts (HTTP 404, route suggestions, JS-disabled Home) and the event contracts `buddy:terminal-requested`, `buddy:connection-requested`, `buddy:floppy-requested`, `buddy:lamp-requested` and `buddy:stay-requested`.
-- **Await explicit human visual approval of Stage 1J before starting Stage 1K.**
+- Assemble the photographic desktop in `site/404.html`:
+  - `.crt-stage` with `room-base.webp`;
+  - the Stage 1C clip, LED and power button;
+  - `.room-objects-layer` (floppy) and the lighting layers;
+  - `.buddy-display` with `createBuddyFace` + `initBuddy` (replacing the adapter and old face);
+  - the hotspots layer.
+- Keep Home and route suggestions immediately usable. Use a compact in-world recovery presentation (do not cram links into the 252 px prompt), and keep the no-JS Home fallback.
+- Add the room description from `environmentDescription` in the manifest.
+- Map the `Stay and talk to Buddy` flow onto `speak()` while keeping `buddy:stay-requested` exactly as it is.
+- **Await explicit human visual approval of Stage 1K before starting Stage 1L.**

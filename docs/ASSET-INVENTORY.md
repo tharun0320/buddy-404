@@ -87,3 +87,9 @@
 All remaining static objects are **verified preserved static assets** inside `room-base.webp` (original pixels; no extraction, hotspot, animation or object-specific filter): `obj-01`–`obj-06`, `obj-11` CRT vents, `obj-14` sticky note (Stage 1C clip occlusion kept), `obj-25` calendar (1995 · NOVEMBER · 30 circled), `obj-28`–`obj-35`. Each region: `0` changed px master vs `room-base-clean.png` outside the authorized CRT mask, `0` clean vs `room-base.webp`, `0` WebP vs a fresh warm browser render. Evidence: `references/analysis/stage1j/`.
 
 **Environment description (for Stage 1L assembly):** "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor."
+
+## Stage 1K — Buddy's Live Display
+
+- `obj-09` face: live SVG from `site/assets/js/buddy-face.js`, integer pixel rects traced from the master (viewBox `440,168 148×100`); eight expressions share one head. 99.4% of the original's lit pixels are within 1 px of the recreation.
+- `obj-10` text: live DOM `404: DON'T SAVE ME` / `> The page you're looking for isn't here.` in self-hosted VT323 (`buddy-display.css`).
+- Both render inside the Stage 1C curved viewport (z 17 above the Stage 1I grade); the room outside the viewport and the sticky-note paper stay pixel-identical.

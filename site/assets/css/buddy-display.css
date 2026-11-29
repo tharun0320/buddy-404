@@ -1,0 +1,110 @@
+/* ==========================================================================
+   STAGE 1K — Buddy's live CRT display (face + opening text), inside the Stage 1C
+   curved .crt-screen-viewport (clip + sticky-note occlusion unchanged) and above the
+   Stage 1I grade (z 17). No background is painted: the original dark glass shows through.
+   .buddy-display__canvas re-creates the 1024x576 master frame inside the viewport, so
+   every child is placed in master pixels (traced from master-reference.png).
+   ========================================================================== */
+
+@font-face {
+  font-family: "VT323";
+  src: url("/assets/fonts/vt323-latin-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+.buddy-display {
+  --mpx: calc(100cqi / 1024);
+  --phosphor-face: #89c975;
+  --phosphor-head: #96e27e;
+  --phosphor-dim: #6b9b5c;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.buddy-display[hidden] { display: none; }
+
+/* viewport = master 378,137 292x217 -> canvas = whole 1024x576 frame */
+.buddy-display__canvas {
+  position: absolute;
+  left: calc(-378 / 292 * 100%);
+  top: calc(-137 / 217 * 100%);
+  width: calc(1024 / 292 * 100%);
+  height: calc(576 / 217 * 100%);
+}
+
+/* face: viewBox 440,168 148x100 */
+.buddy-display__face {
+  position: absolute;
+  left: calc(440 / 1024 * 100%);
+  top: calc(168 / 576 * 100%);
+  width: calc(148 / 1024 * 100%);
+  height: calc(100 / 576 * 100%);
+}
+.buddy-face { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--phosphor-face); filter: drop-shadow(0 0 calc(1.6 * var(--mpx)) rgba(137, 201, 117, 0.55)); }
+.buddy-face .expr { display: none; }
+.buddy-face[data-expression="asleep"] .expr-asleep,
+.buddy-face[data-expression="waking"] .expr-waking,
+.buddy-face[data-expression="neutral"] .expr-neutral,
+.buddy-face[data-expression="curious"] .expr-curious,
+.buddy-face[data-expression="happy"] .expr-happy,
+.buddy-face[data-expression="worried"] .expr-worried,
+.buddy-face[data-expression="corrupted"] .expr-corrupted,
+.buddy-face[data-expression="relieved"] .expr-relieved {
+  display: inline;
+  animation: buddy-phosphor-in 140ms ease-out; /* brief phosphor settle on every expression change */
+}
+.buddy-face .sparkles { fill: var(--phosphor-head); }
+.buddy-face .glitch { fill: var(--phosphor-dim); }
+.buddy-face .eyes, .buddy-face .mouth { transform-box: fill-box; transform-origin: center; }
+.buddy-face.is-blinking .eyes { transform: scaleY(0.12); }
+.buddy-face.is-speaking .mouth { animation: buddy-talk 260ms steps(2, jump-none) infinite; }
+
+@keyframes buddy-phosphor-in { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes buddy-talk { 0% { transform: scaleY(1); } 100% { transform: scaleY(0.55) translateY(-1px); } }
+
+/* opening text: headline 418..637 x 280..298, prompt 402..654 x 311..324 */
+.buddy-display__headline {
+  position: absolute;
+  left: calc(400 / 1024 * 100%);
+  top: calc(276 / 576 * 100%);
+  width: calc(256 / 1024 * 100%);
+  margin: 0;
+  font: 400 calc(29 * var(--mpx)) / 1 "VT323", "Courier New", monospace;
+  letter-spacing: calc(0.6 * var(--mpx));
+  text-align: center;
+  white-space: nowrap;
+  color: var(--phosphor-head);
+  text-shadow: 0 0 calc(2 * var(--mpx)) rgba(150, 226, 126, 0.5);
+}
+.buddy-display__prompt {
+  position: absolute;
+  left: calc(402 / 1024 * 100%);
+  top: calc(309 / 576 * 100%);
+  width: calc(254 / 1024 * 100%);
+  margin: 0;
+  font: 400 calc(14 * var(--mpx)) / 1.15 "VT323", "Courier New", monospace;
+  letter-spacing: calc(0.2 * var(--mpx));
+  color: var(--phosphor-face);
+  text-shadow: 0 0 calc(1.5 * var(--mpx)) rgba(137, 201, 117, 0.45);
+  overflow-wrap: anywhere;
+}
+.buddy-display__cursor {
+  display: inline-block;
+  width: calc(5 * var(--mpx));
+  height: calc(9.5 * var(--mpx));
+  margin-left: calc(2 * var(--mpx));
+  vertical-align: calc(-1.2 * var(--mpx));
+  background: var(--phosphor-head);
+  box-shadow: 0 0 calc(2 * var(--mpx)) rgba(150, 226, 126, 0.6);
+  animation: buddy-cursor 1.1s steps(1) infinite; /* ~0.9 Hz: a terminal cursor, far below flash thresholds */
+}
+@keyframes buddy-cursor { 50% { opacity: 0; } }
+
+/* hidden tabs do not render CSS animations; buddy.js also stops its blink timer while hidden */
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy-face .expr,
+  .buddy-face.is-speaking .mouth,
+  .buddy-display__cursor { animation: none !important; }
+  .buddy-face.is-blinking .eyes { transform: none; }
+}
