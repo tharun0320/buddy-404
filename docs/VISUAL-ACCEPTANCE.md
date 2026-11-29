@@ -57,7 +57,7 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Zero normalized coordinate drift across `1024×576`, `1280×720`, `1440×810`, `1440×900` (letterboxed `16:9` at `top: 45px`), and `1920×1080`.
 - [x] Power indicator 5 states (`normal`, `standby`, `off`, `error`, `restored`) verified at `6×` zoom: `normal` untouched, `off`/`standby`/`error` fully mask green spill with zero leak, zero rapid flashing, `prefers-reduced-motion: reduce` verified (`0s` transitions).
 - [x] Physical control Button 2 keyboard `Tab` focus & `Enter` activation verified cleanly without overlapping CRT content.
-- [ ] Explicit human visual approval of Stage 1C granted before starting Stage 1D.
+- [x] Explicit human visual approval of Stage 1C granted before starting Stage 1D (stated in the Stage 1D instructions).
 
 ## 4a. Stage 1F Verification Gate (Keyboard Hotspot)
 
@@ -65,8 +65,16 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Fresh unfocused `1024 × 576` harness render with the hotspot present: keyboard region `0 / 54,000` changed, full frame `0 / 589,824` changed vs `room-base-clean.png` (`max RGB diff 0`).
 - [x] Hit polygon traces the keyboard silhouette and clears the manual, floppy and CRT power button; zero normalized drift at `1024×576`, `1280×720`, `1440×810`, `1440×900`, `1920×1080`.
 - [x] One tab stop named "Open Buddy's terminal"; Enter, Space, click and tap dispatch `buddy:terminal-requested`; focus ring only on `:focus-visible`; `0s` transitions under reduced motion.
-- [ ] Explicit human visual approval of Stage 1F granted before starting Stage 1G.
+- [x] Explicit human visual approval of Stage 1F granted before starting Stage 1G (stated in the Stage 1G instructions).
 - **Future requirement (final assembly):** provide a concise screen-reader environmental description of the room that mentions the flip clock frozen at `PM 4:04`.
+
+## 4b. Stage 1G Verification Gate (Telephone Hotspot, Option 2)
+
+- [x] Locked artwork SHA-256 hashes unchanged.
+- [x] Fresh unfocused `1024 × 576` render with keyboard + telephone hotspots: `obj-20` `0 / 21,360`, `obj-21` `0 / 11,616`, `obj-22` `0 / 8,900`, full frame `0 / 589,824` changed (`max RGB diff 0`).
+- [x] Telephone polygon covers body, handset and cord and clears the mug, floppy, keyboard, storage cases and power button; zero drift at 5 viewports.
+- [x] One button "Inspect telephone connection"; focus order power → keyboard → telephone; Enter, Space, click and tap each fire one `buddy:connection-requested`; `0s` transitions under reduced motion.
+- [ ] Explicit human visual approval of Stage 1G granted before starting Stage 1H.
 
 ---
 

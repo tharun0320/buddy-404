@@ -1,0 +1,357 @@
+{
+  "renderDims": "1024x576",
+  "regions": {
+    "obj-20-telephone": {
+      "bounds": {
+        "x": 846,
+        "y": 302,
+        "w": 178,
+        "h": 120
+      },
+      "masterVsClean": {
+        "compared": 21360,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 21360,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsFreshRender": {
+        "compared": 21360,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    },
+    "obj-21-handset": {
+      "bounds": {
+        "x": 848,
+        "y": 302,
+        "w": 176,
+        "h": 66
+      },
+      "masterVsClean": {
+        "compared": 11616,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 11616,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsFreshRender": {
+        "compared": 11616,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    },
+    "obj-22-phone-cord": {
+      "bounds": {
+        "x": 859,
+        "y": 348,
+        "w": 100,
+        "h": 89
+      },
+      "masterVsClean": {
+        "compared": 8900,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 8900,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsFreshRender": {
+        "compared": 8900,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    },
+    "telephone-union-hotspot-box": {
+      "bounds": {
+        "x": 846,
+        "y": 302,
+        "w": 178,
+        "h": 135
+      },
+      "masterVsClean": {
+        "compared": 24030,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 24030,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsFreshRender": {
+        "compared": 24030,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    },
+    "obj-17-keyboard": {
+      "bounds": {
+        "x": 258,
+        "y": 433,
+        "w": 540,
+        "h": 100
+      },
+      "masterVsClean": {
+        "compared": 54000,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsWebp": {
+        "compared": 54000,
+        "changed": 0,
+        "maxRgbDiff": 0
+      },
+      "masterVsFreshRender": {
+        "compared": 54000,
+        "changed": 0,
+        "maxRgbDiff": 0
+      }
+    }
+  },
+  "fullFrame": {
+    "freshRenderVsRoomBaseClean": {
+      "compared": 589824,
+      "changed": 0,
+      "maxRgbDiff": 0
+    },
+    "freshRenderVsRoomBaseWebp": {
+      "compared": 589824,
+      "changed": 0,
+      "maxRgbDiff": 0
+    }
+  },
+  "focusedVsRest": {
+    "compared": 589824,
+    "changed": 4683,
+    "maxRgbDiff": 241
+  },
+  "focusedElementLabel": "Inspect telephone connection",
+  "restingConsoleErrors": 0,
+  "alignment": [
+    {
+      "viewport": "1024x576",
+      "stage": {
+        "width": 1024,
+        "height": 576,
+        "left": 0,
+        "top": 0
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "keyboardPolygon": {
+        "left": 0.255859,
+        "top": 0.751736,
+        "width": 0.520508,
+        "height": 0.168403
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "telephonePolygon": {
+        "left": 0.831055,
+        "top": 0.524306,
+        "width": 0.167969,
+        "height": 0.229167
+      },
+      "powerButton": {
+        "left": 0.649414,
+        "top": 0.6875,
+        "width": 0.012695,
+        "height": 0.017334
+      },
+      "reducedMotion": false,
+      "shapeTransition": "0.14s",
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1280x720",
+      "stage": {
+        "width": 1280,
+        "height": 720,
+        "left": 0,
+        "top": 0
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "keyboardPolygon": {
+        "left": 0.255859,
+        "top": 0.751736,
+        "width": 0.520508,
+        "height": 0.168403
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "telephonePolygon": {
+        "left": 0.831055,
+        "top": 0.524306,
+        "width": 0.167969,
+        "height": 0.229167
+      },
+      "powerButton": {
+        "left": 0.649414,
+        "top": 0.6875,
+        "width": 0.012695,
+        "height": 0.017361
+      },
+      "reducedMotion": false,
+      "shapeTransition": "0.14s",
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1440x810",
+      "stage": {
+        "width": 1440,
+        "height": 810,
+        "left": 0,
+        "top": 0
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "keyboardPolygon": {
+        "left": 0.255859,
+        "top": 0.751736,
+        "width": 0.520508,
+        "height": 0.168403
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "telephonePolygon": {
+        "left": 0.831055,
+        "top": 0.524306,
+        "width": 0.167969,
+        "height": 0.229167
+      },
+      "powerButton": {
+        "left": 0.649414,
+        "top": 0.6875,
+        "width": 0.012695,
+        "height": 0.017361
+      },
+      "reducedMotion": false,
+      "shapeTransition": "0.14s",
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1440x900",
+      "stage": {
+        "width": 1440,
+        "height": 810,
+        "left": 0,
+        "top": 45
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "keyboardPolygon": {
+        "left": 0.255859,
+        "top": 0.751736,
+        "width": 0.520508,
+        "height": 0.168403
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "telephonePolygon": {
+        "left": 0.831055,
+        "top": 0.524306,
+        "width": 0.167969,
+        "height": 0.229167
+      },
+      "powerButton": {
+        "left": 0.649414,
+        "top": 0.6875,
+        "width": 0.012695,
+        "height": 0.017361
+      },
+      "reducedMotion": false,
+      "shapeTransition": "0.14s",
+      "consoleErrors": 0
+    },
+    {
+      "viewport": "1920x1080",
+      "stage": {
+        "width": 1920,
+        "height": 1080,
+        "left": 0,
+        "top": 0
+      },
+      "keyboardBox": {
+        "left": 0.251953,
+        "top": 0.751736,
+        "width": 0.527344,
+        "height": 0.173611
+      },
+      "keyboardPolygon": {
+        "left": 0.255859,
+        "top": 0.751736,
+        "width": 0.520508,
+        "height": 0.168403
+      },
+      "telephoneBox": {
+        "left": 0.826172,
+        "top": 0.524306,
+        "width": 0.173828,
+        "height": 0.234375
+      },
+      "telephonePolygon": {
+        "left": 0.831055,
+        "top": 0.524306,
+        "width": 0.167969,
+        "height": 0.229167
+      },
+      "powerButton": {
+        "left": 0.649414,
+        "top": 0.6875,
+        "width": 0.012695,
+        "height": 0.017347
+      },
+      "reducedMotion": false,
+      "shapeTransition": "0.14s",
+      "consoleErrors": 0
+    }
+  ],
+  "hitPolygonMasterPx": {
+    "telephone": "851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346",
+    "keyboard": "292,434 746,433 795,503 795,527 263,530 262,505"
+  },
+  "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
+  "freshRender": "tests/fixtures/stage1f-keyboard-harness.html (shared room hotspot harness, keyboard + telephone) at 1024x576, deviceScaleFactor 1, pointer off both hotspots, nothing focused"
+}

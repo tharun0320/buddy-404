@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stage 1F — Keyboard Hotspot Verification Harness (Dev Only)</title>
+  <title>Stage 1F/1G — Room Hotspot Verification Harness: keyboard + telephone (Dev Only)</title>
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/css/crt.css" />
   <link rel="stylesheet" href="/assets/css/hotspots.css" />
@@ -30,7 +30,7 @@
   </style>
 </head>
 <body>
-  <main class="crt-stage-viewport" aria-label="Stage 1F keyboard hotspot verification harness">
+  <main class="crt-stage-viewport" aria-label="Stage 1F/1G room hotspot verification harness">
     <div class="crt-stage" id="crt-stage">
       <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
         <defs>
@@ -78,7 +78,16 @@
                 aria-label="Open Buddy's terminal">
           <svg class="room-hotspot__svg" viewBox="258 433 540 100" preserveAspectRatio="none"
                aria-hidden="true" focusable="false">
-            <polygon class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
+            <polygon id="keyboard-shape" class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
+          </svg>
+        </button>
+        <!-- Stage 1G: telephone body + handset + cord (polygon in master px, clear of mug, cases, floppy) -->
+        <button type="button" id="telephone-hotspot" class="room-hotspot room-hotspot--telephone"
+                data-hotspot="telephone" data-hotspot-event="buddy:connection-requested"
+                aria-label="Inspect telephone connection">
+          <svg class="room-hotspot__svg" viewBox="846 302 178 135" preserveAspectRatio="none"
+               aria-hidden="true" focusable="false">
+            <polygon id="telephone-shape" class="room-hotspot__shape" points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" />
           </svg>
         </button>
       </div>
@@ -92,6 +101,10 @@
         <rect x="798" y="447" width="145" height="83" fill="none" stroke="#ff9f43" stroke-width="1" stroke-dasharray="3 2" />
         <rect x="0" y="432" width="260" height="144" fill="none" stroke="#54a0ff" stroke-width="1" stroke-dasharray="3 2" />
         <rect x="661" y="390" width="21" height="24" fill="none" stroke="#96e27e" stroke-width="1" />
+        <rect x="846" y="302" width="178" height="135" fill="none" stroke="#b2bec3" stroke-width="1" stroke-dasharray="4 3" />
+        <polygon points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" fill="rgba(255,226,154,0.12)" stroke="#ffe29a" stroke-width="1.5" />
+        <rect x="753" y="335" width="113" height="110" fill="none" stroke="#ff6b9d" stroke-width="1" stroke-dasharray="3 2" />
+        <rect x="949" y="395" width="75" height="99" fill="none" stroke="#a29bfe" stroke-width="1" stroke-dasharray="3 2" />
         <g font-family="Consolas, monospace" font-size="11" font-weight="bold">
           <rect x="300" y="540" width="310" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
           <text x="305" y="552" fill="#ffe29a">Keyboard hit polygon | dashed = obj-17 bounds</text>
@@ -101,6 +114,12 @@
           <text x="15" y="424" fill="#54a0ff">Manual obj-29</text>
           <rect x="690" y="404" width="150" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
           <text x="695" y="416" fill="#96e27e">Power btn hit area</text>
+          <rect x="852" y="284" width="160" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="857" y="296" fill="#ffe29a">Telephone hit polygon</text>
+          <rect x="756" y="318" width="66" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="761" y="330" fill="#ff6b9d">Mug obj-18</text>
+          <rect x="950" y="496" width="72" height="16" rx="2" fill="rgba(0,0,0,0.8)" />
+          <text x="954" y="508" fill="#a29bfe">Cases 28</text>
         </g>
       </svg>
     </div>
@@ -120,12 +139,15 @@
 
     initRoomHotspots(document);
 
-    window.STAGE1F_HARNESS = { events: [] };
-    document.addEventListener('buddy:terminal-requested', (e) => {
-      window.STAGE1F_HARNESS.events.push(e.detail);
-      log.textContent = `buddy:terminal-requested fired (${e.detail.input}) #${window.STAGE1F_HARNESS.events.length}`;
+    // events = terminal (Stage 1F), connectionEvents = telephone (Stage 1G)
+    window.STAGE1F_HARNESS = { events: [], connectionEvents: [] };
+    const record = (list) => (e) => {
+      list.push(e.detail);
+      log.textContent = `${e.type} fired (${e.detail.input}) #${list.length}`;
       log.style.display = 'block';
-    });
+    };
+    document.addEventListener('buddy:terminal-requested', record(window.STAGE1F_HARNESS.events));
+    document.addEventListener('buddy:connection-requested', record(window.STAGE1F_HARNESS.connectionEvents));
 
     // Stage 1C behaviour kept so tests can prove the two controls do not interfere
     powerBtn.addEventListener('click', () => {
@@ -146,7 +168,9 @@
       return {
         stage: { width: stage.width, height: stage.height, left: stage.left, top: stage.top },
         keyboardBox: norm(document.getElementById('keyboard-hotspot').getBoundingClientRect()),
-        keyboardPolygon: norm(document.querySelector('.room-hotspot__shape').getBoundingClientRect()),
+        keyboardPolygon: norm(document.getElementById('keyboard-shape').getBoundingClientRect()),
+        telephoneBox: norm(document.getElementById('telephone-hotspot').getBoundingClientRect()),
+        telephonePolygon: norm(document.getElementById('telephone-shape').getBoundingClientRect()),
         powerButton: norm(powerBtn.getBoundingClientRect()),
         reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
         shapeTransition: getComputedStyle(document.querySelector('.room-hotspot__shape')).transitionDuration,

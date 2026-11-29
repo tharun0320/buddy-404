@@ -38,7 +38,7 @@
 - **Rollback:** Revert Stage 1C commit (`site/404.html`, host pages, `routes.js`, `preview.py`, and existing tests untouched).
 
 ## Stage 1D — Coffee Cup & Evergreen Branding
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — approved by project owner (stated in the Stage 1E instructions).
 - **Scope:** Verify and lock the cream ceramic mug (`obj-18`) and its integral Evergreen logo (`obj-19`) as preserved static environmental assets rendered directly from `room-base.webp`. No hotspot, Easter egg or keyboard tab stop (the mug is a static prop). *(Extract `coffee-cup.webp` + clean background patch ONLY under a separate approved task if gameplay ever needs mug movement.)*
 - **Inputs:** `room-base.webp`, manifest `obj-18`/`obj-19`.
 - **Method:** **A** (preserved master artwork).
@@ -49,7 +49,7 @@
 - **Rollback:** Revert the Stage 1D commit (documentation and QA files only).
 
 ## Stage 1E — Flip Clock (`PM 4 04`)
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — approved by project owner (stated in the Stage 1F instructions).
 - **Scope:** Verify and lock the burnt-orange flip clock (`obj-15`) and dark base unit (`obj-16`) as preserved static assets in `room-base.webp`. The clock stays permanently frozen at `PM 4:04` (storytelling; never synced to visitor time). No flap overlay, animation, ticking, hotspot, CSS or JS.
 - **Inputs:** `references/master-reference.png`, manifest `obj-15`.
 - **Method:** **A** (preserved master) only.
@@ -60,7 +60,7 @@
 - **Rollback:** Revert the Stage 1E commit (documentation and QA files only).
 
 ## Stage 1F — Vintage Keyboard & Physical Controls
-- **Status:** Completed — awaiting human visual approval.
+- **Status:** Completed — approved by project owner (stated in the Stage 1G instructions).
 - **Scope:** Preserve `obj-17` directly in `room-base.webp` and prepare one accessible hotspot for Stage 4's terminal, exercised only in a dev harness (not on the production 404 page).
 - **Inputs:** `room-base.webp`, manifest `obj-17`.
 - **Method:** **A** (preserved master) + semantic keyboard-accessible trigger.
@@ -71,14 +71,24 @@
 - **Rollback:** Revert the Stage 1F commit (new files only; no existing production file changed).
 
 ## Stage 1G — Telephone, Modem Equipment & Cables *(Option 2 Approved by Owner)*
+- **Status:** Completed — awaiting human visual approval.
 - **Scope:** Preserve the original beige desktop telephone (`obj-20`), cradled handset (`obj-21`), and coiled cord (`obj-22`) untouched inside `room-base.webp` (never add a separate visible dial-up modem box to the resting desk). Implement **approved Option 2** for future Stage 4 interaction: an accessible hotspot on the telephone opening a small fictional telephone-line connection inspection / close-up view without altering the resting master composition.
 - **Inputs:** `references/master-reference.png`, `room-base.webp`, approved Option 2 rule in `docs/VISUAL-LOCK.md`.
 - **Method:** **A** (preserved resting telephone/handset/cord in master) + focused Stage 4 close-up/inspection UI.
-- **Deliverables:** Accessible telephone hotspot + future Stage 4 line-connection close-up specification (zero changes to resting desk artwork).
+- **Deliverables:** `.room-hotspot--telephone` in `site/assets/css/hotspots.css` (dispatcher `room-hotspots.js` reused unchanged), telephone button in the shared harness `tests/fixtures/stage1f-keyboard-harness.html`, `tests/stage1g.spec.js`, evidence in `references/analysis/stage1g/`, and the Stage 4 specification below.
 - **Acceptance:** Resting desk right side remains 100% faithful to `references/master-reference.png`; inspection close-up feels cohesive with the 1995 hardware world.
 - **Dependencies:** Stage 1F approved.
-- **Verification:** Resting overlay check + keyboard/accessibility check on inspection control.
-- **Rollback:** Remove hotspot/close-up trigger.
+- **Verification:** Fresh unfocused `1024 × 576` render with both hotspots: `obj-20`/`21`/`22` and the full frame `0` changed px vs master / `room-base-clean.png`. Zero drift across 5 viewports. Pointer, touch, Tab, Enter, Space, separation from mug/floppy/keyboard/cases/power button and reduced motion covered by `tests/stage1g.spec.js`.
+- **Rollback:** Revert the Stage 1G commit.
+
+### Stage 4 Connection Inspection — Implementation Specification
+1. **Trigger:** listen on `document` for `buddy:connection-requested` (`detail.hotspot === "telephone"`). Then add the telephone button to the production page (and the Stage 1M mobile control, which dispatches the same event).
+2. **Open:** show a small inspection view (native `<dialog>` opened with `showModal()`, labelled "Telephone line inspection"). Move focus to its heading or first control. Esc closes it.
+3. **Reveal:** a close-up of a fictional 1995 **Evergreen network line**: a separate wall line labelled as the Evergreen carrier, drawn in the room's warm 1995 style. It must be visibly distinct from the handset coil cord in the room, and the copy must not suggest that unplugging a handset cord disconnects a computer.
+4. **Disconnect:** one simple interaction on the fictional line (click or tap the plug) plus an always-visible `<button>` "Disconnect Evergreen line" for keyboard and touch users. Either path calls the same handler once.
+5. **Acknowledge:** Buddy confirms in the CRT dialogue (aria-live polite), e.g. that Evergreen lost its carrier lock.
+6. **Close:** the view closes (no motion under `prefers-reduced-motion`) and focus returns to the telephone button, or to the mobile control if that opened it.
+7. **Fiction only:** no real network calls, no `navigator.onLine` / Service Worker / fetch manipulation; state lives in the game only. The resting desk in `room-base.webp` never changes and no modem is added.
 
 ## Stage 1H — Floppy Disk (`Buddy v0.1`) & Backup Assets
 - **Scope:** Extract the angled black 3.5-inch `"Buddy v0.1"` floppy disk (`obj-26`, `obj-27`, `798,447,145,83`) with a clean alpha mask (`site/assets/objects/floppy-disk.webp`) AND prepare a clean wooden desk patch (`site/assets/artwork/desk-patch-floppy.webp`) underneath so Stage 3 can lift, highlight, or select the floppy without leaving a ghost duplicate on the wood!

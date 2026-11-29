@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1F Verification Evidence
+# QA-REPORT.md — Stage 1C–1G Verification Evidence
 
-> Stage 1D results are in section 7, Stage 1E in section 8, Stage 1F in section 9. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -221,3 +221,58 @@ Note: a typo in the command line started a second `npm test` whose output was di
 ### 9.7 Boundary compliance
 
 No changes to `site/404.html`, `crt.css`, `buddy.css`, `buddy.js`, `routes.js`, host pages, `preview.py`, `netlify.toml`, artwork, the Stage 1C harness, or existing tests. New production-side files (`hotspots.css`, `room-hotspots.js`) are not referenced by any public page yet.
+
+---
+
+## 10. Stage 1G — Telephone, Handset & Cord Preservation and Hotspot
+
+**Approved Baseline:** `b7d9f69cb05fb5fc16bfc3f1b24f8b1f2608ea7a` (Stage 1F)
+**Tools:** Playwright `1.65.1` driving headless Microsoft Edge; `preview.py` on port 4048; the section 7 decoder (`createImageBitmap` with `colorSpaceConversion: 'none'`). Script: `references/analysis/stage1g/stage1g-verify.mjs` (adapted from the Stage 1F script).
+
+### 10.1 Checksums (unchanged)
+
+All four locked files match section 7.1 exactly (`CA975031…2B2E`, `C4AD7CFA…B44B5`, `D455D922…110C`, `47AC6E00…C4`).
+
+### 10.2 Measurements
+
+- `obj-20-telephone` `846,302 178×120`: matches (base bottom ~`y421`, right edge at the frame).
+- `obj-21-handset` `848,302 176×66`: contains the handset, but the visible bottom is ~`y348–356`, about 12 px above the box bottom. Left unchanged.
+- `obj-22-phone-cord` `859,348 100×89`: matches (connector ~`859,348`, lower loop ~`y434`, runs behind the cases at ~`x960`).
+- Hit polygon `851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346` inside box `846,302 178×135` (normalized `82.6171875%, 52.4305556%, 17.3828125%, 23.4375%`).
+- Manifest changes (documented, not silent): `obj-21`/`obj-22` set `interactive: false` and marked part of the `obj-20` hotspot; render methods updated to preserved/not extracted. No bounds changed.
+
+### 10.3 Pixel audit (fresh render, keyboard + telephone hotspots present, unfocused)
+
+| Region | Compared px | Changed vs master (clean / webp / render) | Max RGB diff |
+| :--- | ---: | ---: | ---: |
+| `obj-20-telephone` | `21,360` | `0 / 0 / 0` | `0` |
+| `obj-21-handset` | `11,616` | `0 / 0 / 0` | `0` |
+| `obj-22-phone-cord` | `8,900` | `0 / 0 / 0` | `0` |
+| Telephone hotspot box | `24,030` | `0 / 0 / 0` | `0` |
+| `obj-17-keyboard` (recheck) | `54,000` | `0 / 0 / 0` | `0` |
+| Full frame: render vs `room-base-clean.png` / `room-base.webp` | `589,824` | `0 / 0` | `0` |
+
+Focused telephone state (expected): `4,683` px changed, all on the focus ring. Visual check: casing, handset silhouette, keypad and key details, coil curvature, lamp highlights, contact shadows, mug and storage-case occlusion are identical; no discrepancies.
+
+### 10.4 Responsive alignment
+
+Telephone box `0.826172, 0.524306, 0.173828, 0.234375`, polygon `0.831055, 0.524306, 0.167969, 0.229167`, keyboard box unchanged, at `1024×576`, `1280×720`, `1440×810`, `1440×900` (letterboxed) and `1920×1080`. `0` console errors.
+
+### 10.5 Interaction and accessibility (`tests/stage1g.spec.js`, 9 tests; `tests/stage1f.spec.js` still 10/10 on the extended harness)
+
+- One button "Inspect telephone connection". Focus order: power button → keyboard → telephone.
+- Click on the keypad, touch tap on the handset, Enter and Space each fire exactly one `buddy:connection-requested` (`hotspot: "telephone"`, `input: "pointer"` / `"keyboard"`).
+- Mug body, mug handle, floppy, storage cases, wall above the phone, desk below the cord and foreground desk fire nothing. The keyboard fires only `buddy:terminal-requested`. The power button still cycles its LED and fires neither event.
+- Focus ring only on the focused hotspot; `0s` transition under reduced motion. Production `/nope` has no hotspot (Stage 1F test).
+
+### 10.6 `npm test` (single run)
+
+**55 passed, 1 failed, 0 skipped** (`1.4m`). Failure: `tests/stage1.spec.js:38`, this time at line `62` (`data-expression` expected `neutral`, received `happy`). It is the same known `runOpeningWake()` timer race: the wake timer overwrote the expression after the test set it. Scheduled for Stage 1K; `stage1.spec.js` and `buddy.js` are untouched. All 19 hotspot tests and all 31 Stage 0 tests passed.
+
+### 10.7 Approval reconciliation
+
+Approvals stated in the project conversation: Stage 1C (in the Stage 1D instructions), 1D (in 1E), 1E (in 1F), 1F (in 1G). Manifest stage statuses, `docs/ASSET-PRODUCTION.md` and `docs/VISUAL-ACCEPTANCE.md` were updated to match. Stage 1G is **not** approved yet.
+
+### 10.8 Boundary compliance
+
+No changes to artwork, `site/404.html`, `crt.css`, `buddy.*`, `routes.js`, `room-hotspots.js`, host pages, `preview.py`, `netlify.toml`, the Stage 1C harness, or existing test files. The Stage 1F harness was extended (telephone button, annotations, separate `connectionEvents` list); its keyboard markup and behaviour are unchanged.

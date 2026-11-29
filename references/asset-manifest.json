@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1F",
+  "stage": "1G",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -62,7 +62,7 @@
     }
   },
   "stage1cCrtAssembly": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "approved-by-project-owner",
     "reusableStylesheetPath": "site/assets/css/crt.css",
     "devOnlyTestHarnessPath": "tests/fixtures/stage1c-crt-harness.html",
     "curvedViewportBoundsPx": { "x": 378, "y": 137, "width": 292, "height": 217 },
@@ -106,7 +106,7 @@
     }
   },
   "stage1dCoffeeCupBrandingLock": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "approved-by-project-owner",
     "decision": "Coffee mug (obj-18) and its integral Evergreen logo (obj-19) are verified preserved static environmental assets rendered directly from room-base.webp. No coffee-cup.webp, transparent extraction, background patch, duplicate raster, hotspot, keyboard tab stop, runtime CSS or JS was created.",
     "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
     "browserRenderCompared": "references/analysis/stage1c/crt-empty-assembly.png (Stage 1C 1024x576 empty browser capture)",
@@ -140,7 +140,7 @@
     }
   },
   "stage1eFlipClockBaseLock": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "approved-by-project-owner",
     "decision": "Flip clock (obj-15) and base unit (obj-16) are verified preserved static environmental assets rendered directly from room-base.webp. The clock is permanently frozen at PM 4:04 as environmental storytelling (Buddy's forgotten corner of the internet / the 404 itself); it is never synced to visitor time. REASON.TXT local timestamps are a separate system and unaffected. No extraction, background patch, flap overlay, animation, ticking, hotspot, CSS or JS was created.",
     "decoder": "Microsoft Edge (Playwright channel msedge) createImageBitmap colorSpaceConversion:none -> OffscreenCanvas getImageData",
     "browserRenderCompared": "references/analysis/stage1c/crt-empty-assembly.png (Stage 1C 1024x576 empty browser capture)",
@@ -166,7 +166,7 @@
     }
   },
   "stage1fKeyboardHotspot": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "approved-by-project-owner",
     "decision": "Keyboard (obj-17) stays physically inside room-base.webp (Method A, no extraction). A single semantic <button> hotspot traced to the keyboard silhouette is prepared for the Stage 4 terminal and exercised only in a dev harness; it is not on the production 404 page.",
     "reusableFiles": { "css": "site/assets/css/hotspots.css", "js": "site/assets/js/room-hotspots.js" },
     "devHarness": "tests/fixtures/stage1f-keyboard-harness.html",
@@ -202,6 +202,48 @@
       "alignmentMatrix": "references/analysis/stage1f/keyboard-alignment-matrix.png",
       "pixelAuditJson": "references/analysis/stage1f/keyboard-pixel-audit.json",
       "verifyScript": "references/analysis/stage1f/stage1f-verify.mjs"
+    }
+  },
+  "stage1gTelephoneHotspot": {
+    "status": "completed-awaiting-visual-approval",
+    "approvalReconciliation": "Stages 1C, 1D, 1E and 1F marked approved-by-project-owner: approval was stated at the start of the Stage 1D, 1E, 1F and 1G instructions respectively. Stage 1G is not yet approved.",
+    "decision": "Telephone, handset and coiled cord stay inside room-base.webp (Option 2, Method A, no extraction, no modem). One semantic <button> traced to the visible telephone body, handset and cord is prepared for the Stage 4 connection inspection and exercised only in the shared dev harness; it is not on the production 404 page.",
+    "reusedInfrastructure": ["site/assets/css/hotspots.css (.room-hotspot--telephone added)", "site/assets/js/room-hotspots.js (unchanged)"],
+    "devHarness": "tests/fixtures/stage1f-keyboard-harness.html (shared room hotspot harness: keyboard + telephone)",
+    "tests": "tests/stage1g.spec.js",
+    "hotspotBoxMasterPx": { "x": 846, "y": 302, "width": 178, "height": 135 },
+    "hotspotBoxNormalized": { "left": 0.826171875, "top": 0.524305556, "width": 0.173828125, "height": 0.234375 },
+    "hitPolygonMasterPx": "851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346",
+    "hitPolygonNotes": "Traced at 5x zoom: handset top arc y~302-312, left earcup x~851, cord left edge x~869-872 (>=3 px clear of the mug handle at x<=866), cord lower loop to y~434, base bottom y~421, right edge at the frame (x=1023). Stops at the storage cases (top-left corner ~962,398; front face x>=951 below y~420). Floppy (y>=447) and keyboard (x<=795) are not touched.",
+    "accessibleName": "Inspect telephone connection",
+    "eventContract": {
+      "name": "buddy:connection-requested",
+      "dispatchedOn": "the telephone hotspot <button>, bubbles: true",
+      "detail": { "hotspot": "telephone", "input": "pointer | keyboard" },
+      "inputs": ["mouse click", "touch tap", "Enter", "Space"],
+      "guarantee": "exactly one event per activation",
+      "status": "dev-harness only until the Stage 4 inspection view exists"
+    },
+    "measurementCheck": "obj-20 (846,302 178x120) matches: base bottom ~y421. obj-22 (859,348 100x89) matches: connector ~859,348, lower loop ~y434, runs behind cases ~x960. obj-21 (848,302 176x66) contains the handset but is ~12 px taller than its visible bottom (~y348-356). Manifest bounds left unchanged.",
+    "pixelAudit": {
+      "freshRender": "shared harness at 1024x576, DPR 1, both hotspots present, unfocused, pointer off",
+      "obj-20-telephone": { "compared": 21360, "changed": 0, "maxRgbDiff": 0 },
+      "obj-21-handset": { "compared": 11616, "changed": 0, "maxRgbDiff": 0 },
+      "obj-22-phone-cord": { "compared": 8900, "changed": 0, "maxRgbDiff": 0 },
+      "telephoneUnionBox": { "compared": 24030, "changed": 0, "maxRgbDiff": 0 },
+      "obj-17-keyboardRecheck": { "compared": 54000, "changed": 0, "maxRgbDiff": 0 },
+      "fullFrameVsRoomBaseClean": { "compared": 589824, "changed": 0, "maxRgbDiff": 0 },
+      "note": "Each region compared master vs room-base-clean.png, vs room-base.webp and vs the fresh render: all 0 changed."
+    },
+    "responsiveAlignment": "Telephone box (0.826172, 0.524306, 0.173828, 0.234375), polygon (0.831055, 0.524306, 0.167969, 0.229167) and keyboard box unchanged at 1024x576, 1280x720, 1440x810, 1440x900 (letterboxed) and 1920x1080.",
+    "mobileAlternative": "In portrait layouts where the telephone is cropped (Stage 1M), provide a visible accessible control that dispatches the same buddy:connection-requested event.",
+    "verificationPlates": {
+      "telephoneComparison": "references/analysis/stage1g/telephone-comparison.png",
+      "interactionAnnotated": "references/analysis/stage1g/telephone-interaction-annotated.png",
+      "focusedState": "references/analysis/stage1g/telephone-focused-state.png",
+      "alignmentMatrix": "references/analysis/stage1g/telephone-alignment-matrix.png",
+      "pixelAuditJson": "references/analysis/stage1g/telephone-pixel-audit.json",
+      "verifyScript": "references/analysis/stage1g/stage1g-verify.mjs"
     }
   },
   "futureAccessibilityRequirements": [
@@ -1122,7 +1164,7 @@
         "ny": 0.7326
       },
       "zIndex": 44,
-      "renderMethod": "A. Preserved master artwork / B. Extracted raster asset (for Stage 1G/4 interaction)",
+      "renderMethod": "A. Preserved master artwork (room-base.webp) + D. invisible semantic button hotspot (hotspots.css; dev harness only)",
       "material": "Aged beige-tan molded desktop telephone plastic",
       "textureDetails": "Angled classic 1980s/90s push-button housing, 3x4 keypad grid, cradle pegs",
       "sampledColors": [
@@ -1138,8 +1180,8 @@
         "active-line"
       ],
       "animation": "Planned for Stage 4 phone/line disconnect interaction (see modem discrepancy note)",
-      "accessibility": "Keyboard-accessible interactive prop in Stage 4",
-      "productionStatus": "specified-stage-1a",
+      "accessibility": "Single <button> named \"Inspect telephone connection\" covering body, handset and cord; Enter/Space/click/tap dispatch buddy:connection-requested",
+      "productionStatus": "verified-preserved-stage-1g-hotspot-dev-only",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1165,7 +1207,7 @@
         "ny": 0.5816
       },
       "zIndex": 46,
-      "renderMethod": "B. Extracted raster asset (when Stage 4 requires lifting/disconnecting handset)",
+      "renderMethod": "A. Preserved master artwork (cradled; not extracted, no cradle reconstruction)",
       "material": "Aged beige molded handset plastic",
       "textureDetails": "Heavy contoured receiver with bright warm specular highlight along top ridge",
       "sampledColors": [
@@ -1175,14 +1217,14 @@
       "lighting": "Strong direct overhead lamp highlight",
       "shadow": "Casts deep shadow onto telephone cradle beneath",
       "occlusion": "Rests atop vintage telephone body (20); connected at left earcup to coiled cord (22)",
-      "interactive": true,
+      "interactive": false,
       "states": [
         "cradled",
         "lifted"
       ],
       "animation": "Lifting handset requires clean reconstructed cradle plate underneath (documented approximation)",
-      "accessibility": "Accessible button/toggle when interactive in Stage 4",
-      "productionStatus": "specified-stage-1a",
+      "accessibility": "Part of the single obj-20 telephone hotspot (no separate tab stop)",
+      "productionStatus": "verified-preserved-stage-1g",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {
@@ -1208,7 +1250,7 @@
         "ny": 0.6806
       },
       "zIndex": 47,
-      "renderMethod": "B. Extracted raster asset (for Stage 4 disconnect/unplug interaction if approved)",
+      "renderMethod": "A. Preserved master artwork (handset cord; not extracted, not animated, not the fictional network line)",
       "material": "Coiled beige vinyl-jacketed spiral handset cord",
       "textureDetails": "Tight helical coil reflections catching warm lamp light on top ridges",
       "sampledColors": [
@@ -1218,14 +1260,14 @@
       "lighting": "Warm highlight along upper coil ridges, dark underside shadows",
       "shadow": "Soft shadow ribbon onto wooden desk",
       "occlusion": "Loops from left handset cup (21) behind coffee cup handle (18) onto desk under telephone base (20)",
-      "interactive": true,
+      "interactive": false,
       "states": [
         "connected",
         "disconnected"
       ],
       "animation": "Note: Master image shows handset spiral cord, NOT a separate external dial-up modem box \u2014 see Stage 1G proposal",
-      "accessibility": "Accessible action paired with keyboard control in Stage 4",
-      "productionStatus": "specified-stage-1a",
+      "accessibility": "Part of the single obj-20 telephone hotspot (no separate tab stop)",
+      "productionStatus": "verified-preserved-stage-1g",
       "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
     },
     {

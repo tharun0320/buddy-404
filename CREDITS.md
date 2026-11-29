@@ -42,6 +42,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Verified artwork checksums, ran the decoded RGB comparison of the flip clock and base unit in headless Edge, produced `references/analysis/stage1e/` evidence, and updated documentation. No artwork was generated or modified.
 ### Stage 1F — Keyboard Hotspot
 - **Claude (Anthropic, via Claude Code):** Traced the keyboard hit polygon from the master, wrote `site/assets/css/hotspots.css`, `site/assets/js/room-hotspots.js`, the Stage 1F dev harness and tests, captured verification evidence, and updated documentation. No artwork was generated or modified.
+### Stage 1G — Telephone Hotspot
+- **Claude (Anthropic, via Claude Code):** Traced the telephone hit polygon from the master, extended the shared hotspot CSS and dev harness, wrote `tests/stage1g.spec.js` and the Stage 4 connection-inspection specification, captured verification evidence with Playwright + Microsoft Edge, and updated documentation. No artwork was generated or modified.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---
