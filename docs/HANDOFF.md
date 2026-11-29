@@ -1,36 +1,44 @@
-# HANDOFF.md — Stage 1A -> Stage 1B
+# HANDOFF.md — Stage 1B -> Stage 1C
 
-**Last Completed Stage:** Stage 1A — Master Visual Reference Lock & Asset Production Blueprint *(Awaiting Human Approval)*  
-**Next Stage:** **Stage 1B — Prepare Desktop Master Artwork Plate & Empty CRT Screen**  
-**Human Approval Required Before Starting Stage 1B:** **YES**
-
----
-
-## 1. Locked Visual Authority & Blueprint Artifacts
-
-- **Master Reference (Untouched):**
-  - [`references/master-reference.png`](../references/master-reference.png) (`1024 × 576`, `16:9`, PNG, `SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`)
-  - [`references/master-reference-source.jpg`](../references/master-reference-source.jpg) (`1024 × 576`, original JPEG, `SHA-256: C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5`)
-- **Production Guides & Manifest:**
-  - [`references/analysis/master-annotated.png`](../references/analysis/master-annotated.png) — 35 numbered object boundaries, CRT glass aperture, sticky-note overlap, interactive anchors, and lamp light cone.
-  - [`references/asset-manifest.json`](../references/asset-manifest.json) — Machine-readable coordinates, normalized bounds, anchors, `zIndex`, sampled colors, and A–F production methods for all 35 assets.
-  - [`docs/VISUAL-LOCK.md`](VISUAL-LOCK.md) — Non-negotiable visual fidelity rules & safe replacement plan for prior code-first commit `c79ddde`.
-  - [`docs/ASSET-INVENTORY.md`](ASSET-INVENTORY.md) — Film-set analysis, sampled palette, 35-object inventory, and **Telephone vs Dial-Up Modem discrepancy report**.
-  - [`docs/ASSET-PRODUCTION.md`](ASSET-PRODUCTION.md) — Gated production plan covering Stages 1A through 1N.
-  - [`docs/VISUAL-ACCEPTANCE.md`](VISUAL-ACCEPTANCE.md) — Side-by-side, 50% overlay, pixel-diff, and human visual sign-off protocol.
-- **Prepared Empty Production Folders:** `site/assets/artwork/`, `site/assets/objects/`, `site/assets/character/`, `site/assets/effects/`.
+**Last Completed Stage:** Stage 1B — Exact Master Artwork Preservation & Clean CRT Glass *(Awaiting Human Visual Approval)*  
+**Next Stage:** **Stage 1C — CRT Casing, Curved Glass Overlay & Sticky Note Occlusion Layer**  
+**Human Approval Required Before Starting Stage 1C:** **YES**
 
 ---
 
-## 2. Open Human Decisions Needed Before Later Sub-Stages
+## 1. Stage 1B Production & Verification Deliverables
 
-1. **Stage 1B Approval:** Approve starting Stage 1B (`site/assets/artwork/room-base.webp` with cleaned dark curved CRT screen interior inside `x: 376..674, y: 136..357` while keeping all non-CRT pixels locked 1:1).
-2. **Telephone vs Dial-Up Modem Choice (needed before Stage 1G):** `references/master-reference.png` shows a beige desktop push-button telephone (`obj-20`/`obj-21`) with a coiled handset cord (`obj-22`), **not** a separate external dial-up modem box. Please confirm Option 1 (use the existing telephone handset/cord for the Stage 4 disconnect interaction) or Option 2 (pop-over line-jack inspection on telephone click).
-3. **Master Image AI Generator Name (needed before Stage 6 submission):** Please confirm which AI image tool generated `master-reference-source.jpg` so `CREDITS.md` records complete disclosure.
+- **Locked Master Reference (Untouched):**
+  - [`references/master-reference.png`](../references/master-reference.png) (`1024 × 576`, `1,124,038` bytes, `SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`)
+- **Stage 1B Clean Base Plates:**
+  - **Lossless PNG Archive:** [`references/analysis/room-base-clean.png`](../references/analysis/room-base-clean.png) (`1024 × 576`, `1,041,757` bytes, `SHA-256: D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C`)
+  - **Lossless WebP Production Asset:** [`site/assets/artwork/room-base.webp`](../site/assets/artwork/room-base.webp) (`1024 × 576`, `619,602` bytes, verified RIFF/WEBP `VP8X` + `ICCP` + `VP8L` lossless, `SHA-256: 47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4`, **`0` changed pixels** vs `room-base-clean.png`)
+- **Visual Verification & Audit Plates (Outside `site/`):**
+  - [`references/analysis/crt-edit-mask.png`](../references/analysis/crt-edit-mask.png) — Binary authorized CRT edit mask (`45,464` px = `7.71%`).
+  - [`references/analysis/crt-before-after.png`](../references/analysis/crt-before-after.png) — 200% zoom side-by-side CRT comparison.
+  - [`references/analysis/crt-sticky-zoom.png`](../references/analysis/crt-sticky-zoom.png) — 400% zoom upper-right reflection & sticky-note corner verification.
+  - [`references/analysis/room-before-after.png`](../references/analysis/room-before-after.png) — Full `1024 × 576` before/after stack.
+  - [`references/analysis/room-difference.png`](../references/analysis/room-difference.png) — 6× amplified pixel-difference map proving zero edits outside CRT mask.
+- **Updated Manifest & Docs:** [`references/asset-manifest.json`](../references/asset-manifest.json), [`docs/VISUAL-LOCK.md`](VISUAL-LOCK.md), [`docs/ASSET-INVENTORY.md`](ASSET-INVENTORY.md), [`docs/ASSET-PRODUCTION.md`](ASSET-PRODUCTION.md), [`docs/VISUAL-ACCEPTANCE.md`](VISUAL-ACCEPTANCE.md), [`docs/QA-REPORT.md`](QA-REPORT.md), [`docs/DECISIONS.md`](DECISIONS.md) (`ADR-012`), [`CREDITS.md`](../CREDITS.md).
 
 ---
 
-## 3. Existing Code & Test Status
+## 2. Locked Owner Decisions Recorded in Stage 1B
 
-- **Stage 0 Baseline (`3387bcd`):** **31 / 31 passing** (`tests/http.spec.js` 20/20, `tests/routes.spec.js` 11/11). All host pages, `netlify.toml`, `preview.py`, and `routes.js` remain completely untouched and verified.
-- **Superseded Code-First Stage 1 (`c79ddde`):** Preserved safely in Git history (no destructive reset); will be replaced cleanly in place during Stages 1B–1N per `docs/VISUAL-LOCK.md`. Note: `tests/stage1.spec.js:63` exhibited 1 wake-timer race flake (`36/37` passed in baseline run) in the old `buddy.js` controller.
+1. **Telephone & Modem (Future Stage 1G / Stage 4):** **Option 2 APPROVED** — preserve the original telephone (`obj-20`), handset (`obj-21`), and coiled cord (`obj-22`) untouched in the resting master scene; never add a separate visible modem box to the resting desk; later add a small fictional telephone-line connection close-up/inspection interaction. *(Not implemented in Stage 1B.)*
+2. **AI Artwork Disclosure:** Approved master concept artwork was generated using **ChatGPT Image Generation** during concept development (no invented model version). Recorded in `CREDITS.md`, `docs/VISUAL-LOCK.md`, and `references/asset-manifest.json`.
+
+---
+
+## 3. Pixel Preservation & Test Summary
+
+- **Outside-Mask Pixel Preservation:** `0` changed pixels outside `crt-edit-mask.png`, `max RGB diff = 0`, `0` changed pixels on sticky note, `0` changed pixels on outer CRT casing, `0` leaked green bloom pixels (`G - R >= 14`).
+- **WebP Fidelity:** Genuine lossless `VP8L` WebP (`0` decoded pixel delta vs `room-base-clean.png` and `0` delta outside mask vs `master-reference.png`).
+- **Existing Automated Tests (`npm test`):** **37 / 37 passed** (`20/20` `tests/http.spec.js`, `11/11` `tests/routes.spec.js`, `6/6` `tests/stage1.spec.js`). Zero site pages, scripts, styles, or tests were modified in Stage 1B.
+
+---
+
+## 4. Next Action Required
+
+- **Await explicit human visual approval** of `room-base-clean.png`, `site/assets/artwork/room-base.webp`, and the comparison plates (`crt-before-after.png`, `crt-sticky-zoom.png`, `room-before-after.png`, `room-difference.png`).
+- Only after approval, begin **Stage 1C** (sticky note occlusion extraction `site/assets/objects/sticky-note.webp`, CRT bevel/reflection overlay, and aligned LED/button regions).

@@ -35,11 +35,21 @@ We must never falsely claim exact pixel equality where physical/interactive real
    - Reconstructed telephone cradle underneath handset `obj-21` ONLY if handset-lift extraction is approved (Stage 1G).
 3. **Responsive Portrait Mobile Reframing (`390px` & `360px`, Stage 1M):** Portrait phones cannot fit a `16:9` wide room at full width without making CRT text unreadable; mobile intentionally crops closer onto Buddy's CRT monitor and desk foreground using the real master textures.
 4. **Non-16:9 Desktop Viewports (e.g., `1440 × 900` `16:10`):** Handled via clean dark cinema framing / subtle background extension matching the room's dark wall/desk edges without stretching or distorting aspect ratio.
-5. **WebP Asset Compression:** Slight lossy compression variance (`< 1–2%` pixel delta) is acceptable if text (`1995 NOVEMBER`, `EVERGREEN SYSTEMS`, `Buddy v0.1`) and fine textures remain visually crisp at 100% zoom.
+5. **WebP Asset Compression:** Stage 1B achieved **true bit-exact lossless WebP (`VP8L` inside `VP8X`, `0` changed pixels vs `room-base-clean.png`, `619,602` bytes)** for `site/assets/artwork/room-base.webp`. Any future WebP asset must likewise preserve crisp text (`1995 NOVEMBER`, `EVERGREEN SYSTEMS`, `Buddy v0.1`) and fine textures without visible degradation.
 
 ---
 
-## 3. Pass / Fail Acceptance Gate (Stage 1N)
+## 3. Stage 1B Verification Gate (Clean CRT Base Plate)
+
+- [x] `references/master-reference.png` SHA-256 unchanged (`CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`).
+- [x] Programmatic pixel-difference audit on `references/analysis/room-base-clean.png`: `0` changed pixels outside `crt-edit-mask.png` (`max RGB diff = 0`), `0` changed pixels on sticky note, `0` changed pixels on outer CRT casing, `0` leaked green bloom pixels (`G - R >= 14`) outside mask.
+- [x] Lossless WebP verification on `site/assets/artwork/room-base.webp`: RIFF/WEBP `VP8X` + `ICCP` + `VP8L`, `619,602` bytes, `0` decoded pixel delta vs `room-base-clean.png` (`max RGB diff = 0`), `0` decoded pixel delta outside mask vs `references/master-reference.png`.
+- [x] Visual multi-zoom inspection passed (`100%`, `200%` CRT, `400%` sticky note + reflection corner, `3×`-gain dark glass check, `1920 × 1080`, `1440 × 810`).
+- [ ] Explicit human visual approval of Stage 1B granted before starting Stage 1C.
+
+---
+
+## 4. Pass / Fail Acceptance Gate (Stage 1N)
 
 - [ ] `references/master-reference.png` SHA-256 unchanged.
 - [ ] Static room regions visually indistinguishable from master at 100% desktop scale.

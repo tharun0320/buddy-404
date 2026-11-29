@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1A",
+  "stage": "1B",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -17,7 +17,49 @@
     },
     "aspectRatio": "16:9",
     "annotatedGuidePath": "references/analysis/master-annotated.png",
-    "provenance": "User-supplied approved master concept frame (AI-generated concept art supplied by project owner; exact generator undisclosed \u2014 see CREDITS.md)"
+    "provenance": "User-supplied approved master concept artwork generated using ChatGPT Image Generation during concept development (underlying model version not claimed; see CREDITS.md)"
+  },
+  "stage1bRoomBasePlate": {
+    "status": "completed-awaiting-visual-approval",
+    "losslessCleanPngPath": "references/analysis/room-base-clean.png",
+    "losslessCleanPngSizeBytes": 1041757,
+    "losslessCleanPngSha256": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
+    "productionAssetPath": "site/assets/artwork/room-base.webp",
+    "productionAssetFormat": "WebP lossless (RIFF/WEBP VP8X + ICCP + VP8L, encoded via Chromium Edge Canvas toDataURL('image/webp', 1.0))",
+    "productionAssetSizeBytes": 619602,
+    "productionAssetSha256": "47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4",
+    "webpVsCleanPngDiffPixels": 0,
+    "webpVsCleanPngMaxRgbDiff": 0,
+    "crtEditMaskPath": "references/analysis/crt-edit-mask.png",
+    "crtEditMaskSha256": "F5044A1E6264A961CC348C6DF1F4819B9A5BF95384C3AB698144951B72829DA9",
+    "crtEditMaskRegions": {
+      "faceAndSparklesRoundedRect": { "x0": 408, "y0": 152, "x1": 616, "y1": 276, "radius": 22 },
+      "headlineRoundedRect": { "x0": 390, "y0": 258, "x1": 662, "y1": 312, "radius": 16 },
+      "promptAndCursorRoundedRect": { "x0": 384, "y0": 302, "x1": 666, "y1": 343, "radius": 12 },
+      "stickyNoteHardExclusion": { "xMin": 644, "yMax": 190 },
+      "innerFeatherPx": 7
+    },
+    "pixelAudit": {
+      "dimensions": { "width": 1024, "height": 576 },
+      "totalPixels": 589824,
+      "authorizedMaskPixels": 45464,
+      "authorizedMaskPercent": 7.71,
+      "changedPixelsTotal": 44152,
+      "changedPixelsOutsideMask": 0,
+      "maxRgbDiffOutsideMask": 0,
+      "maxRgbDiffInsideMask": 223,
+      "stickyNoteChangedPixels": 0,
+      "outerCasingChangedPixels": 0,
+      "crtGreenBloomOutsideMask": 0
+    },
+    "reconstructedSurfaceNote": "Method C reconstructed dark phosphor glass strictly inside crtEditMaskRegions using 2D Laplace harmonic illumination interpolation paired with real untouched CRT scanline/8px-grid signatures and empirically matched micro-grain. Every pixel outside the authorized CRT mask (including bezel, upper-right glass reflection, sticky note, and entire room) is bit-for-bit identical to references/master-reference.png.",
+    "verificationPlates": {
+      "crtEditMask": "references/analysis/crt-edit-mask.png",
+      "crtBeforeAfter": "references/analysis/crt-before-after.png",
+      "roomBeforeAfter": "references/analysis/room-before-after.png",
+      "roomDifference": "references/analysis/room-difference.png",
+      "crtStickyZoom": "references/analysis/crt-sticky-zoom.png"
+    }
   },
   "crtScreenAperture": {
     "outerBevelBounds": {
@@ -429,8 +471,8 @@
       ],
       "animation": "Subtle CRT curvature mask, low-opacity scanlines, reflection overlay (static under reduced-motion)",
       "accessibility": "Hosts semantic live HTML landmarks, headings, requested path, route suggestions, Home escape, and Buddy dialog",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "productionStatus": "crt-glass-cleaned-stage-1b",
+      "notes": "Stage 1B cleaned interior CRT glass into references/analysis/room-base-clean.png and lossless site/assets/artwork/room-base.webp (Method C reconstructed dark phosphor glass strictly inside crt-edit-mask.png; bevel, outer glass rim, and upper-right warm reflection preserved 1:1 from master)."
     },
     {
       "id": "obj-09-buddy-face",
@@ -478,8 +520,8 @@
       ],
       "animation": "Restrained blinking & expression transitions; static under prefers-reduced-motion",
       "accessibility": "Decorative SVG (aria-hidden) paired with live text dialogue & accessible interaction button",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "productionStatus": "removed-from-base-plate-stage-1b",
+      "notes": "Static embedded Buddy face and 3 sparkle strokes cleanly removed from room-base-clean.png / room-base.webp in Stage 1B; live interactive SVG face to be implemented in Stage 1K."
     },
     {
       "id": "obj-10-crt-text",
@@ -523,8 +565,8 @@
       ],
       "animation": "Block cursor blink (disabled under prefers-reduced-motion)",
       "accessibility": "Real semantic H1, readable body text, [data-requested-path], [data-fallback-note], [data-suggestions], a[data-home-link]",
-      "productionStatus": "specified-stage-1a",
-      "notes": "Coordinates measured from 1024x576 master image; material/lighting depths are visual estimates."
+      "productionStatus": "removed-from-base-plate-stage-1b",
+      "notes": "Static embedded '404: DON'T SAVE ME', prompt line, and block cursor cleanly removed from room-base-clean.png / room-base.webp in Stage 1B; live semantic DOM display to be implemented in Stage 1K."
     },
     {
       "id": "obj-11-crt-vents",

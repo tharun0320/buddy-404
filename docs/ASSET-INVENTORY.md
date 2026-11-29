@@ -36,10 +36,9 @@
 - The right side of the desk contains a **classic beige push-button desktop telephone (`obj-20`)**, its **cradled handset (`obj-21`)**, and a **coiled beige spiral handset cord (`obj-22`)** looping onto the desk.
 - There is **NO clearly identifiable standalone external dial-up modem box or separate RJ-11 wall-jack cable** visible in the approved master image. (On the left under the flip clock sits a dark vintage audio receiver/tape deck `obj-16` with a red LED, and partially occluded beige hardware boxes `obj-34`/`obj-35` sit behind the CRT.)
 
-**Proposed Visually Consistent Solution for Later Approval (Stage 1G / Stage 4):**
-1. **Option 1 (Recommended — Zero New Objects Added to Reference):** Use the existing **vintage desktop telephone (`obj-20`/`obj-21`) and coiled cord (`obj-22`)** as the fictional acoustic-coupler / dial-up line connection—lifting the handset or unplugging/toggling the line disconnects Evergreen's fictional trace while keeping the locked desk 100% faithful to `references/master-reference.png`.
-2. **Option 2:** Reveal a subtle close-up / pop-over jack inspection when clicking the telephone base (`obj-20`) during Stage 4's modem disconnect interaction without altering the resting master desk composition.
-*(Await explicit human choice before Stage 1G/Stage 4.)*
+**Approved Resolution (Project Owner Decision — Locked in Stage 1B for Future Stage 1G / Stage 4):**
+- **Option 2 APPROVED:** Preserve the original beige push-button telephone (`obj-20`), cradled handset (`obj-21`), and coiled cord (`obj-22`) untouched in the resting master scene. Never add a separate visible external dial-up modem box to the approved resting desk.
+- During future **Stage 1G / Stage 4**, implement a small fictional telephone-line connection inspection / close-up interaction triggered from the telephone without altering the resting room composition. *(Not implemented during Stage 1B.)*
 
 ---
 
@@ -66,9 +65,9 @@
 | 17 | `obj-17-keyboard` | Vintage mechanical keyboard | `(258, 433, 540, 100)` | 60 | `#75431C`, `#5C2D0E` | **A.** Preserved master (+ accessible terminal trigger) | Yes (Stage 4) |
 | 18 | `obj-18-coffee-cup` | Coffee cup | `(753, 335, 113, 110)` | 52 | `#FFF2BB`, `#975623` | **A.** Preserved master *(extract only if moved later)* | Optional |
 | 19 | `obj-19-cup-logo` | Evergreen logo on cup | `(785, 360, 38, 45)` | 53 | `#47290C` | **A.** Integral to coffee cup (`18`) | No |
-| 20 | `obj-20-telephone` | Vintage desktop telephone | `(846, 302, 178, 120)` | 44 | `#73411E`, `#552707` | **A/B.** Preserved master; extract handset/cord for Stage 4 | Yes (Stage 4) |
-| 21 | `obj-21-handset` | Telephone handset | `(848, 302, 176, 66)` | 46 | `#73411E`, `#FFF2BB` | **B.** Extracted raster (+ **C.** reconstructed cradle) when lifted | Yes (Stage 4) |
-| 22 | `obj-22-phone-cord` | Telephone coiled cable | `(859, 348, 100, 89)` | 47 | `#975623`, `#552707` | **B.** Extracted raster if detached in Stage 4 | Yes (Stage 4) |
+| 20 | `obj-20-telephone` | Vintage desktop telephone | `(846, 302, 178, 120)` | 44 | `#73411E`, `#552707` | **A.** Preserved master + Option 2 close-up hotspot (Stage 1G/4) | Yes (Stage 4) |
+| 21 | `obj-21-handset` | Telephone handset | `(848, 302, 176, 66)` | 46 | `#73411E`, `#FFF2BB` | **A.** Preserved master (resting scene kept untouched per Option 2) | Part of `20` |
+| 22 | `obj-22-phone-cord` | Telephone coiled cable | `(859, 348, 100, 89)` | 47 | `#975623`, `#552707` | **A.** Preserved master (line-jack close-up in Stage 4 per Option 2) | Part of `20` |
 | 23 | `obj-23-desk-lamp` | Desk lamp | `(827, 0, 197, 285)` | 70 | `#3B1F14`, `#BD7A36` | **A.** Preserved master + accessible toggle hotspot | Yes |
 | 24 | `obj-24-lamp-bulb-light` | Lamp bulb & illumination | `(830, 114, 152, 32)` | 72 | `#FFFBE1`, `#F9EED0` | **E.** Controlled CSS/blend lighting overlay | Yes (states) |
 | 25 | `obj-25-calendar` | November 1995 calendar | `(786, 134, 139, 162)` | 20 | `#4F301F`, `#753420` | **A.** Preserved master | No |

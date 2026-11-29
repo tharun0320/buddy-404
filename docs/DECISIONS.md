@@ -51,4 +51,12 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Decision:** Supersede ADR-007's pure vector SVG room with a reference-locked 2.5D production architecture driven directly by `references/master-reference.png` (`1024 × 576`, `16:9`): preserve static photographic environment pixels directly in a cleaned base artwork plate, extract only genuinely interactive/occluding objects (`sticky-note`, `floppy-disk`, optional `handset`/`cord`), overlay controlled CSS lighting layers, and align live semantic HTML + Buddy pixel SVG inside the exact CRT glass aperture (`x: 376, y: 136, w: 298, h: 221`).
 - **Reason:** Preserves cinematic photorealistic lighting, material grain, and Evergreen world craft faithfully without flat vector substitution or heavy 3D engines, while preserving Stage 0's vanilla static architecture and accessibility guarantees.
 
+## ADR-012: Stage 1B Targeted Harmonic CRT Cleanup, Lossless VP8L WebP Export & Telephone Option 2 Lock
+- **Decision:**
+  1. Clean only the luminous embedded CRT face, sparkle strokes, text, cursor, and phosphor bloom collar strictly inside a targeted rounded mask (`references/analysis/crt-edit-mask.png`, `45,464` px = `7.71%`) using 2D Laplace harmonic illumination relaxation + measured real untouched CRT row-scanline & 8px-column-grid signatures + empirically matched non-repeating micro-grain—guaranteeing `0` changed pixels (`max RGB diff = 0`) everywhere outside the mask (including curved CRT bezel, upper-right warm reflection, sticky note, and all surrounding room props).
+  2. Export `site/assets/artwork/room-base.webp` via Chromium Edge headless Canvas (`toDataURL('image/webp', 1.0)` using existing `@playwright/test`, zero extra dependencies), verified as bit-exact lossless `VP8L` inside `VP8X` (`619,602` bytes, `0` decoded pixel delta vs `references/analysis/room-base-clean.png`).
+  3. Lock project owner's **Option 2** decision for Telephone/Modem: preserve the original vintage desktop telephone (`obj-20`), handset (`obj-21`), and coiled cord (`obj-22`) untouched in the resting master scene without adding a separate external modem box; defer the small fictional telephone-line connection inspection / close-up interaction to future Stage 1G / Stage 4.
+- **Reason:** Achieves literal bit-for-bit preservation of the approved master artwork outside the CRT screen while cutting runtime asset weight by ~40.5% (`1,041,757` B PNG -> `619,602` B lossless WebP) with zero lossy artifacts, zero tiling seams, and zero new toolchain dependencies.
+
+
 

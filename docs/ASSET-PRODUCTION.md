@@ -6,24 +6,25 @@
 
 ---
 
-## Stage 1A — Reference Analysis & Asset Specification *(Current Stage — Complete)*
+## Stage 1A — Reference Analysis & Asset Specification *(Approved — Baseline `f3530f0`)*
 - **Scope:** Lock `references/master-reference.png` & untouched original upload, measure all 35 objects, sample reference hex colors, generate `references/analysis/master-annotated.png`, write `references/asset-manifest.json` and production docs.
 - **Inputs:** User-supplied master reference image.
 - **Tools:** PowerShell `.NET System.Drawing`, Python 3, Playwright baseline check.
 - **Deliverables:** `references/master-reference.png`, `references/master-reference-source.jpg`, `references/analysis/master-annotated.png`, `references/asset-manifest.json`, `docs/VISUAL-LOCK.md`, `docs/ASSET-INVENTORY.md`, `docs/ASSET-PRODUCTION.md`, `docs/VISUAL-ACCEPTANCE.md`.
-- **Verification:** SHA-256 lock verified; annotated bounds visually inspected; baseline tests documented.
+- **Verification:** SHA-256 lock verified; annotated bounds visually inspected; baseline tests documented; approved by project owner.
 - **Rollback:** `git revert` Stage 1A commit (no live site files modified).
 
-## Stage 1B — Desktop Master Artwork Plate & Empty CRT Screen
-- **Scope:** Prepare web-optimized desktop base plate (`site/assets/artwork/room-base.webp` + PNG fallback if needed) from `references/master-reference.png` with **only the interior CRT screen content (`obj-09` & `obj-10` inside `x: 376..674, y: 136..357`) cleanly cleared** to matching dark curved phosphor glass (`#0C0D06`–`#0F1B09` + subtle grid/bezel vignette), preserving all outer room pixels untouched.
-- **Inputs:** `references/master-reference.png`, `references/asset-manifest.json`.
-- **Tools:** Local image-processing script (`System.Drawing` / Pillow / sharp / canvas — evaluate minimal local tool with zero bloat).
-- **Method:** **A** (preserved outer pixels) + **C** (cleaned dark CRT glass interior).
-- **Deliverables:** `site/assets/artwork/room-base.webp` (plus lossless archive source in `references/analysis/` if desired).
-- **Acceptance:** Outer non-CRT pixels visually identical to master; CRT glass cleanly dark with preserved bezel curvature and upper-right specular reflection.
-- **Dependencies:** Stage 1A approved.
-- **Verification:** Side-by-side & pixel-difference check confirming non-CRT region delta ≈ 0.
-- **Rollback:** Delete `site/assets/artwork/room-base.webp`.
+## Stage 1B — Exact Master Artwork Preservation & Clean CRT Glass *(Completed — Awaiting Visual Approval)*
+- **Scope:** Prepare the desktop room base plate (`references/analysis/room-base-clean.png` lossless archive + `site/assets/artwork/room-base.webp` lossless production asset) from `references/master-reference.png` with **only the luminous CRT screen content (`obj-09` & `obj-10` + green phosphor bloom collar) cleanly removed** inside a targeted rounded editing mask (`references/analysis/crt-edit-mask.png`, `45,464` pixels = `7.71%`), preserving **100% of pixels outside the mask bit-for-bit identical (`changed = 0`, `max RGB diff = 0`)**.
+- **Inputs:** `references/master-reference.png` (`SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`), `references/asset-manifest.json`.
+- **Tools:** Local Python 3 (`py -3`) 2D Laplace harmonic relaxation + phase-aligned CRT scanline/8px-grid/micro-grain synthesizer, Windows `.NET System.Drawing` pixel decode/verification, and Chromium Edge headless Canvas (`toDataURL('image/webp', 1.0)` via existing `@playwright/test`) producing verified bit-exact lossless WebP (`VP8X` + `ICCP` + `VP8L`). Zero new npm or Python dependencies installed.
+- **Method:** **A** (100% bit-identical preserved outer room, bezel, upper-right warm reflection, and sticky note) + **C** (reconstructed dark CRT phosphor glass strictly inside `crt-edit-mask.png`).
+- **Deliverables:**
+  - `references/analysis/room-base-clean.png` (`1,041,757` bytes, lossless PNG archive)
+  - `site/assets/artwork/room-base.webp` (`619,602` bytes, verified bit-exact lossless `VP8L` WebP, `0` changed pixels vs `room-base-clean.png`)
+  - `references/analysis/crt-edit-mask.png`, `crt-before-after.png`, `room-before-after.png`, `room-difference.png`, `crt-sticky-zoom.png`
+- **Verification:** Programmatic audit confirmed `0` changed pixels outside mask (`max RGB diff = 0`), `0` changed pixels on sticky note (`651..722, 116..184`), `0` changed pixels on outer casing, `0` residual CRT green bloom pixels (`G - R >= 14`) outside mask, `0` decoded WebP-vs-PNG delta across all `589,824` pixels, and multi-zoom (`100%`, `200%`, `400%`, `3×`-gain, `1920×1080`, `1440×810`) visual inspection passed.
+- **Rollback:** Revert Stage 1B commit (zero changes made to `site/404.html`, CSS, JS, host pages, or tests).
 
 ## Stage 1C — CRT Casing, Curved Glass Overlay & Sticky Note Occlusion Layer
 - **Scope:** Extract the sticky note (`obj-14`, `651,116,71,68`) with a clean alpha mask so it renders at `zIndex: 55` **above** the live CRT viewport (`zIndex: 45`), plus subtle curved CRT glass reflection/scanline overlay and aligned power LED (`obj-12`) & button hotspots (`obj-13`).
@@ -66,15 +67,15 @@
 - **Verification:** Overlay check & keyboard Tab check.
 - **Rollback:** Revert hotspot markup.
 
-## Stage 1G — Telephone, Modem Equipment & Cables
-- **Scope:** Implement approved handling of `obj-20` (vintage telephone), `obj-21` (handset), and `obj-22` (coiled cord) following human decision on the **modem discrepancy** noted in `docs/ASSET-INVENTORY.md`. Extract `handset.webp` / `phone-cord.webp` + reconstructed cradle patch ONLY if direct handset-lift animation is approved; otherwise preserve statically in `room-base.webp` with an accessible hotspot.
-- **Inputs:** `references/master-reference.png`, human approval on Option 1 vs Option 2.
-- **Method:** **A** (if static/modal) or **B + C** (if extracted for Stage 4 lift/disconnect).
-- **Deliverables:** Approved telephone/cord assets (if extracted) + documented reconstructed cradle region.
-- **Acceptance:** Zero floating edges or mismatched shadow seams on the right desk.
-- **Dependencies:** Stage 1F approved + human decision on modem/telephone representation.
-- **Verification:** Overlay check in cradled & lifted states.
-- **Rollback:** Restore preserved master region.
+## Stage 1G — Telephone, Modem Equipment & Cables *(Option 2 Approved by Owner)*
+- **Scope:** Preserve the original beige desktop telephone (`obj-20`), cradled handset (`obj-21`), and coiled cord (`obj-22`) untouched inside `room-base.webp` (never add a separate visible dial-up modem box to the resting desk). Implement **approved Option 2** for future Stage 4 interaction: an accessible hotspot on the telephone opening a small fictional telephone-line connection inspection / close-up view without altering the resting master composition.
+- **Inputs:** `references/master-reference.png`, `room-base.webp`, approved Option 2 rule in `docs/VISUAL-LOCK.md`.
+- **Method:** **A** (preserved resting telephone/handset/cord in master) + focused Stage 4 close-up/inspection UI.
+- **Deliverables:** Accessible telephone hotspot + future Stage 4 line-connection close-up specification (zero changes to resting desk artwork).
+- **Acceptance:** Resting desk right side remains 100% faithful to `references/master-reference.png`; inspection close-up feels cohesive with the 1995 hardware world.
+- **Dependencies:** Stage 1F approved.
+- **Verification:** Resting overlay check + keyboard/accessibility check on inspection control.
+- **Rollback:** Remove hotspot/close-up trigger.
 
 ## Stage 1H — Floppy Disk (`Buddy v0.1`) & Backup Assets
 - **Scope:** Extract the angled black 3.5-inch `"Buddy v0.1"` floppy disk (`obj-26`, `obj-27`, `798,447,145,83`) with a clean alpha mask (`site/assets/objects/floppy-disk.webp`) AND prepare a clean wooden desk patch (`site/assets/artwork/desk-patch-floppy.webp`) underneath so Stage 3 can lift, highlight, or select the floppy without leaving a ghost duplicate on the wood!

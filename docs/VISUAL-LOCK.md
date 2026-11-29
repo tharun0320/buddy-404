@@ -20,7 +20,7 @@
 | **Aspect Ratio** | `16:9` (`1.7778:1`) |
 | **Annotated Production Guide** | [`references/analysis/master-annotated.png`](../references/analysis/master-annotated.png) |
 | **Machine-Readable Manifest** | [`references/asset-manifest.json`](../references/asset-manifest.json) |
-| **Provenance & AI Disclosure** | User-supplied approved master concept frame (AI-generated concept artwork supplied by project owner; exact generator model undisclosed — tracked honestly in [`CREDITS.md`](../CREDITS.md)). |
+| **Provenance & AI Disclosure** | User-supplied approved master concept artwork generated using **ChatGPT Image Generation** during concept development (exact underlying image-generation model version not claimed; tracked honestly in [`CREDITS.md`](../CREDITS.md)). |
 
 **Immutability Rule:** Never overwrite, crop, re-compress, or alter `references/master-reference.png` or `references/master-reference-source.jpg`.
 
@@ -40,6 +40,7 @@ Every coding agent, designer, and technical artist working on Stages 1B–6 **MU
 8. **No Generic UI Redesign:** Never wrap the reference scene inside SaaS cards, modal dashboards, floating gradient bars, or unrelated chrome.
 9. **No Independently Regenerated Substitute Objects:** Do not generate replacement art for static or interactive desk props without explicit human approval.
 10. **No Unnecessary Decorative Additions:** **Explicitly superseded prior Stage 1 items:** Do **NOT** add a rainy window, mouse, mousepad, rain animation, or unrelated props that do not exist in `references/master-reference.png`. The locked reference supersedes all earlier Stage 1 visual proposals.
+11. **Approved Telephone & Modem Rule (Owner Decision, Stage 1B Lock):** Preserve the original vintage beige desktop telephone (`obj-20`), handset (`obj-21`), and coiled cord (`obj-22`) untouched in the resting master scene. Never add a separate visible dial-up modem box to the resting desk. For future Stage 1G / Stage 4 interaction, **Option 2 is approved**: clicking/activating the telephone reveals a small fictional telephone-line connection inspection / close-up interaction without altering the resting master composition.
 
 ---
 
