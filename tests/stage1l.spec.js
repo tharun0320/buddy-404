@@ -117,7 +117,7 @@ test.describe('Stage 1L production assembly', () => {
       await page.goto('/pricng');
       const m = await page.evaluate(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect().toJSON();
-        return { stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), power: r('[data-monitor-power]'), overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
+        return { stage: r('[data-room-stage]'), controls: r('[data-room-controls]'), recovery: r('.recovery'), power: r('.crt-hw-btn--power') /* physical button (Stage 1M added a mobile [data-monitor-power] control) */, overflow: document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight };
       });
       expect(m.stage.width / m.stage.height).toBeCloseTo(16 / 9, 2);
       for (const k of ['x', 'y', 'width', 'height']) expect(m.controls[k]).toBeCloseTo(m.stage[k], 1);
@@ -131,18 +131,19 @@ test.describe('Stage 1L production assembly', () => {
   }
 
   for (const [w, h] of [[390, 844], [360, 740]]) {
-    test(`interim mobile ${w}px: readable recovery, 44px controls, no overflow`, async ({ page }) => {
+    test(`mobile ${w}px: readable recovery, 44px controls, no overflow`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       const watchers = watch(page);
       await page.goto('/pricng');
       expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
-      await expect(page.locator('.recovery__title')).toBeVisible();
+      // Stage 1M: the mobile camera shows the CRT h1 at reading size (the duplicate readout title was removed)
+      await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('[data-requested-path]')).toBeVisible();
       for (const sel of ['a[data-home-link]', '[data-talk-trigger]']) {
         await expect(page.locator(sel)).toBeVisible();
         expect((await page.locator(sel).boundingBox()).height).toBeGreaterThanOrEqual(44);
       }
-      expect(parseFloat(await page.locator('.recovery__title').evaluate((e) => getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(20);
+      expect(parseFloat(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(20);
       expect(watchers.errors).toEqual([]);
     });
   }
@@ -169,7 +170,7 @@ test.describe('Stage 1L without JavaScript', () => {
     await expect(page.locator('[data-fallback-note]')).toBeVisible();
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
     for (const href of ['/', '/about/', '/pricing/', '/contact/']) await expect(page.locator(`nav a[href="${href}"]`)).toBeVisible();
-    for (const sel of ['[data-talk-trigger]', '[data-monitor-power]', '[data-lamp-toggle]']) await expect(page.locator(sel)).toBeHidden();
+    for (const sel of ['[data-talk-trigger]', '.crt-hw-btn--power', '[data-lamp-toggle]', '[data-room-control="lamp"]', '[data-room-control="monitor"]']) await expect(page.locator(sel)).toBeHidden();
     await page.locator('nav a[href="/about/"]').click();
     await expect(page).toHaveURL(/\/about\/$/);
   });

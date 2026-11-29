@@ -14,7 +14,7 @@ import { initFloppy } from './floppy.js';
 // Existing approved Stage 1 introduction (wording unchanged). Stage 2 continues from buddy:stay-requested.
 const INTRO_BEATS = Object.freeze([
   { expression: 'happy', buttonLabel: 'Ask about this room', dialogue: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
-  { expression: 'curious', buttonLabel: 'Say hello again', dialogue: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the 28.8k modem—all of it remembers what the web used to feel like.' },
+  { expression: 'curious', buttonLabel: 'Say hello again', dialogue: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.' },
   { expression: 'relieved', buttonLabel: 'Stay and talk to Buddy', dialogue: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
 ]);
 
@@ -60,9 +60,12 @@ function initPage() {
   const controls = document.querySelector('[data-room-controls]');
   const viewport = stage.querySelector('.crt-screen-viewport');
   const led = stage.querySelector('[data-power-led]');
-  const powerBtn = controls.querySelector('[data-monitor-power]');
-  const lampBtn = controls.querySelector('[data-lamp-toggle]');
+  const page = document.querySelector('main.page');
+  const powerBtns = [...document.querySelectorAll('[data-monitor-power]')]; // physical button + mobile control
+  const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
   const talkBtn = document.querySelector('[data-talk-trigger]');
+  // keep in sync with the mobile-camera media query in buddy.css
+  const mobile = window.matchMedia('(max-width: 760px), (orientation: portrait), (max-height: 500px)');
 
   // Buddy: replace the static fallback face with the live one, then wake (Home is already usable).
   const face = createBuddyFace({ id: 'buddy-face-svg', expression: 'asleep' });
@@ -76,20 +79,21 @@ function initPage() {
   buddy.wake({ to: opening });
 
   // Room: hotspot events come from the control stage; lighting and floppy state live on the scene stage.
-  initRoomHotspots(controls);
-  const lighting = initRoomLighting(stage, { lampButton: lampBtn, eventRoot: controls });
-  const floppy = initFloppy(stage, { eventRoot: controls }); // ready for Stage 3; its hotspot stays hidden
+  // Hotspot events come from the control stage or the mobile room controls; both live in main.page.
+  initRoomHotspots(page);
+  const lighting = initRoomLighting(stage, { lampButton: lampBtns, eventRoot: page });
+  const floppy = initFloppy(stage, { eventRoot: page }); // ready for Stage 3; its triggers stay hidden
 
   // Monitor power: on <-> standby. Standby only darkens the fictional CRT; recovery stays usable.
   const setMonitor = (on) => {
     stage.dataset.monitor = on ? 'on' : 'standby';
     led.dataset.powerState = on ? 'normal' : 'standby';
     viewport.dataset.crtActive = String(on);
-    powerBtn.setAttribute('aria-pressed', String(on));
+    for (const b of powerBtns) b.setAttribute('aria-pressed', String(on));
     if (on) buddy.wake({ to: 'happy' });
     else { buddy.stopSpeaking(); buddy.sleep(); }
   };
-  powerBtn.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
+  for (const b of powerBtns) b.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
 
   // "Stay and talk to Buddy": a click while a line is still typing completes it (no event);
   // otherwise it advances one beat and dispatches buddy:stay-requested exactly once.
@@ -100,12 +104,13 @@ function initPage() {
     const beat = INTRO_BEATS[step % INTRO_BEATS.length];
     step += 1;
     stage.dataset.crtMode = 'talk';
-    buddy.speak(beat.dialogue, { expression: beat.expression });
+    // mobile camera: the line is read in the readout, so show it whole instead of typing it in the small CRT
+    buddy.speak(beat.dialogue, { expression: beat.expression, typewriter: !mobile.matches });
     talkBtn.textContent = beat.buttonLabel;
     window.dispatchEvent(new CustomEvent('buddy:stay-requested', { detail: { step, requestedPath: displayPath } }));
   });
 
-  for (const el of [powerBtn, lampBtn, talkBtn]) el.hidden = false; // JS-only controls appear once they work
+  for (const el of [...powerBtns, ...lampBtns, talkBtn]) el.hidden = false; // JS-only controls appear once they work
 
   window.BUDDY_STAGE1 = buddy; // character controller (tests + Stage 2 story controller)
   window.BUDDY_ROOM = Object.freeze({ lighting, floppy, setMonitor });

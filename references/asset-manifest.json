@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "404: DON'T SAVE ME",
-  "stage": "1L",
+  "stage": "1M",
   "masterReference": {
     "lockedPngPath": "references/master-reference.png",
     "lockedPngFormat": "PNG (lossless 1:1 pixel decode from supplied JPEG)",
@@ -437,7 +437,8 @@
     "verificationPlates": { "faceComparison": "references/analysis/stage1k/buddy-face-comparison.png", "expressions": "references/analysis/stage1k/buddy-expressions-sheet.png", "scenes": "references/analysis/stage1k/buddy-scenes-plate.png", "viewports": "references/analysis/stage1k/buddy-viewports.png", "screenshots": ["buddy-opening-1024.png", "buddy-dialogue-1024.png"], "audit": "references/analysis/stage1k/buddy-audit.json", "script": "references/analysis/stage1k/stage1k-verify.mjs" }
   },
   "stage1lProductionAssembly": {
-    "status": "completed-awaiting-visual-approval",
+    "status": "reviewed-owner-authorized-stage-1m",
+    "approvalNote": "Stage 1L reviewed and recommended for approval; project owner authorized Stage 1M (Stage 1M instructions). No separate explicit sign-off statement.",
     "page": "site/404.html (genuine HTTP 404 via netlify.toml / preview.py)",
     "layout": "main.page = CSS grid: row 1 holds .scene (visual .crt-stage) and .scene--controls (an identical .crt-stage--controls overlay in the same grid cell, size-container sized: width = min(100cqw, 100cqh*16/9)); row 2 holds the .recovery readout. The visual stage never stretches or crops; on non-16:9 viewports the dark #080503 background frames it.",
     "visualStageLayers": ["img.crt-room-base (alt = environment description) z1", ".crt-screen-clip z17 > .crt-screen-viewport > .buddy-display (face slot, h1, prompt) + .crt-glass-overlay", ".room-objects-layer z15 (floppy patch + floppy, hidden at rest)", ".room-lighting-layer--shade/--glow z16", ".crt-power-led z20"],
@@ -453,6 +454,26 @@
     "hotspotsAtNativeStage": {"lampPolygon":[826,39.98,157,105],"powerButton":[665,396,13,9.98],"floppyObject":[797,447,147,81],"floppyState":"resting"},
     "viewports": [{"viewport":"1024x576","stage":[78.7,0,866.5,487.4],"recovery":[487.4,88.6],"status":404,"errors":0},{"viewport":"1280x720","stage":[63.3,0,1153.5,648.8],"recovery":[648.8,71.2],"status":404,"errors":0},{"viewport":"1440x810","stage":[83.9,0,1272.2,715.6],"recovery":[715.6,94.4],"status":404,"errors":0},{"viewport":"1440x900","stage":[3.9,0,1432.2,805.6],"recovery":[805.6,94.4],"status":404,"errors":0},{"viewport":"1920x1080","stage":[83.9,0,1752.2,985.6],"recovery":[985.6,94.4],"status":404,"errors":0}],
     "verificationPlates": { "masterVsProduction": "references/analysis/stage1l/master-vs-production.png", "states": "references/analysis/stage1l/production-states.png", "viewports": "references/analysis/stage1l/production-viewports.png", "screenshots": ["production-1024x576.png", "production-1920x1080.png", "production-mobile-360.png"], "audit": "references/analysis/stage1l/production-audit.json", "scripts": ["stage1l-verify.mjs", "build-static-face.mjs"] }
+  },
+  "stage1mMobileCamera": {
+    "status": "completed-awaiting-visual-approval",
+    "activation": "@media (max-width: 760px), (orientation: portrait), (max-height: 500px) in buddy.css; the same query lives in main.js (mobile typewriter choice)",
+    "camera": { "x": 316, "y": 84, "width": 416, "height": 416, "units": "1024x576 master px", "contains": "whole monitor casing (326..718 x 98..430), curved glass (378..670 x 137..354), sticky note (651..722 x 116..184), top of the keyboard and desk; clock, plant, lamp and telephone are cropped" },
+    "transform": "The .scene becomes a window (aspect-ratio 416/416, width min(100%, 100svh*1)); both .crt-stage elements are absolutely positioned with width = 100cqw*1024/416, left = -100cqw*316/416, top = -100cqw*84/416. Every layer keeps its master percentages and cqi units, so the room, curved clip, sticky-note occlusion, Buddy, text, LED, floppy layers, hotspots and lighting move together (no CSS transform, no separate image).",
+    "scaleExamples": { "320": 0.769, "360": 0.865, "390": 0.9375, "430": 1.034, "768x1024": 1.846, "844x390 (height-limited)": 0.9375 },
+    "crtTypography": "h1 stays at 29 master px (22 CSS px at 320, 27 at 390); prompt font max(14px, 17 master px), top 306; in talk mode the headline stays and the CRT prompt is hidden, the line is shown whole (no typewriter) in the readout caption",
+    "readout": "order = focus order: Return home + Stay and talk (44px, full width) -> BUDDY> greeting (16px; replaced by Buddy's current line once he speaks) -> PATH> (14px) + suggestion (16px, 44px target, with description) -> room controls -> DIR> links (44px). Safe-area insets padded. Duplicate 404 title removed (the CRT h1 is readable).",
+    "roomControls": {
+      "markup": ".recovery__room-controls > button.room-control[data-room-control] (shown only in the mobile camera layout)",
+      "lamp": "data-hotspot='lamp' data-hotspot-event='buddy:lamp-requested' — dispatched by room-hotspots.js (root = main.page), handled by initRoomLighting (eventRoot = main.page, lampButton = [physical, mobile]) so aria-pressed stays in sync",
+      "monitor": "[data-monitor-power] — the same setMonitor() as the physical button; aria-pressed synced on both",
+      "stateText": "::after shows ON / OFF / STANDBY (not colour alone); aria-label + aria-pressed carry the accessible state",
+      "future": "terminal / telephone / floppy buttons exist with their data-hotspot-event contracts, hidden and inert until their stage removes hidden",
+      "physicalOnMobile": ".crt-controls-layer and .room-hotspots-layer are display:none in the mobile layout (no invisible or redundant tab stops)"
+    },
+    "desktopReadability": "readout base 13px up to 1366px wide (was 12px), 14px above; suggestion shown as a bordered phosphor link; small top margin before PATH>",
+    "dialogueCorrection": { "before": "Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the 28.8k modem—all of it remembers what the web used to feel like.", "after": "Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.", "where": "site/assets/js/main.js INTRO_BEATS[1]; the line is not in docs/STORY.md, which is unchanged" },
+    "verificationPlates": { "beforeAfter": "references/analysis/stage1m/mobile-before-after-360.png", "viewports": "references/analysis/stage1m/mobile-viewports.png", "states": "references/analysis/stage1m/mobile-states-390.png", "desktopRegression": "references/analysis/stage1m/desktop-regression-1024.png", "screenshots": ["mobile-390x844-full.png", "desktop-1280x720.png"], "audit": "references/analysis/stage1m/mobile-audit.json", "script": "references/analysis/stage1m/stage1m-verify.mjs" }
   },
   "environmentDescription": {
     "text": "An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor.",

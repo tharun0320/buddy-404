@@ -1,6 +1,6 @@
-# QA-REPORT.md — Stage 1C–1L Verification Evidence
+# QA-REPORT.md — Stage 1C–1M Verification Evidence
 
-> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15. Sections 1–6 are the unchanged Stage 1C record.
+> Stage 1D results are in section 7, 1E in section 8, 1F in section 9, 1G in section 10, 1H in section 11, 1I in section 12, 1J in section 13, 1K in section 14, 1L in section 15, 1M in section 16. Sections 1–6 are the unchanged Stage 1C record.
 
 **Stage:** Stage 1C — Physical CRT Display, Glass Curvature & Occlusion Layers  
 **Approved Baseline:** `8654933d9de2f7c0e3a3a1c909ed77dfddda4ec2` (Stage 1B)  
@@ -607,4 +607,72 @@ Every viewport shows a 16:9 stage, the control stage exactly overlaying it, the 
 - At 1024×576 the readout takes 89 px, so the room renders at 867×487. The 16:9 room is never cropped or stretched.
 - During the conversation the CRT headline steps aside visually so longer approved lines fit; it remains the page `h1`.
 - Intro beat 2 mentions a "28.8k modem", while Option 2 shows no modem on the desk; the approved wording was kept and flagged for the story owner.
+- The harness file name still says "keyboard".
+
+---
+
+## 16. Stage 1M — Cinematic Mobile Composition
+
+**Baseline:** `746227c20bef518a8ca0171ed4afb3c79538a4c3` (Stage 1L — reviewed and recommended for approval; owner authorized Stage 1M)
+**Evidence:** the real production page (`stage1m-verify.mjs`, preview on port 4057). No harness.
+
+### 16.1 Checksums
+
+Locked files (§7.1) and Stage 1H assets (§12.1) are unchanged. The mobile layout loads the same `room-base.webp`; there is no second artwork.
+
+### 16.2 Camera
+
+- **Crop:** `316,84 416×416` master px. It holds the whole casing (326–718 × 98–430), the curved glass, the sticky note, and the top of the keyboard and desk.
+- **Scale:** 0.769 CSS px per master px at 320 wide, 0.9375 at 390, 1.846 at 768×1024. At 844×390 the shot is height-limited to 390×390 and centred.
+- **One formula for both stages.** Tests confirm, at all 10 required sizes (320×568, 360×740, 360×800, 375×667, 390×844, 393×852, 412×915, 430×932, 768×1024, 844×390):
+  - the stage scale and offset match the crop;
+  - the control stage overlays the scene stage within 0.1 px;
+  - the CRT glass normalizes to `378,137 292×217` and the face to `440,168 148×100`;
+  - the glass stays fully inside the shot.
+
+### 16.3 Typography and readout
+
+- **CRT text:** the `h1` is ≥ 20 CSS px (22 at 320, 27 at 390); the prompt is ≥ 14 px.
+- **Readout text:** greeting and dialogue 16 px; path 14 px; suggestion 16 px with a 44 px target and its description.
+- **Readout order:** Return home → Stay and talk → `BUDDY>` → `PATH>` + suggestion → Desk lamp / Monitor → `DIR>`. This is also the focus order, with Home on the 2nd Tab.
+- **Talk mode on mobile:** the line is shown whole in the readout, replacing the greeting rather than repeating it, while the CRT keeps the headline.
+- **Desktop:** readout 13 px up to 1366 px wide (was 12) and 14 px above; the suggestion is a bordered phosphor link; the room stays 16:9 and dominant (`desktop-regression-1024.png`).
+
+### 16.4 Controls
+
+- **Lamp:** the Desk lamp control dispatches one `buddy:lamp-requested` through `room-hotspots.js` and the lighting controller. Both lamp buttons share `aria-pressed`, and the visible state is ON/OFF text.
+- **Monitor:** the Monitor control uses the same `setMonitor` as the physical button. Both share `aria-pressed`, and the visible state is ON/STANDBY.
+- **Resizes:** state survives 390 → 1280 → 390, and the physical controls show and change the same state.
+- **Tab order on mobile:** the physical hotspots are removed from the tab order; the Tab sequence contains `lamp` and `monitor` but no physical control.
+- **Deferred controls:** terminal, telephone and floppy room controls exist hidden and inert, with no accessible button.
+
+### 16.5 Behaviour across layouts
+
+- A conversation started at 390×844 keeps its line, step, single controller and single face through 844×390, 1280×720 and 360×740 (no re-initialization, no duplicate events).
+- Long and malformed paths at 320 px cause no overflow.
+- Reduced motion shows the line immediately.
+- No JS at 360 px: 404, the close-up with the static face, `h1`, Home and directory, with JS-only controls hidden.
+- 0 console errors and 0 failed assets at every size.
+
+### 16.6 HTTP
+
+`/`, `/about/`, `/pricing/` and `/contact/` return 200; `/pricng`, `/abut`, `/contat`, `/nope` and `/a/b/c` return 404. All for GET and HEAD, with no `Location` header.
+
+### 16.7 Tests
+
+- **New:** `tests/stage1m.spec.js` (17 tests).
+- **Updated:** `tests/stage1l.spec.js`.
+  - The mobile title check now targets the readable CRT `h1` (the duplicate readout title was removed).
+  - The desktop power-button geometry and no-JS checks select the physical `.crt-hw-btn--power`, since `[data-monitor-power]` now also matches the mobile control. The no-JS check also covers the hidden mobile controls.
+  - The first Stage 1M run failed 6 of these Stage 1L tests for exactly that selector reason; after the update they pass.
+- `npm test -- --workers=2`: **117 passed, 0 failed, 0 skipped** (27.0 s, 0 server aborts).
+- Repeats:
+  - wake-race and expression tests (`stage1` + `stage1k`), ×10: **80/80**;
+  - resize, orientation and shared-state tests (`stage1m`), ×10: **20/20**.
+
+### 16.8 Known limitations
+
+- The close-up crops the clock, plant, lamp and telephone by design. The lamp's light is still visible as room lighting.
+- Safe-area insets are padded with `env()`, but the page does not opt into `viewport-fit=cover`, so on notched phones the browser keeps content inside the safe area.
+- Real-device testing was not done here (Playwright emulation in Edge only).
 - The harness file name still says "keyboard".

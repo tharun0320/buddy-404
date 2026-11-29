@@ -13,12 +13,13 @@ export function initRoomLighting(stage, { lampButton = null, eventRoot = stage, 
   let mood = 'warm';
   let lamp = true;
   let lastToggle = -Infinity;
+  const lampButtons = [lampButton].flat().filter(Boolean); // physical hotspot and/or the mobile control
 
   const render = () => {
     stage.dataset.mood = mood;
     stage.dataset.lamp = lamp ? 'on' : 'off';
     stage.dataset.lighting = mood === 'warm' && !lamp ? 'dim' : mood;
-    lampButton?.setAttribute('aria-pressed', String(lamp));
+    for (const b of lampButtons) b.setAttribute('aria-pressed', String(lamp));
   };
   const setMood = (name) => {
     if (!MOODS.includes(name)) throw new RangeError(`Unknown lighting mood "${name}". Use one of: ${MOODS.join(', ')}`);

@@ -122,8 +122,18 @@ We must never falsely claim exact pixel equality where physical/interactive real
 - [x] Native 1024×576 stage vs `room-base-clean.png`: `0` changed px outside the live CRT viewport; sticky-note paper `0`; resting floppy `0`; power button and lamp at their master coordinates.
 - [x] Undistorted 16:9 room at 1024×576, 1280×720, 1440×810, 1440×900, 1920×1080, with the readout fully visible below and never over the artwork.
 - [x] Lamp toggles warm/dim; monitor standby/restore; deferred hotspots hidden and inert; no-JS page readable with Home and the directory; interim 360/390 px layout readable.
-- [ ] Owner inspection of the live site in a browser.
-- [ ] Explicit human visual approval of Stage 1L granted before starting Stage 1M.
+- [x] Stage 1L reviewed and recommended for approval (stated in the Stage 1M instructions).
+- [x] Project owner authorized starting Stage 1M (Stage 1M instructions). No separate explicit sign-off statement was given.
+
+## 4h. Stage 1M Verification Gate (Mobile Camera)
+
+- [x] Same production room image; locked artwork and floppy assets unchanged; no mobile-only artwork.
+- [x] One camera crop (`316,84 416×416`) applied to both stages; CRT glass and Buddy keep master geometry inside the shot at 10 phone/tablet/landscape sizes (tested).
+- [x] CRT `h1` ≥ 20 CSS px, prompt ≥ 14, readout dialogue 16, path 14; every mobile target ≥ 44×44; no horizontal overflow from 320 px up.
+- [x] Mobile Desk lamp / Monitor controls share state, events and `aria-pressed` with the physical controls across resizes; physical hotspots leave the tab order on mobile.
+- [x] Desktop composition unchanged apart from a 1 px larger readout (regression plate).
+- [ ] Owner inspection on a real phone and approval of the mobile close-up.
+- [ ] Explicit human visual approval of Stage 1M granted before starting Stage 1N.
 
 ---
 

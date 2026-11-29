@@ -101,7 +101,6 @@
           <button type="button" class="rec-btn" data-talk-trigger hidden>Stay and talk to Buddy</button>
         </div>
         <div class="recovery__readout">
-          <p class="recovery__title" aria-hidden="true">404: DON'T SAVE ME — The page you're looking for isn't here.</p>
           <p class="buddy-greeting-lead"><span class="tag" aria-hidden="true">BUDDY&gt;</span> “Oh! There you are. Sorry… I mean, hello! A new visitor? Looks like you’ve taken a wrong turn. Let me find you a real way home.”</p>
           <div class="recovery__path">
             <span class="tag" aria-hidden="true">PATH&gt;</span>
@@ -111,6 +110,17 @@
             <div class="recovery__suggestions" data-suggestions></div>
           </div>
           <p class="recovery__caption" data-buddy-live aria-live="polite"></p>
+        </div>
+        <!-- Room controls for the mobile camera (the physical hotspots are cropped or too small there).
+             Shown only in the mobile layout; they drive the same lamp event/controller and monitor state.
+             Future: terminal / telephone / floppy reuse .room-control with their data-hotspot-event
+             contract; they stay hidden (and inert) until their stage ships. -->
+        <div class="recovery__room-controls" aria-label="Room controls" role="group">
+          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" aria-pressed="true" hidden>Desk lamp</button>
+          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" aria-pressed="true" hidden>Monitor</button>
+          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" hidden>Terminal</button>
+          <button type="button" class="room-control" data-room-control="telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" hidden>Telephone</button>
+          <button type="button" class="room-control" data-room-control="floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" hidden>Backup disk</button>
         </div>
         <nav class="recovery__directory" aria-label="Evergreen directory">
           <span class="tag" aria-hidden="true">DIR&gt;</span>

@@ -54,6 +54,8 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, via Claude Code):** Traced Buddy's face from the master into `buddy-face.js` (eight expressions), rewrote `buddy.js` (`initBuddy`, wake-race fix, legacy adapter), wrote `buddy-dialogue.js`, `buddy-display.css`, the harness controls and `tests/stage1k.spec.js`, and captured the verification evidence. Buddy's design is the project's original character from the approved master; no third-party character or generated artwork was used.
 ### Stage 1L — Production Assembly
 - **Claude (Anthropic, via Claude Code):** Assembled `site/404.html`, rewrote `buddy.css` and `main.js`, generated the static fallback face `site/assets/character/buddy-face.svg` from the traced geometry, added `eventRoot` options and the hidden-hotspot guard, wrote `tests/stage1l.spec.js`, updated legacy test selectors, and captured production evidence. No artwork was created or modified.
+### Stage 1M — Mobile Camera
+- **Claude (Anthropic, via Claude Code):** Built the mobile camera (CSS-only crop of the existing room for every layer), the mobile readout and room controls, the multi-button lamp sync, the desktop readout readability tweak, the dialogue hardware-wording correction, `tests/stage1m.spec.js`, and the production evidence. No artwork was created or modified.
 - **Codex:** Planned per [`AGENTS.md`](AGENTS.md) for subsequent stages (not yet invoked directly).
 
 ---

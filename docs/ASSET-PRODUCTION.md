@@ -140,7 +140,7 @@
 - **Rollback:** Revert the Stage 1K commit.
 
 ## Stage 1L — Pixel-Aligned Desktop Assembly
-- **Status:** Completed — awaiting human visual approval (inspect http://127.0.0.1:4040/pricng).
+- **Status:** Completed — reviewed and recommended for approval; project owner authorized Stage 1M (Stage 1M instructions).
 - **Result:** `site/404.html` assembles every Stage 1B–1K layer in one `16:9` stage above a compact recovery readout; an identical control stage after the readout keeps Home first in focus order. See manifest `stage1lProductionAssembly`, `ADR-022`, QA §15.
 - **Scope:** Assemble the locked `16:9` coordinate-synced desktop stage in `site/404.html` and `site/assets/css/buddy.css` using percentage coordinates directly derived from `references/asset-manifest.json` so `room-base.webp`, extracted objects (`sticky-note`, `floppy-disk`), lighting layers, and the live CRT viewport stay locked together across `1920×1080`, `1440×900`, and `1280×720`.
 - **Inputs:** All Stage 1B–1K deliverables.
@@ -152,6 +152,8 @@
 - **Rollback:** Revert to pre-1L commit.
 
 ## Stage 1M — Responsive Mobile Composition (`390px` & `360px`)
+- **Status:** Completed — awaiting human visual approval.
+- **Result:** mobile camera = crop `316,84 416×416` of the master frame applied to both stages by one CSS formula (no separate artwork, no transform drift); readable CRT `h1`/prompt; compact operator readout with 44 px targets; visible Desk lamp / Monitor controls sharing the physical controllers; desktop readout readability bump. See manifest `stage1mMobileCamera`, `ADR-023`, QA §16.
 - **Scope:** Craft an intentional portrait close-up crop centered on Buddy's CRT monitor (`obj-07`–`obj-14`) using the real master artwork as the physical frame (never falling back to flat cartoons), keeping Buddy's face, dialogue, requested path, route suggestions, and `>= 44px` recovery buttons fully legible with zero horizontal overflow at `390px` and `360px`, plus graceful no-JS fallback.
 - **Inputs:** Stage 1L desktop assembly.
 - **Method:** CSS responsive framing (`object-position` / zoomed CRT focal stage + clean touch-friendly controls).

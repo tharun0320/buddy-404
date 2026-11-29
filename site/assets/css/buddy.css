@@ -96,11 +96,24 @@ body {
 .tag { color: var(--phosphor); margin-right: 0.35em; }
 
 .buddy-greeting-lead { color: var(--ink-dim); }
+.recovery__path { margin-top: 4px; }
+
+/* mobile room controls: only in the mobile camera layout (see below) */
+.recovery__room-controls { display: none; }
+.room-control {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; min-width: 44px; padding: 6px 12px;
+  font: 600 16px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--ink); background: #1d140c; border: 1px solid #8a6a42; border-radius: 2px; cursor: pointer;
+}
+/* state as text, not colour alone */
+.room-control[aria-pressed="true"]::after { content: "ON"; color: var(--phosphor); }
+.room-control[aria-pressed="false"]::after { content: "OFF"; color: var(--ink-dim); }
+.room-control[data-room-control="monitor"][aria-pressed="false"]::after { content: "STANDBY"; }
 .recovery__path { overflow-wrap: anywhere; }
 .recovery__suggestions { display: inline; }
 .requested-path { color: var(--ink); font: inherit; background: #1b130b; padding: 0 4px; border: 1px solid var(--rule); }
 .recovery__note { color: var(--ink-dim); }
-.recovery__title { display: none; }
 .recovery__caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
 .recovery a { color: var(--ink); text-underline-offset: 3px; }
@@ -108,7 +121,8 @@ body {
 
 /* suggestions rendered by main.js as ul > li > a.suggestion-link */
 .suggestion-list { list-style: none; margin: 0 0 0 0.4em; padding: 0; display: inline-flex; flex-wrap: wrap; gap: 4px 16px; }
-.suggestion-link { color: var(--phosphor) !important; font-weight: 600; }
+.suggestion-link { color: var(--phosphor) !important; font-weight: 600; padding: 1px 6px; border: 1px solid #3f6b35; background: #10180c; text-decoration: none; }
+.suggestion-link:hover, .suggestion-link:focus-visible { border-color: var(--phosphor); }
 .suggestion-row { display: inline-flex; gap: 8px; }
 .suggestion-path { font: inherit; color: var(--ink-dim); }
 .suggestion-desc { display: none; }
@@ -123,36 +137,75 @@ body {
 .rec-btn--primary { color: var(--phosphor); border-color: #5d944f; }
 [hidden] { display: none !important; }
 
-/* ---- interim narrow / portrait layout (Stage 1M will art-direct this) ----
-   The scene shows the whole room at full width as an illustration; everything
-   essential is readable in the readout below, and the page may scroll. */
-@media (max-width: 760px), (orientation: portrait) {
-  body { font-size: 15px; }
+/* ---- Stage 1M mobile camera: a close-up of the same room, not a miniature desktop ----
+   Applies to narrow, portrait and short-landscape screens (keep in sync with main.js).
+   The scene becomes a window onto a crop of the 1024x576 master frame (--cam-*, master px).
+   Both stages (visual + controls) are sized and offset by the same formula, so the room,
+   curved CRT clip, Buddy, text, LED, floppy layers, hotspots and lighting move together;
+   cqw = the scene width, so 1 master px = 100cqw / --cam-w. */
+@media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
+  :root { --cam-x: 316; --cam-y: 84; --cam-w: 416; --cam-h: 416; }
+  body { font-size: 16px; }
   .page { height: auto; min-height: 100vh; min-height: 100dvh; grid-template-rows: auto auto; align-content: start; }
-  .scene { height: calc(100vw * 9 / 16); }
+
+  .scene {
+    display: block;
+    position: relative;
+    justify-self: center;
+    width: min(100%, calc(100vh * var(--cam-w) / var(--cam-h)));
+    width: min(100%, calc(100svh * var(--cam-w) / var(--cam-h)));
+    aspect-ratio: var(--cam-w) / var(--cam-h);
+  }
+  .scene > .crt-stage {
+    position: absolute;
+    width: calc(100cqw * 1024 / var(--cam-w));
+    left: calc(-100cqw * var(--cam-x) / var(--cam-w));
+    top: calc(-100cqw * var(--cam-y) / var(--cam-w));
+  }
+
+  /* physical hotspots are cropped or too small to touch here: the readout's room controls replace
+     them, so the physical copies leave the tab order (one focusable copy per layout) */
+  .crt-stage--controls .crt-controls-layer,
+  .crt-stage--controls .room-hotspots-layer { display: none; }
+
+  /* CRT text sized for reading at phone scale; long dialogue moves to the readout */
+  .buddy-display__prompt { top: calc(306 / 576 * 100%); font-size: max(14px, calc(17 * var(--mpx))); }
+  .crt-stage[data-crt-mode="talk"] .buddy-display__headline { clip-path: none; }
+  .crt-stage[data-crt-mode="talk"] .buddy-display__prompt { visibility: hidden; }
+
+  /* compact operator readout: actions first (same as focus order), then Buddy + path, room controls, directory */
   .recovery {
     grid-template-columns: 100%;
-    grid-template-areas: "readout" "actions" "directory";
+    grid-template-areas: "actions" "readout" "controls" "directory";
     row-gap: 14px;
-    padding: 14px 16px 20px;
+    padding: 16px max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
-  .recovery__readout > * + * { margin-top: 8px; }
-  .recovery__suggestions { display: block; margin-top: 6px; }
+  .recovery__actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .rec-btn { justify-content: center; min-height: 44px; font-size: 16px; }
+  .recovery__readout > * + * { margin-top: 10px; }
+  .buddy-greeting-lead, .recovery__caption { font-size: 16px; }
+  .recovery__path { font-size: 14px; }
+  .recovery__suggestions { display: block; margin-top: 8px; }
   .suggestion-list { display: flex; margin: 0; }
-  .recovery__title { display: block; color: var(--phosphor); font: 400 26px/1.1 "VT323", ui-monospace, monospace; }
+  .suggestion-link { display: inline-flex; flex-direction: column; min-height: 44px; justify-content: center; font-size: 16px; }
+  .suggestion-desc { display: block; color: var(--ink-dim); font-weight: 400; font-size: 14px; }
+  /* the caption is Buddy's current line; once he has spoken it replaces the opening greeting */
   .recovery__caption { position: static; width: auto; height: auto; clip: auto; white-space: normal; color: var(--phosphor); }
   .recovery__caption:empty { display: none; }
-  .recovery__actions { justify-content: stretch; }
-  .rec-btn { flex: 1 1 100%; justify-content: center; min-height: 44px; font-size: 15px; }
-  .recovery__directory { justify-content: flex-start; flex-wrap: wrap; }
-  .recovery__directory a { min-height: 44px; display: inline-flex; align-items: center; }
-  .suggestion-desc { display: block; color: var(--ink-dim); font-weight: 400; }
+  .recovery__readout:has(.recovery__caption:not(:empty)) .buddy-greeting-lead { display: none; }
+
+  .recovery__room-controls { grid-area: controls; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .recovery__directory { justify-content: flex-start; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; }
+  .recovery__directory a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
 }
 
-/* compact readout on smaller desktops so the room keeps as much height as possible */
-@media (min-width: 761px) and (max-width: 1366px) and (orientation: landscape) {
-  body { font-size: 12px; }
-  .rec-btn { font-size: 12px; min-height: 30px; }
+/* small desktops: keep the readout compact but comfortably readable */
+@media (min-width: 761px) and (max-width: 1366px) and (orientation: landscape) and (min-height: 501px) {
+  .rec-btn { min-height: 32px; }
+}
+@media (min-width: 1367px) and (orientation: landscape) {
+  body { font-size: 14px; }
+  .rec-btn { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
