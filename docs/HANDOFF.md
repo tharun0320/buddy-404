@@ -1,4 +1,17 @@
-# HANDOFF.md — Stage 5.3 release candidate
+# HANDOFF.md — Stage 5.4 release candidate
+
+**STAGE 5.4 MOBILE INTERFACE POLISH COMPLETE — READY FOR PUBLIC DEPLOYMENT**
+
+Built on verified Stage 5.3 commit `bbe7a94` (237 passing tests). Rebuilt the cluttered multi-row mobile controls into a compact retro-game interface while preserving the desktop layout, mobile CRT close-up, Buddy's face, camera geometry, and all event contracts unchanged.
+
+- **Compact hardware toolbar.** Single horizontal row (`Lamp`, `Monitor`, `Terminal`, `Settings`) with crisp monochrome SVG icons, visible text labels, `ON`/`OFF`/`STANDBY` status indicators, and `>= 44×44 px` touch targets across `320×568`, `360×740`, `390×844`, `430×932`, `768×1024`, and `844×390` landscape. Terminal automatically hides during attack/rescue states so the remaining 3 controls balance evenly.
+- **Collapsible in-flow Settings panel.** Collapsed by default on mobile; holds `Buddy Sound Card`, `Language` (`EN`/`TA`/`HI`), `Readable view`, and `Directory and page details` with a clear `Close` action and `Escape` focus return. Never restarts or advances the story, never covers dialogue/games, and stays transparent on desktop (`0.0 px` desktop change).
+- **Verification.** `npm test -- --workers=2` passed **245/245** (8 new tests in `tests/stage5-4-mobile.spec.js`), **9 rendered mobile `axe-core` scans** returned **0 violations**, genuine HTTP `404` responses and all **6/6** locked artwork checksums matched unchanged. See [Stage 5.4 before/after captures](../references/analysis/stage5-4-mobile/README.md).
+- **Stage 6 gate.** Public deployment remains gated on explicit authorization; `.claude/launch.json` stays preserved and untracked.
+
+---
+
+## Stage 5.3 historical handoff
 
 **STAGE 5.3 CINEMATIC SOUND DESIGN COMPLETE — READY FOR PUBLIC DEPLOYMENT**
 

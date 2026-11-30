@@ -1,0 +1,53 @@
+{
+  "totalScans": 9,
+  "totalViolations": 0,
+  "axeScans": [
+    {
+      "label": "mobile-390-opening",
+      "violations": [],
+      "passes": 36
+    },
+    {
+      "label": "mobile-390-settings-open",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "mobile-390-ta-opening",
+      "violations": [],
+      "passes": 36
+    },
+    {
+      "label": "mobile-390-hi-opening",
+      "violations": [],
+      "passes": 36
+    },
+    {
+      "label": "mobile-390-terminal",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "mobile-390-memory",
+      "violations": [],
+      "passes": 36
+    },
+    {
+      "label": "mobile-390-backup",
+      "violations": [],
+      "passes": 39
+    },
+    {
+      "label": "mobile-390-reason",
+      "violations": [],
+      "passes": 36
+    },
+    {
+      "label": "mobile-390-ending-b",
+      "violations": [],
+      "passes": 36
+    }
+  ],
+  "http404Ok": true,
+  "artworkAllMatch": true
+}

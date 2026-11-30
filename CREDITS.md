@@ -121,6 +121,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Researched and verified **CC0 1.0** third-party hardware audio recordings on OpenGameArt.org (without bypassing Freesound login restrictions), processed and encoded `18` mono MP3 samples (`78,994 B` / `77.1 KiB` total) using headless Microsoft Edge `OfflineAudioContext` and `lamejs` (outside project dependencies), and stored them in `site/assets/audio/`.
   - Upgraded `site/assets/js/audio.js` into a hybrid single-`AudioContext` controller combining self-hosted recorded CC0 samples with existing original Web Audio synthesis, lazy on-demand decoding (`0` bytes before opt-in), grapheme-paced natural typing (`buddy-dialogue.js`), terminal input handling (`side-quests.js`), gameplay/Evergreen/silence cues (`story.js`, `main.js`), `docs/SOUND-DESIGN.md`, and `tests/stage5-3-audio.spec.js`.
 
+### Stage 5.4 — Mobile Interface Polish
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Redesigned the mobile control area into a compact single-row monochrome retro hardware toolbar (`Lamp`, `Monitor`, `Terminal`, `Settings`) with original inline 16×16 SVG icons and a collapsible in-flow Settings panel (`Buddy Sound Card`, `Language`, `Readable view`, `Directory and page details`) while keeping the desktop layout unchanged.
+  - Added localized toolbar/Settings keys in `site/assets/js/i18n.js`, added `tests/stage5-4-mobile.spec.js`, updated mobile disclosure test steps, ran 9 rendered mobile `axe-core` scans (0 violations), and captured before/after mobile evidence (`references/analysis/stage5-4-mobile/`).
+
 ---
 
 ## 2. Open-Source Libraries & Tools

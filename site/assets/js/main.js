@@ -71,6 +71,10 @@ function initPage() {
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
   const mobileLamp = document.querySelector('[data-room-control="lamp"]');
   const mobileMonitor = document.querySelector('[data-room-control="monitor"]');
+  const settingsToggle = document.querySelector('[data-settings-toggle]');
+  const settingsClose = document.querySelector('[data-settings-close]');
+  const mobileSettings = document.querySelector('[data-mobile-settings]');
+  const settingsDetailsSlot = document.querySelector('[data-settings-details-slot]');
   const talkBtn = document.querySelector('[data-talk-trigger]');
   const skipBtn = document.querySelector('[data-story-skip]');
   const panel = document.querySelector('#recovery');
@@ -102,6 +106,7 @@ function initPage() {
   // The CRT remains usable below these sizes through the same controls in the safety mount.
   const terminalFits = window.matchMedia('(min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine)');
   const dialogueFits = window.matchMedia('(min-width: 390px) and (min-height: 600px) and (orientation: portrait)');
+  const mobileLayout = window.matchMedia('(max-width: 760px), (orientation: portrait), (max-height: 500px)');
 
   // Buddy: replace the static fallback face with the live one, then wake (Home is already usable).
   const face = createBuddyFace({ id: 'buddy-face-svg', expression: 'asleep' });
@@ -120,6 +125,7 @@ function initPage() {
   const floppy = initFloppy(stage, { eventRoot: page }); // lifted by the Stage 3 rescue
 
   let readable = false;
+  let settingsOpen = false;
   let resumeExpression = opening;
   details.open = false;
 
@@ -139,10 +145,13 @@ function initPage() {
     const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
     const panelMount = inGlass ? screenMount : safetyMount;
     const lineMount = storyCard.querySelector('[data-story-dialogue]') ?? (separateGlassLine ? glassDialogue : panel);
-    const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+    const isMobile = mobileLayout.matches;
+    const detailsMount = isMobile ? settingsDetailsSlot : panel;
+    const focused = (panel.contains(document.activeElement) || mobileSettings.contains(document.activeElement)) ? document.activeElement : null;
 
     if (panel.parentElement !== panelMount) panelMount.append(panel);
     if (dialogueLine.parentElement !== lineMount) lineMount.prepend(dialogueLine);
+    if (details.parentElement !== detailsMount) detailsMount.append(details);
 
     stage.dataset.crtMode = on ? (side ? 'utility' : mode) : 'standby';
     panel.dataset.side = side?.kind ?? '';
@@ -155,6 +164,16 @@ function initPage() {
     telephoneControl.hidden = !(on && story.connectionActive && !side);
     telephoneControl.toggleAttribute('data-story-target', !telephoneControl.hidden);
     for (const control of terminalControls) control.hidden = !(on && !side && TERMINAL_SCENES.has(story.scene));
+    settingsToggle.hidden = !isMobile;
+    settingsToggle.setAttribute('aria-expanded', String(isMobile && settingsOpen));
+    mobileSettings.hidden = isMobile && !settingsOpen;
+    if (isMobile) {
+      mobileSettings.setAttribute('role', 'region');
+      mobileSettings.setAttribute('aria-label', tr('settingsPanelLabel'));
+    } else {
+      mobileSettings.removeAttribute('role');
+      mobileSettings.removeAttribute('aria-label');
+    }
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
@@ -228,7 +247,7 @@ function initPage() {
       link.dataset.realPrefix = tr('realPagePrefix');
       setLang(link, locale);
     }
-    const note = panel.querySelector('[data-fallback-note]');
+    const note = details.querySelector('[data-fallback-note]');
     note.textContent = tr('noMatch');
     setLang(note, locale);
     langSelect.value = locale;
@@ -304,7 +323,21 @@ function initPage() {
     audio.cue(on ? 'wake' : 'sleep');
   };
   for (const button of powerBtns) button.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
-  for (const query of [terminalFits, dialogueFits]) query.addEventListener('change', renderDisplay);
+  for (const query of [terminalFits, dialogueFits, mobileLayout]) query.addEventListener('change', renderDisplay);
+  const setSettingsOpen = (open, { restoreFocus = false } = {}) => {
+    settingsOpen = Boolean(open);
+    renderDisplay();
+    if (settingsOpen && mobileLayout.matches) settingsClose.focus();
+    else if (restoreFocus && !settingsToggle.hidden) settingsToggle.focus();
+  };
+  settingsToggle.addEventListener('click', () => setSettingsOpen(!settingsOpen, { restoreFocus: settingsOpen }));
+  settingsClose.addEventListener('click', () => setSettingsOpen(false, { restoreFocus: true }));
+  mobileSettings.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileLayout.matches && settingsOpen) {
+      e.preventDefault();
+      setSettingsOpen(false, { restoreFocus: true });
+    }
+  });
   readableToggle.addEventListener('click', () => {
     readable = !readable;
     details.open = readable;

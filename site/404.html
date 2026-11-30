@@ -129,20 +129,40 @@
           </section>
         </div>
         <div class="recovery__room-controls" aria-label="Room controls" data-i18n-label="roomControlsLabel" role="group">
-          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" data-i18n="deskLamp" data-i18n-label="deskLamp" aria-pressed="true" hidden>Desk lamp</button>
-          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" data-i18n="monitor" data-i18n-label="monitorPower" aria-pressed="true" hidden>Monitor</button>
-          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n="terminal" data-i18n-label="openTerminal" hidden>Terminal</button>
+          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" data-i18n-label="deskLamp" aria-pressed="true" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3h6l2 5H3l2-5ZM8 8v5M5 13h6" /></svg>
+            <span class="room-control__label" data-i18n="lampShort">Lamp</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" data-i18n-label="monitorPower" aria-pressed="true" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v4.5M5.2 4.6a4.7 4.7 0 1 0 5.6 0" /></svg>
+            <span class="room-control__label" data-i18n="monitor">Monitor</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n-label="openTerminal" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 5l3 3-3 3M8 11h4.5" /></svg>
+            <span class="room-control__label" data-i18n="terminal">Terminal</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="settings" data-settings-toggle aria-label="Settings" data-i18n-label="settings" aria-expanded="false" aria-controls="mobile-settings" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5h11M2.5 11h11M5.5 3.5v3M10.5 9.5v3" /></svg>
+            <span class="room-control__label" data-i18n="settings">Settings</span>
+          </button>
         </div>
-        <div class="safety__tools">
-          <button class="sound-card" type="button" data-sound-card data-i18n="soundCard" aria-pressed="false" hidden>Buddy Sound Card</button>
-          <label class="lang-select" data-lang-control hidden><span data-i18n="language">Language</span>
-            <select data-lang-select>
-              <option value="en" lang="en">English</option>
-              <option value="ta" lang="ta">தமிழ்</option>
-              <option value="hi" lang="hi">हिन्दी</option>
-            </select>
-          </label>
-          <button class="readable-toggle" type="button" data-readable-toggle data-i18n="readable" aria-pressed="false" aria-controls="recovery" hidden>Readable view</button>
+        <div class="mobile-settings" id="mobile-settings" data-mobile-settings hidden>
+          <div class="mobile-settings__header">
+            <span class="mobile-settings__title" data-i18n="settings">Settings</span>
+            <button type="button" class="mobile-settings__close" data-settings-close aria-label="Close settings" data-i18n="closeSettings" data-i18n-label="closeSettingsLabel">Close</button>
+          </div>
+          <div class="safety__tools">
+            <button class="sound-card" type="button" data-sound-card data-i18n="soundCard" aria-pressed="false" hidden>Buddy Sound Card</button>
+            <label class="lang-select" data-lang-control hidden><span data-i18n="language">Language</span>
+              <select data-lang-select>
+                <option value="en" lang="en">English</option>
+                <option value="ta" lang="ta">தமிழ்</option>
+                <option value="hi" lang="hi">हिन्दी</option>
+              </select>
+            </label>
+            <button class="readable-toggle" type="button" data-readable-toggle data-i18n="readable" aria-pressed="false" aria-controls="recovery" hidden>Readable view</button>
+          </div>
+          <div class="mobile-settings__details" data-settings-details-slot></div>
         </div>
         <p class="sr-only" data-buddy-live aria-live="polite" aria-atomic="true"></p>
       </div>

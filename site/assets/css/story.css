@@ -379,8 +379,30 @@ html:is([lang="ta"], [lang="hi"]) .safety .room-control {
 .safety .side-panel button, .safety .terminal__input { min-height: 44px; min-width: 44px; }
 
 @media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
-  .safety__tools { justify-content: space-between; }
-  .sound-card, .lang-select select { min-height: 44px; }
+  .mobile-settings .safety__tools { display: grid; gap: 8px; justify-content: stretch; }
+  .mobile-settings .sound-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    background: #1a120a;
+    border: 1px solid #453422;
+    text-align: left;
+  }
+  .mobile-settings .lang-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    gap: 10px;
+  }
+  .mobile-settings .lang-select select { min-height: 44px; min-width: 120px; }
+  .mobile-settings .readable-toggle { justify-self: start; min-height: 44px; }
+  html:is([lang="ta"], [lang="hi"]) .safety .room-control__label { font-size: 10px; line-height: 1.28; }
+  html:is([lang="ta"], [lang="hi"]) .safety .room-control::after { font-size: 9px; line-height: 1.25; }
 }
 
 [data-story-screen="10"] .recovery__actions .rec-btn { background: transparent; border-color: #739368; }

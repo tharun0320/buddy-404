@@ -238,7 +238,10 @@ for (const [locale, home, prompt, suggestLabel, s02Snippet] of [
   test(`${locale} recovery: translated essentials, accurate lang attributes, real navigation, no overflow`, async ({ page }) => {
     for (const [w, h] of [[1917, 918], [360, 740], [320, 568]]) {
       await open(page, '/pricng', { size: [w, h] });
+      const settingsBtn = page.locator('[data-settings-toggle]');
+      if (await settingsBtn.isVisible()) await settingsBtn.click();
       await page.getByLabel('Language').selectOption(locale);
+      if (await settingsBtn.isVisible()) await page.locator('[data-settings-close]').click();
       const homeLink = page.getByRole('link', { name: home });
       await expect(homeLink).toHaveAttribute('href', '/');
       await expect(homeLink).toHaveAttribute('lang', locale);

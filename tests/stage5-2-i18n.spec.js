@@ -5,7 +5,14 @@ const talk = (page) => page.locator('[data-talk-trigger]');
 const skip = (page) => page.locator('[data-story-skip]');
 const state = (page) => page.evaluate(() => window.BUDDY_STORY.getState());
 const dialogue = (page) => page.locator('[data-buddy-dialogue]');
-const selectLang = (page, locale) => page.locator('[data-lang-select]').selectOption(locale);
+const selectLang = async (page, locale) => {
+  const toggle = page.locator('[data-settings-toggle]');
+  const panel = page.locator('[data-mobile-settings]');
+  const openedHere = (await toggle.isVisible()) && (await panel.isHidden());
+  if (openedHere) await toggle.click();
+  await page.locator('[data-lang-select]').selectOption(locale);
+  if (openedHere) await page.locator('[data-settings-close]').click();
+};
 
 async function open(page, path = '/pricng?fresh', { size = [1366, 768], motion = 'reduce' } = {}) {
   await page.clock.install();
