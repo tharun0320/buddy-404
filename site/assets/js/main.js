@@ -69,6 +69,7 @@ function initPage() {
   const viewport = stage.querySelector('.crt-screen-viewport');
   const led = stage.querySelector('[data-power-led]');
   const page = document.querySelector('main.page');
+  const desktopPower = controls.querySelector('[data-monitor-power]');
   const powerBtns = [...document.querySelectorAll('[data-monitor-power]')]; // physical button + mobile control
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
   const mobileLamp = document.querySelector('[data-room-control="lamp"]');
@@ -142,18 +143,20 @@ function initPage() {
   function renderDisplay() {
     const on = stage.dataset.monitor === 'on';
     const isMobile = mobileLayout.matches;
+    const desktopStandby = !on && !isMobile;
     const readable = isMobile && mobileReadable;
     const inGlass = on && terminalFits.matches && !readable;
     const { view } = story; // opening | buddy | takeover | utility
     const talking = on && view !== 'opening';
     const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover', utility: 'utility' }[view];
     const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
-    const panelMount = inGlass ? screenMount : safetyMount;
+    const panelMount = inGlass || desktopStandby ? screenMount : safetyMount;
     const lineMount = storyCard.querySelector('[data-story-dialogue]') ?? (separateGlassLine ? glassDialogue : panel);
     const detailsMount = isMobile ? settingsDetailsSlot : panel;
     const focused = (panel.contains(document.activeElement) || mobileSettings.contains(document.activeElement)) ? document.activeElement : null;
 
     if (panel.parentElement !== panelMount) panelMount.append(panel);
+    panel.hidden = desktopStandby;
     if (dialogueLine.parentElement !== lineMount) lineMount.prepend(dialogueLine);
     if (details.parentElement !== detailsMount) detailsMount.append(details);
 
@@ -181,7 +184,7 @@ function initPage() {
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
-    details.hidden = inGlass;
+    details.hidden = inGlass || desktopStandby;
     suggestions.hidden = !hasMatch || Boolean(side) || (talking && !readable && !story.showRealRoute);
     talkBtn.hidden = !on || !story.hasChoice || Boolean(side);
     if (homeReplayBtn) {
@@ -197,7 +200,9 @@ function initPage() {
     readableToggle.hidden = !(on && isMobile);
     readableToggle.setAttribute('aria-pressed', String(readable));
     syncRoomControlStates();
-    if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
+    if (focused && desktopStandby && panel.contains(focused)) {
+      desktopPower.focus();
+    } else if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
       // A story choice that disappears hands focus to the next choice, never to Home (no accidental exit).
       const storyControl = focused === talkBtn || focused === skipBtn || storyCard.contains(focused);
       const fallback = homeLink.hidden ? (talkBtn.hidden ? panel : talkBtn) : homeLink;
@@ -334,6 +339,11 @@ function initPage() {
     audio.cue(on ? 'wake' : 'sleep');
   };
   for (const button of powerBtns) button.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
+  document.querySelector('.skip-link').addEventListener('click', (event) => {
+    if (!panel.hidden) return;
+    event.preventDefault();
+    desktopPower.focus();
+  });
   for (const query of [terminalFits, dialogueFits, mobileLayout]) query.addEventListener('change', renderDisplay);
   const setSettingsOpen = (open, { restoreFocus = false } = {}) => {
     settingsOpen = Boolean(open);

@@ -324,18 +324,6 @@ body {
   .mobile-settings__details:empty { display: none; }
 }
 
-/* On pointer desktops, standby uses the same 30px dock so the physical switch stays put. */
-@media (min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine) {
-  .safety:has(.recovery__status:not([hidden])):not(:has(.recovery__details[open])):has(.readable-toggle[aria-pressed="false"]) {
-    padding-block: 0;
-    display: flex; align-items: center; gap: 12px; /* recovery and the tools share one 30px row */
-    [data-safety-mount] { margin-inline: 0; }
-    .safety__tools { margin-inline-start: auto; }
-    .recovery { display: flex; align-items: center; gap: 12px; min-height: 30px; }
-    .rec-btn, .suggestion-link { min-height: 26px; }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .buddy-display { transition: none; }
 }

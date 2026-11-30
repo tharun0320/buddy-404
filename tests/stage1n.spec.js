@@ -10,16 +10,35 @@ for (const [width, height] of [[320, 568], [360, 740]]) {
   });
 }
 
-test('monitor standby keeps the error context visible beside recovery', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/pricng');
-  await page.getByRole('button', { name: 'Monitor power' }).click();
-  await expect(page.locator('.buddy-display')).toHaveCSS('opacity', '0');
-  await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeInViewport();
-  await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport();
-  await page.getByRole('button', { name: 'Monitor power' }).click();
-  await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeHidden();
-});
+for (const [path, code] of [['/', 200], ['/unknown/standby/check', 404]]) {
+  test('desktop standby keeps only sound and language at ' + path, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    expect((await page.goto(path)).status()).toBe(code);
+    const home = page.getByRole('link', { name: 'Return home' });
+    const power = page.getByRole('button', { name: 'Monitor power', exact: true });
+    const switchPosition = await power.boundingBox();
+    await home.focus();
+    await page.evaluate(() => window.BUDDY_ROOM.setMonitor(false));
+    await expect(page.locator('.buddy-display')).toHaveCSS('opacity', '0');
+    await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(0);
+    await expect(page.locator('[data-recovery-status]')).toBeHidden();
+    await expect(page.locator('[data-recovery-details]')).toBeHidden();
+    await expect(home).toHaveCount(0);
+    await expect(power).toBeFocused();
+    expect(await power.boundingBox()).toEqual(switchPosition);
+    await expect(page.locator('.safety__tools button:visible, .safety__tools select:visible')).toHaveCount(2);
+    const dock = await page.locator('.safety').boundingBox();
+    const language = await page.locator('[data-lang-select]').boundingBox();
+    expect(dock.height).toBeCloseTo(30, 0);
+    expect(1366 - language.x - language.width).toBeCloseTo(16, 0);
+    await page.locator('.skip-link').focus();
+    await page.keyboard.press('Enter');
+    await expect(power).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(page.locator('.crt-screen-viewport').getByRole('link', { name: 'Return home' })).toBeVisible();
+  });
+}
 
 test('the mobile dialogue live region exists before the first line', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

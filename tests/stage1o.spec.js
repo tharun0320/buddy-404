@@ -71,7 +71,7 @@ test('intro lines, expressions and stay events use the same terminal after stand
     expect(await power.boundingBox()).toEqual(poweredPosition);
     await expect(glass.getByRole('link')).toHaveCount(0);
     await expect(talk).toBeHidden();
-    await expect(page.locator('[data-safety-mount]').getByRole('link', { name: 'Return home' })).toBeInViewport();
+    await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(0);
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'standby');
     await power.click();
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'normal');

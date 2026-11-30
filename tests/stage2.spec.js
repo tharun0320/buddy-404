@@ -202,7 +202,7 @@ test('monitor standby pauses the trace and restores scene, LED and card', async 
   await power.click();
   await page.clock.runFor(60_000);
   expect(await scene(page)).toBe('conversation');
-  await expect(page.locator('[data-safety-mount]').getByRole('link', { name: 'Return home' })).toBeVisible();
+  await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(0);
   await power.click();
   await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'normal');
   await page.clock.runFor((await state(page)).traceRemaining - 1);

@@ -355,7 +355,7 @@ test('standby closes an optional panel and keeps the story where it was', async 
   const power = page.getByRole('button', { name: 'Monitor power' });
   await power.click();
   await expect(page.locator('.terminal')).toHaveCount(0);
-  await expect(page.locator('[data-safety-mount]').getByRole('link', { name: 'Return home' })).toBeVisible();
+  await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(0);
   await power.click();
   expect(await scene(page)).toBe('opening');
   await expect(talk(page)).toHaveText('Stay with Buddy');

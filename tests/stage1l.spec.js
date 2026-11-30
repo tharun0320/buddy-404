@@ -109,9 +109,10 @@ test.describe('Stage 1L production assembly', () => {
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'standby');
     await expect(power).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'asleep');
-    await expect(page.locator('a[data-home-link]')).toBeVisible();
+    await expect(page.locator('a[data-home-link]')).toBeHidden();
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await power.click();
+    await expect(page.locator('.crt-screen-viewport a[data-home-link]')).toBeVisible();
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'normal');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
     await expect(page.locator('[data-room-stage]')).toHaveAttribute('data-lighting', 'dim'); // monitor and lamp are independent

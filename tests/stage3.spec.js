@@ -328,7 +328,7 @@ test('standby keeps the selection and settles a copy in progress', async ({ page
   const power = page.getByRole('button', { name: 'Monitor power' });
   await power.click();
   await expect(card(page)).toBeHidden();
-  await expect(page.locator('[data-safety-mount]').getByRole('link', { name: 'Return home' })).toBeVisible();
+  await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(0);
   await power.click();
   expect((await state(page)).selection).toEqual(['PERSONALITY.SYS', 'FIRST_BOOT.LOG', 'JOKES.TXT']);
   await expect(page.locator('.bk-status')).toHaveText('USED 640 KB OF 1,440 KB · FREE 800 KB');
