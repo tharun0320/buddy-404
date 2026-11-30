@@ -11,7 +11,7 @@ export const LANGUAGE_NAMES = Object.freeze({ en: 'English', ta: 'தமிழ�
 
 const EN = Object.freeze({
   // Recovery & chrome
-  noMatch: 'This page is not here. Use Return home to go back to /.',
+  noMatch: 'Could not match. See directory.',
   skip: 'Skip to recovery controls',
   notFound: "The page you're looking for isn't here.",
   status: '404 · Page not found',
@@ -24,8 +24,12 @@ const EN = Object.freeze({
   open: 'Open {label}',
   suggest: 'Did you mean {path}?',
   realPagePrefix: 'Real page:\u00a0',
-  details: 'Page details',
+  details: 'Directory and page details',
   requested: 'Requested address',
+  directory: 'Evergreen directory',
+  about: 'About',
+  pricing: 'Pricing',
+  contact: 'Contact',
   readable: 'Readable view',
   language: 'Language',
   storyNote: '',
@@ -205,7 +209,7 @@ const EN = Object.freeze({
   termHelp5: 'RESET BUDDY .. FORGET THE SAVED ENDING IN THIS BROWSER',
   termDirVol: ' VOLUME IN DRIVE C IS BUDDY',
   termDirReason: ' REASON.TXT        READ-ONLY  (RECOVERED)',
-  termDirReal: ' REAL PAGE:   /',
+  termDirReal: ' REAL PAGES:  /   /about/   /pricing/   /contact/',
   termStatusA1: 'LAST OPERATION: SUCCESSFUL',
   termStatusA2: 'VISITOR ROUTED HOME SAFELY.',
   termStatusA3: 'BUDDY: OFFLINE.',
@@ -235,7 +239,7 @@ const EN = Object.freeze({
 
 const TA = Object.freeze({
   // Recovery & chrome
-  noMatch: 'இந்தப் பக்கம் இங்கே இல்லை. / முகப்புக்குச் செல்ல முகப்புக்குத் திரும்பவும் என்பதைப் பயன்படுத்தவும்.',
+  noMatch: 'பொருந்தும் பக்கம் இல்லை. கீழே உள்ள அடைவைப் பார்க்கவும்.',
   skip: 'மீட்புக் கட்டுப்பாடுகளுக்குச் செல்லவும்',
   notFound: 'நீங்கள் தேடும் பக்கம் இங்கே இல்லை.',
   status: '404 · பக்கம் கிடைக்கவில்லை',
@@ -248,8 +252,12 @@ const TA = Object.freeze({
   open: '{label} பக்கத்தைத் திறக்கவும்',
   suggest: '{path} பக்கமா?',
   realPagePrefix: 'உண்மைப் பக்கம்:\u00a0',
-  details: 'பக்க விவரங்கள்',
+  details: 'அடைவு மற்றும் பக்க விவரங்கள்',
   requested: 'கேட்கப்பட்ட முகவரி',
+  directory: 'Evergreen அடைவு',
+  about: 'எங்களைப் பற்றி',
+  pricing: 'விலை',
+  contact: 'தொடர்பு',
   readable: 'எளிதில் படிக்கும் காட்சி',
   language: 'மொழி',
   storyNote: '',
@@ -429,7 +437,7 @@ const TA = Object.freeze({
   termHelp5: 'RESET BUDDY .. இந்த உலாவியில் சேமித்த முடிவை அழி',
   termDirVol: ' C வட்டின் பெயர்: BUDDY',
   termDirReason: ' REASON.TXT        படிக்க மட்டும் (மீட்கப்பட்டது)',
-  termDirReal: ' உண்மைப் பக்கம்:  /',
+  termDirReal: ' உண்மைப் பக்கங்கள்:  /   /about/   /pricing/   /contact/',
   termStatusA1: 'கடைசி செயல்பாடு: வெற்றி',
   termStatusA2: 'பார்வையாளர் பாதுகாப்பாக முகப்புக்கு அனுப்பப்பட்டார்.',
   termStatusA3: 'BUDDY: ஆஃப்லைன்.',
@@ -459,7 +467,7 @@ const TA = Object.freeze({
 
 const HI = Object.freeze({
   // Recovery & chrome
-  noMatch: 'यह पेज यहाँ नहीं है। / पर वापस जाने के लिए मुखपृष्ठ पर जाएँ का उपयोग करें।',
+  noMatch: 'मिलता-जुलता पेज नहीं मिला। नीचे निर्देशिका देखें।',
   skip: 'रिकवरी नियंत्रणों पर जाएँ',
   notFound: 'आप जो पेज खोज रहे हैं, वह यहाँ नहीं है।',
   status: '404 · पेज नहीं मिला',
@@ -472,8 +480,12 @@ const HI = Object.freeze({
   open: '{label} पेज खोलें',
   suggest: 'क्या आप {path} खोज रहे थे?',
   realPagePrefix: 'असली पेज:\u00a0',
-  details: 'पेज विवरण',
+  details: 'निर्देशिका और पेज विवरण',
   requested: 'माँगा गया पता',
+  directory: 'Evergreen निर्देशिका',
+  about: 'परिचय',
+  pricing: 'मूल्य',
+  contact: 'संपर्क',
   readable: 'पढ़ने योग्य दृश्य',
   language: 'भाषा',
   storyNote: '',
@@ -653,7 +665,7 @@ const HI = Object.freeze({
   termHelp5: 'RESET BUDDY .. इस ब्राउज़र में सहेजा अंत मिटाएँ',
   termDirVol: ' ड्राइव C का नाम: BUDDY',
   termDirReason: ' REASON.TXT        केवल पढ़ने योग्य (बरामद)',
-  termDirReal: ' असली पेज:  /',
+  termDirReal: ' असली पेज:  /   /about/   /pricing/   /contact/',
   termStatusA1: 'अंतिम कार्य: सफल',
   termStatusA2: 'आगंतुक को सुरक्षित घर भेजा गया।',
   termStatusA3: 'BUDDY: ऑफ़लाइन।',
@@ -685,9 +697,9 @@ export const MESSAGES = Object.freeze({ en: EN, ta: TA, hi: HI });
 
 // Destination names for the allowlisted route.
 const PAGE_NAMES = Object.freeze({
-  en: { '/': 'Buddy Home' },
-  ta: { '/': 'Buddy முகப்பு' },
-  hi: { '/': 'Buddy मुखपृष्ठ' },
+  en: { '/': 'Evergreen Home', '/about/': 'About Evergreen', '/pricing/': 'Pricing', '/contact/': 'Contact' },
+  ta: { '/': 'Evergreen முகப்பு', '/about/': 'Evergreen பற்றிய', '/pricing/': 'விலை', '/contact/': 'தொடர்பு' },
+  hi: { '/': 'Evergreen मुखपृष्ठ', '/about/': 'Evergreen परिचय', '/pricing/': 'मूल्य', '/contact/': 'संपर्क' },
 });
 
 /**

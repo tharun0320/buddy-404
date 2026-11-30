@@ -114,12 +114,17 @@
             <p class="recovery__lang-note" data-i18n="storyNote" hidden></p>
             <div class="recovery__suggestions" data-suggestions hidden></div>
             <details class="recovery__details" data-recovery-details open>
-              <summary data-i18n="details">Page details</summary>
+              <summary data-i18n="details">Directory and page details</summary>
               <p class="recovery__address" hidden>
                 <span data-i18n="requested">Requested address</span>
                 <code class="requested-path" data-requested-path translate="no"></code>
               </p>
-              <p class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript. Use Return home above to go back to /.</p>
+              <p class="recovery__note" data-fallback-note>Buddy can’t check the address without JavaScript. The Evergreen directory below is available.</p>
+              <nav class="recovery__directory" aria-label="Evergreen directory" data-i18n-label="directory">
+                <a href="/about/" data-i18n="about">About</a>
+                <a href="/pricing/" data-i18n="pricing">Pricing</a>
+                <a href="/contact/" data-i18n="contact">Contact</a>
+              </nav>
             </details>
           </section>
         </div>

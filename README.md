@@ -14,8 +14,8 @@ Stay to talk with him, inspect the hardware on his desk, and decide what happens
 
 ## Features
 
-- **Genuine HTTP `404` recovery:** Real Home navigation (`/`, `HTTP 200` cinematic Buddy demo) works immediately on load, in a fresh tab, and with JavaScript disabled, while every missing route returns genuine `HTTP 404`.
-- **Interactive 1995 computer room:** One unified photographic CRT workspace for both `/` and `404` pages with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `STATUS`, `ABOUT`, `RESET BUDDY`).
+- **Genuine HTTP `404` recovery:** Real navigation to Evergreen's four human-written pages (`/`, `/about/`, `/pricing/`, `/contact/`, all `HTTP 200`) works immediately on load, in a fresh tab, and with JavaScript disabled, while every missing route returns genuine `HTTP 404`.
+- **Interactive 1995 computer room:** One photographic CRT workspace on every missing route, with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `STATUS`, `ABOUT`, `RESET BUDDY`).
 - **Four endings with revisit memory:** Every playthrough resolves to one of four endings stored only in local browser storage (`buddy404.outcome`), resettable at any time via `?fresh`, **Replay story**, or `RESET BUDDY`.
 - **Full localization with visual parity:** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) render inside the same CRT and room layout using self-hosted SIL OFL 1.1 fonts (Tamil and Hindi dialogue are AI-assisted drafts awaiting native-speaker review).
 - **Opt-in 1995 hardware audio:** Starts silent on every visit with a permanent mute control; combines 18 lazy-loaded CC0 1.0 mechanical hardware recordings (`77.1 KiB` total) with original Web Audio synthesis.

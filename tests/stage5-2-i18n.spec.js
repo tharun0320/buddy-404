@@ -182,8 +182,7 @@ test.describe('Stage 5.2 live language switching without losing state', () => {
     await advanceTo(page, '06');
     await selectLang(page, 'hi');
     await expect(page.locator('[data-story-card]')).toContainText(t('s06FreeTagline', 'hi'));
-    await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-    await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
+    await expect(page.locator('[data-suggestions] a')).toHaveAttribute('href', '/pricing/');
     expect((await state(page)).screen).toBe('06');
 
     // Screen 10 decision ("Don't save me" preserved in EN, translated in TA/HI)

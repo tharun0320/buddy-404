@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 const talk = (page) => page.locator('[data-talk-trigger]');
 const state = (page) => page.evaluate(() => window.BUDDY_STORY.getState());
 const dialogue = (page) => page.locator('[data-buddy-dialogue]');
-async function open(page, path = '/pricng?fresh', size = [1366, 768], status = 404) {
+async function open(page, path = '/pricng?fresh', size = [1366, 768]) {
   await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: size[0], height: size[1] });
-  expect((await page.goto(path)).status()).toBe(status);
+  expect((await page.goto(path)).status()).toBe(404);
   await page.waitForFunction(() => window.BUDDY_STORY);
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
 }
@@ -16,8 +16,7 @@ test('screens 01–04 keep real recovery and present three deliberate introducto
   await open(page);
   await expect(page).toHaveTitle('404 – Not Found');
   await expect(talk(page)).toHaveText('Stay with Buddy');
-  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
-  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
   expect((await state(page)).screen).toBe('01');
   await page.clock.runFor(25_000);
   expect((await state(page)).screen).toBe('01');
@@ -189,38 +188,14 @@ test('screen 16 reveals the real paused trace and screen 17 reflects the committ
 });
 
 
-test('the HTTP 200 homepage demo plays the original fictional pricing scene and warning', async ({ page }) => {
-  await open(page, '/', [1366, 768], 200);
-  await expect(page).toHaveTitle('404: NOT FOUND — Demo');
-  await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toBeVisible();
-  await expect(page.locator('[data-crt-error]')).toHaveText("The page you're looking for isn't here.");
-  await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', 'happy');
-  await expect(talk(page)).toHaveText('Stay with Buddy');
-  await advanceTo(page, '06');
-  const card = page.locator('[data-story-card]');
-  for (const line of ['FREE PLAN', '$49/month', 'Free has never been more affordable.']) {
-    await expect(card).toContainText(line);
-  }
-  await expect(card.locator('a')).toHaveCount(0);
-  await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
-  await advanceTo(page, '07');
-  await expect(dialogue(page)).toHaveText("Don't click that! It made the whole page up. It's charging you for being free.");
-  await advanceTo(page, '08');
-  await expect(page).toHaveURL('http://127.0.0.1:4040/');
-});
-
-test('Evergreen preserves the pricing joke without linking deleted routes, and Return home restores Buddy root', async ({ page }) => {
+test('Evergreen and Buddy keep their own destinations and the suggested page returns real Pricing', async ({ page }) => {
   await open(page);
   await advanceTo(page, '06');
-  await expect(page.locator('[data-story-card]')).toContainText('$49/month');
-  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-  const home = page.getByRole('link', { name: 'Return home' });
-  await expect(home).toHaveAttribute('href', '/');
-  const [response] = await Promise.all([page.waitForNavigation(), home.click()]);
+  const real = page.locator('[data-suggestions] a');
+  await expect(real).toHaveAttribute('href', '/pricing/');
+  const [response] = await Promise.all([page.waitForNavigation(), real.click()]);
   expect(response.status()).toBe(200);
-  await expect(page).toHaveURL('http://127.0.0.1:4040/');
-  await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
+  await expect(page).toHaveURL(/[/]pricing[/]$/);
   expect(await page.evaluate(() => localStorage.getItem('buddy404.outcome'))).toBeNull();
 });
 

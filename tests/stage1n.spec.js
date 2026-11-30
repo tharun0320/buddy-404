@@ -1,16 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 for (const [width, height] of [[320, 568], [360, 740]]) {
-  test(`recovery shows Return home on the first screen at ${width}px without deleted suggestions`, async ({ page }) => {
+  test(`recovery shows the genuine destination on the first screen at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/pricng');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Did you mean \/pricing\// })).toBeInViewport({ ratio: 0.99 });
     await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport({ ratio: 0.99 });
   });
 }
 
-for (const [path, code] of [['/', 200], ['/unknown/standby/check', 404]]) {
+for (const [path, code] of [['/pricng', 404], ['/unknown/standby/check', 404]]) {
   test('desktop standby keeps only sound and language at ' + path, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.emulateMedia({ reducedMotion: 'reduce' });

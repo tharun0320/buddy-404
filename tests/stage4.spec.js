@@ -47,8 +47,7 @@ test.describe('pure side-quest rules', () => {
     const dir = (info) => runCommand('DIR', info).lines.join('\n');
     expect(dir({})).not.toContain('REASON.TXT');
     expect(dir({ backup: ['JOKES.TXT'], revealed: true })).toContain('REASON.TXT');
-    expect(dir({})).toContain('REAL PAGE:   /');
-    expect(dir({})).not.toContain('/pricing/');
+    expect(dir({})).toContain('/pricing/');
     expect(runCommand('status', { ending: 'A' }).lines).toEqual(['LAST OPERATION: SUCCESSFUL', 'VISITOR ROUTED HOME SAFELY.', 'BUDDY: OFFLINE.']);
   });
   test('locales: en, ta, hi with English fallback', () => {
@@ -141,8 +140,7 @@ test('terminal: keyboard hotspot, five commands, inert input, Escape/Close resto
   for (const c of ['DIR', 'STATUS', 'ABOUT', 'RESET BUDDY']) await expect(terminalLog(page)).toContainText(c);
   await command(page, 'Dir');
   await expect(terminalLog(page)).toContainText('VISITOR_0404.DAT     640 KB');
-  await expect(terminalLog(page)).toContainText('REAL PAGE:   /');
-  await expect(terminalLog(page)).not.toContainText('/about/');
+  await expect(terminalLog(page)).toContainText('/about/');
   await expect(terminalLog(page)).not.toContainText('REASON.TXT');
   await command(page, 'STATUS');
   await expect(terminalLog(page)).toContainText('BUDDY v0.1 .......... ONLINE');
@@ -233,9 +231,9 @@ test('mobile terminal: room control, touch command keys, same panel across resiz
   await expect(control).toBeFocused();
 });
 
-for (const [locale, home, prompt, s02Snippet] of [
-  ['ta', 'முகப்புக்குத் திரும்பவும்', 'நீங்கள் தேடும் பக்கம் இங்கே இல்லை.', 'நீங்கள் நின்றீர்களா?'],
-  ['hi', 'मुखपृष्ठ पर जाएँ', 'आप जो पेज खोज रहे हैं, वह यहाँ नहीं है।', 'आप रुक गए?'],
+for (const [locale, home, prompt, suggestLabel, s02Snippet] of [
+  ['ta', 'முகப்புக்குத் திரும்பவும்', 'நீங்கள் தேடும் பக்கம் இங்கே இல்லை.', '/pricing/ பக்கமா?', 'நீங்கள் நின்றீர்களா?'],
+  ['hi', 'मुखपृष्ठ पर जाएँ', 'आप जो पेज खोज रहे हैं, वह यहाँ नहीं है।', 'क्या आप /pricing/ खोज रहे थे?', 'आप रुक गए?'],
 ]) {
   test(`${locale} recovery: translated essentials, accurate lang attributes, real navigation, no overflow`, async ({ page }) => {
     for (const [w, h] of [[1917, 918], [360, 740], [320, 568]]) {
@@ -249,7 +247,7 @@ for (const [locale, home, prompt, s02Snippet] of [
       await expect(homeLink).toHaveAttribute('lang', locale);
       await expect(page.locator('[data-crt-error]')).toHaveText(prompt);
       await expect(page.locator('.recovery__lang-note')).toBeHidden();
-      await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: suggestLabel })).toHaveAttribute('href', '/pricing/');
       await expect(talk(page)).toHaveAttribute('lang', locale);
       expect(await page.evaluate(() => document.documentElement.lang)).toBe(locale);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -259,6 +257,7 @@ for (const [locale, home, prompt, s02Snippet] of [
       }
       await expect(homeLink).toBeInViewport();
     }
+    await page.getByRole('link', { name: suggestLabel }).click({ trial: true }); // the translated real suggestion is clickable
     await talk(page).click(); // the story continues in the selected language
     await expect(page.locator('[data-buddy-dialogue]')).toContainText(s02Snippet);
     const [response] = await Promise.all([page.waitForNavigation(), page.getByRole('link', { name: home }).click()]);

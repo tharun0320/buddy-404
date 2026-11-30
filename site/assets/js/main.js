@@ -39,8 +39,7 @@ function renderRecovery(isHome) {
   const raw = window.location.pathname;
   const displayPath = formatDisplayPath(raw);
   const locale = getLocale(document.documentElement.lang);
-  const [rawMatch] = isHome ? [] : suggestRoutes(raw);
-  const match = rawMatch && rawMatch.path !== '/' ? rawMatch : undefined;
+  const [match] = isHome ? [] : suggestRoutes(raw);
   pathEl.textContent = displayPath;
   pathEl.parentElement.hidden = false;
   noteEl.hidden = Boolean(match);

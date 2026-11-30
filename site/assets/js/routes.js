@@ -1,14 +1,35 @@
 /**
- * Explicit allowlist of genuine site routes.
+ * Explicit allowlist of genuine human-authored Evergreen routes.
  * Buddy will only ever suggest destinations from this frozen list.
  */
 export const VALID_ROUTES = Object.freeze([
   Object.freeze({
     path: '/',
     slug: 'home',
-    label: 'Buddy Home',
-    description: 'Return to Buddy’s computer room at /.',
+    label: 'Evergreen Home',
+    description: 'Return to the main Evergreen homepage.',
     aliases: Object.freeze(['home', 'index', 'main', 'start']),
+  }),
+  Object.freeze({
+    path: '/about/',
+    slug: 'about',
+    label: 'About Evergreen',
+    description: 'Learn about Evergreen and its original human-authored archive.',
+    aliases: Object.freeze(['about', 'company', 'team', 'story', 'mission']),
+  }),
+  Object.freeze({
+    path: '/pricing/',
+    slug: 'pricing',
+    label: 'Pricing',
+    description: 'Compare genuine Archive, Studio, and Library plans.',
+    aliases: Object.freeze(['pricing', 'price', 'prices', 'plans', 'plan', 'cost', 'billing']),
+  }),
+  Object.freeze({
+    path: '/contact/',
+    slug: 'contact',
+    label: 'Contact',
+    description: 'Read Evergreen correspondence and office directory details.',
+    aliases: Object.freeze(['contact', 'support', 'help', 'reach', 'email']),
   }),
 ]);
 
