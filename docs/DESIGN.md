@@ -22,10 +22,8 @@ The 404 experience is an **original independent 2.5D point-and-click adventure**
 ### B. Buddy's 1995 Computer Room (`buddy.css` — Superseded by Stage 1A Art-First Reference Lock)
 - **Visual Authority Supersession (Stage 1A):** The earlier code-first SVG room built in commit `c79ddde` did not meet visual expectations and is superseded by an **art-first, reference-driven 2.5D raster + live-CRT workflow** locked to [`references/master-reference.png`](../references/master-reference.png) (`1024 × 576`, `16:9`).
 - **Authoritative Visual Blueprint Docs:**
-  - [`docs/VISUAL-LOCK.md`](VISUAL-LOCK.md) — Non-negotiable preservation rules & safe replacement plan for `c79ddde`.
-  - [`docs/ASSET-INVENTORY.md`](ASSET-INVENTORY.md) — Detailed camera, lighting, material, and 35-object breakdown with measured coordinates and sampled hex values.
-  - [`docs/ASSET-PRODUCTION.md`](ASSET-PRODUCTION.md) — Gated Stages 1A–1N production pipeline.
-  - [`docs/VISUAL-ACCEPTANCE.md`](VISUAL-ACCEPTANCE.md) — Reference overlay, pixel-diff, and human approval verification gates.
+  - [`docs/VISUAL-LOCK.md`](VISUAL-LOCK.md) — Non-negotiable preservation rules & locked reference metadata.
+  - [`references/asset-manifest.json`](../references/asset-manifest.json) — Machine-readable coordinates, sampled colors, and locked checksums for all 35 room objects.
 - **Locked Physical Elements (Strictly From `references/master-reference.png`):**
   - Aged beige **Evergreen Systems CRT monitor** (`obj-07`–`obj-13`, `obj-33`) with yellow Buddy doodle **sticky note** (`obj-14`) overlapping its upper-right bezel corner.
   - **Buddy's pixel-art CRT monitor-head face** (`obj-09`) with 3 top-left sparkle strokes, vertical bar eyes, curved smile, subtle grid, and glowing green phosphor terminal text (`obj-10`, `#89C975`–`#96E27E`).

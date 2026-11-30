@@ -77,7 +77,7 @@ No verified P0 defects or unresolved P1 defects remained. The two reproduced reg
 
 ## Official rules and estimated judging score
 
-As checked on 30 November 2026, the event closes at **17:17 IST**. The official sources confirm the same four gates and five rubric weights documented in [HACKATHON-RULES.md](HACKATHON-RULES.md). Live shallow and nested custom 404 responses, sprint originality and honest AI disclosure govern eligibility. Submission also requires a public home and missing URL, public repository with run instructions, the short project story and credits. The walkthrough recording is optional. Git’s first code commit was at 20:22 IST on 29 November, after the 17:17 kickoff. The locally supplied master JPEG was written at 21:17 IST and committed at 21:27 IST. This is local evidence of sprint work. The owner can confirm any work performed outside the checkout. [Event rules](https://hax.baby/hack404) · [Official problem statement](https://hax.baby/hack404/problem)
+As checked on 30 November 2026, the event closes at **17:17 IST**. The official sources confirm the four eligibility gates and five rubric weights (live shallow and nested custom 404 responses, sprint originality, and honest AI disclosure govern eligibility). Submission also requires a public home and missing URL, public repository with run instructions, the short project story and credits. The walkthrough recording is optional. Git’s first code commit was at 20:22 IST on 29 November, after the 17:17 kickoff. The locally supplied master JPEG was written at 21:17 IST and committed at 21:27 IST. This is local evidence of sprint work. The owner can confirm any work performed outside the checkout. [Event rules](https://hax.baby/hack404) · [Official problem statement](https://hax.baby/hack404/problem)
 
 The audit checked the bundled VT323 and IBM Plex Mono SIL OFL 1.1 notices, Playwright’s Apache 2.0 license and the provenance and disclosure for the original master artwork. The accessibility tool was used outside the project dependencies. [Credits and licenses](../CREDITS.md)
 
@@ -90,14 +90,14 @@ The audit checked the bundled VT323 and IBM Plex Mono SIL OFL 1.1 notices, Playw
 | Accessibility and performance | 11/15 | Keyboard routes, reflow and clean automated rescans, with a slow-network LCP and human verification still open. |
 | **Estimated total** | **86/100** | Local estimate, subject to judges and the required live gates. |
 
-## Stage 6 deployment handoff
+## Stage 6 deployment handoff (Vercel)
 
-After separate authorization, publish the audited commit to the team’s public repository. In Netlify, import that repository, select the audited production branch, leave the base directory at the repository root and leave the build command blank. Set the publish directory to `site` and leave functions unused. The root `netlify.toml` already supplies the unforced wildcard to `/404.html` with status 404 and the response headers. Static files retain precedence. Review the deploy file list for `404.html`, the four genuine pages and their assets. [Netlify custom 404 and shadowing](https://docs.netlify.com/manage/routing/redirects/redirect-options/#custom-404-page-handling)
+After separate authorization, publish the audited commit to the team’s public repository and import it in **Vercel**. Keep the root directory at the repository root. The root `vercel.json` sets `"framework": null`, `"buildCommand": ""`, `"installCommand": ""`, `"outputDirectory": "site"`, and the security response headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`). Static files retain precedence, and Vercel automatically serves `site/404.html` with a genuine HTTP `404` for unmatched shallow and deeply nested static paths without any SPA `200` catch-all rewrite. **Platform caveat:** Vercel reserves `/api/*` paths for Serverless/Edge Functions, so unmatched `/api/*` requests return Vercel’s standard API error rather than the static `404.html`; all regular website paths return the custom 404 experience with HTTP `404`. [Vercel custom 404 documentation](https://vercel.com/docs/routing/custom-404-pages)
 
-Before submitting, substitute the real origin for `https://YOUR-SITE.netlify.app` and inspect GET and HEAD without following redirects.
+Before submitting, substitute the real origin for `https://YOUR-SITE.vercel.app` and inspect GET and HEAD without following redirects.
 
 ```powershell
-$origin = 'https://YOUR-SITE.netlify.app'
+$origin = 'https://YOUR-SITE.vercel.app'
 foreach ($route in @('/', '/about/', '/pricing/', '/contact/', '/assets/js/main.js', '/pricng', '/a/b/c', '/weather/moon', '/a-new-missing-link')) {
   curl.exe -sS -o NUL -w "GET %{http_code} %{redirect_url}`n" "$origin$route"
   curl.exe -sSI "$origin$route"

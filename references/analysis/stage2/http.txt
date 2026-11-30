@@ -1,7 +1,0 @@
-GET /pricng 404 | HEAD 404
-GET /nope 404 | HEAD 404
-GET /a/b/c 404 | HEAD 404
-GET / 200 | HEAD 200
-GET /pricing/ 200 | HEAD 200
-GET /assets/js/story.js 200 | HEAD 200
-GET /assets/css/story.css 200 | HEAD 200

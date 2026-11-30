@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local static preview server reproducing Netlify-style 404 routing.
+Local static preview server reproducing Vercel-style static 404 routing.
 
 Serves files from ./site with HTTP 200 and serves ./site/404.html
 with a genuine HTTP 404 status (no 200 fallback or redirect) for any

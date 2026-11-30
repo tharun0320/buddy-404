@@ -2,83 +2,77 @@
 
 > *The future forgot him. Will you?*
 
-An interactive **Old Computer** category entry for the **haX.baby 404 Hackathon** (29–30 November 2026).
+An interactive **Old Computer** custom 404 experience built for the **haX.baby 404 Hackathon**, served as a pure static site with genuine HTTP `404` responses.
 
-In 2094, a generative AI web platform called **Evergreen** replaces broken links with convincing fabricated destinations. A forgotten 1995 desktop computer named **Buddy** intercepts missing routes to preserve the genuine HTTP `404` truth—knowingly risking permanent deletion to protect a stranger he has never met.
+![404: NOT FOUND — Buddy's 1995 CRT opening screen](references/analysis/stage5-1/desktop-opening.png)
 
----
+## Story
 
-## Project Status
+In 2094, a generative web platform called **Evergreen** replaces broken links with convincing fabricated pages so no visitor ever sees an error. Behind the curtain, a forgotten 1995 desktop computer named **Buddy** still intercepts missing paths to preserve the honest HTTP `404` truth and guide lost visitors back to real pages.
 
-- **Current stage.** Stage 4.1 follows the approved [Director’s Cut screenplay](docs/FINAL-SCREENPLAY.md). Meet Buddy, face Evergreen and optionally disconnect its fictional line and repair Buddy’s memory before choosing what to save to the floppy. REASON.TXT and four endings complete the story. The five-command terminal, Sound Card and three-language recovery are available.
-- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Acknowledge Buddy’s purpose to let the 20-second active trace finish. Home and any genuine route suggestion are usable from the opening.
-- **Storyboard.** Review the [production desktop and mobile captures](references/analysis/stage4-directors-cut/README.md).
-- **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
-- **Translations.** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) cover the complete 404 experience (opening, dialogue, Evergreen screens, telephone/memory/backup games, `REASON.TXT`, all four endings, terminal, and accessible labels) inside the same CRT layout, using self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` subsets. Tamil and Hindi dialogue remain AI-assisted drafts subject to native-speaker review.
-- **Release status.** Local Stage 5 audit, Stage 5.1 title refinement, Stage 5.2 multilingual parity, and Stage 5.3 hybrid hardware audio passed. Stage 6 authorization is required for public deployment and live checks. [Release audit](docs/STAGE5-FINAL-AUDIT.md) · [Sound design & licenses](docs/SOUND-DESIGN.md).
+Stay to talk with him, inspect the hardware on his desk, and decide what happens when Evergreen comes looking for the missing route.
 
----
+## Features
 
-## Tech Stack & Architecture
+- **Genuine HTTP `404` recovery:** Real Home navigation and conservative Damerau-Levenshtein route suggestions (`/`, `/about/`, `/pricing/`, `/contact/`) work immediately on load, in a fresh tab, and with JavaScript disabled.
+- **Interactive 1995 computer room:** Photographic CRT workspace with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `TYPE HIDDEN.SYS`, `HOME`, `RESET BUDDY`).
+- **Four endings with revisit memory:** Every playthrough resolves to one of four endings stored only in local browser storage (`buddy404.outcome`), resettable at any time via `?fresh`, **Replay story**, or `RESET BUDDY`.
+- **Full localization with visual parity:** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) render inside the same CRT and room layout using self-hosted SIL OFL 1.1 fonts (Tamil and Hindi dialogue are AI-assisted drafts awaiting native-speaker review).
+- **Opt-in 1995 hardware audio:** Starts silent on every visit with a permanent mute control; combines 18 lazy-loaded CC0 1.0 mechanical hardware recordings (`77.1 KiB` total) with original Web Audio synthesis.
+- **Accessibility & responsive layout:** Full keyboard navigation, `aria-live` updates, independent **Readable view**, `prefers-reduced-motion` support, and a compact monochrome mobile hardware toolbar + collapsible Settings panel (`320px`–`2560px`).
 
-- **Frontend:** Static HTML5, CSS3, Vanilla JavaScript (ES Modules), inline/local SVG
-- **Hosting & 404 Routing:** Netlify (`publish = "site"` + `status = 404` fallback to `/404.html` without SPA `200` rewrites)
-- **Local Preview Server:** Python 3 (`preview.py`) mirroring Netlify's exact `200` / `404` `GET` and `HEAD` status semantics
-- **Testing:** Playwright Test (`@playwright/test`)
+## Tech Stack
 
-Zero runtime frontend frameworks, zero build bundlers, zero backend/database, and zero external generative AI calls.
-
----
+- **Runtime:** Pure static HTML5, CSS3, Vanilla JavaScript (ES Modules), local SVG/WebP/WOFF2/MP3 assets (zero frameworks, zero build step, zero runtime CDN dependencies, zero backend or external AI calls)
+- **Hosting:** Vercel Static Hosting (`vercel.json`, `outputDirectory: "site"`)
+- **Local Preview:** Python 3 standard-library server (`preview.py`) mirroring static `200`/`404` `GET` and `HEAD` semantics
+- **Automated Testing:** Playwright Test (`@playwright/test`)
 
 ## Project Structure
 
 ```text
 buddy-404/
-├── AGENTS.md                 # Shared rules for Codex, Claude, and Antigravity
-├── CLAUDE.md                 # Stage 1 creative/frontend guidance for Claude
-├── README.md                 # Project overview, local run, and routing verification
-├── CREDITS.md                # Honest AI, library, skill, and asset disclosures
-├── netlify.toml              # Netlify publish directory + genuine HTTP 404 rule
-├── preview.py                # Local static preview server with true 404 status
+├── README.md                 # Overview, setup, testing, and Vercel deployment
+├── CREDITS.md                # AI assistance disclosures, libraries, fonts, and audio licenses
+├── vercel.json               # Vercel static config (outputDirectory: site + security headers)
+├── preview.py                # Local static server with genuine HTTP 404 GET/HEAD parity
 ├── playwright.config.js      # Playwright test configuration
 ├── package.json              # Scripts and @playwright/test devDependency
-├── docs/                     # Frozen concept, story, design, rules, stages, QA & handoff
-├── site/                     # Deployable static publish directory
+├── site/                     # Self-contained deployable static site
 │   ├── index.html            # Evergreen Homepage (/)
-│   ├── 404.html              # Custom Buddy 404 page
-│   ├── favicon.ico           # Root favicon (prevents console 404s)
-│   ├── about/index.html      # About Evergreen (/about/)
-│   ├── pricing/index.html    # Genuine Evergreen Pricing (/pricing/)
-│   ├── contact/index.html    # Evergreen Contact (/contact/)
+│   ├── 404.html              # Custom Buddy 404 experience
+│   ├── favicon.ico           # Root favicon
+│   ├── about/index.html      # /about/
+│   ├── pricing/index.html    # /pricing/
+│   ├── contact/index.html    # /contact/
 │   └── assets/
-│       ├── artwork/          # room-base.webp (locked, lossless), desk-patch-floppy.webp
-│       ├── objects/          # floppy-disk.webp (extracted, lossless + alpha)
-│       ├── character/        # buddy-face.svg (static no-JS fallback face)
-│       ├── css/              # host.css, buddy.css (page), crt.css, hotspots.css, lighting.css, buddy-display.css
-│       ├── js/               # main.js (init), routes.js, i18n.js, buddy.js, buddy-face.js, buddy-dialogue.js,
-│       │                     # room controls, story.js, backup.js, rescue-cards.js, side-quests.js, audio.js
+│       ├── artwork/          # room-base.webp (lossless), desk-patch-floppy.webp
+│       ├── audio/            # 18 self-hosted CC0 1.0 mono MP3 hardware samples
+│       ├── character/        # buddy-face.svg (static no-JS fallback)
+│       ├── css/              # host, buddy, crt, hotspots, lighting, buddy-display, story
+│       ├── fonts/            # VT323, IBM Plex Mono, Noto Sans Tamil & Devanagari (SIL OFL 1.1)
 │       ├── images/           # favicon.svg
-│       └── fonts/            # VT323 + IBM Plex Mono (SIL OFL 1.1)
-├── references/               # Locked master artwork, manifest and per-stage QA evidence (not deployed)
-└── tests/                    # Playwright: http, routes, stage1 (legacy behaviour), stage1f–1l, fixtures/ (dev harness)
+│       ├── js/               # Modular ES runtime (story, buddy, backup, audio, i18n, routes, etc.)
+│       └── objects/          # floppy-disk.webp
+├── tests/                    # Automated Playwright suite (HTTP, routes, gameplay, i18n, audio, mobile)
+├── docs/                     # Architecture, screenplay, story, design, visual lock, sound & audit docs
+└── references/               # Locked master artwork, asset manifest, and final Stage 5 evidence
 ```
 
----
-
-## Local Setup & Running
+## Local Setup
 
 ### Prerequisites
 
-- **Python 3** (tested on Python 3.15.0 via `py -3` on Windows; use `python3` on macOS/Linux)
-- **Node.js & npm** (tested on Node v24.22.0 / npm 11.19.1)
+- **Python 3** (`py -3` on Windows, `python3` on macOS/Linux)
+- **Node.js & npm** (for running Playwright tests)
 
 ### 1. Install test dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
-### 2. Run the local preview server
+### 2. Start the local preview server
 
 Windows:
 ```powershell
@@ -90,58 +84,75 @@ macOS / Linux:
 python3 preview.py
 ```
 
-Then open:
-- `http://127.0.0.1:4040/` (Homepage — HTTP `200`)
-- `http://127.0.0.1:4040/about/` (About — HTTP `200`)
-- `http://127.0.0.1:4040/pricing/` (Pricing — HTTP `200`)
-- `http://127.0.0.1:4040/contact/` (Contact — HTTP `200`)
-- `http://127.0.0.1:4040/pricng` (Custom 404 + `/pricing/` suggestion — HTTP `404`)
-- `http://127.0.0.1:4040/a/b/c` (Nested missing route — HTTP `404`)
+Open:
+- `http://127.0.0.1:4040/` — Homepage (`HTTP 200`)
+- `http://127.0.0.1:4040/about/`, `/pricing/`, `/contact/` — Supporting pages (`HTTP 200`)
+- `http://127.0.0.1:4040/pricng` — Custom 404 with `/pricing/` suggestion (`HTTP 404`)
+- `http://127.0.0.1:4040/a/b/c` — Nested missing path (`HTTP 404`)
 
-### 3. Run automated tests
+## Testing
+
+Run the full Playwright regression suite (use `--workers=2` so the single-process Python preview server stays responsive):
 
 ```bash
 npm test -- --workers=2
 ```
 
-Use 2 workers: the single-process `preview.py` can stall under the 6-worker default.
-
-With the server running, the 404 experience is at http://127.0.0.1:4040/pricng (or any missing path).
-
----
-
-## HTTP 404 Routing Setup (`netlify.toml`)
-
-```toml
-[build]
-  publish = "site"
-
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
+Focused checks:
+```bash
+npm run test:http
+npm run test:routes
 ```
 
-All asset references inside `site/404.html` and supporting pages use root-relative paths (`/assets/css/buddy.css`, `/assets/js/main.js`, `/favicon.ico`) so deeply nested broken paths such as `/some/unknown/deep/path` render properly without relative path breakage.
+## Vercel Deployment & Genuine HTTP 404 Architecture
 
-### Verify HTTP Status Codes
+Deployment is configured via root [`vercel.json`](vercel.json):
 
-Local:
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
+```
+
+### How it works
+
+1. **No framework or build step:** Vercel publishes `site/` directly as static files (`buildCommand` and `installCommand` are empty so dev-only Playwright dependencies are not installed during deploys).
+2. **Native HTTP `404` routing:** Because no wildcard `200` SPA rewrite exists, real pages and assets return `HTTP 200`, while unmatched shallow (`/pricng`, `/nope`) and deeply nested (`/a/b/c`, `/some/unknown/deep/path`) routes automatically serve `site/404.html` directly at the requested URL with **genuine `HTTP 404`** and zero redirect.
+3. **Root-relative assets:** All stylesheets, scripts, fonts, artwork, and audio in `site/404.html` use root-relative paths (`/assets/...`, `/favicon.ico`) so arbitrary nested missing paths load cleanly.
+4. **Vercel `/api` platform note:** Vercel reserves the `/api/*` path prefix for Serverless/Edge Functions; unmatched requests under `/api/*` return Vercel's standard API error rather than the static `site/404.html`. All normal website paths serve Buddy's custom 404 page with `HTTP 404`.
+
+### Deploy & verify
+
+Import this repository in Vercel with the repository root as the project root (Vercel reads `vercel.json` automatically), then verify `GET` and `HEAD` responses without following redirects:
+
 ```powershell
-curl.exe -I http://127.0.0.1:4040/
-curl.exe -I http://127.0.0.1:4040/nope
-curl.exe -I http://127.0.0.1:4040/a/b/c
+$origin = 'https://YOUR-SITE.vercel.app'
+foreach ($route in @('/', '/about/', '/pricing/', '/contact/', '/assets/js/main.js', '/pricng', '/a/b/c', '/some/unknown/deep/path')) {
+  curl.exe -sS -o NUL -w "GET %{http_code} %{redirect_url}`n" "$origin$route"
+  curl.exe -sSI "$origin$route"
+}
 ```
 
-Deployed Netlify URL:
-```powershell
-curl.exe -I https://YOUR-SITE.netlify.app/nope
-curl.exe -I https://YOUR-SITE.netlify.app/a/b/c
-curl.exe -I https://YOUR-SITE.netlify.app/pricng
-```
+Real routes and assets must return `200`; missing routes must return `404` with no `Location` header.
 
----
+## Documentation & Credits
 
-## Disclosures & Credits
-
-See [`CREDITS.md`](CREDITS.md) for AI assistance disclosures, open-source packages, project-level skills, and asset attribution.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Technical architecture, HTTP 404 routing, and module contracts
+- [`docs/FINAL-SCREENPLAY.md`](docs/FINAL-SCREENPLAY.md) — Approved 17-screen Director's Cut screenplay
+- [`docs/SOUND-DESIGN.md`](docs/SOUND-DESIGN.md) — Hybrid hardware audio design and CC0 1.0 sample provenance
+- [`docs/STAGE5-FINAL-AUDIT.md`](docs/STAGE5-FINAL-AUDIT.md) — Independent release audit, accessibility, performance, and Vercel handoff
+- [`docs/VISUAL-LOCK.md`](docs/VISUAL-LOCK.md) — Master artwork checksums and pixel-preservation rules
+- [`CREDITS.md`](CREDITS.md) — Complete AI assistance disclosure, open-source packages, fonts, artwork, and audio licenses

@@ -4,7 +4,9 @@ playwright-report/
 blob-report/
 playwright/.cache/
 qa-screenshots/
-.netlify/
+.vercel/
+.agents/
+.claude/
 .env
 .env.*
 *.log

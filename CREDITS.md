@@ -127,6 +127,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Redesigned the mobile control area into a compact single-row monochrome retro hardware toolbar (`Lamp`, `Monitor`, `Terminal`, `Settings`) with original inline 16×16 SVG icons and a collapsible in-flow Settings panel (`Buddy Sound Card`, `Language`, `Readable view`, `Directory and page details`) while keeping the desktop layout unchanged.
   - Added localized toolbar/Settings keys in `site/assets/js/i18n.js`, added `tests/stage5-4-mobile.spec.js`, updated mobile disclosure test steps, ran 9 rendered mobile `axe-core` scans (0 violations), and captured before/after mobile evidence (`references/analysis/stage5-4-mobile/`).
 
+### Pre-Release Cleanup & Vercel Migration
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Created an external local backup before cleanup, archived development-tool configurations (`.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `skills-lock.json`) and intermediate sprint working logs/plates outside the public working tree while preserving accurate AI/asset disclosures and all six locked artwork files.
+  - Migrated static deployment configuration from `netlify.toml` to `vercel.json` (`outputDirectory: "site"`, security headers, native static `404.html` without SPA `200` rewrites), updated `README.md`, `docs/ARCHITECTURE.md`, `docs/STAGE5-FINAL-AUDIT.md`, `preview.py`, and `tests/http.spec.js`, and ran repository safety, `npm ci`, Playwright, HTTP, checksum, and link checks.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

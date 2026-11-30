@@ -59,7 +59,7 @@ test.describe('HTTP status and routing parity (GET and HEAD)', () => {
   });
 
   test('Malformed percent-encoding and traversal attempts return 404 safely', async ({ request }) => {
-    for (const badPath of ['/%E0%A4%A', '/%ZZ', '/../package.json', '/assets/../netlify.toml']) {
+    for (const badPath of ['/%E0%A4%A', '/%ZZ', '/../package.json', '/assets/../vercel.json']) {
       const res = await request.get(badPath, { maxRedirects: 0 });
       expect(res.status(), `Expected 404 for ${badPath}`).toBe(404);
     }

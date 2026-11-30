@@ -1,7 +1,7 @@
 # ARCHITECTURE.md — Technical Architecture & Contracts
 
 **Project:** 404: NOT FOUND  
-**Target Host:** Netlify Static Hosting (`publish = "site"`)  
+**Target Host:** Vercel Static Hosting (`vercel.json`, `outputDirectory: "site"`)  
 
 ---
 
@@ -23,18 +23,28 @@ Pure static multi-page architecture using semantic HTML5, modular CSS3, Vanilla 
 
 ## 3. HTTP Routing & 404 Compliance
 
-### Netlify (`netlify.toml`)
-```toml
-[build]
-  publish = "site"
-
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
+### Vercel Static Hosting (`vercel.json`)
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "site",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
 ```
-- Because `force` is `false` (default), Netlify serves all existing files and directory indexes (`/`, `/about/`, `/pricing/`, `/contact/`, `/assets/...`, `/favicon.ico`) with **HTTP 200**.
-- Any unmatched path (shallow or deeply nested) serves `/404.html` directly at the requested URL with **HTTP 404**—never redirecting (`301`/`302`) and never masking as `200 OK`.
+- Because no wildcard `200` SPA rewrite exists, Vercel serves all real files and directory indexes (`/`, `/about/`, `/pricing/`, `/contact/`, `/assets/...`, `/favicon.ico`) with **HTTP 200**.
+- For any unmatched static path (shallow like `/pricng` or `/nope`, or deeply nested like `/a/b/c` or `/some/unknown/deep/path`), Vercel automatically serves `site/404.html` directly at the requested URL with **HTTP 404**—never redirecting (`301`/`302`) and never masking as `200 OK`.
+- **Reserved `/api` platform note:** Vercel reserves the `/api/*` prefix for Serverless/Edge Functions; unmatched `/api/*` requests return Vercel's standard API error response rather than the static `site/404.html`. All non-`/api` website routes serve the custom 404 page with HTTP `404`.
 
 ### Local Preview Server (`preview.py`)
 - Built with Python 3 standard library (`http.server.ThreadingHTTPServer`).
@@ -145,3 +155,10 @@ The opening, conversation and standby use the same mounts and five existing even
 - Screen 11 and the desktop telephone emit the same `buddy:connection-requested` event. Screen 14 and the desktop floppy emit `buddy:floppy-requested`. Each contextual button works in the shared mobile panel. Only the terminal uses the optional paused panel.
 - The connection and repaired-block state live in memory for this playthrough. `backup.js` still owns selection validity, the 1,440 KB limit, the ending matrix and the existing `buddy404.outcome` schema. The renderer moves the same dialogue and controls between the monitor and the readable mount.
 - The original asset and route trees serve the entire experience. The Evergreen cards and rescue simulations perform local transitions. The saved log can be recovered from its original timestamps after refresh.
+
+## 11. Pre-deployment refinements (Stages 5.1–5.4)
+
+- **Title & branding (Stage 5.1).** The CRT opening heading is `404: NOT FOUND` and `<title>` stays `404 – Not Found` across all scenes, games, and endings.
+- **Multilingual visual parity (Stage 5.2).** English, Tamil (`ta`), and Hindi (`hi`) all render inside the identical desktop CRT and photographic room geometry without forcing Readable view, backed by self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` font subsets and grapheme-safe typing (`Intl.Segmenter`). Readable view remains an independent accessibility toggle.
+- **Hybrid hardware audio (Stage 5.3).** `audio.js` pairs 18 self-hosted CC0 1.0 recorded mechanical samples (`site/assets/audio/*.mp3`, lazy-loaded only after user opt-in) with original Web Audio synthesis behind the single `AudioContext` and permanent mute control. See [`SOUND-DESIGN.md`](SOUND-DESIGN.md).
+- **Mobile interface polish (Stage 5.4).** Compact single-row monochrome hardware toolbar (`Lamp`, `Monitor`, `Terminal`, `Settings`) with `>= 44×44` CSS px targets and a collapsed-by-default in-flow Settings panel housing Sound Card, Language, Readable view, and Directory details.

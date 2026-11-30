@@ -118,7 +118,7 @@ Chronological log of Stage 0 architectural and implementation decisions.
 
 - **Decision.** Give the verified suggestion precedence over the greeting on mobile and keep the existing desktop readout sizing. Show explicit 404 context in the readout when the monitor is in standby. Keep the live region mounted and announce each completed line atomically. Settle a pending wake to its requested expression when reduced motion becomes active.
 - **Reason.** The original suggestion was below the fold at 320×568. Standby hid the visual explanation, the empty mobile caption had `display: none`, and enabling reduced motion substituted neutral for the wake target. The audit reproduced all four issues against production.
-- **Stage boundary.** Story state will live outside the character, lighting and physical-object controllers. Explicit owner freeze sign-off remains the decision gate. [Full audit](STAGE1-FINAL-AUDIT.md).
+- **Stage boundary.** Story state will live outside the character, lighting and physical-object controllers. Explicit owner freeze sign-off remains the decision gate (archived Stage 1 audit superseded by [Stage 5 final audit](STAGE5-FINAL-AUDIT.md)).
 
 ## ADR-026 — Stage 1O uses one terminal across display modes
 
@@ -154,3 +154,11 @@ Chronological log of Stage 0 architectural and implementation decisions.
 ## ADR-031 — The Director’s Cut uses the existing 404 state machine
 
 The owner approved a three-beat introduction, one fictional Evergreen recovery screen and a three-part rescue. The existing story controller applies the authoritative [screenplay](FINAL-SCREENPLAY.md) through explicit screen IDs. The optional telephone and memory repair lead to the same floppy selection. This supersedes the deferred memory puzzle and separate telephone panel in ADR-030. The frozen inventory, saved-outcome schema and four endings carry forward. Stage 5 has a separate approval gate.
+
+## ADR-032 — Stage 5.1–5.4 Refinements & Vercel Static Migration
+
+- **Title & branding (Stage 5.1).** Updated the CRT opening heading to `404: NOT FOUND` and the HTML document title to `404 – Not Found` while keeping Screen 10 dialogue (`"Don't save me."`) intact.
+- **Multilingual visual parity (Stage 5.2).** Removed the desktop glass exclusion for Tamil and Hindi so all three languages render inside the exact same CRT and room geometry, added complete localization with self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` subsets, and kept Readable view independent.
+- **Hybrid hardware audio (Stage 5.3).** Upgraded `audio.js` into a single hybrid `AudioContext` controller pairing 18 self-hosted CC0 1.0 recorded mechanical samples (`77.1 KiB`, lazy-loaded only after opt-in) with original Web Audio synthesis (`SOUND-DESIGN.md`).
+- **Mobile interface polish (Stage 5.4).** Consolidated secondary mobile controls into a compact single-row monochrome hardware toolbar (`Lamp`, `Monitor`, `Terminal`, `Settings`) plus a collapsible in-flow Settings panel without changing desktop geometry.
+- **Vercel static hosting migration.** Replaced `netlify.toml` with root `vercel.json` (`"framework": null`, `"buildCommand": ""`, `"installCommand": ""`, `"outputDirectory": "site"`, plus migrated `X-Content-Type-Options` and `Referrer-Policy` headers). Relies on Vercel's native `404.html` static handling without any wildcard `200` rewrite; documents Vercel's reserved `/api/*` behavior.
