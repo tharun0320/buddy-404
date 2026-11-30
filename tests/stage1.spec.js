@@ -81,7 +81,7 @@ test.describe('Stage 1 cinematic 1995 room & Buddy opening screen', () => {
     await expect(talkBtn).toBeVisible();
     await talkBtn.click();
 
-    await expect(page.locator('[data-buddy-dialogue]')).toContainText('The pages people wrote');
+    await expect(page.locator('[data-buddy-dialogue]')).toContainText('Most people leave before I finish blinking.');
     await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', 'happy');
     const events = await page.evaluate(() => window.__stayEvents);
     expect(events).toHaveLength(1);

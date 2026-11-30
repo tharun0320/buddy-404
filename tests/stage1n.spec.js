@@ -5,7 +5,7 @@ for (const [width, height] of [[320, 568], [360, 740]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/pricng');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('link', { name: /Open Pricing/ })).toBeInViewport({ ratio: 0.99 });
+    await expect(page.getByRole('link', { name: /Did you mean \/pricing\// })).toBeInViewport({ ratio: 0.99 });
     await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport({ ratio: 0.99 });
   });
 }
@@ -16,7 +16,7 @@ test('monitor standby keeps the error context visible beside recovery', async ({
   await page.getByRole('button', { name: 'Monitor power' }).click();
   await expect(page.locator('.buddy-display')).toHaveCSS('opacity', '0');
   await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeInViewport();
-  await expect(page.getByRole('link', { name: /Open Pricing/ })).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Did you mean \/pricing\// })).toBeInViewport();
   await page.getByRole('button', { name: 'Monitor power' }).click();
   await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeHidden();
 });
@@ -37,7 +37,7 @@ test('changing reduced-motion preference respects the wake target and standby', 
   await page.goto('/nope');
   const face = page.locator('[data-buddy-face]');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(face).toHaveAttribute('data-expression', 'curious');
+  await expect(face).toHaveAttribute('data-expression', 'happy');
   await page.getByRole('button', { name: 'Monitor power' }).click();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.emulateMedia({ reducedMotion: 'reduce' });

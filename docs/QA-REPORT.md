@@ -795,3 +795,40 @@ Mobile is unchanged. All six artwork checksums are unchanged.
 - **Screenshots** (`references/analysis/stage4/`): sound card, terminal (1917, 360, 390), Tamil and Hindi recovery (1917, 360, 390), telephone inspection and disconnection, unread and recovered REASON.TXT, mobile rescue controls, and the story at 1917 (fabricated page, REASON.TXT, Ending C).
 - **HTTP.** GET/HEAD: four real pages 200; `/pricng`, `/pricng?fresh`, `/nope`, `/a/b/c` 404; new modules 200 as JavaScript. [Evidence](../references/analysis/stage4/http.txt). **Artwork:** six hashes unchanged ([hashes](../references/analysis/stage4/artwork-sha256.txt)).
 - **Limits.** Sound verified by Web Audio state, not by listening in a real speaker test; loudness is a design estimate. Tamil/Hindi glyphs depend on system fonts and are unreviewed drafts. Emulated Edge only; no real phones or screen-reader speech; no axe/contrast tooling. Defragmentation not built.
+
+## 24. Stage 4.1 The Director’s Cut
+
+The director-approved screenplay was implemented and inspected in four groups. [Exact script and transitions](FINAL-SCREENPLAY.md).
+
+| Group | Focused verification |
+| --- | --- |
+| A · 01–04 | Real Home and dynamic suggestion at launch, exact dialogue with three explicit beats, no idle takeover, and a single waiting status after acknowledgment. |
+| B · 05–10 | One Evergreen recovery with a readable simulation notice, genuine Pricing separate from the local fictional action, one warning, one decommission notice and one confession. Brightness transitions stay guarded. Home is a real choice at decision. |
+| C · 11–15 | Telephone hotspot and in-panel action, local disconnect and skip, six damaged blocks among 36, keyboard repair and repeat-click protection, both short and complete paths, physical floppy lift, single mobile disk action and backup capacity. |
+| D · 16–17 | Log timing and silence, eligible Ending A on revisit, B restores recognition, C restores Buddy without recognition, D lists the actual saved files and remains silent. Refresh, replay, recovered log and terminal reset use the existing saved record. |
+
+### Production evidence
+
+- The [storyboard](../references/analysis/stage4-directors-cut/README.md) contains 23 full desktop frames at 1917×918, three native CRT contact sheets and nine mobile views at 360×740 and 390×844. Codex inspected the production captures and played the actual runtime with Playwright and Microsoft Edge.
+- A separate normal-motion run from `/pricng?fresh` reached Ending D after all three games and a real-time trace. It recorded zero page errors and zero fetch/XHR requests. The full desktop and mobile captures used controlled timing and reduced motion.
+- Compact glass testing found clipped Home and action controls during memory repair, backup with omitted personality, and REASON.TXT. The compact rules were corrected and the hit targets checked at 960×560, 1024×576, 1366×768 and 1917×918. A 1024×576 regression checks the important controls against the actual curved clip. Mobile checks include 44 px memory targets, narrow-width overflow and a single floppy action.
+- Normal-motion playback found that `Help Buddy` could appear before its guard expired. The action is ready after natural line completion. The guard still applies to repeated activation after Finish line and on entry with reduced motion.
+
+### Routing and artwork
+
+Direct local GET and HEAD checks returned 200 for `/`, `/about/`, `/pricing/` and `/contact/`. `/pricng?fresh`, `/a/b/c`, `/evergreen/`, `/backup/` and `/ending/` returned genuine 404 with no redirect. The missing GETs served Buddy’s production document.
+
+| Locked file | Verified SHA-256 |
+| --- | --- |
+| references/master-reference.png | CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E |
+| references/master-reference-source.jpg | C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5 |
+| references/analysis/room-base-clean.png | D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C |
+| site/assets/artwork/room-base.webp | 47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4 |
+| site/assets/objects/floppy-disk.webp | 1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC |
+| site/assets/artwork/desk-patch-floppy.webp | A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922 |
+
+### Automated coverage
+
+The `23d247b` baseline ran `npm test -- --workers=2` with **204 passed**. The Director’s Cut run of the same command finished with **212 passed**. The final suite includes all 64 backup combinations and regression coverage for real recovery, typewriter and rapid activation, monitor/terminal/hidden-tab pauses, cancellation, persistence, audio opt-in, multilingual recovery, reduced motion, keyboard and responsive controls, JavaScript-free recovery and failed modules.
+
+Stage 4.1 evidence is agent-driven. Independent accessibility and performance audits, physical phones, real-speaker listening, native-language review and public deployment remain outside this verification.

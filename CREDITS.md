@@ -90,6 +90,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Not used.** jsfxr, Audacity and any external sound, text-to-speech or translation service were not used.
 - **Stage prompts.** The stage briefs were supplied by the project owner; how they were drafted is for the owner to record.
 
+### Stage 4.1 — The Director’s Cut
+
+- **ChatGPT (OpenAI)** assisted the owner with concept development, screenplay writing, interaction design and prompt preparation for this project. **ChatGPT Image Generation** produced the approved master artwork during concept development, as recorded under Stage 1A–1B.
+- **Codex (OpenAI)** implemented the supplied screenplay and integrated the telephone, memory repair, floppy and ending states in the existing application. Codex updated the tests and production storyboard. The locked artwork was reused.
+- **Tools and skills.** Playwright and Microsoft Edge for automated gameplay, responsive inspection and the production captures. PowerShell and .NET System.Drawing for contact sheets and hashes. Node.js and Python for local tooling and HTTP preview. Codex used the project’s frontend-design and web-design-guidelines guidance and Superpowers using-superpowers, brainstorming, writing-plans, systematic-debugging, test-driven-development and verification-before-completion.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

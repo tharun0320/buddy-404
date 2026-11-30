@@ -1,7 +1,7 @@
 # STORY.md — Narrative Progression, Timeline & Ending Rules
 
 **Project:** 404: DON'T SAVE ME  
-**Canonical Scope:** Frozen narrative specification across Stages 1–4.
+[The Stage 4.1 Final Screenplay](FINAL-SCREENPLAY.md) governs the shipped dialogue, visible copy and progression. The sections below retain the original story rules and the history of Stages 1–4.
 
 ---
 
@@ -18,7 +18,7 @@
 - All fictional timestamps read from the browser's local clock at session start (`arrivalTime`).
 - **Intervention Timestamp (`arrivalTime - 1s`):** Logged in `REASON.TXT` — Buddy presses `Y` on `CONTINUE? [Y/N]` one second before the visitor's connection resolves.
 - **Arrival (`arrivalTime`):** Missing URL hits `404.html` with genuine HTTP `404`.
-- **Trace Start:** Strictly gated behind the visitor voluntarily opting into the story (never auto-triggered on page load).
+- **Trace gate:** Screen 05 needs 20 seconds of active visit time and an explicit acknowledgment on Screen 04. Standby, the terminal and a hidden tab pause the clock. The trace time recorded in REASON.TXT is the time the interruption actually occurs.
 
 ---
 

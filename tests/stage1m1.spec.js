@@ -94,7 +94,7 @@ test.describe('Stage 1M.1 desktop camera', () => {
     await page.locator('[data-talk-trigger]').click();
     await page.locator('[data-talk-trigger]').click(); // complete the line
     await page.getByRole('button', { name: 'Toggle desk lamp' }).click();
-    const line = 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.';
+    const line = 'You stayed? Most people leave before I finish blinking.';
     for (const [w, h] of [[1917, 918], [2560, 1080], [1366, 650], [390, 844], [844, 390], [1920, 1080]]) {
       await page.setViewportSize({ width: w, height: h });
       await expect(page.locator('[data-buddy-dialogue]')).toHaveText(line);

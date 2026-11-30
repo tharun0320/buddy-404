@@ -16,6 +16,8 @@ export function initAudio({ AudioCtx = window.AudioContext || window.webkitAudio
   let available = typeof AudioCtx === 'function';
   let contexts = 0;
   let ambient = null;          // { nodes, gain } while the fan hum plays
+  let ambientLevel = 1;
+  let quietScene = false;
   let ambientWanted = false;   // what the story asked for; applied only while enabled
   const active = new Set();    // scheduled sources, so mute can stop them immediately
   const last = new Map();
@@ -93,7 +95,7 @@ export function initAudio({ AudioCtx = window.AudioContext || window.webkitAudio
     if (ambient || !ctx) return;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.014, ctx.currentTime + 1.5);
+    gain.gain.exponentialRampToValueAtTime(0.014 * ambientLevel, ctx.currentTime + 1.5);
     gain.connect(master);
     const nodes = [60, 120].map((f, i) => {
       const o = ctx.createOscillator();
@@ -152,7 +154,7 @@ export function initAudio({ AudioCtx = window.AudioContext || window.webkitAudio
     toggle() { return api.setEnabled(!enabled); },
     /** Request a cue. Ignored while muted, unknown, or repeated too quickly. */
     cue(name) {
-      if (!enabled || !ctx || !RECIPES[name]) return false;
+      if (!enabled || !ctx || quietScene || !RECIPES[name]) return false;
       const t = now();
       if (t - (last.get(name) ?? -Infinity) < (MIN_GAP_MS[name] ?? 120)) return false;
       last.set(name, t);
@@ -160,10 +162,23 @@ export function initAudio({ AudioCtx = window.AudioContext || window.webkitAudio
       return true;
     },
     /** The story's wish for the fan hum (e.g. off for REASON.TXT and Ending D). */
-    ambient(on) {
+    ambient(on, level = 1, silent = false) {
+      quietScene = silent;
       ambientWanted = Boolean(on);
+      const changed = ambientLevel !== level;
+      ambientLevel = level;
       if (!enabled || !ctx) return;
-      if (ambientWanted) startAmbient(); else stopAmbient();
+      if (silent) {
+        for (const src of active) { try { src.stop(); } catch { /* already stopped */ } }
+        active.clear();
+      }
+      if (!ambientWanted) { stopAmbient({ fade: !silent }); return; }
+      if (!ambient) startAmbient();
+      else if (changed) {
+        const gain = ambient.gain.gain;
+        gain.cancelScheduledValues(ctx.currentTime);
+        gain.setTargetAtTime(0.014 * ambientLevel, ctx.currentTime, 0.2);
+      }
     },
     /** Test/debug aid. */
     getState: () => ({ enabled, available, contexts, contextState: ctx?.state ?? 'none', ambient: Boolean(ambient), activeSources: active.size }),

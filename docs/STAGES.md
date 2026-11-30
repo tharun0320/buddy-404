@@ -76,12 +76,20 @@ The owner authorized a refinement of the unified CRT. Promote Buddy and the imme
 
 ---
 
+## Stage 4.1 — The Director’s Cut
+
+- **Scope** The approved [final screenplay](FINAL-SCREENPLAY.md), two skippable games integrated into the story, existing floppy backup, REASON.TXT and four endings.
+- **Baseline** `23d247b` with 204 passing tests.
+- **Handoff** Review the production storyboard and play the approved candidate locally. The independent Stage 5 audit requires explicit authorization.
+
+---
+
 ## Stage 5 — Independent Browser, Mobile, Accessibility, Performance & Visual Audit
 - **Responsible Agent:** Antigravity
 - **Objectives:**
   - Full Playwright + `axe-core` + Lighthouse + DevTools inspection across desktop and `360px` mobile.
   - Keyboard-only walkthrough of every ending, `prefers-reduced-motion`, contrast checks, console/asset verification, and defect reporting/fix verification.
-- **Dependencies:** Stage 4 approved.
+- **Dependencies:** Stage 4.1 story approval and explicit authorization.
 - **Acceptance Criteria:** Zero critical/serious accessibility violations, zero console/asset errors, all endings and fallbacks verified.
 
 ---

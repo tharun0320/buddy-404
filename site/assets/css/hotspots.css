@@ -184,3 +184,9 @@
     animation: none !important;
   }
 }
+
+.room-hotspot--telephone[data-story-target]:not(:focus-visible) .room-hotspot__shape {
+  stroke: #e8d48f;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}

@@ -1,6 +1,4 @@
 // Stage 4 — optional side quests: Buddy's five-command terminal and the Evergreen line inspection.
-// Both are fictional and read-only: no eval, no shell, no files, no network. Input and output are
-// plain text written with textContent. They never change the story; main.js pauses it while open.
 import { FILES } from './backup.js';
 
 export const COMMANDS = Object.freeze(['HELP', 'DIR', 'STATUS', 'ABOUT', 'RESET BUDDY']);
@@ -100,29 +98,27 @@ export function buildTerminal({ getInfo, onReset, onClose, onKey }) {
   return { root, focus: () => input.focus(), execute };
 }
 
-/** Telephone (ADR-017 Option 2): a separate, clearly labelled Evergreen line, never the handset cord. */
-export function buildLineInspection({ disconnected, onDisconnect, onClose }) {
-  const root = el('section', 'side-panel line');
-  root.setAttribute('aria-label', 'Telephone connection inspection');
-  const jack1 = el('p', null, 'JACK 1 · DESK TELEPHONE ......... IDLE');
-  const jack2 = el('p', 'line__evergreen');
-  const reply = el('p', 'line__reply');
-  const plug = button('line__plug', '');
-  plug.innerHTML = '<svg viewBox="0 0 64 24" aria-hidden="true" focusable="false"><rect x="2" y="6" width="18" height="12" rx="1"/><path d="M20 10h10M20 14h10"/><rect x="30" y="7" width="12" height="10" rx="1"/><path d="M42 12h20"/></svg><span>Disconnect Evergreen line</span>';
-  const close = button('side-panel__close', 'CLOSE INSPECTION');
+/** The fictional Evergreen line is distinct from the telephone handset cord. */
+export function buildLineInspection() {
+  const root = el('section', 'line');
+  root.setAttribute('aria-label', 'Connection manager');
+  const diagram = el('div', 'line__diagram');
+  diagram.innerHTML = '<svg viewBox="0 0 120 32" aria-hidden="true" focusable="false"><path d="M2 4h27v21H2zM8 29h15M6 8h19v13H6zM91 4h27v21H91zM97 29h15M95 8h19v13H95z"/><path d="M29 15h22m18 0h22"/><path class="line__bridge" d="M51 15h18"/><path class="line__break" d="m56 10 8 10m0-10-8 10"/></svg>';
+  const status = el('p', 'line__evergreen');
+  status.setAttribute('role', 'status');
+  const dialogue = el('div');
+  dialogue.dataset.storyDialogue = '';
   root.append(
-    el('p', 'terminal__title', 'A:\\> LINE.EXE · CONNECTION INSPECTION'),
-    jack1, jack2, plug, reply,
-    el('p', 'line__note', 'Story only: this does not touch your real internet connection.'),
-    close,
+    el('h2', 'bk-title', 'CONNECTION MANAGER'),
+    el('p', null, 'BUDDY — EVERGREEN'),
+    diagram, status, dialogue,
+    el('p', 'line__note', 'Fictional connection simulation'),
   );
-  const render = (off) => {
-    jack2.textContent = `JACK 2 · EVERGREEN NETWORK LINE .. ${off ? 'DISCONNECTED' : 'CONNECTED'}`;
-    plug.hidden = off;
-    reply.textContent = off ? 'BUDDY: It’s quiet now. Thank you. That should slow it down.' : '';
+  return {
+    root,
+    update(disconnected) {
+      root.dataset.disconnected = String(disconnected);
+      status.textContent = disconnected ? 'EVERGREEN LINE: DISCONNECTED' : 'EVERGREEN LINE: CONNECTED';
+    },
   };
-  render(disconnected);
-  plug.addEventListener('click', () => { onDisconnect(); render(true); close.focus(); });
-  close.addEventListener('click', () => onClose());
-  return { root, focus: () => (plug.hidden ? close : plug).focus() };
 }

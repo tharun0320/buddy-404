@@ -1,31 +1,29 @@
-// Stage 2 — Buddy's story: one authoritative narrative state, an explicit transition table and the
-// only dialogue source. Buddy's face, lighting and the LED keep their own controllers; this module
-// only calls them. Everything Evergreen "does" is a scripted local simulation: no network, no storage,
-// no visitor data. Story-owned timers carry the generation token they were created under, so a
-// timer from an older state can never overwrite a newer one.
-// Stage 3 extends the same table with the rescue, REASON.TXT, the endings and returning visitors.
+// Buddy's story owns the screenplay and its progression. The room, face and audio keep their
+// existing controllers. All actions are local and only the fictional outcome is persisted.
+// A generation token prevents a callback from an old scene from changing a newer one.
 import { assess, resolveEnding, makeRecord, writeOutcome, clearOutcome } from './backup.js';
-import { buildUtility, buildCopy, buildReason, buildEnding, buildReturning } from './rescue-cards.js';
+import { buildMemory, DAMAGED_BLOCKS, buildUtility, buildCopy, buildReason, buildEnding, buildReturning } from './rescue-cards.js';
+import { buildLineInspection } from './side-quests.js';
 
-export const TRACE_MS = 20_000;            // fictional trace completes 20 s after arrival
+export const TRACE_MS = 20_000;            // 20 s of active time, plus the visitor’s acknowledgement
 export const INTERVENTION_OFFSET_MS = 1000; // Buddy's intervention: 1 s before arrival (revealed in Stage 3)
-export const INTERRUPT_PAUSE_MS = 1200;    // beat between Buddy's cut-off line and the disturbance
 export const DECISION_GUARD_MS = 600;      // a held/repeated key cannot choose for the visitor
 export const VIEW_SWITCH_GUARD_MS = 500;   // dark Buddy <-> light Evergreen glass: at most 2 flips per second
 export const COPY_STEP_MS = 450;           // fictional copy: one file per step (instant with reduced motion)
 
-/** Allowed transitions. Stage 3 adds its rescue scenes after `rescue-ready`. */
+/** Allowed transitions. The rescue begins at `rescue-ready`. */
 export const TRANSITIONS = Object.freeze({
   opening: 'conversation',
   conversation: 'disturbance', // only through the trace gate, never by a click
   disturbance: 'evergreen',
-  evergreen: 'fabricated',
-  fabricated: 'warning',
+  evergreen: 'warning',
   warning: 'removal',
   removal: 'confession',
   confession: 'decision',
   decision: 'rescue-ready',
-  'rescue-ready': 'rescue',
+  'rescue-ready': ['connection', 'memory'],
+  connection: 'memory',
+  memory: 'rescue',
   rescue: 'backup',          // only through buddy:floppy-requested (hotspot, room control or CRT action)
   backup: 'copying',         // only through a valid WRITE BACKUP
   copying: 'revelation',
@@ -37,119 +35,99 @@ export const TRANSITIONS = Object.freeze({
   archive: 'returning',
 });
 // Ending A: an explicit departure (a real link) while Evergreen's attack is active and nothing is committed.
-const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready', 'rescue', 'backup']);
+const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready', 'connection', 'memory', 'rescue', 'backup']);
 const REPLAY = 'Replay story';
 
 // view: buddy = face + line; takeover = Evergreen fills the glass; utility = Buddy's DOS screens fill the glass.
 // choice: the talk button label.
 const SCRIPT = Object.freeze({
-  opening: { mood: 'warm', led: 'normal', beats: [{ view: 'opening', choice: 'Stay with Buddy', i18n: 'stay' }] },
+  opening: { mood: 'warm', led: 'normal', beats: [{ id: '01', view: 'opening', choice: 'Stay with Buddy', i18n: 'stay' }] },
   conversation: { mood: 'warm', led: 'normal', beats: [
-    // Approved Stage 1 introduction (wording unchanged)
-    { expression: 'happy', choice: 'Ask about this room', line: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
-    { expression: 'curious', choice: 'Say hello again', line: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.' },
-    { expression: 'relieved', choice: 'Stay a little longer', line: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
-    { expression: 'happy', choice: 'Why leave it on?', line: 'Not many people find this room. I leave the lamp on anyway, in case somebody takes a wrong turn.' },
-    { expression: 'curious', choice: null, interrupted: true, line: 'Because up there, nobody is allowed to be lost anymore. Evergreen makes sure every address leads somewh—' },
+    { id: '02', expression: 'curious', afterExpression: 'happy', choice: 'Who are you?', line: "You stayed? Most people leave before I finish blinking." },
+    { id: '03', expression: 'happy', choice: 'What do you do here?', line: "I'm Buddy. I've been here since 1995. My last update came on a floppy disk." },
+    { id: '04', expression: 'neutral', choice: "That's nice, Buddy.", traceGate: true, line: 'I help lost visitors find their way home. I leave the lamp on, just in case someone takes a wrong turn.' },
   ] },
   disturbance: { mood: 'dim', led: 'standby', beats: [
-    { expression: 'worried', card: 'notice', signal: 'weak', choice: 'What was that?', line: 'Hold on. Something just picked up the line.' },
+    { id: '05', expression: 'worried', card: 'notice', choice: "What's Evergreen?", line: "Wait... That's not supposed to happen." },
   ] },
-  evergreen: { mood: 'sterile', led: 'normal', beats: [{ view: 'takeover', card: 'takeover', choice: 'Show me the page' }] },
-  fabricated: { mood: 'sterile', led: 'normal', beats: [{ view: 'takeover', card: 'fake', realRoute: true, choice: 'Where did Buddy go?' }] },
+  evergreen: { mood: 'sterile', led: 'normal', beats: [
+    { id: '06', view: 'takeover', card: 'fake', realRoute: true, choice: 'Open recovered page' },
+  ] },
   warning: { mood: 'dim', led: 'standby', beats: [
-    { expression: 'worried', realRoute: true, choice: 'But it found the page', line: 'Don’t click that. It doesn’t go anywhere.' },
-    { expression: 'neutral', realRoute: true, choice: 'What happens now?', line: 'It didn’t find anything. There’s no page there, so Evergreen made one up. It would rather invent an answer than say “not found.”' },
+    { id: '07', expression: 'worried', choice: 'Why would it do that?',
+      line: "Don't click that! It made the whole page up. Apparently, being wrong is fine if you sound confident.",
+      pricingLine: "Don't click that! It made the whole page up. It's charging you for being free." },
   ] },
   removal: { mood: 'sterile', led: 'error', beats: [
-    { view: 'takeover', card: 'log', choice: 'Buddy?' },
-    { expression: 'corrupted', signal: 'weak', choice: 'What does that mean?', line: 'It found me.' },
-    { expression: 'worried', signal: 'weak', choice: 'Can we stop it?', line: 'It’s going to tidy me away. Like a t—typo.' },
+    { id: '08', view: 'takeover', card: 'log', choice: 'Buddy?' },
   ] },
-  confession: { mood: 'sterile', led: 'error', beats: [
-    { expression: 'worried', signal: 'weak', choice: 'What is it?', line: 'I need to tell you something...' },
-    { expression: 'corrupted', signal: 'weaker', choice: 'It’s okay', line: 'I’m sorry. I can’t remember.' },
+  confession: { mood: 'dim', led: 'error', beats: [
+    { id: '09', expression: 'corrupted', signal: 'weak', choice: "It's okay, Buddy.", line: "I need to tell you something... I'm sorry. I can't remember." },
   ] },
-  decision: { mood: 'sterile', led: 'error', beats: [
-    { expression: 'worried', signal: 'weak', choice: 'Help Buddy', decision: true, line: 'You should go home. The real pages will still be there. Go on—it’s okay.' },
+  decision: { mood: 'dim', led: 'error', beats: [
+    { id: '10', expression: 'worried', choice: 'Help Buddy', decision: true, line: "You should go home now. The real pages still work. Don't save me." },
   ] },
   'rescue-ready': { mood: 'dim', led: 'error', beats: [
-    // Stage 2 boundary: help is accepted; Stage 3 continues the rescue from here.
-    { expression: 'relieved', choice: 'What do we do?', line: 'You’d stay? …Okay. Then let’s try.' },
+    { id: '11', expression: 'worried', afterExpression: 'relieved', telephone: true, choice: 'Inspect connection', skip: 'Skip to memory repair', line: "Okay. First, we need to get Evergreen off my connection. See that telephone? Apparently, I'm still on dial-up. Don't laugh." },
+  ] },
+  connection: { mood: 'dim', led: 'error', beats: [
+    { id: '12', view: 'utility', card: 'line', choice: 'Disconnect Evergreen', skip: 'Skip', reply: "Ha! Let's see it hallucinate without an internet connection." },
+  ] },
+  memory: { mood: 'dim', led: 'error', beats: [
+    { id: '13', view: 'utility', card: 'memory', choice: null, skip: 'Skip repair', line: "Some of my memory is damaged. Could you fix those blocks? I'd do it myself, but... no hands.", reply: "Wow. You're better than my entire IT department." },
   ] },
   rescue: { mood: 'dim', led: 'error', beats: [
-    { expression: 'curious', choice: 'Your backup?', line: 'See that little disk beside the keyboard? Buddy v0.1. That’s my backup.' },
-    { expression: 'neutral', choice: 'Select backup disk', floppy: true, line: 'I haven’t used it in years. There might still be room for some of me.' },
+    { id: '14', expression: 'neutral', choice: 'Select backup disk', floppy: true, line: "See that floppy disk? My whole life, and only 1.44 megabytes. We didn't have cloud storage back then. Just optimism." },
   ] },
-  backup: { mood: 'dim', led: 'error', beats: [{ view: 'utility', card: 'utility', choice: null }] },
-  copying: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'copy', choice: 'Open REASON.TXT' }] },
-  revelation: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'reason', choice: 'Close REASON.TXT' }] },
-  'ending-b': { mood: 'morning', led: 'restored', beats: [{ expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: '…Hello? Oh—it’s you. You stayed.' }] },
-  'ending-c': { mood: 'morning', led: 'restored', beats: [{ expression: 'curious', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: 'Hello, stranger. Are you lost? The page you wanted isn’t here, but the real ones are.' }] },
+  backup: { mood: 'dim', led: 'error', beats: [{ id: '15', view: 'utility', card: 'utility', choice: null }] },
+  copying: { mood: 'dim', led: 'standby', beats: [{ id: '15', view: 'utility', card: 'copy', choice: 'Open REASON.TXT' }] },
+  revelation: { mood: 'dim', led: 'standby', beats: [{ id: '16', view: 'utility', card: 'reason', choice: 'Close REASON.TXT' }] },
+  'ending-b': { mood: 'morning', led: 'restored', beats: [{ id: '17B', expression: 'relieved', afterExpression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: "...Hello? Oh. It's you. You stayed." }] },
+  'ending-c': { mood: 'morning', led: 'restored', beats: [{ id: '17C', expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: "Hello, stranger! I'm Buddy. Can I help you find your way home?" }] },
   returning: { mood: 'warm', led: 'normal', beats: [] }, // beats come from RETURNING[ending]
   // A committed backup whose REASON.TXT was never opened (e.g. a refresh during the copy).
-  archive: { mood: 'dim', led: 'normal', beats: [{ view: 'utility', card: 'archive', choice: 'Close REASON.TXT' }] },
-  'ending-d': { mood: 'silent', led: 'normal', beats: [{ view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay' }] },
+  archive: { mood: 'dim', led: 'normal', beats: [{ id: '16', view: 'utility', card: 'archive', choice: 'Close REASON.TXT' }] },
+  'ending-d': { mood: 'silent', led: 'normal', beats: [{ id: '17D', view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay' }] },
 });
 
 // Opening variations for a browser that finished the story before (docs/STORY.md §7).
 const RETURNING = Object.freeze({
-  A: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, i18n: 'replay', text: 'LAST OPERATION: SUCCESSFUL\nVISITOR ROUTED HOME SAFELY.\nBUDDY: OFFLINE.' },
-  B: { view: 'opening', expression: 'happy', wake: true, card: 'returning', choice: REPLAY, i18n: 'replay', text: 'You came back. I remember you.' },
-  C: { view: 'opening', expression: 'curious', wake: true, card: 'returning', choice: REPLAY, i18n: 'replay', text: 'Hello, stranger. Are you lost?' },
-  D: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, i18n: 'replay', text: 'A:\\BUDDY.BAK · NO ONE ANSWERS' },
+  A: { id: '17A', view: 'utility', ghost: true, mood: 'dim', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', text: 'LAST OPERATION: SUCCESSFUL\nVISITOR ROUTED HOME SAFELY.\nBUDDY: OFFLINE.' },
+  B: { id: '17B', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', line: 'You came back. I remember you.' },
+  C: { id: '17C', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', line: "Hello, stranger! I'm Buddy. Can I help you find your way home?" },
+  D: { id: '17D', view: 'utility', ghost: true, mood: 'silent', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay' },
 });
-const EVERGREEN_CARDS = new Set(['notice', 'takeover', 'fake', 'log']);
+const EVERGREEN_CARDS = new Set(['notice', 'fake', 'log']);
 // Sound requests (Stage 4). The audio controller decides whether anything is heard.
 const SCENE_SOUND = Object.freeze({ disturbance: 'evergreen-notification', evergreen: 'evergreen-notification', removal: 'corruption', backup: 'floppy-select', 'ending-b': 'restore', 'ending-c': 'startup' });
 const SILENT = new Set(['revelation', 'archive', 'ending-d']); // let the log and the ghost be quiet
 
-const clock = (ms) => new Date(ms).toTimeString().slice(0, 8); // visitor's local HH:MM:SS
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
 
-/** Fictional Evergreen screens. Untrusted path text is only ever written with textContent. */
-function buildCard(kind, { requestedPath, match, timeline, traceCompletedAt, now }) {
-  const card = [el('p', 'eg-brand', 'Evergreen')];
-  const note = (text) => el('p', 'eg-note', text);
-  if (kind === 'notice') {
-    card.push(el('p', 'eg-title', 'A better result is ready for this address.'), note('Story scene · nothing here touches your device'));
-  } else if (kind === 'takeover') {
-    card.push(
-      el('p', 'eg-title', 'Good news! We found the page you were looking for.'),
-      el('p', 'eg-body', 'We noticed an outdated recovery system.'),
-      el('p', 'eg-body', 'Optimizing your experience. No action needed.'),
-      note('Fictional Evergreen system · part of Buddy’s story'),
-    );
-  } else if (kind === 'fake') {
-    const address = el('p', 'eg-address');
-    address.append(el('span', 'eg-path', requestedPath), el('span', 'eg-found', '✓ Page found'));
-    card.push(address);
-    if (match?.path === '/pricing/') {
-      card.push(el('p', 'eg-title', 'Pricing'), el('p', 'eg-plan', 'FREE PLAN'), el('p', 'eg-price', '$49/month'), el('p', 'eg-body', 'Free forever. Billed monthly.'));
-    } else {
-      const topic = requestedPath.split('/').filter(Boolean).pop() || 'this page';
-      card.push(el('p', 'eg-title', `Everything about “${topic.slice(0, 24)}${topic.length > 24 ? '…' : ''}”`), el('p', 'eg-body', '★ 4.9 · Verified · Updated just now'), el('p', 'eg-body', 'This page has always been here.'));
-    }
-    const fake = el('button', 'eg-cta', match?.path === '/pricing/' ? 'Start free plan' : 'Continue reading');
-    fake.type = 'button';
-    fake.dataset.fakeControl = '';
-    card.push(fake, note('Made up by Evergreen in this story · not a real page'));
-  } else if (kind === 'log') {
-    const log = el('ol', 'eg-log');
-    for (const [time, text] of [
-      [clock(timeline.arrival), `REQUEST ${requestedPath.length > 28 ? `${requestedPath.slice(0, 27)}…` : requestedPath}`],
-      [clock(traceCompletedAt), 'TRACE COMPLETE'],
-      [clock(now), 'SOURCE OF ANOMALY LOCATED'],
-      ['', 'LEGACY RECOVERY SYSTEM DETECTED'],
-      ['', 'REMOVAL SCHEDULED'],
-    ]) {
-      const row = el('li');
-      row.append(el('span', 'eg-time', time), el('span', null, text));
-      log.append(row);
-    }
-    card.push(log, el('p', 'eg-body', 'No action needed.'), note('Fictional Evergreen system · part of Buddy’s story'));
-  }
-  return card;
+function buildCard(kind, match) {
+  const p = (className, text) => el('p', className, text);
+  const simulation = () => p('eg-note', 'Fictional Evergreen simulation · part of Buddy’s story');
+  if (kind === 'notice') return [p('eg-title', 'INCOMING CONNECTION: EVERGREEN')];
+  if (kind === 'fake') return [
+    p('eg-brand', 'EVERGREEN AI'),
+    p('eg-body', 'Automated Recovery System'),
+    p('eg-title', 'Good news!'),
+    p('eg-body', "We've successfully recovered your missing page."),
+    ...(match?.path === '/pricing/'
+      ? [p('eg-plan', 'FREE PLAN'), p('eg-price', '$49/month'), p('eg-body', 'Free has never been more affordable.')]
+      : [p('eg-body', 'Your page has been successfully recovered.'), p('eg-body', 'Original source: unavailable.'), p('eg-body', 'Confidence: 100%.')]),
+    simulation(),
+  ];
+  if (kind === 'log') return [
+    p('eg-brand', 'EVERGREEN — SYSTEM MAINTENANCE'),
+    p('eg-title', 'A legacy system has been detected.'),
+    p('eg-system', 'SYSTEM: BUDDY v0.1'),
+    p('eg-system', 'ISSUE: INTERFERING WITH RECOVERY'),
+    p('eg-system', 'ACTION: PERMANENT DECOMMISSION'),
+    p('eg-body', 'Thank you for your patience.'),
+    simulation(),
+  ];
+  return [];
 }
 
 /**
@@ -175,9 +153,15 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   let scene = outcome ? 'returning' : 'opening';
   let beatIndex = 0;
   let step = 0;
-  let interruptReady = false; // the cut-off line is complete; waiting for the trace gate
+  let interruptReady = false; // the visitor acknowledged Screen 04
+  let activeSince = document.hidden ? null : arrival;
+  let activeElapsed = 0;
   let choiceReadyAt = 0;
   let traceCompletedAt = timeline.traceComplete; // replaced by the moment the trace actually completed
+  let lineView;
+  let memoryView;
+  let lineDisconnected = false;
+  const repaired = new Set();
   let utility = null;      // backup utility (selection survives standby, resizes and Readable view)
   let frozenIds = [];      // the committed backup
   let committed = false;
@@ -188,7 +172,12 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   // An unread recovered log is offered before replay; older records without a log simply replay.
   const unreadLog = () => Boolean(returning?.log) && returning.revealed === false;
   const beat = () => {
-    if (scene !== 'returning') return SCRIPT[scene].beats[beatIndex];
+    if (scene !== 'returning') {
+      const entry = SCRIPT[scene].beats[beatIndex];
+      if (scene === 'connection' && lineDisconnected) return { ...entry, line: entry.reply, choice: 'Repair memory' };
+      if (scene === 'memory' && repaired.size === DAMAGED_BLOCKS.length) return { ...entry, line: entry.reply, choice: 'Create backup', skip: undefined };
+      return entry.pricingLine && match?.path === '/pricing/' ? { ...entry, line: entry.pricingLine } : entry;
+    }
     const b = RETURNING[returning.completedEnding];
     return unreadLog() ? { ...b, choice: 'Read REASON.TXT', i18n: undefined } : b;
   };
@@ -204,29 +193,45 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     detail: { scene, previous, requestedPath, timeline },
   }));
 
+  const traceRemaining = () => Math.max(0, TRACE_MS - activeElapsed - (activeSince === null ? 0 : now() - activeSince));
+  function syncTraceClock() {
+    if (!document.hidden && monitorOn()) {
+      activeSince ??= now();
+    } else if (activeSince !== null) {
+      activeElapsed += now() - activeSince;
+      activeSince = null;
+    }
+  }
   function armInterrupt() {
     cancelTimers();
-    if (!interruptReady || !monitorOn() || document.hidden) return;
-    later(Math.max(INTERRUPT_PAUSE_MS, timeline.traceComplete - now()), () => {
-      if (document.hidden || !monitorOn()) return; // re-armed on return
-      go('disturbance', 0);
-    });
+    syncTraceClock();
+    if (!interruptReady || activeSince === null) return;
+    const remaining = traceRemaining();
+    if (remaining === 0) { go('disturbance', 0); return; }
+    later(remaining, () => { if (!document.hidden && monitorOn()) go('disturbance', 0); });
   }
 
   function updateChoice() {
     const b = beat();
-    const waiting = b.choice === null && Boolean(b.interrupted);
+    const waiting = interruptReady;
     const translated = !buddy.speaking && b.i18n ? translate(b.i18n) : '';
-    talkBtn.textContent = buddy.speaking ? 'Finish line' : waiting ? '…' : (translated || b.choice || '');
+    talkBtn.textContent = buddy.speaking ? 'Finish line' : waiting ? 'Checking connection...' : (translated || b.choice || '');
     if (translated && locale() !== 'en') talkBtn.lang = locale(); else talkBtn.removeAttribute('lang');
-    talkBtn.toggleAttribute('aria-disabled', waiting && !buddy.speaking);
-    if (waiting && !buddy.speaking) talkBtn.setAttribute('aria-label', 'Waiting for Buddy');
-    else talkBtn.removeAttribute('aria-label');
+    if (waiting && !buddy.speaking) talkBtn.setAttribute('aria-disabled', 'true');
+    else talkBtn.removeAttribute('aria-disabled');
   }
 
   function cardNodes(b) {
     switch (b.card) {
       case undefined: return [];
+      case 'line':
+        lineView = buildLineInspection();
+        lineView.update(lineDisconnected);
+        return [lineView.root];
+      case 'memory':
+        memoryView = buildMemory(repairBlock);
+        memoryView.update(repaired);
+        return [memoryView.root];
       case 'utility':
         utility = buildUtility({
           timeline,
@@ -237,14 +242,14 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
         utility.update(assess([]));
         return [utility.root];
       case 'copy': return [copyView().root];
-      case 'reason': return buildReason({ requestedPath, timeline, traceCompletedAt });
+      case 'reason': return buildReason({ timeline, traceCompletedAt });
       case 'archive': { // the stored log of the earlier visit, never a new arrival time
         const { intervention, arrival, trace } = returning.log;
-        return buildReason({ requestedPath: null, timeline: { intervention, arrival }, traceCompletedAt: trace });
+        return buildReason({ timeline: { intervention, arrival }, traceCompletedAt: trace });
       }
       case 'ending': return buildEnding(endingLetter(), frozenIds);
-      case 'returning': return buildReturning(returning.completedEnding, b.text);
-      default: return buildCard(b.card, { requestedPath, match, timeline, traceCompletedAt, now: now() });
+      case 'returning': return buildReturning(returning.completedEnding, returning.selectedMemoryIds, b.text);
+      default: return buildCard(b.card, match);
     }
   }
 
@@ -299,6 +304,32 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     move('copying', 0);
   }
 
+  function speakBeat(b) {
+    const token = gen;
+    if (b.wake) buddy.wake({ to: b.expression });
+    sound.cue('dialogue');
+    buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter() }).then((result) => {
+      if (token !== gen || result === 'replaced' || result === 'cancelled') return;
+      // Completing a line with the button must not immediately accept a repeated activation.
+      if (b.decision && result === 'completed') choiceReadyAt = Math.max(choiceReadyAt, now() + DECISION_GUARD_MS);
+      if (b.afterExpression && monitorOn()) buddy.setExpression(b.afterExpression);
+      updateChoice();
+      if (b.floppy || b.telephone) render();
+    });
+  }
+
+  function repairBlock(index) {
+    if (scene !== 'memory' || !monitorOn() || !DAMAGED_BLOCKS.includes(index) || repaired.has(index)) return;
+    if (buddy.speaking) buddy.stopSpeaking();
+    repaired.add(index);
+    memoryView.update(repaired);
+    if (repaired.size === DAMAGED_BLOCKS.length) {
+      speakBeat(beat());
+      updateChoice();
+      render();
+    }
+  }
+
   /** Enter scene/beat: one place applies mood, LED, card, line and choice. */
   function go(nextScene, nextBeat) {
     const previous = scene;
@@ -312,14 +343,14 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     scene = nextScene;
     beatIndex = nextBeat;
     const b = beat();
-    const token = gen;
     if (scene === 'disturbance') traceCompletedAt = now();
     if (scene === 'revelation' || scene === 'opening') floppy?.release();
     lighting.setMood(b.mood ?? SCRIPT[scene].mood);
+    const silent = SILENT.has(scene) || Boolean(b.ghost);
+    sound.ambient(!silent, b.signal === 'weak' ? 0.35 : 1, silent);
     if (scene !== previous) sound.cue(SCENE_SOUND[scene]);
-    sound.ambient(!SILENT.has(scene) && !b.ghost);
     if (scene === 'revelation' && committed) markRevealed(); // the log has now been shown
-    if (monitorOn()) setLed(SCRIPT[scene].led);
+    if (monitorOn()) setLed(b.led ?? SCRIPT[scene].led);
 
     const cardHadFocus = cardEl.contains(document.activeElement);
     cardEl.replaceChildren(...cardNodes(b));
@@ -327,25 +358,12 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     cardEl.dataset.theme = EVERGREEN_CARDS.has(b.card) ? 'evergreen' : 'buddy';
     cardEl.hidden = !b.card;
     if (b.card === 'copy') startCopy();
-    cardEl.querySelector('[data-fake-control]')?.addEventListener('click', () => { if (scene === 'fabricated') move('warning', 0); });
 
     if (!b.line) {
       buddy.stopSpeaking();
       if (b.wake) buddy.wake({ to: b.expression }); else if (b.expression) buddy.setExpression(b.expression);
       if (b.card && b.card !== 'copy') announce(cardEl.textContent.replace(/\s+/g, ' ').trim());
-    } else {
-      if (b.wake) buddy.wake({ to: b.expression }); // restored from the backup disk
-      sound.cue('dialogue'); // one soft tone per line, never per character
-      const line = buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter() });
-      line.then((result) => {
-        if (token !== gen || result === 'replaced' || result === 'cancelled') return;
-        if (b.decision) choiceReadyAt = Math.max(choiceReadyAt, now() + DECISION_GUARD_MS);
-        if (b.card) announce(`${b.line} ${cardEl.textContent.replace(/\s+/g, ' ').trim()}`);
-        if (b.interrupted) { interruptReady = true; armInterrupt(); }
-        updateChoice();
-        if (b.floppy) render(); // the physical floppy hotspot appears once the line is complete
-      });
-    }
+    } else speakBeat(b);
     const flip = wasTakeover !== (b.view === 'takeover');
     choiceReadyAt = now() + Math.max(b.decision ? DECISION_GUARD_MS : 0, flip ? VIEW_SWITCH_GUARD_MS : 0);
     updateChoice();
@@ -361,8 +379,28 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     if (!monitorOn()) return false;
     if (buddy.speaking) { buddy.stopSpeaking(); return false; } // .then() above settles the choice
     const b = beat();
-    if (b.choice === null || now() < choiceReadyAt) return false;
-    if (b.floppy) { // same contract as the physical hotspot and the mobile room control
+    if (interruptReady || b.choice === null || now() < choiceReadyAt) return false;
+    if (b.traceGate) {
+      interruptReady = true;
+      updateChoice();
+      if (traceRemaining() > 0) announce('Checking connection...');
+      armInterrupt();
+      return true;
+    }
+    if (b.telephone) {
+      talkBtn.dispatchEvent(new CustomEvent('buddy:connection-requested', { bubbles: true, detail: { hotspot: 'telephone', input: event?.detail === 0 ? 'keyboard' : 'pointer' } }));
+      return true;
+    }
+    if (scene === 'connection' && !lineDisconnected) {
+      lineDisconnected = true;
+      lineView.update(true);
+      sound.cue('telephone-disconnect');
+      speakBeat(beat());
+      updateChoice();
+      render();
+      return true;
+    }
+    if (b.floppy) { // same contract as the physical hotspot
       talkBtn.dispatchEvent(new CustomEvent('buddy:floppy-requested', { bubbles: true, detail: { hotspot: 'floppy', input: event?.detail === 0 ? 'keyboard' : 'pointer' } }));
       return true;
     }
@@ -392,16 +430,28 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     returning = null;
   }
 
+  const onConnection = () => {
+    if (!api.connectionActive || !monitorOn()) return;
+    move('connection', 0);
+    talkBtn.focus();
+  };
   const onFloppy = () => { if (scene === 'rescue' && beat().floppy && monitorOn() && !buddy.speaking) move('backup', 0); };
   const onVisibility = () => {
+    syncTraceClock();
     if (document.hidden) { settleCopy(); cancelTimers(); } else if (interruptReady) armInterrupt();
   };
   document.addEventListener('visibilitychange', onVisibility);
+  eventRoot.addEventListener('buddy:connection-requested', onConnection);
   eventRoot.addEventListener('buddy:floppy-requested', onFloppy);
   updateChoice();
 
   const api = {
     advance,
+    skip() {
+      if (!monitorOn() || !beat().skip) return false;
+      if (buddy.speaking) { buddy.stopSpeaking(); return false; }
+      return move(scene === 'memory' ? 'rescue' : 'memory', 0);
+    },
     replay,
     timeline,
     /** First render, after main.js has its reference: the opening, or a returning visitor's variation. */
@@ -413,22 +463,28 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     },
     /** Monitor power: pause story timers in standby; restore LED and timers on power-on. */
     onMonitor(on) {
+      syncTraceClock();
       if (!on) { settleCopy(); cancelTimers(); return; }
-      setLed(SCRIPT[scene].led);
+      setLed(beat().led ?? SCRIPT[scene].led);
       if (interruptReady) armInterrupt();
       updateChoice();
     },
     get view() { return beat().view ?? 'buddy'; },
     get showRealRoute() { return Boolean(beat().realRoute); },
     get signal() { return beat().signal ?? ''; },
-    get hasChoice() { return (beat().choice !== null && !(scene === 'copying' && !copyDone)) || Boolean(beat().interrupted); },
+    get hasChoice() { return beat().choice !== null && !(scene === 'copying' && !copyDone); },
+    get hasDialogue() { return Boolean(beat().line); },
+    get skipLabel() { return beat().skip; },
+    get connectionActive() { return Boolean(beat().telephone) && !buddy.speaking; },
     get floppyActive() { return Boolean(beat().floppy) && !buddy.speaking; },
     get ghost() { return Boolean(beat().ghost); },
     get scene() { return scene; },
+    get screen() { return beat().id; },
     /** Re-label the current choice after a language change. */
     refresh() { updateChoice(); },
     getState: () => ({
-      scene, beat: beatIndex, step, attackActive: ATTACK.has(scene) && !committed, interruptReady, timeline, traceCompletedAt,
+      scene, screen: beat().id, beat: beatIndex, step, traceRemaining: traceRemaining(), attackActive: ATTACK.has(scene) && !committed, interruptReady, timeline, traceCompletedAt,
+      lineDisconnected, repairedCount: repaired.size,
       selection: utility && scene === 'backup' ? utility.selection() : [...frozenIds], committed, copyDone,
       ending: endingLetter() ?? (returning ? returning.completedEnding : null),
     }),
@@ -439,12 +495,15 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       committed = false;
       frozenIds = [];
       utility = null;
+      lineDisconnected = false;
+      repaired.clear();
       go('opening', 0);
       buddy.setExpression(openingExpression);
     },
     destroy() {
       gen++; cancelTimers();
       document.removeEventListener('visibilitychange', onVisibility);
+      eventRoot.removeEventListener('buddy:connection-requested', onConnection);
       eventRoot.removeEventListener('buddy:floppy-requested', onFloppy);
     },
   };

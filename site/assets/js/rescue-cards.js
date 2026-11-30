@@ -10,11 +10,11 @@ const button = (className, text) => Object.assign(el('button', className, text),
 /** Short original memories. Buddy's reaction appears only when a file is opened, never per checkbox. */
 export const PREVIEWS = Object.freeze({
   'PERSONALITY.SYS': { body: ['NAME ........ BUDDY', 'HONESTY ..... ALWAYS', 'LAMP ........ LEAVE ON', 'WHEN LOST ... SAY SO'], reaction: 'That’s me. The important bits, anyway.' },
-  'FIRST_OWNER.BMP': { body: ['[64×48 BITMAP]', 'An empty chair. A coat on the back of it.', 'The lamp is still on.', 'Note on the monitor: “Night, Buddy.”'], reaction: 'They always said goodnight before going home. Nobody says goodnight to a computer.' },
+  'FIRST_OWNER.BMP': { body: ['[64×48 BITMAP · FIRST OWNER’S PHOTOGRAPH]', 'An empty chair. A coat on the back of it.', 'The lamp is still on.', 'Note on the monitor: “Night, Buddy.”'], reaction: 'They always said goodnight before going home. Nobody says goodnight to a computer.' },
   'FIRST_BOOT.LOG': { body: ['30-NOV-1995  16:04', 'MEMORY TEST ...... 8192K OK', 'HELLO?', 'HELLO.'], reaction: 'The first thing I ever said was hello. Nobody answered for an hour.' },
   'DIALUP.WAV': { body: ['[RECORDING · 0:32 · SOUND NOT AVAILABLE]', 'dial tone · eleven beeps · a long hiss', 'CONNECT 28800'], reaction: 'My first time on the internet. It sounded like a kettle arguing with a fax machine.' },
-  'JOKES.TXT': { body: ['Q: Why did the computer go to the doctor?', 'A: It had a virus.'], reaction: 'I’ve had thirty years to think of a better one.' },
-  'VISITOR_0404.DAT': { body: ['VISITOR #0404', 'ARRIVED ....... {arrival}', 'LOOKING FOR ... A PAGE THAT ISN’T HERE', 'STAYED ........ YES'], reaction: 'Oh. You want to keep this visit? I didn’t think anyone would remember it.' },
+  'JOKES.TXT': { body: ['Q: Why was the computer cold?', 'A: It left its Windows open.'], reaction: 'I’ve had thirty years to think of a better one.' },
+  'VISITOR_0404.DAT': { body: ['VISITOR #0404 · FICTIONAL RECORD', 'ARRIVED ....... {arrival}', 'LOOKING FOR ... A PAGE THAT ISN’T HERE', 'STAYED ........ YES'], reaction: 'Oh. You want to keep this visit? I didn’t think anyone would remember it.' },
 });
 
 export function statusText(s) {
@@ -28,7 +28,8 @@ export function buildUtility({ timeline, onChange, onPreview, onWrite }) {
   const root = el('div', 'bk');
   const files = el('div', 'bk-files');
   const fieldset = el('fieldset', 'bk-list');
-  fieldset.append(el('legend', 'bk-title', `BUDDY BACKUP v0.1 · A:\\ ${kb(CAPACITY_KB)}`));
+  fieldset.append(el('legend', 'bk-title', 'BUDDY BACKUP UTILITY'));
+  fieldset.append(el('p', 'bk-intro', 'Choose what to keep.'), el('p', 'bk-size', '2,080 KB available · 1,440 KB disk'));
   const boxes = FILES.map((f, i) => {
     const row = el('div', 'bk-row');
     const box = Object.assign(el('input'), { type: 'checkbox', id: `bk-file-${i}`, value: f.id });
@@ -46,8 +47,8 @@ export function buildUtility({ timeline, onChange, onPreview, onWrite }) {
   meter.setAttribute('aria-hidden', 'true');
   const status = el('p', 'bk-status');
   status.setAttribute('role', 'status');
-  const warn = el('p', 'bk-warn', 'PERSONALITY.SYS NOT SELECTED: the memories can be saved, but Buddy can’t be restored without it.');
-  const write = button('bk-write', 'WRITE BACKUP');
+  const warn = el('p', 'bk-warn', 'Without PERSONALITY.SYS, Buddy stays offline.');
+  const write = button('bk-write', 'Write backup');
   write.setAttribute('aria-describedby', 'bk-status');
   status.id = 'bk-status';
   files.append(fieldset, meter, status, warn, write);
@@ -77,7 +78,6 @@ export function buildUtility({ timeline, onChange, onPreview, onWrite }) {
       root.dataset.over = String(s.overKb > 0);
       warn.hidden = s.empty || !s.missingPersonality;
       write.disabled = !s.valid;
-      write.textContent = s.valid ? `WRITE BACKUP · ${kb(s.usedKb)}` : 'WRITE BACKUP';
     },
     /** @returns {string} text to announce */
     openPreview(id) {
@@ -105,13 +105,12 @@ export function buildUtility({ timeline, onChange, onPreview, onWrite }) {
 /** Fictional copy. reveal(n) shows the first n rows; nothing is written to the visitor's machine. */
 export function buildCopy(ids) {
   const root = el('div', 'bk');
-  const total = ids.reduce((n, id) => n + FILES.find((f) => f.id === id).kb, 0);
   const rows = ids.map((id) => el('p', 'bk-copy-row', `${id.padEnd(17, '.')} ${kb(FILES.find((f) => f.id === id).kb).padStart(6)}  OK`));
   const progress = el('p', 'bk-status');
   progress.setAttribute('role', 'status');
-  const done = el('p', 'bk-done', `BACKUP COMPLETE · ${ids.length} FILE${ids.length === 1 ? '' : 'S'} · ${kb(total)}`);
-  const found = el('p', 'bk-found', 'SYSTEM AREA: REASON.TXT · READ-ONLY · NOT ON THE DISK');
-  root.append(el('p', 'bk-title', 'A:\\> COPY SELECTED A:\\BUDDY.BAK'), ...rows, progress, done, found);
+  const done = el('p', 'bk-done', 'BACKUP COMPLETE');
+  const found = el('p', 'bk-found', 'RECOVERED SYSTEM LOG: REASON.TXT');
+  root.append(el('p', 'bk-title', 'BUDDY BACKUP UTILITY'), ...rows, progress, done, found);
   const reveal = (n) => {
     rows.forEach((r, i) => { r.hidden = i >= n; });
     const complete = n >= rows.length;
@@ -123,38 +122,88 @@ export function buildCopy(ids) {
 }
 
 /** REASON.TXT: the frozen prompt, answered by Buddy before the visitor arrived. */
-export function buildReason({ requestedPath, timeline, traceCompletedAt }) {
-  const path = requestedPath == null ? 'A MISSING PAGE' : requestedPath.length > 24 ? `${requestedPath.slice(0, 23)}…` : requestedPath;
+export function buildReason({ timeline, traceCompletedAt }) {
   const pre = el('pre', 'bk-reason', [
-    `REQUEST ...... ${path}`,
-    'PAGE ......... NOT FOUND',
-    'EVERGREEN .... REPLACEMENT PAGE READY',
-    'BUDDY ........ KEEP THE 404',
+    'DESTINATION: NOT FOUND',
+    'FABRICATED PAGE: BLOCKED',
     '',
-    'PROTECTING THIS CONNECTION RISKS',
-    'PERMANENT DECOMMISSION.',
+    'WARNING:',
+    'PROTECTING THIS CONNECTION',
+    'RISKS PERMANENT DECOMMISSION.',
+    '',
     'CONTINUE? [Y/N]',
     '> Y',
     '',
-    `${clock(timeline.intervention)}  Y PRESSED BY BUDDY`,
-    `${clock(timeline.arrival)}  VISITOR ARRIVED`,
-    `${clock(traceCompletedAt)}  TRACE COMPLETE`,
+    'Y PRESSED BY BUDDY: ' + clock(timeline.intervention),
+    'VISITOR ARRIVED: ' + clock(timeline.arrival),
+    'TRACE COMPLETE: ' + clock(traceCompletedAt),
   ].join('\n'));
-  return [el('p', 'bk-title', 'A:\\> TYPE REASON.TXT  · READ-ONLY'), pre];
+  return [el('h2', 'bk-title', 'REASON.TXT'), pre];
 }
-
-export const ENDING_TITLES = Object.freeze({ A: 'The Last Visitor', B: 'I Remember You', C: 'Hello, Stranger', D: 'A Computer’s Ghost' });
 
 export function buildEnding(letter, ids) {
   const nodes = [];
   if (letter === 'D') {
-    const total = ids.reduce((n, id) => n + FILES.find((f) => f.id === id).kb, 0);
-    nodes.push(el('pre', 'bk-reason', ['A:\\> DIR BUDDY.BAK', ...ids.map((id) => `${id.padEnd(17)} ${kb(FILES.find((f) => f.id === id).kb).padStart(6)}`), `${ids.length} FILE(S)  ${kb(total)}`, 'A:\\> _'].join('\n')));
+    const files = el('ul', 'bk-saved');
+    files.append(...ids.map((id) => el('li', null, id)));
+    nodes.push(
+      el('h2', 'bk-title', 'BACKUP RECOVERED'),
+      el('p', null, 'MEMORY FILES AVAILABLE'),
+      files,
+      el('p', 'bk-warn', 'PERSONALITY.SYS — NOT RECOVERED'),
+    );
   }
-  nodes.push(el('p', 'bk-ending', `404 · PAGE NOT FOUND · ENDING ${letter}: ${ENDING_TITLES[letter].toUpperCase()}`));
+  nodes.push(el('p', 'bk-ending', '404 · Page not found'));
   return nodes;
 }
 
-export function buildReturning(letter, text) {
-  return [el('p', 'bk-returning', text), el('p', 'bk-ending', `LAST TIME: ENDING ${letter} · ${ENDING_TITLES[letter].toUpperCase()}`)];
+export function buildReturning(letter, ids, text) {
+  const nodes = buildEnding(letter, ids);
+  if (letter === 'A') nodes.unshift(el('p', 'bk-returning', text));
+  return nodes;
+}
+
+export const DAMAGED_BLOCKS = Object.freeze([2, 9, 13, 22, 28, 33]);
+
+export function buildMemory(onRepair) {
+  const root = el('section', 'memory');
+  root.setAttribute('aria-label', 'Memory repair');
+  const dialogue = el('div');
+  dialogue.dataset.storyDialogue = '';
+  const grid = el('div', 'memory-grid');
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Memory blocks');
+  const instruction = el('p', null, 'Select the damaged memory blocks to repair them.');
+  const status = el('p', 'memory-status');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-atomic', 'true');
+  const blocks = Array.from({ length: 36 }, (_, index) => {
+    const block = button('memory-block', '');
+    block.dataset.memoryBlock = String(index);
+    block.addEventListener('click', () => onRepair(index));
+    grid.append(block);
+    return block;
+  });
+  root.append(
+    el('h2', 'bk-title', 'MEMORY REPAIR v1.0'),
+    dialogue,
+    instruction,
+    grid, status,
+  );
+  return {
+    root,
+    update(repaired) {
+      blocks.forEach((block, index) => {
+        const state = repaired.has(index) ? 'repaired' : DAMAGED_BLOCKS.includes(index) ? 'damaged' : 'healthy';
+        if (block.dataset.state === state) return;
+        block.dataset.state = state;
+        block.textContent = { healthy: '·', damaged: '!', repaired: '✓' }[state];
+        block.setAttribute('aria-label', 'Block ' + (index + 1) + ': ' + state);
+      });
+      const progress = repaired.size + ' / ' + DAMAGED_BLOCKS.length + ' blocks repaired';
+      const complete = repaired.size === DAMAGED_BLOCKS.length;
+      instruction.hidden = complete;
+      status.textContent = complete ? progress + ' · MEMORY RECOVERED' : progress;
+    },
+  };
 }

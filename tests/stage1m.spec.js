@@ -115,7 +115,7 @@ test.describe('Stage 1M mobile camera', () => {
     await page.waitForFunction(() => window.BUDDY_STAGE1);
     await page.evaluate(() => { window.__stay = []; window.__ctl = window.BUDDY_STAGE1; window.addEventListener('buddy:stay-requested', (e) => window.__stay.push(e.detail.step)); });
     await page.locator('[data-talk-trigger]').click();
-    const line = 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.';
+    const line = 'You stayed? Most people leave before I finish blinking.';
     await expect(page.locator('[data-buddy-live]')).toHaveText(line);
     await expect(page.locator('.crt-screen-viewport [data-buddy-dialogue]')).toBeVisible();
     await expect(page.locator('[data-safety-mount] [data-buddy-dialogue]')).toHaveCount(0);

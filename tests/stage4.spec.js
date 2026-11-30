@@ -24,7 +24,8 @@ async function toScene(page, target, beat = 0) {
   for (let i = 0; i < 50; i++) {
     const s = await state(page);
     if (s.scene === target && s.beat === beat) return;
-    if (s.interruptReady) await page.clock.runFor(21_000);
+    if (s.interruptReady) await page.clock.runFor(s.traceRemaining);
+    else if (['rescue-ready', 'connection', 'memory'].includes(s.scene)) await page.locator('[data-story-skip]').click();
     else { await page.clock.runFor(700); await talk(page).click(); }
   }
   throw new Error(`did not reach ${target}`);
@@ -142,13 +143,14 @@ test('terminal: keyboard hotspot, five commands, inert input, Escape/Close resto
 
 test('an open terminal pauses the trace; nothing advances behind it', async ({ page }) => {
   await open(page);
-  await toScene(page, 'conversation', 4);
+  await toScene(page, 'conversation', 2);
+  await talk(page).click();
   expect((await state(page)).interruptReady).toBe(true);
   await page.getByRole('button', { name: "Open Buddy's terminal" }).click();
   await page.clock.runFor(120_000);
   expect(await scene(page)).toBe('conversation');
   await page.keyboard.press('Escape');
-  await page.clock.runFor(1199);
+  await page.clock.runFor((await state(page)).traceRemaining - 1);
   expect(await scene(page)).toBe('conversation');
   await page.clock.runFor(1);
   expect(await scene(page)).toBe('disturbance');
@@ -263,10 +265,10 @@ test('a refresh after WRITE BACKUP keeps the selection and offers the unread REA
   expect(await scene(page)).toBe('archive');
   const fmt = (ms) => page.evaluate((x) => new Date(x).toTimeString().slice(0, 8), ms);
   const text = await page.locator('[data-story-card]').innerText();
-  expect(text).toContain(`${await fmt(timeline.intervention)}  Y PRESSED BY BUDDY`);
-  expect(text).toContain(`${await fmt(timeline.arrival)}  VISITOR ARRIVED`);
-  expect(text).toContain(`${await fmt(traceCompletedAt)}  TRACE COMPLETE`);
-  expect(text).toContain('REQUEST ...... A MISSING PAGE');
+  expect(text).toContain(`Y PRESSED BY BUDDY: ${await fmt(timeline.intervention)}`);
+  expect(text).toContain(`VISITOR ARRIVED: ${await fmt(timeline.arrival)}`);
+  expect(text).toContain(`TRACE COMPLETE: ${await fmt(traceCompletedAt)}`);
+  expect(text).toContain('DESTINATION: NOT FOUND');
   await talk(page).click(); // Close REASON.TXT
   expect(await scene(page)).toBe('returning');
   await expect(talk(page)).toHaveText('Replay story');
@@ -290,37 +292,30 @@ test('reading REASON.TXT in the session marks it read for the next visit', async
   await expect(talk(page)).toHaveText('Replay story');
 });
 
-test('telephone: optional Evergreen line inspection during the rescue, button disconnect, story untouched', async ({ page }) => {
+test('telephone utility can be inspected and skipped without changing backup eligibility or networking', async ({ page }) => {
   await open(page);
   const phone = page.getByRole('button', { name: 'Inspect telephone connection' });
   await toScene(page, 'decision');
   await expect(phone).toHaveCount(0);
-  await toScene(page, 'rescue', 1);
-  const before = await state(page);
+  await toScene(page, 'rescue-ready');
+  const requests = [];
+  page.on('request', (request) => requests.push(request));
   await phone.click();
-  const panel = page.locator('.line');
-  await expect(panel).toContainText('JACK 1 · DESK TELEPHONE ......... IDLE');
-  await expect(panel).toContainText('JACK 2 · EVERGREEN NETWORK LINE .. CONNECTED');
-  await expect(panel).toContainText('does not touch your real internet connection');
-  const disconnect = page.getByRole('button', { name: 'Disconnect Evergreen line' });
-  await expect(disconnect).toBeFocused();
-  await disconnect.click();
-  await expect(panel).toContainText('EVERGREEN NETWORK LINE .. DISCONNECTED');
-  await expect(panel).toContainText('BUDDY: It’s quiet now.');
-  await page.keyboard.press('Escape');
-  await expect(phone).toHaveCount(0); // done; the rescue continues
   await expect(talk(page)).toBeFocused();
-  expect(await state(page)).toMatchObject({ scene: before.scene, beat: before.beat, step: before.step, committed: false });
-  expect(await page.evaluate(() => navigator.onLine)).toBe(true);
+  await expect(page.locator('.line')).toContainText('EVERGREEN LINE: CONNECTED');
+  await expect(page.locator('.line')).toContainText('Fictional connection simulation');
+  await page.getByRole('button', { name: 'Skip', exact: true }).click();
+  await expect(phone).toHaveCount(0);
+  expect(await state(page)).toMatchObject({ screen: '13', lineDisconnected: false, committed: false, attackActive: true });
+  await expect(page).toHaveURL(/[/]pricng$/);
   await toScene(page, 'backup');
   await page.locator('input[value="PERSONALITY.SYS"]').check();
   await page.locator('input[value="VISITOR_0404.DAT"]').check();
   await page.locator('.bk-write').click();
-  await page.clock.runFor(700);
   await talk(page).click();
-  await page.clock.runFor(700);
   await talk(page).click();
-  expect(await scene(page)).toBe('ending-b'); // same ending rule with or without the side quest
+  expect(await scene(page)).toBe('ending-b');
+  expect(requests.filter((request) => ['fetch', 'xhr', 'document'].includes(request.resourceType()))).toEqual([]);
 });
 
 test('standby closes an optional panel and keeps the story where it was', async ({ page }) => {

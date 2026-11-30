@@ -24,7 +24,8 @@ async function toScene(page, target, beat = 0) {
   for (let i = 0; i < 50; i++) {
     const s = await state(page);
     if (s.scene === target && s.beat === beat) return;
-    if (s.interruptReady) await page.clock.runFor(21_000);
+    if (s.interruptReady) await page.clock.runFor(s.traceRemaining);
+    else if (['rescue-ready', 'connection', 'memory'].includes(s.scene)) await page.locator('[data-story-skip]').click();
     else { await page.clock.runFor(700); await talk(page).click(); }
   }
   throw new Error(`did not reach ${target}`);
@@ -40,7 +41,7 @@ async function choose(page, ids) {
 async function backupAndReveal(page, ids) {
   await toScene(page, 'backup');
   await choose(page, ids);
-  await page.getByRole('button', { name: /WRITE BACKUP/ }).click();
+  await page.getByRole('button', { name: 'Write backup' }).click();
   await page.clock.runFor(5000);
   await page.clock.runFor(700);
   await talk(page).click(); // Open REASON.TXT
@@ -52,11 +53,10 @@ test('rescue preparation: the physical floppy is offered only when the story ask
   const hotspot = page.getByRole('button', { name: 'Select Buddy\'s backup disk' });
   await expect(hotspot).toHaveCount(0);
   await toScene(page, 'rescue-ready');
-  await expect(talk(page)).toHaveText('What do we do?');
-  await toScene(page, 'rescue', 0);
-  await expect(page.locator('[data-buddy-dialogue]')).toContainText('See that little disk beside the keyboard?');
+  await expect(talk(page)).toHaveText('Inspect connection');
   await expect(hotspot).toHaveCount(0);
-  await toScene(page, 'rescue', 1);
+  await toScene(page, 'rescue');
+  await expect(page.locator('[data-buddy-dialogue]')).toContainText('See that floppy disk?');
   await expect(talk(page)).toHaveText('Select backup disk');
   await expect(hotspot).toBeVisible();
   await page.evaluate(() => { window.__floppy = []; document.addEventListener('buddy:floppy-requested', (e) => window.__floppy.push(e.detail)); });
@@ -66,12 +66,12 @@ test('rescue preparation: the physical floppy is offered only when the story ask
   expect(await page.evaluate(() => window.__floppy)).toEqual([{ hotspot: 'floppy', input: 'pointer' }]);
   await expect(hotspot).toHaveCount(0); // a second click cannot return the disk mid-backup
   await expect(page.locator('.bk-row input').first()).toBeFocused();
-  await expect(page.locator('[data-crt-interface] .bk-title').first()).toContainText('1,440 KB');
+  await expect(page.locator('[data-crt-interface] .bk-title').first()).toContainText('BUDDY BACKUP UTILITY');
 });
 
 test('the CRT action uses the same floppy event from the keyboard', async ({ page }) => {
   await open(page);
-  await toScene(page, 'rescue', 1);
+  await toScene(page, 'rescue');
   await page.evaluate(() => { window.__floppy = []; document.addEventListener('buddy:floppy-requested', (e) => window.__floppy.push(e.detail)); });
   await talk(page).focus();
   await page.keyboard.press('Enter');
@@ -95,10 +95,10 @@ test('capacity: exact 1,440 KB boundary, 1,520 KB overflow, empty selection and 
   expect((await state(page)).selection).toEqual(['PERSONALITY.SYS', 'FIRST_OWNER.BMP', 'VISITOR_0404.DAT']); // nothing removed silently
   await choose(page, ['PERSONALITY.SYS', 'VISITOR_0404.DAT', 'DIALUP.WAV', 'JOKES.TXT']);
   await expect(status).toHaveText('USED 1,440 KB OF 1,440 KB · FREE 0 KB');
-  await expect(write).toHaveText('WRITE BACKUP · 1,440 KB');
+  await expect(write).toHaveText('Write backup');
   await expect(page.locator('.bk-warn')).toBeHidden();
   await choose(page, ['FIRST_OWNER.BMP']);
-  await expect(page.locator('.bk-warn')).toContainText('Buddy can’t be restored without it');
+  await expect(page.locator('.bk-warn')).toContainText('Without PERSONALITY.SYS, Buddy stays offline.');
   await expect(write).toBeEnabled(); // PERSONALITY.SYS is never mandatory
   await choose(page, []);
   await expect(write).toBeDisabled();
@@ -144,8 +144,8 @@ test('confirmation freezes the selection once, copies (fictionally) and offers R
   await page.clock.runFor(450);
   await expect(card(page)).toContainText('COPYING 2 OF 2 · JOKES.TXT');
   await page.clock.runFor(450);
-  await expect(card(page)).toContainText('BACKUP COMPLETE · 2 FILES · 480 KB');
-  await expect(card(page)).toContainText('REASON.TXT · READ-ONLY · NOT ON THE DISK');
+  await expect(card(page)).toContainText('BACKUP COMPLETE');
+  await expect(card(page)).toContainText('RECOVERED SYSTEM LOG: REASON.TXT');
   await expect(talk(page)).toHaveText('Open REASON.TXT');
   await page.clock.runFor(10 * 60_000);
   expect(await scene(page)).toBe('copying');
@@ -154,22 +154,23 @@ test('confirmation freezes the selection once, copies (fictionally) and offers R
 
 test('REASON.TXT: Buddy answered Y one second before arrival; the trace time is the real one', async ({ page }) => {
   await open(page);
-  await toScene(page, 'conversation', 4);
+  await toScene(page, 'conversation', 2);
+  await talk(page).click();
   const power = page.getByRole('button', { name: 'Monitor power' });
   await power.click(); // standby pauses the trace: it completes later than arrival + 20 s
   await page.clock.runFor(40_000);
   await power.click();
-  await page.clock.runFor(1200);
+  await page.clock.runFor((await state(page)).traceRemaining);
   expect(await scene(page)).toBe('disturbance');
   await backupAndReveal(page, ['PERSONALITY.SYS', 'VISITOR_0404.DAT']);
   const s = await state(page);
   expect(s.timeline.intervention).toBe(s.timeline.arrival - 1000);
   expect(s.traceCompletedAt).toBeGreaterThan(s.timeline.traceComplete);
   const text = await card(page).innerText();
-  expect(text).toContain('PROTECTING THIS CONNECTION RISKS\nPERMANENT DECOMMISSION.\nCONTINUE? [Y/N]\n> Y');
-  expect(text).toContain(`${await fmt(page, s.timeline.intervention)}  Y PRESSED BY BUDDY`);
-  expect(text).toContain(`${await fmt(page, s.timeline.arrival)}  VISITOR ARRIVED`);
-  expect(text).toContain(`${await fmt(page, s.traceCompletedAt)}  TRACE COMPLETE`);
+  expect(text).toContain('WARNING:\nPROTECTING THIS CONNECTION\nRISKS PERMANENT DECOMMISSION.\n\nCONTINUE? [Y/N]\n> Y');
+  expect(text).toContain(`Y PRESSED BY BUDDY: ${await fmt(page, s.timeline.intervention)}`);
+  expect(text).toContain(`VISITOR ARRIVED: ${await fmt(page, s.timeline.arrival)}`);
+  expect(text).toContain(`TRACE COMPLETE: ${await fmt(page, s.traceCompletedAt)}`);
   await expect(card(page).locator('input, button')).toHaveCount(0); // the visitor never answers Y
   await page.clock.runFor(30 * 60_000);
   expect(await scene(page)).toBe('revelation'); // unlimited reading time
@@ -178,9 +179,9 @@ test('REASON.TXT: Buddy answered Y one second before arrival; the trace time is 
 });
 
 for (const [ids, letter, mood, led, title] of [
-  [['PERSONALITY.SYS', 'VISITOR_0404.DAT'], 'b', 'morning', 'restored', '404 · PAGE NOT FOUND · ENDING B: I REMEMBER YOU'],
-  [['PERSONALITY.SYS', 'FIRST_OWNER.BMP', 'FIRST_BOOT.LOG', 'DIALUP.WAV'], 'c', 'morning', 'restored', '404 · PAGE NOT FOUND · ENDING C: HELLO, STRANGER'],
-  [['FIRST_OWNER.BMP', 'JOKES.TXT'], 'd', 'silent', 'normal', '404 · PAGE NOT FOUND · ENDING D: A COMPUTER’S GHOST'],
+  [['PERSONALITY.SYS', 'VISITOR_0404.DAT'], 'b', 'morning', 'restored', '404 · Page not found'],
+  [['PERSONALITY.SYS', 'FIRST_OWNER.BMP', 'FIRST_BOOT.LOG', 'DIALUP.WAV'], 'c', 'morning', 'restored', '404 · Page not found'],
+  [['FIRST_OWNER.BMP', 'JOKES.TXT'], 'd', 'silent', 'normal', '404 · Page not found'],
 ]) {
   test(`ending ${letter.toUpperCase()} from ${ids.join(' + ')}`, async ({ page }) => {
     await open(page);
@@ -192,7 +193,7 @@ for (const [ids, letter, mood, led, title] of [
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', led);
     await expect(card(page)).toContainText(title);
     await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
-    await expect(page.getByRole('link', { name: 'Open Pricing' })).toBeVisible(); // the genuine route survives every ending
+    await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toBeVisible(); // the genuine route survives every ending
     await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
     expect((await stored(page)).completedEnding).toBe(letter.toUpperCase());
     const dialogue = page.locator('[data-buddy-dialogue]');
@@ -201,19 +202,21 @@ for (const [ids, letter, mood, led, title] of [
       await expect(page.locator('[data-dialogue-line]')).toBeHidden(); // silence: no speaking Buddy
       await expect(page.locator('.buddy-display__face')).toHaveCSS('visibility', 'hidden');
       await expect(card(page)).toContainText('FIRST_OWNER.BMP');
-      await expect(card(page)).toContainText('2 FILE(S)  560 KB');
-      await expect(card(page)).not.toContainText('PERSONALITY');
+      await expect(card(page).locator('.bk-saved li')).toHaveText(ids);
+      await expect(card(page)).toContainText('PERSONALITY.SYS — NOT RECOVERED');
+      await page.reload();
+      await expect(card(page).locator('.bk-saved li')).toHaveText(ids);
     } else {
       await page.clock.runFor(1000); // wakes from the disk
-      await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', letter === 'b' ? 'happy' : 'curious');
-      await expect(dialogue).toHaveText(letter === 'b' ? '…Hello? Oh—it’s you. You stayed.' : 'Hello, stranger. Are you lost? The page you wanted isn’t here, but the real ones are.');
+      await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', 'happy');
+      await expect(dialogue).toHaveText(letter === 'b' ? "...Hello? Oh. It's you. You stayed." : "Hello, stranger! I'm Buddy. Can I help you find your way home?");
     }
   });
 }
 
 test('Ending A only for an explicit departure during the attack; early leavers and reloads record nothing', async ({ page }) => {
   await open(page);
-  for (const target of ['opening', 'conversation', 'disturbance', 'evergreen', 'fabricated', 'warning']) {
+  for (const target of ['opening', 'conversation', 'disturbance', 'evergreen', 'warning']) {
     await page.goto('/pricng?fresh');
     await page.waitForFunction(() => window.BUDDY_STORY);
     if (target !== 'opening') await toScene(page, target);
@@ -237,9 +240,9 @@ test('Ending A only for an explicit departure during the attack; early leavers a
   expect((await page.goto('/a/b/c')).status()).toBe(404);
   await page.waitForFunction(() => window.BUDDY_STORY);
   expect(await state(page)).toMatchObject({ scene: 'returning', ending: 'A' });
-  await expect(page.locator('#room-stage')).toHaveAttribute('data-lighting', 'silent');
+  await expect(page.locator('#room-stage')).toHaveAttribute('data-lighting', 'dim');
   await expect(card(page)).toContainText(['LAST OPERATION: SUCCESSFUL', 'VISITOR ROUTED HOME SAFELY.', 'BUDDY: OFFLINE.'].join(String.fromCharCode(10)));
-  await expect(page.locator('.buddy-display__prompt')).toContainText("The page you're looking for isn't here.");
+  await expect(card(page)).toContainText('404 · Page not found');
   await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
 });
 
@@ -262,17 +265,17 @@ test('returning visitors B and C get their opening; replay clears only Buddy\'s 
   await open(page);
   for (const [record, line, expression] of [
     [{ schemaVersion: 1, completedEnding: 'B', selectedMemoryIds: ['PERSONALITY.SYS', 'VISITOR_0404.DAT'], hasCompletedRescue: true }, 'You came back. I remember you.', 'happy'],
-    [{ schemaVersion: 1, completedEnding: 'C', selectedMemoryIds: ['PERSONALITY.SYS'], hasCompletedRescue: true }, 'Hello, stranger. Are you lost?', 'curious'],
+    [{ schemaVersion: 1, completedEnding: 'C', selectedMemoryIds: ['PERSONALITY.SYS'], hasCompletedRescue: true }, "Hello, stranger! I'm Buddy. Can I help you find your way home?", 'happy'],
   ]) {
     await page.evaluate(([k, v]) => { localStorage.setItem(k, v); localStorage.setItem('unrelated', 'keep'); }, [KEY, JSON.stringify(record)]);
     expect((await page.goto('/pricng')).status()).toBe(404);
     await page.waitForFunction(() => window.BUDDY_STORY);
     await page.clock.runFor(1000);
     expect(await scene(page)).toBe('returning');
-    await expect(card(page)).toContainText(line);
+    await expect(page.locator('[data-buddy-dialogue]')).toHaveText(line);
     await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', expression);
-    await expect(page.locator('.buddy-display__prompt')).toBeVisible();
-    for (const link of [page.getByRole('link', { name: 'Return home' }), page.getByRole('link', { name: 'Open Pricing' })]) await expect(link).toBeInViewport();
+    await expect(card(page)).toContainText('404 · Page not found');
+    for (const link of [page.getByRole('link', { name: 'Return home' }), page.getByRole('link', { name: 'Did you mean /pricing/?' })]) await expect(link).toBeInViewport();
     await expect(talk(page)).toHaveText('Replay story');
     await expect(talk(page)).toBeInViewport();
   }
@@ -290,7 +293,7 @@ test('?fresh clears only Buddy\'s record, once, and never reaches route matching
   expect(await scene(page)).toBe('opening');
   await expect(page).toHaveURL(/\/pricng\?secret=1#x$/);
   expect(await page.evaluate((k) => [localStorage.getItem(k), localStorage.getItem('unrelated')], KEY)).toEqual([null, 'keep']);
-  await expect(page.getByRole('link', { name: 'Open Pricing' })).toHaveAttribute('href', '/pricing/');
+  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
   expect(await page.locator('[data-requested-path]').textContent()).toBe('/pricng');
 });
 
@@ -333,15 +336,15 @@ test('standby keeps the selection and settles a copy in progress', async ({ page
   await page.clock.runFor(10_000);
   await power.click();
   expect(await state(page)).toMatchObject({ scene: 'copying', copyDone: true });
-  await expect(card(page)).toContainText('BACKUP COMPLETE · 3 FILES · 640 KB');
+  await expect(card(page)).toContainText('BACKUP COMPLETE');
   await expect(talk(page)).toHaveText('Open REASON.TXT');
   await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'standby');
 });
 
-test('mobile rescue: room control, readable utility, 44 px targets, selection survives resizing', async ({ page }) => {
+test('mobile rescue: single shared action, readable utility, 44 px targets, selection survives resizing', async ({ page }) => {
   await open(page, '/pricng', { size: [360, 740] });
-  await toScene(page, 'rescue', 1);
-  const control = page.locator('[data-room-control="floppy"]');
+  await toScene(page, 'rescue');
+  const control = page.getByRole('button', { name: 'Select backup disk', exact: true });
   await expect(control).toBeVisible();
   await control.click();
   expect(await scene(page)).toBe('backup');
@@ -366,7 +369,10 @@ test('keyboard only: opening to Ending B without a pointer', async ({ page }) =>
   await open(page);
   await talk(page).focus();
   for (let i = 0; i < 50 && (await scene(page)) !== 'backup'; i++) {
-    if ((await state(page)).interruptReady) await page.clock.runFor(21_000);
+    const current = await state(page);
+    if (current.interruptReady) await page.clock.runFor(current.traceRemaining);
+    else if (current.screen === '11') { await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); }
+    else if (current.screen === '13') { await expect(page.locator('[data-story-skip]')).toBeFocused(); await page.keyboard.press('Enter'); }
     else { await page.clock.runFor(700); await page.keyboard.press('Enter'); }
   }
   await expect(page.locator('.bk-row input').first()).toBeFocused(); // PERSONALITY.SYS

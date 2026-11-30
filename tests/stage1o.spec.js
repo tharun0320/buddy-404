@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 const heading = "404: DON'T SAVE ME";
 const intro = [
-  ['happy', 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.'],
-  ['curious', 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.'],
-  ['relieved', 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.'],
+  ['happy', 'You stayed? Most people leave before I finish blinking.'],
+  ['happy', "I'm Buddy. I've been here since 1995. My last update came on a floppy disk."],
+  ['neutral', 'I help lost visitors find their way home. I leave the lamp on, just in case someone takes a wrong turn.'],
 ];
 
 test('opening keeps one suggestion and discloses the pathname and directory in Readable view', async ({ page }) => {
@@ -16,7 +16,7 @@ test('opening keeps one suggestion and discloses the pathname and directory in R
   await expect(glass.locator('[data-requested-path]')).toBeHidden({ timeout: 1000 });
   await expect(glass.getByRole('button', { name: 'Stay with Buddy' })).toBeVisible();
   await expect(glass.getByRole('link', { name: 'Return home' })).toBeInViewport();
-  const suggestion = glass.getByRole('link', { name: 'Open Pricing', exact: true });
+  const suggestion = glass.getByRole('link', { name: 'Did you mean /pricing/?', exact: true });
   await expect(suggestion).toHaveAttribute('href', '/pricing/');
   await expect(glass.locator('[data-suggestions] a')).toHaveCount(1);
   await expect(glass.getByRole('navigation')).toHaveCount(0);
@@ -55,7 +55,7 @@ test('intro lines, expressions and stay events use the same terminal after stand
   for (const [expression, line] of intro) {
     await talk.click();
     await expect(glass.locator('[data-buddy-dialogue]')).toHaveText(line, { timeout: 2000 });
-    await expect(glass.getByRole('link', { name: /Open Pricing/ })).toHaveCount(0);
+    await expect(glass.getByRole('link', { name: /Did you mean \/pricing\// })).toHaveCount(0);
     await expect(glass.getByRole('link', { name: 'Return home' })).toBeVisible();
     await expect(glass.getByRole('heading', { name: heading })).toHaveCount(1);
     await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', expression);
@@ -128,7 +128,7 @@ test('long missing paths stay intact in readable view and recovery stays real', 
 test('mobile details expand by keyboard and displaced directory focus returns to the single Home link', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/abut');
-  await expect(page.getByRole('link', { name: /Open About/ })).toBeInViewport();
+  await expect(page.getByRole('link', { name: /Did you mean \/about\// })).toBeInViewport();
   const outside = page.locator('[data-safety-mount]');
   await expect(outside.locator('[data-requested-path]')).toBeHidden();
   const details = outside.locator('summary', { hasText: 'Directory and page details' });

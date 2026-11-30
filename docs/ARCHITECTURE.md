@@ -135,3 +135,13 @@ The opening, conversation and standby use the same mounts and five existing even
 - **`i18n.js`** — `t(key, locale, vars)`, `pageName(path, locale)`, `getLocale('ta-IN') → 'ta'`. `[data-i18n]` / `[data-i18n-label]` elements get text and their own `lang`; `<html lang="en">` stays because the story is English. Initial language follows `navigator.language` (not stored). Tamil and Hindi move the recovery panel below the glass.
 - **Story additions.** Scene `archive` (returning → archive → returning) shows a stored, unread REASON.TXT. `story.refresh()` re-labels the choice after a language change. `onDeparture()` now counts while a panel or standby pauses the story.
 - **Record (still schemaVersion 1, additive).** Optional `log: { intervention, arrival, trace }` (validated: `intervention = arrival - 1000`, `trace ≥ arrival`) and `revealed` boolean on B–D. Stage 3 records without them stay valid.
+
+## 10. Director’s Cut
+
+[FINAL-SCREENPLAY.md](FINAL-SCREENPLAY.md) supersedes earlier story and presentation descriptions. The static custom 404, allowlisted host recovery, CRT geometry and non-JavaScript recovery use their existing entry points.
+
+- The single controller in `story.js` exposes the screenplay ID through its state and the mounted UI. The telephone’s two phases share Screen 12, memory repair shares Screen 13, and the backup selection, copy and completion share Screen 15.
+- Active time accrues while the document is visible, the monitor is on and the terminal is closed. Both the minimum active time and an explicit Screen 04 acknowledgment must pass before the interruption. Its actual wall timestamp goes into the existing outcome record.
+- Screen 11 and the desktop telephone emit the same `buddy:connection-requested` event. Screen 14 and the desktop floppy emit `buddy:floppy-requested`. Each contextual button works in the shared mobile panel. Only the terminal uses the optional paused panel.
+- The connection and repaired-block state live in memory for this playthrough. `backup.js` still owns selection validity, the 1,440 KB limit, the ending matrix and the existing `buddy404.outcome` schema. The renderer moves the same dialogue and controls between the monitor and the readable mount.
+- The original asset and route trees serve the entire experience. The Evergreen cards and rescue simulations perform local transitions. The saved log can be recovered from its original timestamps after refresh.

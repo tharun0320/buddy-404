@@ -1,4 +1,17 @@
-# HANDOFF.md — Stage 4 → Stage 5
+# HANDOFF.md — The Director’s Cut
+
+Stage 4.1 is ready for the owner’s story approval. Baseline was `23d247b` with 204 passing tests. The Director’s Cut passed 212 tests. Stage 5 remains a separate gate.
+
+- Play the [production preview](http://127.0.0.1:4040/pricng?fresh) using `py -3 preview.py`. Acknowledge Buddy’s purpose, then wait for the active trace. At the decision, Return home takes the real route immediately. Help Buddy leads to the optional telephone and memory games, then the floppy and REASON.TXT.
+- Read the [exact screenplay and transition table](FINAL-SCREENPLAY.md), [desktop and mobile storyboard](../references/analysis/stage4-directors-cut/README.md) and [Stage 4.1 verification](QA-REPORT.md#24-stage-41-the-directors-cut).
+- The three introduction beats replace the longer conversation. Evergreen’s takeover and fabricated destination share one screen. Buddy’s warning, decommission notice and confession each have one beat. The copy runs within the same backup utility.
+- The entry document and runtime changes are in `site/404.html`, `story.js`, `main.js`, `rescue-cards.js`, `side-quests.js`, `audio.js`, `hotspots.css` and `story.css`. Copy and transition updates span the Stage 1, 1L, 1M, 1M.1, 1N, 1O, 2, 3 and 4 specs. The Director’s Cut regressions are in `tests/directors-cut.spec.js`.
+- The six locked assets matched their manifest checksums. The project still uses the original real host pages, 64-combination backup logic, outcome key and HTTP routing.
+- Independent accessibility, performance, physical-device and listening checks await Stage 5 authorization. Tamil and Hindi recovery drafts still need native-speaker review.
+
+---
+
+## Stage 4 historical handoff
 
 **Stage 4 ready for final QA.** Built on `3b1408f` (187 tests). Final suite **204 passed**. Stage 5 has not started and needs separate authorization.
 

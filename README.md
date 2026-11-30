@@ -10,8 +10,9 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current stage.** Stage 4: the complete story from Stage 3, plus an optional **Buddy Sound Card** (off by default; original Web Audio synthesis), Buddy's five-command terminal (click the keyboard, or the Terminal button on phones), English / Tamil / Hindi recovery text, and an optional Evergreen line inspection on the telephone during the rescue. A refresh after WRITE BACKUP now offers the unread REASON.TXT on the next visit.
-- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Evergreen arrives 20 s after the page loads.
+- **Current stage.** Stage 4.1 follows the approved [Director’s Cut screenplay](docs/FINAL-SCREENPLAY.md). Meet Buddy, face Evergreen and optionally disconnect its fictional line and repair Buddy’s memory before choosing what to save to the floppy. REASON.TXT and four endings complete the story. The five-command terminal, Sound Card and three-language recovery are available.
+- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Acknowledge Buddy’s purpose to let the 20-second active trace finish. Home and any genuine route suggestion are usable from the opening.
+- **Storyboard.** Review the [production desktop and mobile captures](references/analysis/stage4-directors-cut/README.md).
 - **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
 - **Translations.** Tamil and Hindi cover the essential recovery interface only and are drafts that have **not** been reviewed by native speakers. The story itself is in English.
 - **Next stage.** Stage 5 (independent audit) needs separate authorization. [Stage schedule](docs/STAGES.md).
@@ -55,10 +56,9 @@ buddy-404/
 │       ├── character/        # buddy-face.svg (static no-JS fallback face)
 │       ├── css/              # host.css, buddy.css (page), crt.css, hotspots.css, lighting.css, buddy-display.css
 │       ├── js/               # main.js (init), routes.js, i18n.js, buddy.js, buddy-face.js, buddy-dialogue.js,
-│       │                     # room-lighting.js, room-hotspots.js, floppy.js
+│       │                     # room controls, story.js, backup.js, rescue-cards.js, side-quests.js, audio.js
 │       ├── images/           # favicon.svg
-│       ├── fonts/            # VT323 + IBM Plex Mono (SIL OFL 1.1)
-│       └── audio/            # Local audio (reserved for Stage 4)
+│       └── fonts/            # VT323 + IBM Plex Mono (SIL OFL 1.1)
 ├── references/               # Locked master artwork, manifest and per-stage QA evidence (not deployed)
 └── tests/                    # Playwright: http, routes, stage1 (legacy behaviour), stage1f–1l, fixtures/ (dev harness)
 ```

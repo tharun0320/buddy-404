@@ -10,11 +10,10 @@ import { initFloppy } from './floppy.js';
 import { initStory } from './story.js';
 import { readOutcome, clearOutcome } from './backup.js';
 import { initAudio } from './audio.js';
-import { buildTerminal, buildLineInspection } from './side-quests.js';
+import { buildTerminal } from './side-quests.js';
 
 // Optional side quests are offered only where they cannot interrupt a critical story beat.
 const TERMINAL_SCENES = new Set(['opening', 'conversation', 'returning', 'ending-b', 'ending-c', 'ending-d']);
-const LINE_SCENES = new Set(['rescue', 'backup']);
 const setLang = (el, locale) => { if (locale === 'en') el.removeAttribute('lang'); else el.lang = locale; };
 
 /** localStorage can be missing or throw (privacy modes); the story then simply does not persist. */
@@ -49,7 +48,7 @@ function renderRecovery() {
     box.append(Object.assign(document.createElement('a'), {
       href: match.path,
       className: 'suggestion-link',
-      textContent: t('open', locale, { label: pageName(match.path, locale) }),
+      textContent: locale === 'en' ? 'Did you mean ' + match.path + '?' : t('open', locale, { label: pageName(match.path, locale) }),
     }));
   }
   return { displayPath, match };
@@ -69,6 +68,7 @@ function initPage() {
   const powerBtns = [...document.querySelectorAll('[data-monitor-power]')]; // physical button + mobile control
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
   const talkBtn = document.querySelector('[data-talk-trigger]');
+  const skipBtn = document.querySelector('[data-story-skip]');
   const panel = document.querySelector('#recovery');
   const details = panel.querySelector('[data-recovery-details]');
   const suggestions = panel.querySelector('[data-suggestions]');
@@ -81,8 +81,8 @@ function initPage() {
   const readableToggle = document.querySelector('[data-readable-toggle]');
   const langNote = document.querySelector('.recovery__lang-note');
   const storyCard = panel.querySelector('[data-story-card]');
-  // The floppy can be chosen only while the rescue asks for it (desktop hotspot or mobile room control).
-  const floppyControls = [controls.querySelector('.room-hotspot--floppy'), document.querySelector('[data-room-control="floppy"]')];
+  const floppyControl = controls.querySelector('.room-hotspot--floppy');
+  const telephoneControl = controls.querySelector('.room-hotspot--telephone');
   const storage = getStorage();
   takeFreshParam(storage);
   const outcome = readOutcome(storage);
@@ -92,10 +92,8 @@ function initPage() {
   const langSelect = document.querySelector('[data-lang-select]');
   const sideSlot = panel.querySelector('[data-side-panel]');
   const terminalControls = [controls.querySelector('.room-hotspot--keyboard'), document.querySelector('[data-room-control="terminal"]')];
-  const lineControls = [controls.querySelector('.room-hotspot--telephone'), document.querySelector('[data-room-control="telephone"]')];
   let locale = getLocale(navigator.language); // ta-* and hi-* browsers start in their language
   let side = null; // the open optional panel: { kind, opener, built }
-  let lineDisconnected = false;
   // The CRT remains usable below these sizes through the same controls in the safety mount.
   const terminalFits = window.matchMedia('(min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine)');
   const dialogueFits = window.matchMedia('(min-width: 390px) and (min-height: 600px) and (orientation: portrait)');
@@ -103,7 +101,7 @@ function initPage() {
   // Buddy: replace the static fallback face with the live one, then wake (Home is already usable).
   const face = createBuddyFace({ id: 'buddy-face-svg', expression: 'asleep' });
   document.querySelector('[data-buddy-face-slot]').replaceChildren(face);
-  const opening = hasMatch ? 'happy' : 'curious';
+  const opening = 'happy';
   const buddy = initBuddy(face, {
     dialogueEl: document.querySelector('[data-buddy-dialogue]'),
     liveEl: document.querySelector('[data-buddy-live]'),
@@ -131,7 +129,7 @@ function initPage() {
     const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover', utility: 'utility' }[view];
     const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
     const panelMount = inGlass ? screenMount : safetyMount;
-    const lineMount = separateGlassLine ? glassDialogue : panel;
+    const lineMount = storyCard.querySelector('[data-story-dialogue]') ?? (separateGlassLine ? glassDialogue : panel);
     const focused = panel.contains(document.activeElement) ? document.activeElement : null;
 
     if (panel.parentElement !== panelMount) panelMount.append(panel);
@@ -140,18 +138,23 @@ function initPage() {
     stage.dataset.crtMode = on ? (side ? 'utility' : mode) : 'standby';
     panel.dataset.side = side?.kind ?? '';
     stage.dataset.storyScene = story.scene;
+    stage.dataset.storyScreen = story.screen ?? '';
+    panel.dataset.storyScreen = story.screen ?? '';
     stage.dataset.signal = story.signal;
     stage.dataset.ghost = String(story.ghost); // Ending D / returning A and D: no face on the glass
-    for (const control of floppyControls) control.hidden = !(on && story.floppyActive && !side);
+    floppyControl.hidden = !(on && story.floppyActive && !side);
+    telephoneControl.hidden = !(on && story.connectionActive && !side);
+    telephoneControl.toggleAttribute('data-story-target', !telephoneControl.hidden);
     for (const control of terminalControls) control.hidden = !(on && !side && TERMINAL_SCENES.has(story.scene));
-    for (const control of lineControls) control.hidden = !(on && !side && !lineDisconnected && LINE_SCENES.has(story.scene));
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
     details.hidden = inGlass;
     suggestions.hidden = !hasMatch || Boolean(side) || (talking && !readable && !story.showRealRoute);
     talkBtn.hidden = !on || !story.hasChoice || Boolean(side);
-    dialogueLine.hidden = !(on && view === 'buddy') || Boolean(side);
+    skipBtn.textContent = story.skipLabel ?? '';
+    skipBtn.hidden = !on || !story.skipLabel || Boolean(side);
+    dialogueLine.hidden = !on || !story.hasDialogue || Boolean(side);
     storyCard.hidden = !on || !storyCard.dataset.card || Boolean(side);
     sideSlot.hidden = !on || !side;
     langNote.hidden = locale === 'en' || Boolean(side);
@@ -159,7 +162,7 @@ function initPage() {
     readableToggle.setAttribute('aria-pressed', String(readable));
     if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
       // A story choice that disappears hands focus to the next choice, never to Home (no accidental exit).
-      const storyControl = focused === talkBtn || storyCard.contains(focused);
+      const storyControl = focused === talkBtn || focused === skipBtn || storyCard.contains(focused);
       (focused.closest('[hidden]') ? (storyControl ? (talkBtn.hidden ? panel : talkBtn) : homeLink) : focused).focus();
     }
   }
@@ -181,7 +184,7 @@ function initPage() {
     eventRoot: page,
     storage,
     outcome,
-    sound: { cue: (name) => audio.cue(name), ambient: (on) => audio.ambient(on) },
+    sound: { cue: (name) => audio.cue(name), ambient: (...args) => audio.ambient(...args) },
     translate: (key) => t(key, locale),
     locale: () => locale,
   });
@@ -191,7 +194,7 @@ function initPage() {
     for (const el of document.querySelectorAll('[data-i18n]')) { el.textContent = t(el.dataset.i18n, locale); setLang(el, locale); }
     for (const el of document.querySelectorAll('[data-i18n-label]')) { el.setAttribute('aria-label', t(el.dataset.i18nLabel, locale)); setLang(el, locale); }
     const link = suggestions.querySelector('a');
-    if (link) { link.textContent = t('open', locale, { label: pageName(match.path, locale) }); setLang(link, locale); }
+    if (link) { link.textContent = locale === 'en' ? 'Did you mean ' + match.path + '?' : t('open', locale, { label: pageName(match.path, locale) }); setLang(link, locale); }
     const note = panel.querySelector('[data-fallback-note]');
     note.textContent = t('noMatch', locale);
     setLang(note, locale);
@@ -210,31 +213,26 @@ function initPage() {
   soundCard.addEventListener('click', () => { audio.toggle(); renderSound(); });
   page.addEventListener('buddy:lamp-requested', () => audio.cue('lamp'));
 
-  /** Optional panels (terminal, line inspection) share the panel and pause the story while open. */
-  function openSide(kind, opener) {
-    if (side || stage.dataset.monitor !== 'on') return;
-    const built = kind === 'terminal'
-      ? buildTerminal({
-        getInfo: () => {
-          const record = readOutcome(storage);
-          return {
-            ending: story.getState().ending,
-            backup: record?.selectedMemoryIds ?? [],
-            revealed: Boolean(record && record.completedEnding !== 'A' && record.revealed !== false),
-            lamp: lighting.getState().lamp,
-            lineDisconnected,
-          };
-        },
-        onReset: () => { story.replay(); renderDisplay(); },
-        onClose: closeSide,
-        onKey: () => audio.cue('keyboard'),
-      })
-      : buildLineInspection({
-        disconnected: lineDisconnected,
-        onDisconnect: () => { lineDisconnected = true; audio.cue('telephone-disconnect'); },
-        onClose: closeSide,
-      });
-    side = { kind, opener, built };
+  /** The optional terminal pauses the story while open. */
+  function openSide(opener) {
+    if (side || stage.dataset.monitor !== 'on' || !TERMINAL_SCENES.has(story.scene)) return;
+    const built = buildTerminal({
+      getInfo: () => {
+        const record = readOutcome(storage);
+        const state = story.getState();
+        return {
+          ending: state.ending,
+          backup: record?.selectedMemoryIds ?? [],
+          revealed: Boolean(record && record.completedEnding !== 'A' && record.revealed !== false),
+          lamp: lighting.getState().lamp,
+          lineDisconnected: state.lineDisconnected,
+        };
+      },
+      onReset: () => { story.replay(); renderDisplay(); },
+      onClose: closeSide,
+      onKey: () => audio.cue('keyboard'),
+    });
+    side = { kind: 'terminal', opener };
     sideSlot.replaceChildren(built.root);
     story.onMonitor(false);
     renderDisplay();
@@ -250,10 +248,8 @@ function initPage() {
     const back = opener?.isConnected && !opener.hidden && opener.getClientRects().length ? opener : (talkBtn.hidden ? homeLink : talkBtn);
     back.focus();
   }
-  page.addEventListener('buddy:terminal-requested', (e) => openSide('terminal', e.target));
-  page.addEventListener('buddy:connection-requested', (e) => openSide('line', e.target));
+  page.addEventListener('buddy:terminal-requested', (e) => openSide(e.target));
   sideSlot.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeSide(); } });
-  window.addEventListener('buddy:story-scene', (e) => { if (e.detail.scene === 'opening') lineDisconnected = false; });
 
   const setMonitor = (on) => {
     if (on === (stage.dataset.monitor === 'on')) return;
@@ -268,9 +264,9 @@ function initPage() {
     if (!on) led.dataset.powerState = 'standby';
     viewport.dataset.crtActive = String(on);
     for (const button of powerBtns) button.setAttribute('aria-pressed', String(on));
-    story.onMonitor(on); // pauses story timers in standby; restores the scene LED on power-on
-    renderDisplay();
     if (on) buddy.wake({ to: resumeExpression });
+    story.onMonitor(on); // any resumed scene overrides the wake target
+    renderDisplay();
     audio.cue(on ? 'wake' : 'sleep');
   };
   for (const button of powerBtns) button.addEventListener('click', () => setMonitor(stage.dataset.monitor !== 'on'));
@@ -283,6 +279,7 @@ function initPage() {
 
   // The story owns narrative state. A click completes a typing line first, then advances one beat.
   talkBtn.addEventListener('click', (event) => story.advance(event));
+  skipBtn.addEventListener('click', () => story.skip());
   // Following a genuine link during Evergreen's attack is the explicit departure of Ending A.
   panel.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');

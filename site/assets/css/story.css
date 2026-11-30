@@ -33,37 +33,18 @@
 /* ---- Evergreen card shared typography ---- */
 .story-card[data-theme="evergreen"] { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--eg-ink); text-align: left; }
 .story-card p { margin: 0; }
-.story-card .eg-brand { font-weight: 600; letter-spacing: 0.08em; text-transform: lowercase; color: var(--eg-accent); }
+.story-card .eg-brand { font-weight: 600; letter-spacing: 0.08em; color: var(--eg-accent); }
 .story-card .eg-title { font-weight: 600; }
 .story-card .eg-note { color: var(--eg-muted); }
-.story-card .eg-address { display: flex; justify-content: space-between; gap: 0.6em; border: 1px solid var(--eg-line); border-radius: 999px; padding: 0.15em 0.7em; color: var(--eg-muted); }
-.story-card .eg-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.story-card .eg-found { flex: none; color: #1f6b43; font-weight: 600; }
 .story-card .eg-plan { font-weight: 600; letter-spacing: 0.12em; color: var(--eg-accent); }
 .story-card .eg-price { font-weight: 600; font-size: 1.6em; line-height: 1.1; }
-.story-card .eg-cta {
-  justify-self: start;
-  border: 0;
-  border-radius: 4px;
-  background: var(--eg-accent);
-  color: #fff;
-  font: 600 1em/1.2 inherit;
-  font-family: inherit;
-  cursor: pointer;
-}
-.story-card .eg-cta:hover { background: #163a2c; }
-.story-card .eg-cta:focus-visible { outline: 2px solid #0b5cab; outline-offset: 2px; }
-.story-card .eg-log { margin: 0; padding: 0; list-style: none; font-family: ui-monospace, Consolas, "Courier New", monospace; }
-.story-card .eg-log li { display: grid; grid-template-columns: 8.5ch 1fr; gap: 0.6ch; }
-.story-card .eg-time { color: var(--eg-muted); }
+.story-card .eg-system { font-family: ui-monospace, Consolas, monospace; }
 
 /* ---- inside the glass (desktop default) ---- */
 .crt-interface .story-card[data-theme="evergreen"] { display: grid; gap: calc(3 * var(--mpx)); justify-self: stretch; font-size: max(11px, calc(10 * var(--mpx))); line-height: 1.2; }
 .crt-interface .story-card .eg-brand { font-size: max(10px, calc(8 * var(--mpx))); }
 .crt-interface .story-card .eg-title { font-size: max(12px, calc(12.5 * var(--mpx))); }
 .crt-interface .story-card .eg-note { font-size: max(10px, calc(7.5 * var(--mpx))); }
-.crt-interface .story-card .eg-cta { padding: calc(3 * var(--mpx)) calc(7 * var(--mpx)); }
-.crt-interface .story-card .eg-log { font-size: max(10px, calc(8.5 * var(--mpx))); }
 /* the notice is a small sterile toast that cuts into Buddy's phosphor screen */
 .crt-interface .story-card[data-card="notice"] {
   padding: calc(4 * var(--mpx)) calc(6 * var(--mpx));
@@ -81,18 +62,16 @@
 }
 [data-crt-mode="takeover"] .crt-interface .rec-btn { min-height: calc(17 * var(--mpx)); border-color: #9aa59e; background: #fff; border-radius: 3px; }
 [data-crt-mode="takeover"] .crt-interface :is(a, button):is(:hover, :focus-visible) { color: var(--eg-ink); background: #dfe7e2; }
-[data-crt-mode="takeover"] .crt-interface .story-card .eg-cta:is(:hover, :focus-visible) { color: #fff; background: #163a2c; }
 /* the genuine route stays distinct from Evergreen's controls: Buddy's phosphor on a dark plate */
 [data-crt-mode="takeover"] .crt-interface .suggestion-link { justify-self: start; padding: calc(3 * var(--mpx)) calc(5 * var(--mpx)); color: var(--phosphor-head); background: #101a0d; border: 1px solid #526946; text-decoration: underline; }
 [data-crt-mode="takeover"] .crt-interface .suggestion-link::before { content: "Real page:\00a0"; text-decoration: none; }
 [data-crt-mode="takeover"] .crt-interface .suggestion-link:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
 
-/* talk button while Buddy is cut off mid-line */
-.rec-btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+/* The trace status stays in the same focus position as the preceding choice. */
+.crt-interface .rec-btn[aria-disabled="true"], .safety .rec-btn[aria-disabled="true"] { background: transparent; border-color: transparent; cursor: default; }
 
 /* Buddy's weakening signal: a steady offset ghost and wider tracking, never a flicker */
 [data-signal="weak"] .recovery__dialogue { text-shadow: 0.12em 0 0 rgba(150, 226, 126, 0.28); letter-spacing: 0.02em; }
-[data-signal="weaker"] .recovery__dialogue { text-shadow: 0.18em 0 0 rgba(150, 226, 126, 0.3), -0.1em 0.04em 0 rgba(150, 226, 126, 0.18); letter-spacing: 0.05em; opacity: 0.86; }
 
 /* ---- below the glass: mobile, standby-safe and Readable view ---- */
 .safety .story-card[data-theme="evergreen"] {
@@ -107,8 +86,7 @@
 .safety .story-card .eg-brand { font-size: 13px; }
 .safety .story-card .eg-title { font-size: 17px; }
 .safety .story-card .eg-note { font-size: 13px; }
-.safety .story-card .eg-cta { min-height: 44px; padding: 0 16px; }
-.safety .story-card .eg-log { font-size: 14px; }
+.safety .recovery:has([data-card="fake"]) .suggestion-link { display: block; align-content: center; }
 .safety .recovery:has([data-card="fake"]) .suggestion-link::before { content: "Real page:\00a0"; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,6 +104,7 @@
 .bk-files, .bk-preview { display: grid; gap: 0.2em; }
 .bk-files[hidden], .bk-preview[hidden], .bk [hidden] { display: none; }
 .bk-list { margin: 0; padding: 0; border: 0; display: grid; gap: 0.05em; min-width: 0; }
+.story-card h2 { margin: 0; font: inherit; }
 .bk-title { padding: 0 0 0.1em; color: #c7f9b6; letter-spacing: 0.03em; }
 .bk-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.45em; }
 .bk-row input { margin: 0; accent-color: #5fb04b; }
@@ -154,7 +133,6 @@
 #room-stage[data-crt-mode="utility"] .buddy-display__headline { clip-path: inset(50%); }
 .crt-interface .bk-row input { width: calc(9 * var(--mpx)); height: calc(9 * var(--mpx)); min-width: 12px; min-height: 12px; }
 .crt-interface .story-card[data-card="reason"] { font-size: max(14px, calc(11.5 * var(--mpx))); }
-.crt-interface .story-card[data-card="returning"] { justify-self: center; text-align: center; }
 
 /* Below the glass (mobile, standby, Readable view): same controls, 44 px targets, larger type. */
 .safety .story-card[data-theme="buddy"] {
@@ -169,13 +147,6 @@
 .safety .bk-label { min-height: 44px; align-items: center; flex-wrap: wrap; column-gap: 0.6em; }
 .safety .story-card[data-theme="buddy"] button { min-height: 44px; min-width: 44px; padding: 0 12px; }
 .safety .bk-meter { font-size: 18px; }
-/* Returning visitors in the glass: a slightly smaller face makes room for one line, Home, replay and the real suggestion. */
-#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__face { left: calc(461 / 1024 * 100%); top: calc(146 / 576 * 100%); width: calc(106 / 1024 * 100%); height: calc((106 * 100 / 148) / 576 * 100%); }
-#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__headline { top: calc(224 / 576 * 100%); }
-#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__prompt { top: calc(250 / 576 * 100%); }
-[data-story-scene="returning"][data-crt-mode="opening"] .crt-interface { top: calc(270 / 576 * 100%); }
-.crt-interface .story-card[data-card="returning"] .bk-ending { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
 /* ==========================================================================
    Stage 4 — Buddy Sound Card, language choice, terminal and line inspection.
    ========================================================================== */
@@ -220,12 +191,6 @@
 .side-panel button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #526946; background: #151f11; padding: 0 0.45em; }
 .side-panel button:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
 .side-panel__close { justify-self: start; }
-.line__evergreen { color: #e8d48f; }
-.line__plug { display: inline-flex; align-items: center; gap: 0.5em; justify-self: start; }
-.line__plug svg { width: 3.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; }
-.line__plug[hidden] { display: none; }
-.line__reply { color: #c7f9b6; }
-.line__note { color: #89c975; }
 .crt-interface .side-panel { justify-self: stretch; font-size: max(14px, calc(12 * var(--mpx))); line-height: 1.05; }
 .crt-interface .terminal__log { max-height: calc(58 * var(--mpx)); } /* keeps the command keys inside the curved glass */
 .crt-interface .side-panel { gap: calc(3 * var(--mpx)); }
@@ -235,4 +200,46 @@
 @media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
   .safety__tools { justify-content: space-between; }
   .sound-card, .lang-select select { min-height: 44px; }
+}
+
+[data-story-screen="10"] .recovery__actions .rec-btn { background: transparent; border-color: #739368; }
+[data-story-screen="10"] .recovery__actions .rec-btn:is(:hover,:focus-visible) { background: #273e1e; }
+
+.rec-btn--skip { background: transparent; }
+.safety .rec-btn--skip { grid-column: 1 / -1; }
+.line, .memory { display: grid; gap: 0.28em; }
+.line__evergreen, .memory-status { color: #e8d48f; }
+.line__note { color: #89c975; }
+.line__diagram svg { display: block; width: 7em; max-width: 100%; fill: none; stroke: currentColor; stroke-width: 2; shape-rendering: crispEdges; }
+.line[data-disconnected="false"] .line__break,
+.line[data-disconnected="true"] .line__bridge { display: none; }
+.line__break { stroke: #e8d48f; }
+:is(.line, .memory) [data-story-dialogue] .recovery__dialogue {
+  min-height: 0; width: auto; max-width: none; font: inherit; text-align: left;
+}
+.line [data-story-dialogue]:has([hidden]) { display: none; }
+.memory-grid { display: grid; grid-template-columns: repeat(6, 1fr); width: min(100%, 17em); }
+.story-card .memory-grid .memory-block {
+  height: 1.15em; min-width: 0; padding: 0; border-color: #466d3f;
+  color: #c7f9b6; background: #101f10; line-height: 1;
+}
+.story-card .memory-grid .memory-block[data-state="damaged"] { color: #ffe2a0; background: #422c17; }
+.story-card .memory-grid .memory-block[data-state="repaired"] { color: #e8ffdf; background: #34512c; }
+.story-card .memory-grid .memory-block:is(:hover, :focus-visible) { outline: 2px solid #c7f9b6; outline-offset: -2px; }
+.safety .story-card[data-card="memory"] { padding-inline: 8px; }
+.safety .memory-grid .memory-block { min-width: 44px; height: 44px; }
+[data-story-screen="11"] .crt-interface { top: calc(219 / 576 * 100%); }
+
+.bk-saved { margin: 0.25em 0; padding-inline-start: 1.3em; }
+[data-story-screen="17A"] .bk-returning { line-height: 1.2; margin-bottom: 0.5em; }
+
+.crt-interface .bk-files, .crt-interface .bk-list { gap: 0; }
+.crt-interface .bk-meter { display: none; }
+[data-story-screen="16"] .buddy-display__face { visibility: hidden; }
+
+@media (max-width: 1200px), (max-height: 660px) {
+  .crt-interface .story-card:is([data-card="memory"], [data-card="archive"], [data-card="reason"], [data-card="utility"]) {
+    font-size: max(11px, calc(11.5 * var(--mpx)));
+    line-height: 1;
+  }
 }

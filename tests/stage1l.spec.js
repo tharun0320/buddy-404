@@ -42,13 +42,13 @@ test.describe('Stage 1L production assembly', () => {
     expect(w.failed).toEqual([]);
   });
 
-  test('unknown nested path: honest fallback, curious Buddy, no invented suggestion', async ({ page }) => {
+  test('unknown nested path: honest fallback, happy Buddy, no invented suggestion', async ({ page }) => {
     const res = await page.goto('/a/b/c');
     expect(res.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/a/b/c');
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
-    await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'curious');
+    await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
   });
 
   test('focus order: skip link, then Home; only working controls are focusable', async ({ page }) => {
@@ -79,15 +79,15 @@ test.describe('Stage 1L production assembly', () => {
     await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'conversation');
     await expect(talk).toHaveText('Finish line', { timeout: 600 });
     await talk.click(); // still typing -> completes the line, no new event
-    await expect(page.locator('[data-buddy-dialogue]')).toHaveText('You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.');
+    await expect(page.locator('[data-buddy-dialogue]')).toHaveText('You stayed? Most people leave before I finish blinking.');
     expect(await page.evaluate(() => window.__stay)).toEqual([{ step: 1, requestedPath: '/nope' }]);
-    await expect(page.locator('[data-buddy-live]')).toHaveText('You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.');
+    await expect(page.locator('[data-buddy-live]')).toHaveText('You stayed? Most people leave before I finish blinking.');
     await talk.click();
-    await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'curious');
+    await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
     expect(await page.evaluate(() => window.__stay.map((d) => d.step))).toEqual([1, 2]);
     await expect(talk).toHaveText('Finish line');
     await talk.click();
-    await expect(talk).toHaveText('Say hello again');
+    await expect(talk).toHaveText('What do you do here?');
     await expect(page.locator('a[data-home-link]')).toBeVisible();
     await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME"); // still the page heading for assistive tech
   });
@@ -164,7 +164,7 @@ test.describe('Stage 1L production assembly', () => {
     await page.goto('/pricng');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
     await page.locator('[data-talk-trigger]').click();
-    await expect(page.locator('[data-buddy-dialogue]')).toHaveText(/^You stayed\?.*stick to those\.$/);
+    await expect(page.locator('[data-buddy-dialogue]')).toHaveText(/^You stayed\?.*finish blinking\.$/);
     await ctx.close();
   });
 });
