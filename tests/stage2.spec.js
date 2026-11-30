@@ -33,7 +33,7 @@ async function bodyText(page) { return page.evaluate(() => document.body.innerTe
 test('opening recovery is immediate and the story waits for explicit consent', async ({ page }) => {
   expect((await open(page)).status()).toBe(404);
   await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
-  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
+  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
   await expect(talk(page)).toHaveText('Stay with Buddy');
   await page.clock.runFor(10 * 60_000); // ten idle minutes
   expect(await state(page)).toMatchObject({ scene: 'opening', step: 0, attackActive: false });
@@ -113,8 +113,8 @@ test('the full attack uses one simulated result, guards light changes and keeps 
   await expect(page).toHaveTitle('404 – Not Found');
   await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
   await expect(card.locator('a')).toHaveCount(0);
-  await expect(page.locator('[data-suggestions] a')).toHaveAttribute('href', '/pricing/');
-  await expect(page.locator('[data-suggestions] a')).toBeVisible();
+  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
   await talk(page).click(); // the 500 ms light-switch guard prevents this activation
   expect(await scene(page)).toBe('evergreen');
   await page.clock.runFor(10 * 60_000);
@@ -300,7 +300,7 @@ test('reset returns to the opening with warm light and a normal LED', async ({ p
   await expect(page.locator('#room-stage')).toHaveAttribute('data-lighting', 'warm');
   await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'normal');
   await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'opening');
-  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
   await expect(talk(page)).toHaveText('Stay with Buddy');
 });
 

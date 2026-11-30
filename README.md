@@ -14,8 +14,8 @@ Stay to talk with him, inspect the hardware on his desk, and decide what happens
 
 ## Features
 
-- **Genuine HTTP `404` recovery:** Real Home navigation and conservative Damerau-Levenshtein route suggestions (`/`, `/about/`, `/pricing/`, `/contact/`) work immediately on load, in a fresh tab, and with JavaScript disabled.
-- **Interactive 1995 computer room:** Photographic CRT workspace with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `TYPE HIDDEN.SYS`, `HOME`, `RESET BUDDY`).
+- **Genuine HTTP `404` recovery:** Real Home navigation (`/`, `HTTP 200` connected Buddy room) works immediately on load, in a fresh tab, and with JavaScript disabled, while every missing route returns genuine `HTTP 404`.
+- **Interactive 1995 computer room:** One unified photographic CRT workspace for both `/` and `404` pages with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `STATUS`, `ABOUT`, `RESET BUDDY`).
 - **Four endings with revisit memory:** Every playthrough resolves to one of four endings stored only in local browser storage (`buddy404.outcome`), resettable at any time via `?fresh`, **Replay story**, or `RESET BUDDY`.
 - **Full localization with visual parity:** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) render inside the same CRT and room layout using self-hosted SIL OFL 1.1 fonts (Tamil and Hindi dialogue are AI-assisted drafts awaiting native-speaker review).
 - **Opt-in 1995 hardware audio:** Starts silent on every visit with a permanent mute control; combines 18 lazy-loaded CC0 1.0 mechanical hardware recordings (`77.1 KiB` total) with original Web Audio synthesis.
@@ -39,17 +39,14 @@ buddy-404/
 ├── playwright.config.js      # Playwright test configuration
 ├── package.json              # Scripts and @playwright/test devDependency
 ├── site/                     # Self-contained deployable static site
-│   ├── index.html            # Evergreen Homepage (/)
-│   ├── 404.html              # Custom Buddy 404 experience
+│   ├── index.html            # Buddy connected home state (/, HTTP 200)
+│   ├── 404.html              # Custom Buddy 404 experience (missing routes, HTTP 404)
 │   ├── favicon.ico           # Root favicon
-│   ├── about/index.html      # /about/
-│   ├── pricing/index.html    # /pricing/
-│   ├── contact/index.html    # /contact/
 │   └── assets/
 │       ├── artwork/          # room-base.webp (lossless), desk-patch-floppy.webp
 │       ├── audio/            # 18 self-hosted CC0 1.0 mono MP3 hardware samples
 │       ├── character/        # buddy-face.svg (static no-JS fallback)
-│       ├── css/              # host, buddy, crt, hotspots, lighting, buddy-display, story
+│       ├── css/              # buddy, crt, hotspots, lighting, buddy-display, story
 │       ├── fonts/            # VT323, IBM Plex Mono, Noto Sans Tamil & Devanagari (SIL OFL 1.1)
 │       ├── images/           # favicon.svg
 │       ├── js/               # Modular ES runtime (story, buddy, backup, audio, i18n, routes, etc.)
@@ -85,9 +82,9 @@ python3 preview.py
 ```
 
 Open:
-- `http://127.0.0.1:4040/` — Homepage (`HTTP 200`)
-- `http://127.0.0.1:4040/about/`, `/pricing/`, `/contact/` — Supporting pages (`HTTP 200`)
-- `http://127.0.0.1:4040/pricng` — Custom 404 with `/pricing/` suggestion (`HTTP 404`)
+- `http://127.0.0.1:4040/` — Buddy connected home room (`HTTP 200`)
+- `http://127.0.0.1:4040/pricng` — Custom 404 experience (`HTTP 404`)
+- `http://127.0.0.1:4040/nope` — Custom 404 experience (`HTTP 404`)
 - `http://127.0.0.1:4040/a/b/c` — Nested missing path (`HTTP 404`)
 
 ## Testing
@@ -140,7 +137,7 @@ Import this repository in Vercel with the repository root as the project root (V
 
 ```powershell
 $origin = 'https://YOUR-SITE.vercel.app'
-foreach ($route in @('/', '/about/', '/pricing/', '/contact/', '/assets/js/main.js', '/pricng', '/a/b/c', '/some/unknown/deep/path')) {
+foreach ($route in @('/', '/assets/js/main.js', '/pricng', '/nope', '/a/b/c', '/some/unknown/deep/path')) {
   curl.exe -sS -o NUL -w "GET %{http_code} %{redirect_url}`n" "$origin$route"
   curl.exe -sSI "$origin$route"
 }

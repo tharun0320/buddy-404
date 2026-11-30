@@ -126,10 +126,9 @@ body {
 .safety:has(.recovery) { padding-block: 10px; }
 .safety .recovery { display: grid; gap: 8px; }
 .recovery p, .recovery__dialogue { margin: 0; }
-.recovery__actions, .recovery__directory {
-  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+.recovery__actions {
+  display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap;
 }
-.recovery__actions { align-items: stretch; }
 .recovery__status, .recovery__dialogue { color: var(--phosphor); }
 .recovery__details { font-size: 14px; }
 .recovery__details summary { width: fit-content; color: var(--ink-dim); cursor: pointer; }
@@ -213,6 +212,7 @@ body {
   .safety .recovery { gap: 8px; }
   .safety .recovery__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
   .safety .recovery__actions:has([data-talk-trigger][hidden]) .rec-btn--primary { grid-column: 1 / -1; }
+  .safety .recovery__actions:has([data-home-link][hidden]):has([data-home-replay][hidden]) [data-talk-trigger] { grid-column: 1 / -1; }
   .safety .rec-btn, .safety .suggestion-link { min-height: 44px; font-size: 16px; }
   .safety .rec-btn, .safety .suggestion-link { justify-content: center; text-align: center; }
   .safety .rec-btn { padding-inline: 6px; }
@@ -222,8 +222,7 @@ body {
   }
   .safety .recovery__details summary { min-height: 44px; padding-block: 11px; }
   .safety .recovery__dialogue { font-size: 16px; overflow-wrap: anywhere; }
-  .safety .recovery__directory { column-gap: 16px; }
-  .safety .recovery__directory a, .readable-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .readable-toggle { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
   .safety .recovery__room-controls:has(button:not([hidden])) {
     display: grid;
     grid-auto-flow: column;

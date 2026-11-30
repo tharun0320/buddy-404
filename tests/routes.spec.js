@@ -6,17 +6,23 @@ import {
 } from '../site/assets/js/routes.js';
 
 test.describe('Route matching utility (unit)', () => {
-  test('matches expected typos to valid routes', () => {
-    expect(suggestRoutes('/pricng')[0]?.path).toBe('/pricing/');
-    expect(suggestRoutes('/abut')[0]?.path).toBe('/about/');
-    expect(suggestRoutes('/contat')[0]?.path).toBe('/contact/');
+  test('never suggests deleted corporate routes and only matches real root aliases', () => {
+    expect(suggestRoutes('/pricng')).toEqual([]);
+    expect(suggestRoutes('/pricing')).toEqual([]);
+    expect(suggestRoutes('/abut')).toEqual([]);
+    expect(suggestRoutes('/about')).toEqual([]);
+    expect(suggestRoutes('/contat')).toEqual([]);
+    expect(suggestRoutes('/contact')).toEqual([]);
+    expect(suggestRoutes('/home')[0]?.path).toBe('/');
+    expect(suggestRoutes('/index')[0]?.path).toBe('/');
   });
 
   test('handles uppercase and trailing slashes consistently', () => {
-    expect(suggestRoutes('/PRICNG/')[0]?.path).toBe('/pricing/');
-    expect(suggestRoutes('/About')[0]?.path).toBe('/about/');
-    expect(suggestRoutes('/CONTACT///')[0]?.path).toBe('/contact/');
-    expect(suggestRoutes('/home')[0]?.path).toBe('/');
+    expect(suggestRoutes('/PRICNG/')).toEqual([]);
+    expect(suggestRoutes('/About')).toEqual([]);
+    expect(suggestRoutes('/CONTACT///')).toEqual([]);
+    expect(suggestRoutes('/HOME/')[0]?.path).toBe('/');
+    expect(suggestRoutes('/Start///')[0]?.path).toBe('/');
   });
 
   test('returns no misleading suggestions for unrelated or deep unknown paths', () => {
@@ -61,45 +67,38 @@ test.describe('Route matching utility (unit)', () => {
   });
 });
 
-test.describe('Browser 404 experience and host site checks', () => {
-  test('host pages render cleanly without console, JS, asset, or 360px overflow errors', async ({
+test.describe('Browser 404 experience and Buddy root home checks', () => {
+  test('Buddy root homepage (/) renders cleanly at 200 OK without console, JS, asset, or 360px overflow errors', async ({
     page,
   }) => {
-    for (const path of ['/', '/about/', '/pricing/', '/contact/']) {
-      const consoleErrors = [];
-      const pageErrors = [];
-      const failedRequests = [];
+    const consoleErrors = [];
+    const pageErrors = [];
+    const failedRequests = [];
 
-      const onConsole = (msg) => {
-        if (msg.type() === 'error') consoleErrors.push(msg.text());
-      };
-      const onPageError = (err) => pageErrors.push(err.message);
-      const onResponse = (res) => {
-        if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`);
-      };
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    page.on('response', (res) => {
+      if (res.status() >= 400) failedRequests.push(`${res.status()} ${res.url()}`);
+    });
 
-      page.on('console', onConsole);
-      page.on('pageerror', onPageError);
-      page.on('response', onResponse);
+    await page.setViewportSize({ width: 360, height: 740 });
+    const response = await page.goto('/');
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+    await expect(page.locator('[data-crt-error]')).toContainText("You're connected");
+    await expect(page.locator('[data-talk-trigger]')).toHaveText('Stay with Buddy');
+    await expect(page.locator('a[data-home-link]')).toBeHidden();
+    await expect(page.locator('a[href="/pricing/"], a[href="/about/"], a[href="/contact/"]')).toHaveCount(0);
 
-      await page.setViewportSize({ width: 360, height: 740 });
-      const response = await page.goto(path);
-      expect(response?.status()).toBe(200);
-      await expect(page.locator('h1')).toBeVisible();
-      await expect(page.locator('header nav a')).toHaveCount(4);
-
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth > window.innerWidth
-      );
-      expect(overflow, `Unexpected 360px overflow on ${path}`).toBe(false);
-      expect(consoleErrors).toEqual([]);
-      expect(pageErrors).toEqual([]);
-      expect(failedRequests).toEqual([]);
-
-      page.off('console', onConsole);
-      page.off('pageerror', onPageError);
-      page.off('response', onResponse);
-    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth
+    );
+    expect(overflow, 'Unexpected 360px overflow on /').toBe(false);
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+    expect(failedRequests).toEqual([]);
   });
 
   test('custom 404 loads assets cleanly at nested path /a/b/c and keeps 404 document status', async ({
@@ -123,7 +122,7 @@ test.describe('Browser 404 experience and host site checks', () => {
     const response = await page.goto('/a/b/c');
     expect(response?.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/a/b/c');
-    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
+    await expect(page.locator('[data-fallback-note]')).toContainText(/not here/i);
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
 
@@ -133,20 +132,19 @@ test.describe('Browser 404 experience and host site checks', () => {
     expect(unexpectedConsoleErrors).toEqual([]);
   });
 
-  test('404 suggests valid routes for /pricng, /abut, /contat and safely displays untrusted paths', async ({
+  test('404 never suggests deleted routes and safely displays untrusted paths', async ({
     page,
   }) => {
-    const cases = [
-      { input: '/pricng?track=ignored#hash', shown: '/pricng', expectedHref: '/pricing/' },
-      { input: '/abut', shown: '/abut', expectedHref: '/about/' },
-      { input: '/contat', shown: '/contat', expectedHref: '/contact/' },
-    ];
-
-    for (const item of cases) {
+    for (const item of [
+      { input: '/pricng?track=ignored#hash', shown: '/pricng' },
+      { input: '/abut', shown: '/abut' },
+      { input: '/contat', shown: '/contat' },
+    ]) {
       const res = await page.goto(item.input);
       expect(res?.status()).toBe(404);
       await expect(page.locator('[data-requested-path]')).toHaveText(item.shown);
-      await expect(page.locator(`[data-suggestions] a[href="${item.expectedHref}"]`)).toBeVisible();
+      await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+      await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
     }
 
     await page.goto('/%3Cimg%20src=x%20onerror=alert(1)%3E');
@@ -170,7 +168,7 @@ test.describe('Browser 404 experience and host site checks', () => {
     expect(response?.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/some/unknown/deep/path');
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
+    await expect(page.locator('[data-fallback-note]')).toContainText(/not here/i);
     expect(failedAssetResponses).toEqual([]);
   });
 
@@ -213,6 +211,6 @@ test.describe('JavaScript disabled resilience', () => {
     await expect(homeLink).toBeVisible();
     await homeLink.click();
     await expect(page).toHaveURL('http://127.0.0.1:4040/');
-    await expect(page.locator('h1')).toContainText('uncertainty');
+    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
   });
 });

@@ -3,81 +3,196 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Evergreen — An Internet Without Uncertainty</title>
+    <meta name="theme-color" content="#080503" />
+    <title>404: NOT FOUND</title>
     <meta
       name="description"
-      content="Evergreen preserves human-authored web records and verifies link continuity across long-lived public pages."
+      content="Buddy's 1995 computer room. You're connected at home — stay and talk with Buddy, or visit any missing address for the genuine HTTP 404 experience."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/assets/css/host.css" />
+    <link rel="preload" href="/assets/artwork/room-base.webp" as="image" type="image/webp" fetchpriority="high" />
+    <link rel="preload" href="/assets/fonts/vt323-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/crt.css" />
+    <link rel="stylesheet" href="/assets/css/hotspots.css" />
+    <link rel="stylesheet" href="/assets/css/lighting.css" />
+    <link rel="stylesheet" href="/assets/css/buddy-display.css" />
+    <link rel="stylesheet" href="/assets/css/buddy.css" />
+    <link rel="stylesheet" href="/assets/css/story.css" />
+    <script type="module" src="/assets/js/main.js"></script>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body data-page-mode="home">
+    <a class="skip-link" href="#recovery" data-i18n="skip">Skip to recovery controls</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/">Evergreen</a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="/" aria-current="page">Home</a>
-          <a href="/about/">About</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/contact/">Contact</a>
-        </nav>
-      </div>
-    </header>
+    <main id="main-content" class="page">
+      <!-- 1. The photographic scene (1024x576 master coordinates; identical Buddy room architecture) -->
+      <div class="scene">
+        <div class="crt-stage" id="room-stage" data-room-stage data-monitor="on" data-crt-mode="opening">
+          <svg class="crt-svg-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="crt-glass-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.396484 0.246528
+                         C 0.437500 0.237847, 0.582031 0.237847, 0.630859 0.248264
+                         C 0.635742 0.250000, 0.638672 0.256944, 0.639648 0.270833
+                         L 0.642578 0.298611
+                         C 0.645508 0.305556, 0.649414 0.315972, 0.651367 0.338542
+                         C 0.655273 0.402778, 0.655273 0.482639, 0.648438 0.562500
+                         C 0.644531 0.590278, 0.635742 0.600694, 0.619141 0.605903
+                         C 0.574219 0.614583, 0.451172 0.614583, 0.406250 0.605903
+                         C 0.388672 0.600694, 0.380859 0.590278, 0.376953 0.562500
+                         C 0.369141 0.482639, 0.369141 0.399306, 0.375977 0.319444
+                         C 0.379883 0.270833, 0.385742 0.250000, 0.396484 0.246528 Z" />
+              </clipPath>
+            </defs>
+          </svg>
 
-    <main id="main-content" class="site-main">
-      <div class="container">
-        <p class="eyebrow">EVERGREEN CONTINUITY SYSTEMS</p>
-        <h1>An internet without uncertainty.</h1>
-        <p class="lead">
-          Evergreen keeps public documentation legible over decades. Our original
-          archival tools monitor published routes, preserve human-authored editions,
-          and guide readers cleanly when web addresses move.
-        </p>
+          <!-- Locked room base plate; its alt is the single environment description -->
+          <img
+            class="crt-room-base"
+            src="/assets/artwork/room-base.webp"
+            width="1024"
+            height="576"
+            fetchpriority="high"
+            alt="An old computer rests on a wooden desk beneath a warm lamp. A November 1995 calendar hangs on the wall, and a flip clock is frozen at 4:04 PM. A telephone, keyboard and a floppy disk labelled Buddy v0.1 surround the monitor."
+          />
 
-        <div class="actions">
-          <a class="btn-primary" href="/pricing/">View Pricing Plans</a>
-          <a class="btn-secondary" href="/about/">Read Our Origins</a>
+          <!-- Curved CRT glass with Buddy's live display -->
+          <div class="crt-screen-clip">
+            <div class="crt-screen-viewport" data-crt-active="true">
+              <div class="buddy-display" data-buddy-display>
+                <div class="buddy-display__canvas">
+                  <div class="crt-takeover" aria-hidden="true"><span>Evergreen</span></div>
+                  <div class="buddy-display__face" data-buddy-face-slot>
+                    <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
+                  </div>
+                  <h1 id="error-heading" class="buddy-display__headline" lang="en">CONNECTION: OK</h1>
+                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-crt-error data-i18n="homePrompt">You're connected. Buddy kept the lamp on.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+                  <div class="crt-interface" data-crt-interface></div>
+                  <div class="crt-dialogue" data-crt-dialogue-slot></div>
+                </div>
+              </div>
+              <div class="crt-glass-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Floppy layers: hidden at rest -->
+          <div class="room-objects-layer" aria-hidden="true">
+            <img class="room-object room-object--desk-patch-floppy" src="/assets/artwork/desk-patch-floppy.webp" width="158" height="101" alt="" loading="lazy" />
+            <img class="room-object room-object--floppy" src="/assets/objects/floppy-disk.webp" width="147" height="81" alt="" loading="lazy" />
+          </div>
+
+          <!-- Lighting overlays (transparent in "warm") -->
+          <div class="room-lighting-layer room-lighting-layer--shade" aria-hidden="true">
+            <div class="room-light room-light--dim"></div><div class="room-light room-light--sterile"></div><div class="room-light room-light--morning"></div><div class="room-light room-light--silent"></div>
+          </div>
+          <div class="room-lighting-layer room-lighting-layer--glow" aria-hidden="true">
+            <div class="room-light room-light--dim"></div><div class="room-light room-light--sterile"></div><div class="room-light room-light--morning"></div><div class="room-light room-light--silent"></div>
+          </div>
+
+          <!-- Power LED -->
+          <div class="crt-power-led" data-power-led data-power-state="normal" aria-hidden="true">
+            <div class="crt-power-led__mask"></div>
+            <div class="crt-power-led__bar"></div>
+          </div>
         </div>
+      </div>
 
-        <section class="principles" aria-label="Core principles">
-          <article class="principle-item">
-            <h2>Human-written records</h2>
-            <p>
-              Every core document in this directory was authored and reviewed by
-              people so readers know what they are citing.
-            </p>
-          </article>
-          <article class="principle-item">
-            <h2>Predictable structure</h2>
-            <p>
-              Stable paths, readable markup, and honest status codes keep shared
-              references reliable across browsers and decades.
-            </p>
-          </article>
-          <article class="principle-item">
-            <h2>Clear recovery</h2>
-            <p>
-              When a visitor requests a page that was never written, honest error
-              handling helps them return to verified destinations.
-            </p>
-          </article>
-        </section>
+      <!-- Shared native controls mount in the glass or here. -->
+      <div class="safety">
+        <div data-safety-mount>
+          <section class="recovery" id="recovery" aria-label="Buddy home" data-i18n-label="homeRecoveryLabel" tabindex="-1">
+            <p class="recovery__status" data-recovery-status data-i18n="homeStatus" hidden>200 · Connected</p>
+            <p class="recovery__dialogue" data-dialogue-line hidden><span aria-hidden="true">&gt; </span><span data-buddy-dialogue></span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+            <div class="story-card" data-story-card hidden></div>
+            <div class="side-slot" data-side-panel></div>
+            <div class="recovery__actions">
+              <a class="rec-btn rec-btn--primary" href="/" data-home-link data-i18n="home" hidden>Return home</a>
+              <button type="button" class="rec-btn rec-btn--primary" data-talk-trigger hidden>Stay with Buddy</button>
+              <button type="button" class="rec-btn" data-home-replay data-i18n="replay" hidden>Replay story</button>
+              <button type="button" class="rec-btn rec-btn--skip" data-story-skip hidden></button>
+            </div>
+            <p class="recovery__lang-note" data-i18n="storyNote" hidden></p>
+            <div class="recovery__suggestions" data-suggestions hidden></div>
+            <details class="recovery__details" data-recovery-details open>
+              <summary data-i18n="details">Page details</summary>
+              <p class="recovery__address" hidden>
+                <span data-i18n="requested">Requested address</span>
+                <code class="requested-path" data-requested-path translate="no"></code>
+              </p>
+              <p class="recovery__note" data-fallback-note>You're connected to /. JavaScript is off, so Buddy's room is resting quietly.</p>
+            </details>
+          </section>
+        </div>
+        <div class="recovery__room-controls" aria-label="Room controls" data-i18n-label="roomControlsLabel" role="group">
+          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" data-i18n-label="deskLamp" aria-pressed="true" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3h6l2 5H3l2-5ZM8 8v5M5 13h6" /></svg>
+            <span class="room-control__label" data-i18n="lampShort">Lamp</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" data-i18n-label="monitorPower" aria-pressed="true" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v4.5M5.2 4.6a4.7 4.7 0 1 0 5.6 0" /></svg>
+            <span class="room-control__label" data-i18n="monitor">Monitor</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n-label="openTerminal" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 5l3 3-3 3M8 11h4.5" /></svg>
+            <span class="room-control__label" data-i18n="terminal">Terminal</span>
+          </button>
+          <button type="button" class="room-control" data-room-control="settings" data-settings-toggle aria-label="Settings" data-i18n-label="settings" aria-expanded="false" aria-controls="mobile-settings" hidden>
+            <svg class="room-control__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5h11M2.5 11h11M5.5 3.5v3M10.5 9.5v3" /></svg>
+            <span class="room-control__label" data-i18n="settings">Settings</span>
+          </button>
+        </div>
+        <div class="mobile-settings" id="mobile-settings" data-mobile-settings hidden>
+          <div class="mobile-settings__header">
+            <span class="mobile-settings__title" data-i18n="settings">Settings</span>
+            <button type="button" class="mobile-settings__close" data-settings-close aria-label="Close settings" data-i18n="closeSettings" data-i18n-label="closeSettingsLabel">Close</button>
+          </div>
+          <div class="safety__tools">
+            <button class="sound-card" type="button" data-sound-card data-i18n="soundCard" aria-pressed="false" hidden>Buddy Sound Card</button>
+            <label class="lang-select" data-lang-control hidden><span data-i18n="language">Language</span>
+              <select data-lang-select>
+                <option value="en" lang="en">English</option>
+                <option value="ta" lang="ta">தமிழ்</option>
+                <option value="hi" lang="hi">हिन्दी</option>
+              </select>
+            </label>
+            <button class="readable-toggle" type="button" data-readable-toggle data-i18n="readable" aria-pressed="false" aria-controls="recovery" hidden>Readable view</button>
+          </div>
+          <div class="mobile-settings__details" data-settings-details-slot></div>
+        </div>
+        <p class="sr-only" data-buddy-live aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <!-- Physical controls overlay -->
+      <div class="scene scene--controls">
+        <div class="crt-stage crt-stage--controls" data-room-controls>
+          <div class="crt-controls-layer">
+            <button type="button" class="crt-hw-btn crt-hw-btn--power" data-monitor-power aria-label="Monitor power" data-i18n-label="monitorPower" aria-pressed="true" hidden></button>
+          </div>
+          <div class="room-hotspots-layer">
+            <button type="button" class="room-hotspot room-hotspot--lamp" data-lamp-toggle data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Toggle desk lamp" data-i18n-label="toggleDeskLamp" aria-pressed="true" hidden>
+              <svg class="room-hotspot__svg" viewBox="826 40 158 106" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120" />
+              </svg>
+            </button>
+            <button type="button" class="room-hotspot room-hotspot--keyboard" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n-label="openTerminal" hidden>
+              <svg class="room-hotspot__svg" viewBox="258 433 540 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
+              </svg>
+            </button>
+            <button type="button" class="room-hotspot room-hotspot--telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" data-i18n-label="inspectPhone" hidden>
+              <svg class="room-hotspot__svg" viewBox="846 302 178 135" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" />
+              </svg>
+            </button>
+            <button type="button" class="room-hotspot room-hotspot--floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" data-i18n-label="selectDisk" hidden>
+              <svg class="room-hotspot__svg" viewBox="797 447 147 81" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polygon class="room-hotspot__shape" points="828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>Evergreen Web Archive (Fictional host site for 404: NOT FOUND)</span>
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="/">Home</a>
-          <a href="/about/">About</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/contact/">Contact</a>
-        </nav>
-      </div>
-    </footer>
   </body>
 </html>

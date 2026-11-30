@@ -1,21 +1,24 @@
 import { test, expect } from '@playwright/test';
 
-const VALID_PATHS = ['/', '/about/', '/pricing/', '/contact/'];
-const MISSING_PATHS = ['/nope', '/a/b/c', '/pricng', '/some/unknown/deep/path'];
+const VALID_PATHS = ['/'];
+const MISSING_PATHS = ['/nope', '/a/b/c', '/pricng', '/pricing/', '/about/', '/contact/', '/some/unknown/deep/path'];
 
 test.describe('HTTP status and routing parity (GET and HEAD)', () => {
   for (const path of VALID_PATHS) {
     test(`GET ${path} returns 200 OK without redirect`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
+      expect(response.headers().location).toBeUndefined();
       expect(response.headers()['content-type']).toContain('text/html');
       const body = await response.text();
-      expect(body.length).toBeGreaterThan(100);
+      expect(body).toContain('CONNECTION: OK');
+      expect(body).toContain('data-page-mode="home"');
     });
 
     test(`HEAD ${path} returns 200 OK without redirect`, async ({ request }) => {
       const response = await request.head(path, { maxRedirects: 0 });
       expect(response.status()).toBe(200);
+      expect(response.headers().location).toBeUndefined();
       expect(response.headers()['content-type']).toContain('text/html');
     });
   }
@@ -44,7 +47,6 @@ test.describe('HTTP status and routing parity (GET and HEAD)', () => {
     const assets = [
       { path: '/favicon.ico', type: 'image/' },
       { path: '/assets/images/favicon.svg', type: 'image/svg+xml' },
-      { path: '/assets/css/host.css', type: 'text/css' },
       { path: '/assets/css/buddy.css', type: 'text/css' },
       { path: '/assets/js/main.js', type: 'javascript' },
       { path: '/assets/js/routes.js', type: 'javascript' },

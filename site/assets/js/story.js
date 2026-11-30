@@ -115,7 +115,12 @@ const SILENT = new Set(['revelation', 'archive', 'ending-d']); // let the log an
 
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
 
-function buildCard(kind, match, tr) {
+/** Detect pricing-like missing paths so Evergreen's fictional "$49/month FREE PLAN" joke stays intact without linking to deleted routes. */
+function isPricingPath(path) {
+  return /(?:^|\/)(?:pric\w*|plans?|cost|billing)(?:\/|\.html?)?$/i.test(String(path || ''));
+}
+
+function buildCard(kind, requestedPath, tr) {
   const p = (className, text) => el('p', className, text);
   const simulation = () => p('eg-note', tr('s06SimNote'));
   if (kind === 'notice') return [p('eg-title', tr('s05Notice'))];
@@ -124,7 +129,7 @@ function buildCard(kind, match, tr) {
     p('eg-body', tr('s06Subtitle')),
     p('eg-title', tr('s06Title')),
     p('eg-body', tr('s06Body')),
-    ...(match?.path === '/pricing/'
+    ...(isPricingPath(requestedPath)
       ? [p('eg-plan', tr('s06FreePlan')), p('eg-price', tr('s06FreePrice')), p('eg-body', tr('s06FreeTagline'))]
       : [p('eg-body', tr('s06OtherRecovered')), p('eg-body', tr('s06OtherSource')), p('eg-body', tr('s06OtherConfidence'))]),
     simulation(),
@@ -199,7 +204,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       if (scene === 'memory' && repaired.size === DAMAGED_BLOCKS.length) {
         return resolveBeat({ ...entry, lineKey: entry.replyKey, choiceKey: 's13ChoiceNext', skipKey: undefined });
       }
-      if (entry.pricingLineKey && match?.path === '/pricing/') {
+      if (entry.pricingLineKey && isPricingPath(requestedPath)) {
         return resolveBeat({ ...entry, lineKey: entry.pricingLineKey });
       }
       return resolveBeat(entry);
@@ -275,7 +280,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       }
       case 'ending': return buildEnding(endingLetter(), frozenIds, tr);
       case 'returning': return buildReturning(returning.completedEnding, returning.selectedMemoryIds, b.text, tr);
-      default: return buildCard(b.card, match, tr);
+      default: return buildCard(b.card, requestedPath, tr);
     }
   }
 

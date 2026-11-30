@@ -16,7 +16,8 @@ test('screens 01–04 keep real recovery and present three deliberate introducto
   await open(page);
   await expect(page).toHaveTitle('404 – Not Found');
   await expect(talk(page)).toHaveText('Stay with Buddy');
-  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
+  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
+  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
   expect((await state(page)).screen).toBe('01');
   await page.clock.runFor(25_000);
   expect((await state(page)).screen).toBe('01');
@@ -188,14 +189,17 @@ test('screen 16 reveals the real paused trace and screen 17 reflects the committ
 });
 
 
-test('Evergreen and Buddy keep their own destinations and the suggested page returns real Pricing', async ({ page }) => {
+test('Evergreen preserves the pricing joke without linking deleted routes, and Return home restores Buddy root', async ({ page }) => {
   await open(page);
   await advanceTo(page, '06');
-  const real = page.locator('[data-suggestions] a');
-  await expect(real).toHaveAttribute('href', '/pricing/');
-  const [response] = await Promise.all([page.waitForNavigation(), real.click()]);
+  await expect(page.locator('[data-story-card]')).toContainText('$49/month');
+  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+  const home = page.getByRole('link', { name: 'Return home' });
+  await expect(home).toHaveAttribute('href', '/');
+  const [response] = await Promise.all([page.waitForNavigation(), home.click()]);
   expect(response.status()).toBe(200);
-  await expect(page).toHaveURL(/[/]pricing[/]$/);
+  await expect(page).toHaveURL('http://127.0.0.1:4040/');
+  await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
   expect(await page.evaluate(() => localStorage.getItem('buddy404.outcome'))).toBeNull();
 });
 

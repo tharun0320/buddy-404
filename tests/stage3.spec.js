@@ -193,7 +193,7 @@ for (const [ids, letter, mood, led, title] of [
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', led);
     await expect(card(page)).toContainText(title);
     await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
-    await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toBeVisible(); // the genuine route survives every ending
+    await expect(page.locator('[data-suggestions] a')).toHaveCount(0); // no links to deleted corporate routes
     await expect(page).toHaveTitle('404 – Not Found');
     await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
     expect((await stored(page)).completedEnding).toBe(letter.toUpperCase());
@@ -276,7 +276,7 @@ test('returning visitors B and C get their opening; replay clears only Buddy\'s 
     await expect(page.locator('[data-buddy-dialogue]')).toHaveText(line);
     await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', expression);
     await expect(card(page)).toContainText('404 · Page not found');
-    for (const link of [page.getByRole('link', { name: 'Return home' }), page.getByRole('link', { name: 'Did you mean /pricing/?' })]) await expect(link).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport();
     await expect(talk(page)).toHaveText('Replay story');
     await expect(talk(page)).toBeInViewport();
   }
@@ -294,7 +294,7 @@ test('?fresh clears only Buddy\'s record, once, and never reaches route matching
   expect(await scene(page)).toBe('opening');
   await expect(page).toHaveURL(/\/pricng\?secret=1#x$/);
   expect(await page.evaluate((k) => [localStorage.getItem(k), localStorage.getItem('unrelated')], KEY)).toEqual([null, 'keep']);
-  await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
+  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
   expect(await page.locator('[data-requested-path]').textContent()).toBe('/pricng');
 });
 

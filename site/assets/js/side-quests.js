@@ -42,7 +42,7 @@ export function runCommand(raw, info, translate = defaultT) {
         translate('termStatusOnline'),
         translate('termStatusMonitor'),
         translate('termStatusLamp', { state: translate(info.lamp ? 'stateOn' : 'stateOff') }),
-        translate('termStatus404'),
+        translate(info.isHome ? 'termStatusHome' : 'termStatus404'),
       ];
       if (info.lineDisconnected) lines.push(translate('termStatusDisconnected'));
       return { lines };

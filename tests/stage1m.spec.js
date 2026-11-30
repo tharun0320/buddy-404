@@ -44,10 +44,10 @@ test.describe('Stage 1M mobile camera', () => {
       expect(await px(page, '.buddy-display__prompt')).toBeGreaterThanOrEqual(14);
       expect(await px(page, '.recovery__dialogue')).toBeGreaterThanOrEqual(16);
       expect(await px(page, '.recovery__details')).toBeGreaterThanOrEqual(14);
-      // 44x44 targets, including the optional directory links after opening Settings and disclosure.
+      // 44x44 targets, including Page details inside Settings.
       await page.locator('[data-settings-toggle]').click();
       await page.locator('[data-recovery-details] summary').click();
-      for (const sel of ['a[data-home-link]', '[data-talk-trigger]', '[data-room-control="lamp"]', '[data-room-control="monitor"]', '[data-room-control="settings"]', '.suggestion-link', '[data-recovery-details] summary', '.recovery__directory a']) {
+      for (const sel of ['a[data-home-link]', '[data-talk-trigger]', '[data-room-control="lamp"]', '[data-room-control="monitor"]', '[data-room-control="settings"]', '[data-recovery-details] summary']) {
         const b = await rect(page, sel);
         expect(b.height, sel).toBeGreaterThanOrEqual(44);
         expect(b.width, sel).toBeGreaterThanOrEqual(44);
@@ -169,12 +169,12 @@ test.describe('Stage 1M mobile camera', () => {
 test.describe('Stage 1M mobile without JavaScript', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
 
-  test('close-up with the static face, readable 404, Home and directory; JS-only controls hidden', async ({ page }) => {
+  test('close-up with the static face, readable 404, and Home; JS-only controls hidden', async ({ page }) => {
     expect((await page.goto('/a/b/c')).status()).toBe(404);
     await expect(page.locator('[data-buddy-face-slot] img')).toBeVisible();
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('a[data-home-link]')).toBeVisible();
-    for (const href of ['/about/', '/pricing/', '/contact/']) await expect(page.locator(`nav a[href="${href}"]`)).toBeVisible();
+    await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
     await expect(page.locator('[data-room-control="lamp"]')).toBeHidden();
     await expect(page.locator('[data-talk-trigger]')).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);

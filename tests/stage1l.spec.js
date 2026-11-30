@@ -31,7 +31,8 @@ test.describe('Stage 1L production assembly', () => {
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
     await expect(page.locator('[data-requested-path]')).toHaveText('/pricng');
-    await expect(page.locator('[data-suggestions] a[href="/pricing/"]')).toBeVisible();
+    await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
+    await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
     // one character controller: initBuddy on the same face returns the instance main.js created
     expect(await page.evaluate(async () => (await import('/assets/js/buddy.js')).initBuddy(document.getElementById('buddy-face-svg')) === window.BUDDY_STAGE1)).toBe(true);
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
@@ -48,7 +49,7 @@ test.describe('Stage 1L production assembly', () => {
     expect(res.status()).toBe(404);
     await expect(page.locator('[data-requested-path]')).toHaveText('/a/b/c');
     await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
-    await expect(page.locator('[data-fallback-note]')).toContainText(/could not match/i);
+    await expect(page.locator('[data-fallback-note]')).toContainText(/not here/i);
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
   });
 
@@ -109,7 +110,7 @@ test.describe('Stage 1L production assembly', () => {
     await expect(power).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'asleep');
     await expect(page.locator('a[data-home-link]')).toBeVisible();
-    await expect(page.locator('[data-suggestions] a[href="/pricing/"]')).toBeVisible();
+    await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await power.click();
     await expect(page.locator('[data-power-led]')).toHaveAttribute('data-power-state', 'normal');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
@@ -174,7 +175,7 @@ test.describe('Stage 1L production assembly', () => {
 test.describe('Stage 1L without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('readable 404, static face, Home and the full directory; JS-only controls stay hidden', async ({ page }) => {
+  test('readable 404, static face, and Home work without JS; JS-only controls stay hidden', async ({ page }) => {
     const res = await page.goto('/some/unknown/deep/path');
     expect(res.status()).toBe(404);
     await expect(page).toHaveTitle('404 – Not Found');
@@ -182,9 +183,10 @@ test.describe('Stage 1L without JavaScript', () => {
     await expect(page.locator('[data-buddy-face-slot] img')).toBeVisible();
     await expect(page.locator('[data-fallback-note]')).toBeVisible();
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');
-    for (const href of ['/about/', '/pricing/', '/contact/']) await expect(page.locator(`nav a[href="${href}"]`)).toBeVisible();
+    await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
     for (const sel of ['[data-talk-trigger]', '.crt-hw-btn--power', '[data-lamp-toggle]', '[data-room-control="lamp"]', '[data-room-control="monitor"]']) await expect(page.locator(sel)).toBeHidden();
-    await page.locator('nav a[href="/about/"]').click();
-    await expect(page).toHaveURL(/\/about\/$/);
+    await page.locator('a[data-home-link]').click();
+    await expect(page).toHaveURL('http://127.0.0.1:4040/');
+    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
   });
 });

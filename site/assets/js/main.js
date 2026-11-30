@@ -32,18 +32,19 @@ function takeFreshParam(storage) {
 }
 
 /** Requested path + conservative suggestions (textContent only; allowlisted routes only). */
-function renderRecovery() {
+function renderRecovery(isHome) {
   const pathEl = document.querySelector('[data-requested-path]');
   const noteEl = document.querySelector('[data-fallback-note]');
   const box = document.querySelector('[data-suggestions]');
   const raw = window.location.pathname;
   const displayPath = formatDisplayPath(raw);
   const locale = getLocale(document.documentElement.lang);
-  const [match] = suggestRoutes(raw);
+  const [rawMatch] = isHome ? [] : suggestRoutes(raw);
+  const match = rawMatch && rawMatch.path !== '/' ? rawMatch : undefined;
   pathEl.textContent = displayPath;
   pathEl.parentElement.hidden = false;
   noteEl.hidden = Boolean(match);
-  noteEl.textContent = t('noMatch', locale);
+  noteEl.textContent = t(isHome ? 'homeDetailsNote' : 'noMatch', locale);
   if (match) {
     const link = Object.assign(document.createElement('a'), {
       href: match.path,
@@ -60,7 +61,8 @@ function initPage() {
   if (document.documentElement.dataset.buddyReady) return; // exactly once
   document.documentElement.dataset.buddyReady = 'true';
 
-  const { displayPath, match } = renderRecovery();
+  const isHome = document.body.dataset.pageMode === 'home';
+  const { displayPath, match } = renderRecovery(isHome);
   const hasMatch = Boolean(match);
   const stage = document.querySelector('[data-room-stage]');
   const controls = document.querySelector('[data-room-controls]');
@@ -76,6 +78,7 @@ function initPage() {
   const mobileSettings = document.querySelector('[data-mobile-settings]');
   const settingsDetailsSlot = document.querySelector('[data-settings-details-slot]');
   const talkBtn = document.querySelector('[data-talk-trigger]');
+  const homeReplayBtn = document.querySelector('[data-home-replay]');
   const skipBtn = document.querySelector('[data-story-skip]');
   const panel = document.querySelector('#recovery');
   const details = panel.querySelector('[data-recovery-details]');
@@ -93,7 +96,7 @@ function initPage() {
   const telephoneControl = controls.querySelector('.room-hotspot--telephone');
   const storage = getStorage();
   takeFreshParam(storage);
-  const outcome = readOutcome(storage);
+  const outcome = isHome ? null : readOutcome(storage);
   const audio = initAudio();
   const soundCard = document.querySelector('[data-sound-card]');
   const langControl = document.querySelector('[data-lang-control]');
@@ -179,7 +182,11 @@ function initPage() {
     recoveryStatus.hidden = on;
     details.hidden = inGlass;
     suggestions.hidden = !hasMatch || Boolean(side) || (talking && !readable && !story.showRealRoute);
+    homeLink.hidden = isHome && story.scene === 'opening';
     talkBtn.hidden = !on || !story.hasChoice || Boolean(side);
+    if (homeReplayBtn) {
+      homeReplayBtn.hidden = !(isHome && on && !side && story.scene === 'opening' && Boolean(readOutcome(storage)));
+    }
     skipBtn.textContent = story.skipLabel ?? '';
     setLang(skipBtn, locale);
     skipBtn.hidden = !on || !story.skipLabel || Boolean(side);
@@ -193,7 +200,8 @@ function initPage() {
     if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
       // A story choice that disappears hands focus to the next choice, never to Home (no accidental exit).
       const storyControl = focused === talkBtn || focused === skipBtn || storyCard.contains(focused);
-      (focused.closest('[hidden]') ? (storyControl ? (talkBtn.hidden ? panel : talkBtn) : homeLink) : focused).focus();
+      const fallback = homeLink.hidden ? (talkBtn.hidden ? panel : talkBtn) : homeLink;
+      (focused.closest('[hidden]') ? (storyControl ? (talkBtn.hidden ? panel : talkBtn) : fallback) : focused).focus();
     }
   }
 
@@ -248,7 +256,7 @@ function initPage() {
       setLang(link, locale);
     }
     const note = details.querySelector('[data-fallback-note]');
-    note.textContent = tr('noMatch');
+    note.textContent = tr(isHome ? 'homeDetailsNote' : 'noMatch');
     setLang(note, locale);
     langSelect.value = locale;
     renderSound();
@@ -279,6 +287,7 @@ function initPage() {
           revealed: Boolean(record && record.completedEnding !== 'A' && record.revealed !== false),
           lamp: lighting.getState().lamp,
           lineDisconnected: state.lineDisconnected,
+          isHome,
         };
       },
       onReset: () => { story.replay(); renderDisplay(); },
@@ -298,7 +307,9 @@ function initPage() {
     sideSlot.replaceChildren();
     if (stage.dataset.monitor === 'on') story.onMonitor(true);
     renderDisplay();
-    const back = opener?.isConnected && !opener.hidden && opener.getClientRects().length ? opener : (talkBtn.hidden ? homeLink : talkBtn);
+    const back = opener?.isConnected && !opener.hidden && opener.getClientRects().length
+      ? opener
+      : (talkBtn.hidden ? (homeLink.hidden ? panel : homeLink) : talkBtn);
     back.focus();
   }
   page.addEventListener('buddy:terminal-requested', (e) => openSide(e.target));
@@ -346,6 +357,11 @@ function initPage() {
 
   // The story owns narrative state. A click completes a typing line first, then advances one beat.
   talkBtn.addEventListener('click', (event) => story.advance(event));
+  homeReplayBtn?.addEventListener('click', () => {
+    story.replay();
+    renderDisplay();
+    if (!talkBtn.hidden) talkBtn.focus();
+  });
   skipBtn.addEventListener('click', () => story.skip());
   // Following a genuine link during Evergreen's attack is the explicit departure of Ending A.
   panel.addEventListener('click', (event) => {

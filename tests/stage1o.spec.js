@@ -7,7 +7,7 @@ const intro = [
   ['neutral', 'I help lost visitors find their way home. I leave the lamp on, just in case someone takes a wrong turn.'],
 ];
 
-test('opening keeps one suggestion and discloses the pathname and directory in Readable view', async ({ page }) => {
+test('opening keeps Return home and discloses the pathname in Readable view without corporate directory', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   expect((await page.goto('/pricng?audit=excluded#ignored')).status()).toBe(404);
   const glass = page.locator('.crt-screen-viewport');
@@ -16,9 +16,7 @@ test('opening keeps one suggestion and discloses the pathname and directory in R
   await expect(glass.locator('[data-requested-path]')).toBeHidden({ timeout: 1000 });
   await expect(glass.getByRole('button', { name: 'Stay with Buddy' })).toBeVisible();
   await expect(glass.getByRole('link', { name: 'Return home' })).toBeInViewport();
-  const suggestion = glass.getByRole('link', { name: 'Did you mean /pricing/?', exact: true });
-  await expect(suggestion).toHaveAttribute('href', '/pricing/');
-  await expect(glass.locator('[data-suggestions] a')).toHaveCount(1);
+  await expect(glass.locator('[data-suggestions] a')).toHaveCount(0);
   await expect(glass.getByRole('navigation')).toHaveCount(0);
   await expect(page.locator('[data-safety-mount] .recovery')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Return home' })).toHaveCount(1);
@@ -30,13 +28,13 @@ test('opening keeps one suggestion and discloses the pathname and directory in R
   const outside = page.locator('[data-safety-mount]');
   await expect(outside.locator('[data-requested-path]')).toHaveText('/pricng');
   await expect(outside.locator('[data-requested-path]')).toBeVisible();
-  const directory = outside.getByRole('navigation', { name: 'Evergreen directory' });
-  await expect(directory.getByRole('link')).toHaveCount(3);
-  await expect(directory.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
+  await expect(outside.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
   await readable.click();
-  const [result] = await Promise.all([page.waitForNavigation(), suggestion.click()]);
+  const home = glass.getByRole('link', { name: 'Return home' });
+  const [result] = await Promise.all([page.waitForNavigation(), home.click()]);
   expect(result.status()).toBe(200);
-  await expect(page).toHaveURL(/\/pricing\/$/);
+  await expect(page).toHaveURL('http://127.0.0.1:4040/');
+  await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
 });
 
 test('intro lines, expressions and stay events use the same terminal after standby', async ({ page }) => {
@@ -121,26 +119,25 @@ test('long missing paths stay intact in readable view and recovery stays real', 
   await expect(requested).toHaveText(/^\/%ZZ\/longsegment-.*…$/);
   expect((await requested.textContent()).length).toBe(120);
   expect(await requested.evaluate((el) => el.getBoundingClientRect().right <= el.parentElement.getBoundingClientRect().right)).toBe(true);
-  await expect(page.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
+  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
 });
 
 
-test('mobile details expand by keyboard and displaced directory focus returns to the single Home link', async ({ page }) => {
+test('mobile details expand by keyboard and displaced details focus returns to the single Home link', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/abut');
-  await expect(page.getByRole('link', { name: /Did you mean \/about\// })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport();
+  await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
   const outside = page.locator('[data-safety-mount]');
   await expect(outside.locator('[data-requested-path]')).toBeHidden();
   const settingsBtn = page.locator('[data-settings-toggle]');
   await settingsBtn.focus();
   await page.keyboard.press('Enter');
-  const details = page.locator('[data-mobile-settings] summary', { hasText: 'Directory and page details' });
+  const details = page.locator('[data-mobile-settings] summary', { hasText: 'Page details' });
   await details.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-requested-path]')).toHaveText('/abut');
   await expect(page.locator('[data-requested-path]')).toBeVisible();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'About', exact: true })).toBeFocused();
   await page.setViewportSize({ width: 1366, height: 768 });
   const home = page.getByRole('link', { name: 'Return home' });
   await expect(home).toHaveCount(1);
@@ -155,7 +152,8 @@ for (const module of ['main.js','routes.js','buddy-face.js','room-lighting.js'])
     await expect(page.getByRole('heading', { name: heading })).toBeVisible();
     await expect(page.locator('[data-safety-mount]').getByRole('link', { name:'Return home' })).toBeVisible({ timeout: 2000 });
     await expect(page.locator('[data-talk-trigger]')).toBeHidden();
-    await page.getByRole('link',{ name:'Contact' }).click();
-    await expect(page).toHaveURL(/\/contact\/$/);
+    await page.getByRole('link', { name: 'Return home' }).click();
+    await expect(page).toHaveURL('http://127.0.0.1:4040/');
+    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
   });
 }

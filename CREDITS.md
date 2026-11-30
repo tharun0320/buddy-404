@@ -133,6 +133,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Created an external local backup before cleanup, archived development-tool configurations (`.agents/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `skills-lock.json`) and intermediate sprint working logs/plates outside the public working tree while preserving accurate AI/asset disclosures and all six locked artwork files.
   - Migrated static deployment configuration from `netlify.toml` to `vercel.json` (`outputDirectory: "site"`, security headers, native static `404.html` without SPA `200` rewrites), updated `README.md`, `docs/ARCHITECTURE.md`, `docs/STAGE5-FINAL-AUDIT.md`, `preview.py`, and `tests/http.spec.js`, and ran repository safety, `npm ci`, Playwright, HTTP, checksum, and link checks.
 
+### Final Simplification — Buddy-Only Website
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Removed the separate Evergreen corporate pages (`site/about/`, `site/pricing/`, `site/contact/`, `site/assets/css/host.css`) and replaced `site/index.html` with Buddy's connected root state (`data-page-mode="home"`, `CONNECTION: OK`, `HTTP 200`) reusing the existing room artwork, CRT, Buddy face, sound, localization, and mobile toolbar.
+  - Updated `routes.js` (`VALID_ROUTES` narrowed to `['/']`), `story.js` (preserving Evergreen's fictional pricing joke on pricing-like missing paths without linking deleted routes), `i18n.js` (EN/TA/HI), `side-quests.js`, `main.js`, `buddy.css`, tests (`tests/buddy-home.spec.js` + updated route expectations, 250 passed), and docs (`README.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`).
+
 ---
 
 ## 2. Open-Source Libraries & Tools

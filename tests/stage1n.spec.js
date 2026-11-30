@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 for (const [width, height] of [[320, 568], [360, 740]]) {
-  test(`recovery shows the genuine destination on the first screen at ${width}px`, async ({ page }) => {
+  test(`recovery shows Return home on the first screen at ${width}px without deleted suggestions`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/pricng');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.getByRole('link', { name: /Did you mean \/pricing\// })).toBeInViewport({ ratio: 0.99 });
+    await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport({ ratio: 0.99 });
   });
 }
@@ -16,7 +16,7 @@ test('monitor standby keeps the error context visible beside recovery', async ({
   await page.getByRole('button', { name: 'Monitor power' }).click();
   await expect(page.locator('.buddy-display')).toHaveCSS('opacity', '0');
   await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeInViewport();
-  await expect(page.getByRole('link', { name: /Did you mean \/pricing\// })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Return home' })).toBeInViewport();
   await page.getByRole('button', { name: 'Monitor power' }).click();
   await expect(page.locator('.recovery').getByText('404 · Page not found')).toBeHidden();
 });
