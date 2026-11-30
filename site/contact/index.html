@@ -6,7 +6,7 @@
     <title>Contact — Evergreen</title>
     <meta
       name="description"
-      content="Fictional correspondence directory for Evergreen. No personal information is collected on this static demonstration site."
+      content="Evergreen's office directory. A static fictional page with no forms and no data collection."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,10 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">Evergreen</a>
+        <a class="brand" href="/">
+          <svg viewBox="0 0 26 32" aria-hidden="true" focusable="false"><path fill="#194736" d="M13 0 20 9h-4l7 9h-5l8 10H0l8-10H3l7-9H6Z"/><path fill="#194736" d="M11 28h4v4h-4z"/></svg>
+          <span><span class="brand__name">Evergreen</span><span class="brand__sub">Continuity systems since 1995</span></span>
+        </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="/">Home</a>
           <a href="/about/">About</a>
@@ -29,49 +32,51 @@
 
     <main id="main-content" class="site-main">
       <div class="container">
-        <p class="eyebrow">CORRESPONDENCE</p>
-        <h1>Contact Evergreen.</h1>
-        <p class="lead">
-          Reach our archival editors and support desk using the directory below.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Privacy notice:</strong> This is a static fictional host site
-            for the <em>404: NOT FOUND</em> hackathon project. No contact forms,
-            tracking scripts, or personal data collection exist on this page.
+        <header class="page-head">
+          <p class="kicker">Office directory</p>
+          <h1>Contact Evergreen.</h1>
+          <p class="lead">
+            Evergreen is part of a fictional story, so there is no form on this page
+            and nothing you do here is sent anywhere. The directory shows who would
+            answer, and where every page lives.
           </p>
-        </div>
+        </header>
 
-        <ul class="directory-list">
-          <li>
-            <span class="directory-label">Editorial &amp; Records Desk</span>
-            <span class="directory-value">editorial@evergreen.example</span>
-          </li>
-          <li>
-            <span class="directory-label">Institutional Support</span>
-            <span class="directory-value">support@evergreen.example</span>
-          </li>
-          <li>
-            <span class="directory-label">Reading Room Address</span>
-            <span class="directory-value">412 Cedar Press Lane, Suite 2B</span>
-          </li>
-          <li>
-            <span class="directory-label">Desk Hours</span>
-            <span class="directory-value">Monday–Friday, 09:00–17:00</span>
-          </li>
-        </ul>
-
-        <div class="actions">
-          <a class="btn-primary" href="/">Return Home</a>
-          <a class="btn-secondary" href="/pricing/">See Plans</a>
+        <div class="directory">
+          <section aria-labelledby="desk-editorial">
+            <h2 id="desk-editorial">Editorial and records desk</h2>
+            <p>Corrections, citations and questions about archived pages.</p>
+            <p class="catalogue">editorial@evergreen.example</p>
+          </section>
+          <section aria-labelledby="desk-support">
+            <h2 id="desk-support">Institutional support</h2>
+            <p>Plans, exports and link-integrity reports for Studio and Library.</p>
+            <p class="catalogue">support@evergreen.example</p>
+          </section>
+          <section aria-labelledby="desk-hours">
+            <h2 id="desk-hours">Desk hours</h2>
+            <p>Monday to Friday, 09:00–17:00. The <code>.example</code> addresses are reserved and do not receive mail.</p>
+          </section>
+          <section aria-labelledby="site-index">
+            <h2 id="site-index">Site directory</h2>
+            <ul class="site-index">
+              <li><a href="/">Home</a></li>
+              <li><a href="/about/">About Evergreen</a></li>
+              <li><a href="/pricing/">Pricing</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </section>
+          <section aria-labelledby="broken-links">
+            <h2 id="broken-links">Report a broken link</h2>
+            <p>Any address that doesn’t exist here returns a genuine “404 not found” page instead of a guess. Try a mistyped one: <a href="/pricng">/pricng</a>.</p>
+          </section>
         </div>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Evergreen Web Archive (Fictional host site for 404: NOT FOUND)</span>
+        <p>Evergreen is a fictional company created for the <em>404: NOT FOUND</em> hackathon entry. This site collects no data.</p>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/">Home</a>
           <a href="/about/">About</a>

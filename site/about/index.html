@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About Evergreen — Human-Authored Continuity</title>
+    <title>About — Evergreen</title>
     <meta
       name="description"
-      content="Learn how Evergreen began as a human-maintained archival index committed to honest links and verifiable publishing."
+      content="Evergreen's history since 1995: a public archive of human-written pages with honest status codes."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,10 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/">Evergreen</a>
+        <a class="brand" href="/">
+          <svg viewBox="0 0 26 32" aria-hidden="true" focusable="false"><path fill="#194736" d="M13 0 20 9h-4l7 9h-5l8 10H0l8-10H3l7-9H6Z"/><path fill="#194736" d="M11 28h4v4h-4z"/></svg>
+          <span><span class="brand__name">Evergreen</span><span class="brand__sub">Continuity systems since 1995</span></span>
+        </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="/">Home</a>
           <a href="/about/" aria-current="page">About</a>
@@ -29,46 +32,62 @@
 
     <main id="main-content" class="site-main">
       <div class="container">
-        <p class="eyebrow">ABOUT EVERGREEN</p>
-        <h1>Built to keep what people wrote intact.</h1>
-        <p class="lead">
-          Evergreen started as a small archival index dedicated to plain-spoken web
-          publishing: durable HTML documents, clear navigation, and zero hidden
-          rewrites.
-        </p>
-
-        <div class="callout">
-          <p>
-            <strong>Editorial note:</strong> The pages published under
-            <code>/</code>, <code>/about/</code>, <code>/pricing/</code>, and
-            <code>/contact/</code> are Evergreen’s original human-authored
-            documents.
+        <header class="page-head">
+          <p class="kicker">Company history</p>
+          <h1>Built to keep what people wrote intact.</h1>
+          <p class="lead">
+            Evergreen began as a small public index of plain-spoken web documents:
+            durable HTML, clear navigation and no hidden rewrites. The rules we
+            wrote in 1995 still decide what this archive will and won’t do.
           </p>
-        </div>
+        </header>
 
-        <h2>Why preservation matters</h2>
-        <p>
-          Over time, modern networks prioritized eliminating visible dead ends over
-          preserving historical accuracy. Automated synthesis systems promised an
-          internet where no link could ever look empty—even when the underlying
-          record no longer existed.
-        </p>
-        <p>
-          Evergreen’s founding catalog holds a simpler rule: when a document is
-          real, serve it clearly; when an address is missing, say so plainly and
-          point readers back to trustworthy pages.
-        </p>
+        <ol class="timeline" aria-label="Evergreen timeline">
+          <li>
+            <time datetime="1995">1995</time>
+            <div>
+              <h2>The reading room opens</h2>
+              <p>Evergreen indexes its first public documents. Reading-room workstation no. 1 goes into service on 30 November and is still on the network.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="1998">1998</time>
+            <div>
+              <h2>Plain HTML, always</h2>
+              <p>Every archived page can be exported as the static file its author published. Nobody is locked in, and nothing is reformatted.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2003">2003</time>
+            <div>
+              <h2>Honest status codes</h2>
+              <p>We adopt the policy that defines us: a missing address returns a real “not found”, never a substitute page that only looks right.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2011">2011</time>
+            <div>
+              <h2>Link integrity checks</h2>
+              <p>Published routes are checked on a schedule, so editors hear about a broken link before their readers do.</p>
+            </div>
+          </li>
+        </ol>
+
+        <blockquote class="principle">
+          <p>When a document is real, serve it clearly. When an address is missing, say so plainly and point readers back to pages that exist.</p>
+          <footer class="catalogue">Founding catalogue, 1995</footer>
+        </blockquote>
 
         <div class="actions">
-          <a class="btn-primary" href="/pricing/">Compare Plans</a>
-          <a class="btn-secondary" href="/contact/">Directory &amp; Contact</a>
+          <a class="btn btn--primary" href="/pricing/">Compare plans</a>
+          <a class="btn btn--quiet" href="/contact/">Contact the office</a>
         </div>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span>Evergreen Web Archive (Fictional host site for 404: NOT FOUND)</span>
+        <p>Evergreen is a fictional company created for the <em>404: NOT FOUND</em> hackathon entry. This site collects no data.</p>
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="/">Home</a>
           <a href="/about/">About</a>

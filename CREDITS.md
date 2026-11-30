@@ -139,6 +139,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Removed the separate Evergreen corporate pages (`site/about/`, `site/pricing/`, `site/contact/`, `site/assets/css/host.css`) and replaced `site/index.html` with Buddy's connected root state (`data-page-mode="home"`, `CONNECTION: OK`, `HTTP 200`) reusing the existing room artwork, CRT, Buddy face, sound, localization, and mobile toolbar.
   - Updated `routes.js` (`VALID_ROUTES` narrowed to `['/']`), `story.js` (preserving Evergreen's fictional pricing joke on pricing-like missing paths without linking deleted routes), `i18n.js` (EN/TA/HI), `side-quests.js`, `main.js`, `buddy.css`, tests (`tests/buddy-home.spec.js` + updated route expectations, 250 passed), and docs (`README.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`).
 
+### Evergreen Website Restoration and Visual Polish
+
+- **Claude (Anthropic, Claude Opus 5.5 via Claude Code):**
+  - Restored the four Evergreen pages, `host.css`, the four-route matcher and the 404's Evergreen directory from commit `17e2002`, and restored the matching route-recovery tests (superseding the Buddy-only simplification above).
+  - Redesigned only the Evergreen pages: rewrote `site/assets/css/host.css`, the four page layouts and their copy (pricing values unchanged), drew the three-tier pine logo and the "Fig. 1" workstation engraving as original inline SVG, and captured `references/analysis/evergreen-polish/`. No new fonts or downloaded images: headings use the visitor's Palatino-family system serif, body text a Helvetica/Arial system sans, labels the already-bundled IBM Plex Mono. Evergreen remains a fictional company and the site collects no data.
+
 ---
 
 ## 2. Open-Source Libraries & Tools
