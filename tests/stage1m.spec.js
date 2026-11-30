@@ -119,7 +119,7 @@ test.describe('Stage 1M mobile camera', () => {
     await expect(page.locator('[data-buddy-live]')).toHaveText(line);
     await expect(page.locator('.crt-screen-viewport [data-buddy-dialogue]')).toBeVisible();
     await expect(page.locator('[data-safety-mount] [data-buddy-dialogue]')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
     for (const [w, h] of [[844, 390], [1280, 720], [360, 740]]) {
       await page.setViewportSize({ width: w, height: h });
       await expect(page.locator('[data-buddy-dialogue]')).toHaveText(line);

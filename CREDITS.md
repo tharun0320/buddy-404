@@ -102,6 +102,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Audit tools.** Playwright 1.65.1 with Microsoft Edge, Chromium, Firefox and WebKit for production journeys, viewport checks and screenshots. Chromium’s tab zoom API verified real 200% zoom. Chrome DevTools Protocol provided performance and font observations. axe-core 4.14.1 (MPL-2.0) ran from a temporary audit directory outside the application. PowerShell and .NET System.Drawing sampled rendered contrast, while Node.js and Python ran local browser orchestration, HTTP and hash checks.
 - **Guidance.** The project’s web-design-guidelines and Superpowers verification-before-completion, systematic-debugging and test-driven-development skills informed the audit.
 
+### Stage 5.1 — Final Title Refinement
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Updated the CRT opening heading in `site/404.html` to `404: NOT FOUND`, the HTML document title to `404 – Not Found`, and public-facing project title references in `README.md`, `package.json`, host pages, and current project documentation while preserving Screen 10 dialogue, historical development records, and all six locked artwork files.
+  - Updated affected Playwright assertions and added `document.title` checks across opening, dialogue, games, and endings; ran `npm test -- --workers=2` (213 passed), verified direct HTTP `404`/`200` responses and artwork SHA-256 checksums, and captured desktop and mobile opening verification screenshots (`references/analysis/stage5-1/`).
+
 ---
 
 ## 2. Open-Source Libraries & Tools

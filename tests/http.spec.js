@@ -27,7 +27,8 @@ test.describe('HTTP status and routing parity (GET and HEAD)', () => {
       expect(response.headers().location).toBeUndefined();
       expect(response.headers()['content-type']).toContain('text/html');
       const body = await response.text();
-      expect(body).toContain("404: DON'T SAVE ME");
+      expect(body).toContain('404: NOT FOUND');
+      expect(body).toContain('<title>404 – Not Found</title>');
       expect(body).toContain('href="/"');
     });
 

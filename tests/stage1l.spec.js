@@ -27,8 +27,9 @@ test.describe('Stage 1L production assembly', () => {
     await expect(page.locator('#buddy-face-svg .expr')).toHaveCount(8); // live Stage 1K face, not the old SVG
     await expect(page.locator('[data-buddy-face]')).toHaveCount(1);
     await expect(page.locator('[data-buddy-face-slot] img')).toHaveCount(0); // static fallback replaced
+    await expect(page).toHaveTitle('404 – Not Found');
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME");
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
     await expect(page.locator('[data-requested-path]')).toHaveText('/pricng');
     await expect(page.locator('[data-suggestions] a[href="/pricing/"]')).toBeVisible();
     // one character controller: initBuddy on the same face returns the instance main.js created
@@ -89,7 +90,7 @@ test.describe('Stage 1L production assembly', () => {
     await talk.click();
     await expect(talk).toHaveText('What do you do here?');
     await expect(page.locator('a[data-home-link]')).toBeVisible();
-    await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME"); // still the page heading for assistive tech
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND'); // still the page heading for assistive tech
   });
 
   test('lamp toggles warm/dim; monitor standby and restore never trap the visitor', async ({ page }) => {
@@ -175,7 +176,8 @@ test.describe('Stage 1L without JavaScript', () => {
   test('readable 404, static face, Home and the full directory; JS-only controls stay hidden', async ({ page }) => {
     const res = await page.goto('/some/unknown/deep/path');
     expect(res.status()).toBe(404);
-    await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME");
+    await expect(page).toHaveTitle('404 – Not Found');
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
     await expect(page.locator('[data-buddy-face-slot] img')).toBeVisible();
     await expect(page.locator('[data-fallback-note]')).toBeVisible();
     await expect(page.locator('a[data-home-link]')).toHaveAttribute('href', '/');

@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Technical Architecture & Contracts
 
-**Project:** 404: DON'T SAVE ME  
+**Project:** 404: NOT FOUND  
 **Target Host:** Netlify Static Hosting (`publish = "site"`)  
 
 ---

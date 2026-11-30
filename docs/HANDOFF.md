@@ -1,4 +1,16 @@
-# HANDOFF.md — Stage 5 release candidate
+# HANDOFF.md — Stage 5.1 release candidate
+
+**STAGE 5.1 TITLE REFINEMENT COMPLETE — READY FOR PUBLIC DEPLOYMENT**
+
+Built on verified Stage 5 commit `9f651d5` (213 passing tests). Public-facing branding now uses **`404: NOT FOUND`** on the CRT opening screen, `README.md`, host page footers/privacy notice, `package.json`, and current project documentation, with HTML document title **`404 – Not Found`** preserved across the entire 404 experience (opening, dialogue, games, and endings).
+
+- **Narrative protection preserved.** Screen 10 dialogue (`"You should go home now. The real pages still work. Don't save me."`) and all historical development records remain untouched.
+- **Verification.** `npm test -- --workers=2` passed **213/213**; 16 direct local GET/HEAD HTTP checks confirmed `200` on real routes and genuine `404` without redirects on missing routes; all six locked artwork SHA-256 checksums matched unchanged; desktop (`1366×768`) and mobile (`390×844`) opening captures inspected in [Stage 5.1 evidence](../references/analysis/stage5-1/desktop-opening.png) and [mobile opening](../references/analysis/stage5-1/mobile-opening.png).
+- **Stage 6 gate.** Public deployment has not been run and remains gated on explicit human authorization. `.claude/launch.json` remains preserved and untracked.
+
+---
+
+## Stage 5 historical handoff
 
 **STAGE 5 PASSED — READY FOR PUBLIC DEPLOYMENT**
 

@@ -42,7 +42,8 @@ test.describe('Stage 1 cinematic 1995 room & Buddy opening screen', () => {
     page,
   }) => {
     await page.goto('/pricng');
-    await expect(page.locator('h1')).toHaveText("404: DON'T SAVE ME");
+    await expect(page).toHaveTitle('404 – Not Found');
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
     await expect(page.locator('.crt-screen-viewport [data-crt-error]')).toHaveText("The page you're looking for isn't here.");
     await expect(page.locator('[data-dialogue-line]')).toBeHidden();
     await expect(page.locator('[data-safety-mount] .recovery')).toHaveCount(0);

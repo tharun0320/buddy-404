@@ -31,7 +31,7 @@ The monitor power control remains available. The keyboard terminal only opens ou
 
 ## 01–05
 
-**01** — `404: DON'T SAVE ME` and `The page you're looking for isn't here.` The conservative matcher adds `Did you mean /pricing/?` for an applicable Pricing typo, with the corresponding genuine path for other matches.
+**01** — `404: NOT FOUND` and `The page you're looking for isn't here.` The conservative matcher adds `Did you mean /pricing/?` for an applicable Pricing typo, with the corresponding genuine path for other matches.
 
 **02** — “You stayed? Most people leave before I finish blinking.”
 

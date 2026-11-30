@@ -1,6 +1,6 @@
 # CONCEPT.md — Frozen Project Concept
 
-**Project Name:** 404: DON'T SAVE ME  
+**Project Name:** 404: NOT FOUND  
 **Tagline:** *The future forgot him. Will you?*  
 **Hackathon:** haX.baby 404 Hackathon  
 **Category:** Old Computer  

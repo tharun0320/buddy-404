@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const heading = "404: DON'T SAVE ME";
+const heading = '404: NOT FOUND';
 const intro = [
   ['happy', 'You stayed? Most people leave before I finish blinking.'],
   ['happy', "I'm Buddy. I've been here since 1995. My last update came on a floppy disk."],

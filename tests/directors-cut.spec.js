@@ -14,6 +14,7 @@ async function open(page, path = '/pricng?fresh', size = [1366, 768]) {
 
 test('screens 01–04 keep real recovery and present three deliberate introductory beats', async ({ page }) => {
   await open(page);
+  await expect(page).toHaveTitle('404 – Not Found');
   await expect(talk(page)).toHaveText('Stay with Buddy');
   await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toHaveAttribute('href', '/pricing/');
   expect((await state(page)).screen).toBe('01');
@@ -29,7 +30,8 @@ test('screens 01–04 keep real recovery and present three deliberate introducto
     await expect(dialogue(page)).toHaveText(copy);
     await expect(talk(page)).toHaveText(action);
     await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
+    await expect(page).toHaveTitle('404 – Not Found');
+    await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
     await page.clock.runFor(25_000);
     expect((await state(page)).screen).toBe(id);
   }
@@ -74,6 +76,7 @@ test('screens 05–10 have one fictional recovery, one warning and one decision'
     else await expect(page.locator('[data-dialogue-line]')).toBeHidden();
     if (text) await expect(card).toContainText(text);
     else await expect(card).toBeHidden();
+    await expect(page).toHaveTitle('404 – Not Found');
     await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
     if (id !== '10') await talk(page).click();
   }
@@ -86,6 +89,7 @@ test('screens 11–15 integrate both optional games and the physical floppy', as
   await expect(dialogue(page)).toHaveText("Okay. First, we need to get Evergreen off my connection. See that telephone? Apparently, I'm still on dial-up. Don't laugh.");
   await page.locator('[data-room-controls] .room-hotspot--telephone .room-hotspot__shape').click();
   expect((await state(page)).screen).toBe('12');
+  await expect(page).toHaveTitle('404 – Not Found');
   await expect(page.getByRole('status')).toContainText('EVERGREEN LINE: CONNECTED');
   await talk(page).click();
   await expect(page.getByRole('status')).toContainText('EVERGREEN LINE: DISCONNECTED');
@@ -93,6 +97,7 @@ test('screens 11–15 integrate both optional games and the physical floppy', as
   await expect(talk(page)).toHaveText('Repair memory');
   await talk(page).click();
   expect((await state(page)).screen).toBe('13');
+  await expect(page).toHaveTitle('404 – Not Found');
   const blocks = page.locator('[data-memory-block]');
   await expect(blocks).toHaveCount(36);
   await expect(dialogue(page)).toHaveText("Some of my memory is damaged. Could you fix those blocks? I'd do it myself, but... no hands.");
@@ -111,10 +116,13 @@ test('screens 11–15 integrate both optional games and the physical floppy', as
   await expect(talk(page)).toHaveText('Select backup disk');
   await talk(page).click();
   expect((await state(page)).screen).toBe('15');
+  await expect(page).toHaveTitle('404 – Not Found');
   await expect(page.getByRole('checkbox')).toHaveCount(6);
   await writeBackup(page, ['PERSONALITY.SYS', 'VISITOR_0404.DAT']);
+  await expect(page).toHaveTitle('404 – Not Found');
   await talk(page).click();
   expect(await state(page)).toMatchObject({ screen: '17B', ending: 'B', repairedCount: 6, lineDisconnected: true });
+  await expect(page).toHaveTitle('404 – Not Found');
 });
 
 test('skipping both optional games reaches the same mobile backup without credit for repairs', async ({ page }) => {

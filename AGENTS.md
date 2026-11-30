@@ -1,6 +1,6 @@
 # AGENTS.md — Shared Instructions for All Coding Agents
 
-**Project:** 404: DON'T SAVE ME  
+**Project:** 404: NOT FOUND  
 **Tagline:** *The future forgot him. Will you?*  
 **Event:** haX.baby 404 Hackathon (`Old Computer` category)  
 **Repository Mode:** Single shared repository; staged execution with explicit human approval between stages.

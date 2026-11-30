@@ -194,7 +194,8 @@ for (const [ids, letter, mood, led, title] of [
     await expect(card(page)).toContainText(title);
     await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
     await expect(page.getByRole('link', { name: 'Did you mean /pricing/?' })).toBeVisible(); // the genuine route survives every ending
-    await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
+    await expect(page).toHaveTitle('404 – Not Found');
+    await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
     expect((await stored(page)).completedEnding).toBe(letter.toUpperCase());
     const dialogue = page.locator('[data-buddy-dialogue]');
     if (letter === 'd') {

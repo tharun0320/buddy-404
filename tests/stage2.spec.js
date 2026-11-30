@@ -110,7 +110,8 @@ test('the full attack uses one simulated result, guards light changes and keeps 
     await expect(card).toContainText(copy);
   }
   await expect(page.locator('[data-buddy-live]')).toContainText('Good news!');
-  await expect(page.getByRole('heading', { name: "404: DON'T SAVE ME" })).toHaveCount(1);
+  await expect(page).toHaveTitle('404 – Not Found');
+  await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toHaveCount(1);
   await expect(card.locator('a')).toHaveCount(0);
   await expect(page.locator('[data-suggestions] a')).toHaveAttribute('href', '/pricing/');
   await expect(page.locator('[data-suggestions] a')).toBeVisible();

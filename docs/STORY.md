@@ -1,6 +1,6 @@
 # STORY.md — Narrative Progression, Timeline & Ending Rules
 
-**Project:** 404: DON'T SAVE ME  
+**Project:** 404: NOT FOUND  
 [The Stage 4.1 Final Screenplay](FINAL-SCREENPLAY.md) governs the shipped dialogue, visible copy and progression. The sections below retain the original story rules and the history of Stages 1–4.
 
 ---

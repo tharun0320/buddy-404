@@ -1,6 +1,6 @@
 # DESIGN.md — Art Direction & Visual Identity Specification
 
-**Project:** 404: DON'T SAVE ME  
+**Project:** 404: NOT FOUND  
 **World:** Old Computer (haX.baby `FILE 04-C`) — Original 1995 Desktop Room Interpretation  
 **Creative Lead (Stage 1+):** Claude  
 
