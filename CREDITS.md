@@ -96,6 +96,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Codex (OpenAI)** implemented the supplied screenplay and integrated the telephone, memory repair, floppy and ending states in the existing application. Codex updated the tests and production storyboard. The locked artwork was reused.
 - **Tools and skills.** Playwright and Microsoft Edge for automated gameplay, responsive inspection and the production captures. PowerShell and .NET System.Drawing for contact sheets and hashes. Node.js and Python for local tooling and HTTP preview. Codex used the project’s frontend-design and web-design-guidelines guidance and Superpowers using-superpowers, brainstorming, writing-plans, systematic-debugging, test-driven-development and verification-before-completion.
 
+### Stage 5 — Independent release audit
+
+- **Codex (OpenAI)** audited the local release candidate and implemented only the terminal focus and audio replay repairs, regression coverage, and release evidence. The screenplay and locked art carry their existing provenance.
+- **Audit tools.** Playwright 1.65.1 with Microsoft Edge, Chromium, Firefox and WebKit for production journeys, viewport checks and screenshots. Chromium’s tab zoom API verified real 200% zoom. Chrome DevTools Protocol provided performance and font observations. axe-core 4.14.1 (MPL-2.0) ran from a temporary audit directory outside the application. PowerShell and .NET System.Drawing sampled rendered contrast, while Node.js and Python ran local browser orchestration, HTTP and hash checks.
+- **Guidance.** The project’s web-design-guidelines and Superpowers verification-before-completion, systematic-debugging and test-driven-development skills informed the audit.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

@@ -92,6 +92,8 @@ The owner authorized a refinement of the unified CRT. Promote Buddy and the imme
 - **Dependencies:** Stage 4.1 story approval and explicit authorization.
 - **Acceptance Criteria:** Zero critical/serious accessibility violations, zero console/asset errors, all endings and fallbacks verified.
 
+- **Status.** Local Stage 5 audit passed after terminal focus and audio replay repairs. Public deployment and submission require Stage 6 authorization. [Final release audit](STAGE5-FINAL-AUDIT.md).
+
 ---
 
 ## Stage 6 — Final Deployment, Recording, Documentation & Submission

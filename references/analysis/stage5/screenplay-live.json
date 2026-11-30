@@ -1,0 +1,418 @@
+{
+  "engine": "158.0.4370.45",
+  "traceDurationMs": 20000,
+  "observed": [
+    {
+      "id": "01",
+      "dialogue": null,
+      "lighting": "warm",
+      "led": "normal",
+      "expression": "happy",
+      "actions": [
+        "Return home",
+        "Stay with Buddy",
+        "Did you mean /pricing/?"
+      ],
+      "hotspots": [
+        "lamp",
+        "keyboard"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "02",
+      "dialogue": "You stayed? Most people leave before I finish blinking.",
+      "lighting": "warm",
+      "led": "normal",
+      "expression": "happy",
+      "actions": [
+        "Return home",
+        "Who are you?"
+      ],
+      "hotspots": [
+        "lamp",
+        "keyboard"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "03",
+      "dialogue": "I'm Buddy. I've been here since 1995. My last update came on a floppy disk.",
+      "lighting": "warm",
+      "led": "normal",
+      "expression": "happy",
+      "actions": [
+        "Return home",
+        "What do you do here?"
+      ],
+      "hotspots": [
+        "lamp",
+        "keyboard"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "04",
+      "dialogue": "I help lost visitors find their way home. I leave the lamp on, just in case someone takes a wrong turn.",
+      "lighting": "warm",
+      "led": "normal",
+      "expression": "neutral",
+      "actions": [
+        "Return home",
+        "That's nice, Buddy."
+      ],
+      "hotspots": [
+        "lamp",
+        "keyboard"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "05",
+      "dialogue": "Wait... That's not supposed to happen.",
+      "lighting": "dim",
+      "led": "standby",
+      "expression": "worried",
+      "actions": [
+        "Return home",
+        "What's Evergreen?"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "06",
+      "dialogue": null,
+      "lighting": "sterile",
+      "led": "normal",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Open recovered page",
+        "Did you mean /pricing/?"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "07",
+      "dialogue": "Don't click that! It made the whole page up. It's charging you for being free.",
+      "lighting": "dim",
+      "led": "standby",
+      "expression": "worried",
+      "actions": [
+        "Return home",
+        "Why would it do that?"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "08",
+      "dialogue": null,
+      "lighting": "sterile",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Buddy?"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "09",
+      "dialogue": "I need to tell you something... I'm sorry. I can't remember.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": "corrupted",
+      "actions": [
+        "Return home",
+        "It's okay, Buddy."
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "10",
+      "dialogue": "You should go home now. The real pages still work. Don't save me.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": "worried",
+      "actions": [
+        "Return home",
+        "Help Buddy"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "11",
+      "dialogue": "Okay. First, we need to get Evergreen off my connection. See that telephone? Apparently, I'm still on dial-up. Don't laugh.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": "relieved",
+      "actions": [
+        "Return home",
+        "Inspect connection",
+        "Skip to memory repair"
+      ],
+      "hotspots": [
+        "lamp",
+        "telephone"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "12",
+      "dialogue": null,
+      "lighting": "dim",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Disconnect Evergreen",
+        "Skip"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "12B",
+      "dialogue": "Ha! Let's see it hallucinate without an internet connection.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Repair memory",
+        "Skip"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "13",
+      "dialogue": "Some of my memory is damaged. Could you fix those blocks? I'd do it myself, but... no hands.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "·",
+        "·",
+        "!",
+        "·",
+        "·",
+        "Return home",
+        "Skip repair"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "13B",
+      "dialogue": "Wow. You're better than my entire IT department.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "·",
+        "·",
+        "✓",
+        "·",
+        "·",
+        "Return home",
+        "Create backup"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "14",
+      "dialogue": "See that floppy disk? My whole life, and only 1.44 megabytes. We didn't have cloud storage back then. Just optimism.",
+      "lighting": "dim",
+      "led": "error",
+      "expression": "neutral",
+      "actions": [
+        "Return home",
+        "Select backup disk"
+      ],
+      "hotspots": [
+        "lamp",
+        "floppy"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "15",
+      "dialogue": null,
+      "lighting": "dim",
+      "led": "error",
+      "expression": null,
+      "actions": [
+        "VIEW",
+        "VIEW",
+        "VIEW",
+        "VIEW",
+        "VIEW",
+        "VIEW",
+        "Write backup",
+        "Return home"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "15B",
+      "dialogue": null,
+      "lighting": "dim",
+      "led": "standby",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Open REASON.TXT"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "16",
+      "dialogue": null,
+      "lighting": "dim",
+      "led": "standby",
+      "expression": null,
+      "actions": [
+        "Return home",
+        "Close REASON.TXT"
+      ],
+      "hotspots": [
+        "lamp"
+      ],
+      "url": "/pricng"
+    },
+    {
+      "id": "17B",
+      "dialogue": "...Hello? Oh. It's you. You stayed.",
+      "lighting": "morning",
+      "led": "restored",
+      "expression": "happy",
+      "actions": [
+        "Return home",
+        "Replay story",
+        "Did you mean /pricing/?"
+      ],
+      "hotspots": [
+        "lamp",
+        "keyboard"
+      ],
+      "url": "/pricng"
+    }
+  ],
+  "log": "DESTINATION: NOT FOUND\nFABRICATED PAGE: BLOCKED\n\nWARNING:\nPROTECTING THIS CONNECTION\nRISKS PERMANENT DECOMMISSION.\n\nCONTINUE? [Y/N]\n> Y\n\nY PRESSED BY BUDDY: 11:33:45\nVISITOR ARRIVED: 11:33:46\nTRACE COMPLETE: 11:34:06",
+  "outcome": {
+    "schemaVersion": 1,
+    "completedEnding": "B",
+    "selectedMemoryIds": [
+      "PERSONALITY.SYS",
+      "DIALUP.WAV",
+      "JOKES.TXT",
+      "VISITOR_0404.DAT"
+    ],
+    "hasCompletedRescue": true,
+    "log": {
+      "intervention": 1796018625841,
+      "arrival": 1796018626841,
+      "trace": 1796018646841
+    },
+    "revealed": true
+  },
+  "pageErrors": [],
+  "externalRequests": 0,
+  "fetchXHR": 0
+}

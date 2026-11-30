@@ -1,0 +1,806 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3108
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3108
+    },
+    {
+      "method": "GET",
+      "path": "/about/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3053
+    },
+    {
+      "method": "HEAD",
+      "path": "/about/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3053
+    },
+    {
+      "method": "GET",
+      "path": "/pricing/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 4083
+    },
+    {
+      "method": "HEAD",
+      "path": "/pricing/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 4083
+    },
+    {
+      "method": "GET",
+      "path": "/contact/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3057
+    },
+    {
+      "method": "HEAD",
+      "path": "/contact/",
+      "status": 200,
+      "mime": "text/html",
+      "contentLength": 3057
+    },
+    {
+      "method": "GET",
+      "path": "/pricng",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/pricng",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/abut",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/abut",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/contat",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/contat",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/nope",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/nope",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/a/b/c",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/a/b/c",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/some/unknown/deep/path",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/some/unknown/deep/path",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/weather/moon",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/weather/moon",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/evergreen/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/evergreen/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/backup/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/backup/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/ending/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/ending/",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/pricng?fresh",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/pricng?fresh",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/%ZZ",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/%ZZ",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/%E0%A4%A",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/%E0%A4%A",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/%E0%AE%A8%E0%AE%BF%E0%AE%A9%E0%AF%88%E0%AE%B5%E0%AF%81/%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A4%BF/404%E6%B5%8B%E8%AF%95",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/%E0%AE%A8%E0%AE%BF%E0%AE%A9%E0%AF%88%E0%AE%B5%E0%AF%81/%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A5%83%E0%A4%A4%E0%A4%BF/404%E6%B5%8B%E8%AF%95",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/%3Cb%3Erelease%20audit%3C/b%3E",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/%3Cb%3Erelease%20audit%3C/b%3E",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/guide/ + 4600 ASCII x characters",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "HEAD",
+      "path": "/guide/ + 4600 ASCII x characters",
+      "status": 404,
+      "mime": "text/html",
+      "contentLength": 13177
+    },
+    {
+      "method": "GET",
+      "path": "/assets/artwork/desk-patch-floppy.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 20750
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/artwork/desk-patch-floppy.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 20750
+    },
+    {
+      "method": "GET",
+      "path": "/assets/artwork/room-base.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 619602
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/artwork/room-base.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 619602
+    },
+    {
+      "method": "GET",
+      "path": "/assets/character/buddy-face.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "contentLength": 1817
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/character/buddy-face.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "contentLength": 1817
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/buddy-display.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 7544
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/buddy-display.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 7544
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/buddy.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 10321
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/buddy.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 10321
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/crt.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 9313
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/crt.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 9313
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/host.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 6980
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/host.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 6980
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/hotspots.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 6430
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/hotspots.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 6430
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/lighting.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 4362
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/lighting.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 4362
+    },
+    {
+      "method": "GET",
+      "path": "/assets/css/story.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 16137
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/css/story.css",
+      "status": 200,
+      "mime": "text/css",
+      "contentLength": 16137
+    },
+    {
+      "method": "GET",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 14648
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 14648
+    },
+    {
+      "method": "GET",
+      "path": "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 15588
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 15588
+    },
+    {
+      "method": "GET",
+      "path": "/assets/fonts/IBM-PLEX-OFL.txt",
+      "status": 200,
+      "mime": "text/plain",
+      "contentLength": 4456
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/fonts/IBM-PLEX-OFL.txt",
+      "status": 200,
+      "mime": "text/plain",
+      "contentLength": 4456
+    },
+    {
+      "method": "GET",
+      "path": "/assets/fonts/vt323-latin-400.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 17936
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/fonts/vt323-latin-400.woff2",
+      "status": 200,
+      "mime": "font/woff2",
+      "contentLength": 17936
+    },
+    {
+      "method": "GET",
+      "path": "/assets/fonts/VT323-OFL.txt",
+      "status": 200,
+      "mime": "text/plain",
+      "contentLength": 4367
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/fonts/VT323-OFL.txt",
+      "status": 200,
+      "mime": "text/plain",
+      "contentLength": 4367
+    },
+    {
+      "method": "GET",
+      "path": "/assets/images/favicon.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "contentLength": 495
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/images/favicon.svg",
+      "status": 200,
+      "mime": "image/svg+xml",
+      "contentLength": 495
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/audio.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 9005
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/audio.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 9005
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/backup.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 3909
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/backup.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 3909
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/buddy-dialogue.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 2054
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/buddy-dialogue.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 2054
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/buddy-face.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 4543
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/buddy-face.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 4543
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/buddy.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6830
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/buddy.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6830
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/floppy.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 1909
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/floppy.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 1909
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/i18n.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 5340
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/i18n.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 5340
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/main.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 16231
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/main.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 16231
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/rescue-cards.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 9957
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/rescue-cards.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 9957
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/room-hotspots.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 1067
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/room-hotspots.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 1067
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/room-lighting.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 2807
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/room-lighting.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 2807
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/routes.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6420
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/routes.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6420
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/side-quests.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6680
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/side-quests.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 6680
+    },
+    {
+      "method": "GET",
+      "path": "/assets/js/story.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 27369
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/js/story.js",
+      "status": 200,
+      "mime": "application/javascript",
+      "contentLength": 27369
+    },
+    {
+      "method": "GET",
+      "path": "/assets/objects/floppy-disk.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 13262
+    },
+    {
+      "method": "HEAD",
+      "path": "/assets/objects/floppy-disk.webp",
+      "status": 200,
+      "mime": "image/webp",
+      "contentLength": 13262
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "contentLength": 137
+    },
+    {
+      "method": "HEAD",
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "contentLength": 137
+    }
+  ],
+  "locked": {
+    "references/master-reference.png": "CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E",
+    "references/master-reference-source.jpg": "C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5",
+    "references/analysis/room-base-clean.png": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
+    "site/assets/artwork/room-base.webp": "47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4",
+    "site/assets/objects/floppy-disk.webp": "1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC",
+    "site/assets/artwork/desk-patch-floppy.webp": "A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922"
+  },
+  "publish": {
+    "build": {
+      "publish": "site"
+    },
+    "redirects": [
+      {
+        "from": "/*",
+        "to": "/404.html",
+        "status": 404
+      }
+    ],
+    "headers": [
+      {
+        "for": "/*",
+        "values": {
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "strict-origin-when-cross-origin"
+        }
+      }
+    ]
+  },
+  "siteFiles": [
+    "404.html",
+    "about/index.html",
+    "assets/artwork/.gitkeep",
+    "assets/artwork/desk-patch-floppy.webp",
+    "assets/artwork/room-base.webp",
+    "assets/audio/.gitkeep",
+    "assets/character/.gitkeep",
+    "assets/character/buddy-face.svg",
+    "assets/css/buddy-display.css",
+    "assets/css/buddy.css",
+    "assets/css/crt.css",
+    "assets/css/host.css",
+    "assets/css/hotspots.css",
+    "assets/css/lighting.css",
+    "assets/css/story.css",
+    "assets/effects/.gitkeep",
+    "assets/fonts/.gitkeep",
+    "assets/fonts/IBM-PLEX-OFL.txt",
+    "assets/fonts/VT323-OFL.txt",
+    "assets/fonts/ibm-plex-mono-latin-400.woff2",
+    "assets/fonts/ibm-plex-mono-latin-600.woff2",
+    "assets/fonts/vt323-latin-400.woff2",
+    "assets/images/favicon.svg",
+    "assets/js/audio.js",
+    "assets/js/backup.js",
+    "assets/js/buddy-dialogue.js",
+    "assets/js/buddy-face.js",
+    "assets/js/buddy.js",
+    "assets/js/floppy.js",
+    "assets/js/i18n.js",
+    "assets/js/main.js",
+    "assets/js/rescue-cards.js",
+    "assets/js/room-hotspots.js",
+    "assets/js/room-lighting.js",
+    "assets/js/routes.js",
+    "assets/js/side-quests.js",
+    "assets/js/story.js",
+    "assets/objects/.gitkeep",
+    "assets/objects/floppy-disk.webp",
+    "contact/index.html",
+    "favicon.ico",
+    "index.html",
+    "pricing/index.html"
+  ]
+}

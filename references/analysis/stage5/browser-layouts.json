@@ -1,0 +1,2240 @@
+{
+  "edge": {
+    "version": "158.0.4370.45",
+    "runs": [
+      {
+        "viewport": [
+          960,
+          560
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          576
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          1917,
+          918
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          2560,
+          1080
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          360,
+          740
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          390,
+          844
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          430,
+          932
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "firefox": {
+    "version": "159.0",
+    "runs": [
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          360,
+          740
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "webkit": {
+    "version": "27.2",
+    "runs": [
+      {
+        "viewport": [
+          1366,
+          768
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": true,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          360,
+          740
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "checks": [
+          {
+            "label": "opening",
+            "scene": "01",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "dialogue",
+            "scene": "04",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "Evergreen",
+            "scene": "06",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "rescue",
+            "scene": "11",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "telephone",
+            "scene": "12",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "memory",
+            "scene": "13",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "floppy",
+            "scene": "14",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "empty backup",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup with warning",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "backup preview",
+            "scene": "15",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "log",
+            "scene": "16",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          },
+          {
+            "label": "ending",
+            "scene": "17D",
+            "glass": false,
+            "overflow": false,
+            "blocked": [],
+            "partlyClipped": [],
+            "undersize": []
+          }
+        ],
+        "errors": []
+      }
+    ]
+  }
+}

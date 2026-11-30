@@ -1,0 +1,581 @@
+{
+  "axe": "4.14.1",
+  "browser": "158.0.4370.45",
+  "baselineViolation": {
+    "scan": "Terminal after commands",
+    "impact": "serious",
+    "target": ".terminal__log",
+    "rule": "scrollable-region-focusable"
+  },
+  "finalScans": [
+    {
+      "state": "Opening",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "Readable view",
+      "passes": 36,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 4
+        }
+      ]
+    },
+    {
+      "state": "Terminal",
+      "passes": 40,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 12
+        }
+      ]
+    },
+    {
+      "state": "Terminal after commands",
+      "passes": 41,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 37
+        }
+      ]
+    },
+    {
+      "state": "Standby",
+      "passes": 36,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "state": "Conversation",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "state": "Evergreen",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 11
+        }
+      ]
+    },
+    {
+      "state": "Decision",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "state": "Ending A",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "Connection Manager",
+      "passes": 38,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 7
+        }
+      ]
+    },
+    {
+      "state": "Memory Repair",
+      "passes": 38,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 36
+        },
+        {
+          "rule": "label-content-name-mismatch",
+          "nodes": 36
+        }
+      ]
+    },
+    {
+      "state": "Backup",
+      "passes": 40,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 23
+        }
+      ]
+    },
+    {
+      "state": "File preview",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "REASON.TXT",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 4
+        }
+      ]
+    },
+    {
+      "state": "Ending B",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "Ending C",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "Ending D",
+      "passes": 37,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 9
+        }
+      ]
+    },
+    {
+      "state": "Recovery en",
+      "passes": 35,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 5
+        }
+      ]
+    },
+    {
+      "state": "Recovery ta",
+      "passes": 36,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 3
+        }
+      ]
+    },
+    {
+      "state": "Recovery hi",
+      "passes": 36,
+      "violations": [],
+      "manualReview": [
+        {
+          "rule": "color-contrast",
+          "nodes": 4
+        }
+      ]
+    }
+  ],
+  "browserZoom": {
+    "zoom": 2,
+    "before": {
+      "cssWidth": 1262,
+      "cssHeight": 804,
+      "dpr": 1,
+      "pinch": 1,
+      "scrollWidth": 1262,
+      "story": "01",
+      "placement": "screen"
+    },
+    "after": {
+      "cssWidth": 631,
+      "cssHeight": 402,
+      "dpr": 2,
+      "pinch": 1,
+      "scrollWidth": 631,
+      "story": "01",
+      "placement": "outside"
+    },
+    "storyAfterClick": {
+      "cssWidth": 631,
+      "cssHeight": 402,
+      "dpr": 2,
+      "pinch": 1,
+      "scrollWidth": 631,
+      "story": "02",
+      "placement": "outside"
+    },
+    "homeAndStoryClickable": true
+  },
+  "renderedContrast": [
+    {
+      "id": "start",
+      "color": "rgb(150, 226, 126)",
+      "font": "36.0176px / 36.0176px VT323, \"Courier New\", monospace",
+      "min": 12.17,
+      "median": 12.37,
+      "max": 12.74,
+      "opaqueSamplePixels": 257.0
+    },
+    {
+      "id": "home",
+      "color": "rgb(150, 226, 126)",
+      "font": "22.6777px / 22.6777px VT323, \"Courier New\", monospace",
+      "min": 11.67,
+      "median": 12.45,
+      "max": 12.79,
+      "opaqueSamplePixels": 62.0
+    },
+    {
+      "id": "simulation",
+      "color": "rgb(75, 88, 80)",
+      "font": "10.0049px / 12.0059px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "min": 3.69,
+      "median": 6.14,
+      "max": 6.46,
+      "opaqueSamplePixels": 94.0
+    },
+    {
+      "id": "decision",
+      "color": "rgb(150, 226, 126)",
+      "font": "21.3438px / 22.1975px VT323, \"Courier New\", monospace",
+      "min": 9.85,
+      "median": 10.81,
+      "max": 12.17,
+      "opaqueSamplePixels": 286.0
+    },
+    {
+      "id": "damaged",
+      "color": "rgb(255, 226, 160)",
+      "font": "21px / 21px VT323, \"Courier New\", monospace",
+      "min": 9.97,
+      "median": 9.97,
+      "max": 9.97,
+      "opaqueSamplePixels": 3.0
+    },
+    {
+      "id": "memory-progress",
+      "color": "rgb(232, 212, 143)",
+      "font": "21px / 23.1px VT323, \"Courier New\", monospace",
+      "min": 13.45,
+      "median": 13.45,
+      "max": 13.45,
+      "opaqueSamplePixels": 98.0
+    },
+    {
+      "id": "disk-capacity",
+      "color": "rgb(150, 226, 126)",
+      "font": "21px / 23.1px VT323, \"Courier New\", monospace",
+      "min": 12.72,
+      "median": 12.72,
+      "max": 12.72,
+      "opaqueSamplePixels": 178.0
+    },
+    {
+      "id": "disk-warning",
+      "color": "rgb(232, 212, 143)",
+      "font": "21px / 23.1px VT323, \"Courier New\", monospace",
+      "min": 13.45,
+      "median": 13.45,
+      "max": 13.45,
+      "opaqueSamplePixels": 242.0
+    },
+    {
+      "id": "reason-txt",
+      "color": "rgb(150, 226, 126)",
+      "font": "21px / 23.1px VT323, \"Courier New\", monospace",
+      "min": 12.72,
+      "median": 12.72,
+      "max": 12.72,
+      "opaqueSamplePixels": 1200.0
+    }
+  ],
+  "languages": [
+    {
+      "home": "Return home",
+      "lang": "",
+      "error": "The page you're looking for isn't here.",
+      "realSuggestion": "Did you mean /pricing/?",
+      "destination": "/pricing/",
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Directory and page details",
+          "width": 233.234375,
+          "height": 44
+        },
+        {
+          "label": "About",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Pricing",
+          "width": 58.8125,
+          "height": 44
+        },
+        {
+          "label": "Contact",
+          "width": 58.8125,
+          "height": 44
+        },
+        {
+          "label": "Desk lamp",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Monitor",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Terminal",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Buddy Sound Card",
+          "width": 219.21875,
+          "height": 44
+        },
+        {
+          "label": "\n              English\n              தமிழ்\n              हिन्दी\n            ",
+          "width": 102,
+          "height": 44
+        }
+      ],
+      "locale": "en",
+      "homeFonts": [
+        {
+          "familyName": "IBM Plex Mono SemiBold",
+          "postScriptName": "IBMPlexMono-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "promptFonts": [
+        {
+          "familyName": "VT323",
+          "postScriptName": "VT323-Regular",
+          "isCustomFont": true,
+          "glyphCount": 38
+        }
+      ]
+    },
+    {
+      "home": "முகப்புக்குத் திரும்பவும்",
+      "lang": "ta",
+      "error": "பக்கம் கிடைக்கவில்லை.",
+      "realSuggestion": "விலை பக்கத்தைத் திறக்கவும்",
+      "destination": "/pricing/",
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "அடைவு மற்றும் பக்க விவரங்கள்",
+          "width": 275.34375,
+          "height": 44
+        },
+        {
+          "label": "எங்களைப் பற்றி",
+          "width": 131.90625,
+          "height": 44
+        },
+        {
+          "label": "விலை",
+          "width": 48.546875,
+          "height": 44
+        },
+        {
+          "label": "தொடர்பு",
+          "width": 68.28125,
+          "height": 44
+        },
+        {
+          "label": "Desk lamp",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Monitor",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Terminal",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Buddy Sound Card",
+          "width": 219.21875,
+          "height": 44
+        },
+        {
+          "label": "\n              English\n              தமிழ்\n              हिन्दी\n            ",
+          "width": 102,
+          "height": 44
+        }
+      ],
+      "locale": "ta",
+      "homeFonts": [
+        {
+          "familyName": "Nirmala UI",
+          "postScriptName": "NirmalaUI-Bold",
+          "isCustomFont": false,
+          "glyphCount": 18
+        }
+      ],
+      "promptFonts": [
+        {
+          "familyName": "Nirmala UI",
+          "postScriptName": "NirmalaUI",
+          "isCustomFont": false,
+          "glyphCount": 17
+        },
+        {
+          "familyName": "VT323",
+          "postScriptName": "VT323-Regular",
+          "isCustomFont": true,
+          "glyphCount": 2
+        }
+      ]
+    },
+    {
+      "home": "मुखपृष्ठ पर जाएँ",
+      "lang": "hi",
+      "error": "पेज नहीं मिला।",
+      "realSuggestion": "मूल्य पेज खोलें",
+      "destination": "/pricing/",
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "निर्देशिका और पेज विवरण",
+          "width": 170.515625,
+          "height": 44
+        },
+        {
+          "label": "परिचय",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "मूल्य",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "संपर्क",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Desk lamp",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Monitor",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Terminal",
+          "width": 160,
+          "height": 44
+        },
+        {
+          "label": "Buddy Sound Card",
+          "width": 219.21875,
+          "height": 44
+        },
+        {
+          "label": "\n              English\n              தமிழ்\n              हिन्दी\n            ",
+          "width": 102,
+          "height": 44
+        }
+      ],
+      "locale": "hi",
+      "homeFonts": [
+        {
+          "familyName": "Nirmala UI",
+          "postScriptName": "NirmalaUI-Bold",
+          "isCustomFont": false,
+          "glyphCount": 12
+        },
+        {
+          "familyName": "IBM Plex Mono SemiBold",
+          "postScriptName": "IBMPlexMono-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 2
+        }
+      ],
+      "promptFonts": [
+        {
+          "familyName": "Nirmala UI",
+          "postScriptName": "NirmalaUI",
+          "isCustomFont": false,
+          "glyphCount": 12
+        },
+        {
+          "familyName": "VT323",
+          "postScriptName": "VT323-Regular",
+          "isCustomFont": true,
+          "glyphCount": 2
+        }
+      ]
+    }
+  ]
+}

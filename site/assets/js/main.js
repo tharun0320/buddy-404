@@ -184,7 +184,11 @@ function initPage() {
     eventRoot: page,
     storage,
     outcome,
-    sound: { cue: (name) => audio.cue(name), ambient: (...args) => audio.ambient(...args) },
+    sound: {
+      cue: (name) => audio.cue(name),
+      ambient: (...args) => audio.ambient(...args),
+      mute: () => { audio.setEnabled(false); renderSound(); },
+    },
     translate: (key) => t(key, locale),
     locale: () => locale,
   });

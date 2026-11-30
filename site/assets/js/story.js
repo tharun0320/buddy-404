@@ -426,6 +426,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   /** Replay: forget only Buddy's own record and start again from the normal opening. */
   function replay() {
     clearOutcome(storage);
+    sound.mute?.();
     api.reset(); // leaves the returning variation first, then forgets it
     returning = null;
   }

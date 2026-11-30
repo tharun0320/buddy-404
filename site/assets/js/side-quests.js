@@ -59,6 +59,8 @@ export function buildTerminal({ getInfo, onReset, onClose, onKey }) {
   root.setAttribute('aria-label', 'Buddy’s terminal');
   const log = el('div', 'terminal__log');
   log.setAttribute('role', 'log');
+  log.setAttribute('aria-label', 'Terminal output');
+  log.tabIndex = 0;
   log.setAttribute('aria-live', 'polite');
   const form = el('form', 'terminal__form');
   const label = el('label', 'terminal__prompt', 'A:\\>');

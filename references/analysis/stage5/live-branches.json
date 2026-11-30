@@ -1,0 +1,107 @@
+[
+  {
+    "ending": "A",
+    "openingIdleMs": 20200,
+    "earlyDepartureNoWrite": true,
+    "wallTraceMs": 20006,
+    "poweredOffMs": 0,
+    "timeline": {
+      "arrival": 1796018298467,
+      "intervention": 1796018297467,
+      "traceComplete": 1796018318467
+    },
+    "traceCompletedAt": 1796018318473,
+    "id": "17A",
+    "dialogue": null,
+    "lighting": "dim",
+    "led": "normal",
+    "expression": null,
+    "actions": [
+      "Return home",
+      "Replay story",
+      "Did you mean /pricing/?"
+    ],
+    "hotspots": [
+      "lamp",
+      "keyboard"
+    ],
+    "url": "/pricng"
+  },
+  {
+    "ending": "B",
+    "ids": [
+      "PERSONALITY.SYS",
+      "DIALUP.WAV",
+      "JOKES.TXT",
+      "VISITOR_0404.DAT"
+    ],
+    "wallTraceMs": 20002,
+    "poweredOffMs": 0,
+    "timeline": {
+      "arrival": 1796018277051,
+      "intervention": 1796018276051,
+      "traceComplete": 1796018297051
+    },
+    "traceCompletedAt": 1796018297053,
+    "id": "17B",
+    "dialogue": "...Hello? Oh. It's you. You stayed.",
+    "lighting": "morning",
+    "led": "restored",
+    "expression": "happy",
+    "actions": [
+      "Return home",
+      "Replay story",
+      "Did you mean /pricing/?"
+    ],
+    "hotspots": [
+      "lamp",
+      "keyboard"
+    ],
+    "url": "/pricng"
+  },
+  {
+    "ending": "C",
+    "ids": [
+      "PERSONALITY.SYS"
+    ],
+    "wallTraceMs": 22779,
+    "poweredOffMs": 2860,
+    "timeline": {
+      "arrival": 1796018277019,
+      "intervention": 1796018276019,
+      "traceComplete": 1796018297019
+    },
+    "traceCompletedAt": 1796018299798,
+    "recoveredLog": "DESTINATION: NOT FOUND\nFABRICATED PAGE: BLOCKED\n\nWARNING:\nPROTECTING THIS CONNECTION\nRISKS PERMANENT DECOMMISSION.\n\nCONTINUE? [Y/N]\n> Y\n\nY PRESSED BY BUDDY: 11:27:56\nVISITOR ARRIVED: 11:27:57\nTRACE COMPLETE: 11:28:19"
+  },
+  {
+    "ending": "D",
+    "ids": [
+      "FIRST_OWNER.BMP",
+      "JOKES.TXT"
+    ],
+    "wallTraceMs": 20003,
+    "poweredOffMs": 0,
+    "timeline": {
+      "arrival": 1796018277275,
+      "intervention": 1796018276275,
+      "traceComplete": 1796018297275
+    },
+    "traceCompletedAt": 1796018297278,
+    "id": "17D",
+    "dialogue": null,
+    "lighting": "silent",
+    "led": "normal",
+    "expression": null,
+    "actions": [
+      "Return home",
+      "Replay story",
+      "Did you mean /pricing/?"
+    ],
+    "hotspots": [
+      "lamp",
+      "keyboard"
+    ],
+    "url": "/pricng"
+  }
+]

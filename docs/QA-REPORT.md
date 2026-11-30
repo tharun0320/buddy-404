@@ -832,3 +832,7 @@ Direct local GET and HEAD checks returned 200 for `/`, `/about/`, `/pricing/` an
 The `23d247b` baseline ran `npm test -- --workers=2` with **204 passed**. The Director’s Cut run of the same command finished with **212 passed**. The final suite includes all 64 backup combinations and regression coverage for real recovery, typewriter and rapid activation, monitor/terminal/hidden-tab pauses, cancellation, persistence, audio opt-in, multilingual recovery, reduced motion, keyboard and responsive controls, JavaScript-free recovery and failed modules.
 
 Stage 4.1 evidence is agent-driven. Independent accessibility and performance audits, physical phones, real-speaker listening, native-language review and public deployment remain outside this verification.
+
+## 25. Stage 5 final release audit
+
+The local release candidate passed after repairing terminal scrollback focus and restoring silent defaults on replay. The baseline was 212 passing tests. The isolated full candidate run passed 213. The focused story and system run passed 67. Direct HTTP checks passed 104 requests. Twenty rendered axe scans found zero violations after repairs. One concurrent run encountered a timing failure in the pre-existing floppy harness, which passed five isolated repeats and the isolated full suite. [Final audit and release instructions](STAGE5-FINAL-AUDIT.md).

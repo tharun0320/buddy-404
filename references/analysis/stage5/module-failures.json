@@ -1,0 +1,19 @@
+{
+  "noJavaScript": true,
+  "individualModules": [
+    "audio.js",
+    "backup.js",
+    "buddy-dialogue.js",
+    "buddy-face.js",
+    "buddy.js",
+    "floppy.js",
+    "i18n.js",
+    "main.js",
+    "rescue-cards.js",
+    "room-hotspots.js",
+    "room-lighting.js",
+    "routes.js",
+    "side-quests.js",
+    "story.js"
+  ]
+}

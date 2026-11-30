@@ -1,6 +1,7 @@
 # HACKATHON-RULES.md — Verified Official Requirements
 
-**Verified From Official Sources (29 Nov 2026):**
+**Official event page and problem statement rechecked on 30 Nov 2026.** The governing deadline, eligibility gates, rubric and deliverables match the earlier record.
+
 - Event Page: https://hax.baby/hack404
 - Official Problem Statement: https://hax.baby/hack404/problem
 - Machine-Readable Digest: https://hax.baby/llms.txt & https://hax.baby/llms-full.txt
@@ -94,4 +95,4 @@ Official pages list six optional side quests:
 
 1. **Phosphor Palette vs Frozen Concept:** `FILE 04-C` shows `#1a1a16` + `#ffcf7b` amber phosphor as *"Suggested palette tokens"* while encouraging teams to *"Pick one specific era of computing and borrow its habits as well as its colours"* and *"invent your own original lost destination"*. Our frozen 1995 beige CRT monitor with green phosphor face (`DESIGN.md`) adheres directly to the rule while avoiding copying the sample verbatim.
 2. **No Extra Side-Quest Points:** Verified directly on `hax.baby/hack404` and `/problem`—side quests carry zero separate bonus points, justifying our decision to drop the backend-risking Guestbook.
-3. **Netlify Hosting Rule:** Official `TechnicalGuide` confirms `netlify.toml` must use `[[redirects]]` with `status = 404` (never `200` SPA fallback) and root-relative `/...` asset URLs inside `404.html`.
+3. **Netlify configuration.** The result required by the organizers is a true document 404. This project uses an unforced wildcard with `status = 404` and root-relative assets. Netlify also documents automatic custom error-page handling. [Netlify custom 404 handling](https://docs.netlify.com/manage/routing/redirects/redirect-options/#custom-404-page-handling).

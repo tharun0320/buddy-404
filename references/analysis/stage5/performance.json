@@ -1,0 +1,1094 @@
+[
+  {
+    "profile": "desktop-loopback",
+    "run": 1,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "rate": 1,
+    "network": null,
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 29,
+    "uniqueRequests": 29,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 31,
+    "taskMs": 281,
+    "layoutMs": 37,
+    "lcpMs": 492,
+    "lcpNode": "IMG",
+    "fcpMs": 492,
+    "cls": 0.08117908125915081,
+    "observedBlockingMs": 0,
+    "encodedBodyBytes": 875640,
+    "transferBytes": 884640,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/artwork/desk-patch-floppy.webp",
+        20750,
+        21050
+      ],
+      [
+        "/assets/objects/floppy-disk.webp",
+        13262,
+        13562
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  },
+  {
+    "profile": "desktop-loopback",
+    "run": 2,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "rate": 1,
+    "network": null,
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 29,
+    "uniqueRequests": 29,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 35,
+    "taskMs": 297,
+    "layoutMs": 30,
+    "lcpMs": 76,
+    "lcpNode": "IMG",
+    "fcpMs": 76,
+    "cls": 0.08117908125915081,
+    "observedBlockingMs": 0,
+    "encodedBodyBytes": 875640,
+    "transferBytes": 884640,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/artwork/desk-patch-floppy.webp",
+        20750,
+        21050
+      ],
+      [
+        "/assets/objects/floppy-disk.webp",
+        13262,
+        13562
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  },
+  {
+    "profile": "desktop-loopback",
+    "run": 3,
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "rate": 1,
+    "network": null,
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 29,
+    "uniqueRequests": 29,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 34,
+    "taskMs": 290,
+    "layoutMs": 33,
+    "lcpMs": 76,
+    "lcpNode": "IMG",
+    "fcpMs": 76,
+    "cls": 0.08117908125915081,
+    "observedBlockingMs": 0,
+    "encodedBodyBytes": 875640,
+    "transferBytes": 884640,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/artwork/desk-patch-floppy.webp",
+        20750,
+        21050
+      ],
+      [
+        "/assets/objects/floppy-disk.webp",
+        13262,
+        13562
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  },
+  {
+    "profile": "mobile-throttled",
+    "run": 1,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rate": 4,
+    "network": {
+      "offline": false,
+      "latency": 150,
+      "downloadThroughput": 200000,
+      "uploadThroughput": 93750,
+      "connectionType": "cellular3g"
+    },
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 27,
+    "uniqueRequests": 27,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 76,
+    "taskMs": 869,
+    "layoutMs": 120,
+    "lcpMs": 4672,
+    "lcpNode": "IMG",
+    "fcpMs": 1196,
+    "cls": 0.01207718742926847,
+    "observedBlockingMs": 65,
+    "encodedBodyBytes": 841628,
+    "transferBytes": 850028,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  },
+  {
+    "profile": "mobile-throttled",
+    "run": 2,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rate": 4,
+    "network": {
+      "offline": false,
+      "latency": 150,
+      "downloadThroughput": 200000,
+      "uploadThroughput": 93750,
+      "connectionType": "cellular3g"
+    },
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 27,
+    "uniqueRequests": 27,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 79,
+    "taskMs": 916,
+    "layoutMs": 122,
+    "lcpMs": 4720,
+    "lcpNode": "IMG",
+    "fcpMs": 1228,
+    "cls": 0.01207718742926847,
+    "observedBlockingMs": 65,
+    "encodedBodyBytes": 841628,
+    "transferBytes": 850028,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  },
+  {
+    "profile": "mobile-throttled",
+    "run": 3,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rate": 4,
+    "network": {
+      "offline": false,
+      "latency": 150,
+      "downloadThroughput": 200000,
+      "uploadThroughput": 93750,
+      "connectionType": "cellular3g"
+    },
+    "browser": "158.0.4370.45",
+    "genuineStatus": 404,
+    "requestCount": 27,
+    "uniqueRequests": 27,
+    "failed": [],
+    "errors": [],
+    "consoleErrors": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "scriptMs": 74,
+    "taskMs": 890,
+    "layoutMs": 119,
+    "lcpMs": 4680,
+    "lcpNode": "IMG",
+    "fcpMs": 1216,
+    "cls": 0.01207718742926847,
+    "observedBlockingMs": 63,
+    "encodedBodyBytes": 841628,
+    "transferBytes": 850028,
+    "resources": [
+      [
+        "/pricng",
+        13177,
+        13477
+      ],
+      [
+        "/assets/artwork/room-base.webp",
+        619602,
+        619902
+      ],
+      [
+        "/assets/fonts/vt323-latin-400.woff2",
+        17936,
+        18236
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-400.woff2",
+        14648,
+        14948
+      ],
+      [
+        "/assets/css/crt.css",
+        9313,
+        9613
+      ],
+      [
+        "/assets/css/hotspots.css",
+        6430,
+        6730
+      ],
+      [
+        "/assets/css/lighting.css",
+        4362,
+        4662
+      ],
+      [
+        "/assets/css/buddy-display.css",
+        7544,
+        7844
+      ],
+      [
+        "/assets/css/buddy.css",
+        10321,
+        10621
+      ],
+      [
+        "/assets/css/story.css",
+        16137,
+        16437
+      ],
+      [
+        "/assets/js/main.js",
+        16231,
+        16531
+      ],
+      [
+        "/assets/character/buddy-face.svg",
+        1817,
+        2117
+      ],
+      [
+        "/assets/fonts/ibm-plex-mono-latin-600.woff2",
+        15588,
+        15888
+      ],
+      [
+        "/assets/js/routes.js",
+        6420,
+        6720
+      ],
+      [
+        "/assets/js/i18n.js",
+        5340,
+        5640
+      ],
+      [
+        "/assets/js/buddy.js",
+        6830,
+        7130
+      ],
+      [
+        "/assets/js/buddy-face.js",
+        4543,
+        4843
+      ],
+      [
+        "/assets/js/room-hotspots.js",
+        1067,
+        1367
+      ],
+      [
+        "/assets/js/room-lighting.js",
+        2807,
+        3107
+      ],
+      [
+        "/assets/js/floppy.js",
+        1909,
+        2209
+      ],
+      [
+        "/assets/js/story.js",
+        27369,
+        27669
+      ],
+      [
+        "/assets/js/backup.js",
+        3909,
+        4209
+      ],
+      [
+        "/assets/js/audio.js",
+        9005,
+        9305
+      ],
+      [
+        "/assets/js/side-quests.js",
+        6680,
+        6980
+      ],
+      [
+        "/assets/js/buddy-dialogue.js",
+        2054,
+        2354
+      ],
+      [
+        "/assets/js/rescue-cards.js",
+        9957,
+        10257
+      ],
+      [
+        "/assets/images/favicon.svg",
+        495,
+        795
+      ],
+      [
+        "/favicon.ico",
+        137,
+        437
+      ]
+    ]
+  }
+]

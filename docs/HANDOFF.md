@@ -1,4 +1,17 @@
-# HANDOFF.md — The Director’s Cut
+# HANDOFF.md — Stage 5 release candidate
+
+**STAGE 5 PASSED — READY FOR PUBLIC DEPLOYMENT**
+
+The Director’s Cut baseline `8f83c28` passed 212 tests. The audited candidate passed **213 tests**, with 67 focused story and system tests, 20 rendered axe scans with zero violations and 104 direct local HTTP checks. All six locked artwork checksums matched.
+
+- Only two production repairs were needed. Terminal history gained an accessible keyboard focus stop, and Replay starts a new run in silence.
+- Stage 6 requires explicit authorization. The project has no configured Git remote. Public source, deployment and live HTTP gates remain open. The official submission deadline is 30 November 2026 at 17:17 IST. [Official problem statement](https://hax.baby/hack404/problem)
+- Physical phones, assistive-technology use, real-speaker listening and native Tamil and Hindi review remain human checks.
+- [Audit verdict and Netlify instructions](STAGE5-FINAL-AUDIT.md) · [Focused evidence](../references/analysis/stage5/README.md) · [Local production preview](http://127.0.0.1:4040/pricng?fresh)
+
+---
+
+## Stage 4.1 historical handoff
 
 Stage 4.1 is ready for the owner’s story approval. Baseline was `23d247b` with 204 passing tests. The Director’s Cut passed 212 tests. Stage 5 remains a separate gate.
 

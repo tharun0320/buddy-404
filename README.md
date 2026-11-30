@@ -15,7 +15,7 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 - **Storyboard.** Review the [production desktop and mobile captures](references/analysis/stage4-directors-cut/README.md).
 - **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
 - **Translations.** Tamil and Hindi cover the essential recovery interface only and are drafts that have **not** been reviewed by native speakers. The story itself is in English.
-- **Next stage.** Stage 5 (independent audit) needs separate authorization. [Stage schedule](docs/STAGES.md).
+- **Release status.** The local Stage 5 audit passed. Stage 6 authorization is required for public deployment and live checks. [Release audit and Netlify setup](docs/STAGE5-FINAL-AUDIT.md).
 
 ---
 

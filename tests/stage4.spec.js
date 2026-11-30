@@ -95,6 +95,26 @@ test('muting stops cues and the hum at once; REASON-time silence and cues are re
   expect(await page.evaluate(() => window.BUDDY_AUDIO.cue('restore'))).toBe(false);
 });
 
+test('replay starts silent after an opted-in visitor reaches the silent ending', async ({ page }) => {
+  await open(page);
+  await soundCard(page).click();
+  await toScene(page, 'backup');
+  await page.locator('input[value="JOKES.TXT"]').check();
+  await page.locator('.bk-write').click();
+  await talk(page).click();
+  expect(await scene(page)).toBe('revelation');
+  expect(await audioState(page)).toMatchObject({ enabled: true, ambient: false, activeSources: 0 });
+  await talk(page).click();
+  expect(await scene(page)).toBe('ending-d');
+  expect(await audioState(page)).toMatchObject({ enabled: true, ambient: false, activeSources: 0 });
+  await talk(page).click();
+  expect(await scene(page)).toBe('opening');
+  await expect(soundCard(page)).toHaveAttribute('aria-pressed', 'false', { timeout: 1500 });
+  expect(await audioState(page)).toMatchObject({ enabled: false, ambient: false, activeSources: 0, contexts: 1 });
+  await soundCard(page).click();
+  expect(await audioState(page)).toMatchObject({ enabled: true, ambient: true, contexts: 1 });
+});
+
 test('no Web Audio support: the card says so and the story still plays', async ({ page }) => {
   await page.addInitScript(() => { delete window.AudioContext; delete window.webkitAudioContext; });
   await open(page);
@@ -130,6 +150,13 @@ test('terminal: keyboard hotspot, five commands, inert input, Escape/Close resto
   await command(page, 'TYPE REASON.TXT');
   await expect(terminalLog(page)).toContainText('BAD COMMAND OR FILE NAME. TYPE HELP.');
   expect(await page.evaluate(() => [document.querySelectorAll('.terminal img').length, window.__pwned])).toEqual([0, undefined]);
+  // Move backward from the prompt and read the existing scrollback with the keyboard.
+  const history = page.getByRole('log', { name: 'Terminal output' });
+  await page.keyboard.press('Shift+Tab');
+  await expect(history).toBeFocused({ timeout: 1500 });
+  expect(await history.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  await page.keyboard.press('Home');
+  await expect.poll(() => history.evaluate((el) => el.scrollTop)).toBe(0);
   expect(await page.locator('body').innerText()).not.toMatch(/CONTINUE\? \[Y\/N\]|PRESSED BY BUDDY/);
   await page.keyboard.press('Escape');
   await expect(page.locator('.terminal')).toHaveCount(0);
