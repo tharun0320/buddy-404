@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080503" />
-    <title>404: NOT FOUND</title>
+    <title>404: NOT FOUND — Demo</title>
     <meta
       name="description"
-      content="Buddy's 1995 computer room. You're connected at home — stay and talk with Buddy, or visit any missing address for the genuine HTTP 404 experience."
+      content="Play the 404 demo in Buddy's 1995 computer room. This home page returns HTTP 200. Missing addresses serve the genuine HTTP 404 experience."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
@@ -66,8 +66,8 @@
                   <div class="buddy-display__face" data-buddy-face-slot>
                     <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
                   </div>
-                  <h1 id="error-heading" class="buddy-display__headline" lang="en">CONNECTION: OK</h1>
-                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-crt-error data-i18n="homePrompt">You're connected. Buddy kept the lamp on.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+                  <h1 id="error-heading" class="buddy-display__headline" lang="en">404: NOT FOUND</h1>
+                  <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-crt-error data-i18n="notFound">The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
                   <div class="crt-interface" data-crt-interface></div>
                   <div class="crt-dialogue" data-crt-dialogue-slot></div>
                 </div>
@@ -107,11 +107,11 @@
             <div class="story-card" data-story-card hidden></div>
             <div class="side-slot" data-side-panel></div>
             <div class="recovery__actions">
-              <a class="rec-btn rec-btn--primary" href="/" data-home-link data-i18n="home" hidden>Return home</a>
-              <button type="button" class="rec-btn rec-btn--primary" data-talk-trigger hidden>Stay with Buddy</button>
-              <button type="button" class="rec-btn" data-home-replay data-i18n="replay" hidden>Replay story</button>
+              <a class="rec-btn rec-btn--primary" href="/" data-home-link data-i18n="home">Return home</a>
+              <button type="button" class="rec-btn" data-talk-trigger hidden>Stay with Buddy</button>
               <button type="button" class="rec-btn rec-btn--skip" data-story-skip hidden></button>
             </div>
+            <button type="button" class="rec-btn" data-home-replay data-i18n="replay" hidden>Replay story</button>
             <p class="recovery__lang-note" data-i18n="storyNote" hidden></p>
             <div class="recovery__suggestions" data-suggestions hidden></div>
             <details class="recovery__details" data-recovery-details open>

@@ -34,7 +34,7 @@ test('opening keeps Return home and discloses the pathname in Readable view with
   const [result] = await Promise.all([page.waitForNavigation(), home.click()]);
   expect(result.status()).toBe(200);
   await expect(page).toHaveURL('http://127.0.0.1:4040/');
-  await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+  await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
 });
 
 test('intro lines, expressions and stay events use the same terminal after standby', async ({ page }) => {
@@ -154,6 +154,6 @@ for (const module of ['main.js','routes.js','buddy-face.js','room-lighting.js'])
     await expect(page.locator('[data-talk-trigger]')).toBeHidden();
     await page.getByRole('link', { name: 'Return home' }).click();
     await expect(page).toHaveURL('http://127.0.0.1:4040/');
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
   });
 }

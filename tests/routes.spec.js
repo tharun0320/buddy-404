@@ -86,10 +86,10 @@ test.describe('Browser 404 experience and Buddy root home checks', () => {
     await page.setViewportSize({ width: 360, height: 740 });
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
-    await expect(page.locator('[data-crt-error]')).toContainText("You're connected");
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
+    await expect(page.locator('[data-crt-error]')).toHaveText("The page you're looking for isn't here.");
     await expect(page.locator('[data-talk-trigger]')).toHaveText('Stay with Buddy');
-    await expect(page.locator('a[data-home-link]')).toBeHidden();
+    await expect(page.locator('a[data-home-link]')).toBeVisible();
     await expect(page.locator('a[href="/pricing/"], a[href="/about/"], a[href="/contact/"]')).toHaveCount(0);
 
     const overflow = await page.evaluate(
@@ -211,6 +211,8 @@ test.describe('JavaScript disabled resilience', () => {
     await expect(homeLink).toBeVisible();
     await homeLink.click();
     await expect(page).toHaveURL('http://127.0.0.1:4040/');
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
+    await expect(page).toHaveTitle('404: NOT FOUND — Demo');
+    await expect(homeLink).toBeVisible();
   });
 });

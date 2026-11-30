@@ -187,6 +187,6 @@ test.describe('Stage 1L without JavaScript', () => {
     for (const sel of ['[data-talk-trigger]', '.crt-hw-btn--power', '[data-lamp-toggle]', '[data-room-control="lamp"]', '[data-room-control="monitor"]']) await expect(page.locator(sel)).toBeHidden();
     await page.locator('a[data-home-link]').click();
     await expect(page).toHaveURL('http://127.0.0.1:4040/');
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
   });
 });

@@ -14,7 +14,7 @@ Stay to talk with him, inspect the hardware on his desk, and decide what happens
 
 ## Features
 
-- **Genuine HTTP `404` recovery:** Real Home navigation (`/`, `HTTP 200` connected Buddy room) works immediately on load, in a fresh tab, and with JavaScript disabled, while every missing route returns genuine `HTTP 404`.
+- **Genuine HTTP `404` recovery:** Real Home navigation (`/`, `HTTP 200` cinematic Buddy demo) works immediately on load, in a fresh tab, and with JavaScript disabled, while every missing route returns genuine `HTTP 404`.
 - **Interactive 1995 computer room:** One unified photographic CRT workspace for both `/` and `404` pages with live green-phosphor interface, tactile desk lamp, monitor standby power, telephone line, memory repair grid, 3.5" floppy disk backup utility, and a hidden five-command terminal (`HELP`, `DIR`, `STATUS`, `ABOUT`, `RESET BUDDY`).
 - **Four endings with revisit memory:** Every playthrough resolves to one of four endings stored only in local browser storage (`buddy404.outcome`), resettable at any time via `?fresh`, **Replay story**, or `RESET BUDDY`.
 - **Full localization with visual parity:** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) render inside the same CRT and room layout using self-hosted SIL OFL 1.1 fonts (Tamil and Hindi dialogue are AI-assisted drafts awaiting native-speaker review).
@@ -39,7 +39,7 @@ buddy-404/
 ├── playwright.config.js      # Playwright test configuration
 ├── package.json              # Scripts and @playwright/test devDependency
 ├── site/                     # Self-contained deployable static site
-│   ├── index.html            # Buddy connected home state (/, HTTP 200)
+│   ├── index.html            # Buddy 404 demo opening (/, HTTP 200)
 │   ├── 404.html              # Custom Buddy 404 experience (missing routes, HTTP 404)
 │   ├── favicon.ico           # Root favicon
 │   └── assets/
@@ -82,7 +82,7 @@ python3 preview.py
 ```
 
 Open:
-- `http://127.0.0.1:4040/` — Buddy connected home room (`HTTP 200`)
+- `http://127.0.0.1:4040/` — Buddy’s cinematic 404 demo (`HTTP 200`)
 - `http://127.0.0.1:4040/pricng` — Custom 404 experience (`HTTP 404`)
 - `http://127.0.0.1:4040/nope` — Custom 404 experience (`HTTP 404`)
 - `http://127.0.0.1:4040/a/b/c` — Nested missing path (`HTTP 404`)

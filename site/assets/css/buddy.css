@@ -130,6 +130,7 @@ body {
   display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap;
 }
 .recovery__status, .recovery__dialogue { color: var(--phosphor); }
+.recovery [data-home-replay] { justify-self: center; }
 .recovery__details { font-size: 14px; }
 .recovery__details summary { width: fit-content; color: var(--ink-dim); cursor: pointer; }
 .safety .recovery__details[open] > :not(summary) { margin-top: 6px; }
@@ -212,7 +213,6 @@ body {
   .safety .recovery { gap: 8px; }
   .safety .recovery__actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
   .safety .recovery__actions:has([data-talk-trigger][hidden]) .rec-btn--primary { grid-column: 1 / -1; }
-  .safety .recovery__actions:has([data-home-link][hidden]):has([data-home-replay][hidden]) [data-talk-trigger] { grid-column: 1 / -1; }
   .safety .rec-btn, .safety .suggestion-link { min-height: 44px; font-size: 16px; }
   .safety .rec-btn, .safety .suggestion-link { justify-content: center; text-align: center; }
   .safety .rec-btn { padding-inline: 6px; }

@@ -182,7 +182,6 @@ function initPage() {
     recoveryStatus.hidden = on;
     details.hidden = inGlass;
     suggestions.hidden = !hasMatch || Boolean(side) || (talking && !readable && !story.showRealRoute);
-    homeLink.hidden = isHome && story.scene === 'opening';
     talkBtn.hidden = !on || !story.hasChoice || Boolean(side);
     if (homeReplayBtn) {
       homeReplayBtn.hidden = !(isHome && on && !side && story.scene === 'opening' && Boolean(readOutcome(storage)));

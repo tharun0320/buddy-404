@@ -199,7 +199,7 @@ test('Evergreen preserves the pricing joke without linking deleted routes, and R
   const [response] = await Promise.all([page.waitForNavigation(), home.click()]);
   expect(response.status()).toBe(200);
   await expect(page).toHaveURL('http://127.0.0.1:4040/');
-  await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+  await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
   expect(await page.evaluate(() => localStorage.getItem('buddy404.outcome'))).toBeNull();
 });
 

@@ -3,28 +3,29 @@ import { test, expect } from '@playwright/test';
 const OUTCOME_KEY = 'buddy404.outcome';
 
 test.describe('Buddy-only root homepage (/) and corporate route removal', () => {
-  test('desktop root (/) renders Buddy room at 200 OK with connected status, controls, and no corporate links', async ({ page }) => {
+  test('desktop root (/) renders Buddy room at 200 OK with the cinematic demo opening, controls, and no corporate links', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     const res = await page.goto('/');
     expect(res?.status()).toBe(200);
-    await expect(page).toHaveTitle('404: NOT FOUND');
+    await expect(page).toHaveTitle('404: NOT FOUND — Demo');
     await expect(page.locator('img.crt-room-base')).toHaveAttribute('src', '/assets/artwork/room-base.webp');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
-    await expect(page.locator('[data-crt-error]')).toHaveText("You're connected. Buddy kept the lamp on.");
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
+    await expect(page.locator('[data-crt-error]')).toHaveText("The page you're looking for isn't here.");
     await expect(page.locator('[data-talk-trigger]')).toHaveText('Stay with Buddy');
-    await expect(page.locator('a[data-home-link]')).toBeHidden();
+    await expect(page.locator('a[data-home-link]')).toBeInViewport();
+    await expect(page.getByText('404 demo · HTTP 200', { exact: true })).toHaveCount(0);
     await expect(page.locator('[data-home-replay]')).toBeHidden();
     await expect(page.locator('[data-sound-card]')).toBeVisible();
     await expect(page.locator('[data-lang-select]')).toBeVisible();
     await expect(page.locator('[data-readable-toggle]')).toBeVisible();
     await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
 
-    // Language switch on / updates connected prompt cleanly
+    // Language switch keeps the original localized error prompt
     await page.locator('[data-lang-select]').selectOption('ta');
-    await expect(page.locator('[data-crt-error]')).toContainText('இணைப்பு வெற்றிகரமாக உள்ளது');
+    await expect(page.locator('[data-crt-error]')).toHaveText('நீங்கள் தேடும் பக்கம் இங்கே இல்லை.');
     await page.locator('[data-lang-select]').selectOption('hi');
-    await expect(page.locator('[data-crt-error]')).toContainText('कनेक्शन सफल है');
+    await expect(page.locator('[data-crt-error]')).toHaveText('आप जो पेज खोज रहे हैं, वह यहाँ नहीं है।');
     await page.locator('[data-lang-select]').selectOption('en');
 
     // Terminal STATUS on / reports 200 OK and DIR lists only /
@@ -39,7 +40,11 @@ test.describe('Buddy-only root homepage (/) and corporate route removal', () => 
     // Stay with Buddy starts the story cleanly on /
     await page.locator('[data-talk-trigger]').click();
     await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'conversation');
-    await expect(page.locator('a[data-home-link]')).toBeVisible();
+    const home = page.getByRole('link', { name: 'Return home' });
+    const [returned] = await Promise.all([page.waitForNavigation(), home.click()]);
+    expect(returned.status()).toBe(200);
+    await expect(page.locator('#room-stage')).toHaveAttribute('data-crt-mode', 'opening');
+    await expect(page.getByRole('button', { name: 'Stay with Buddy' })).toBeVisible();
   });
 
   test('root (/) restores normal Buddy opening after a saved ending and exposes explicit Replay story reset', async ({ page }) => {
@@ -55,10 +60,17 @@ test.describe('Buddy-only root homepage (/) and corporate route removal', () => 
       localStorage.setItem('unrelated', 'keep');
     }, OUTCOME_KEY);
 
-    const res = await page.goto('/');
-    expect(res?.status()).toBe(200);
-    await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+    const saved = await page.evaluate((k) => localStorage.getItem(k), OUTCOME_KEY);
+    expect((await page.goto('/some/missing/page')).status()).toBe(404);
+    await expect(page.locator('[data-story-card]')).toContainText('BUDDY: OFFLINE.');
+    const [res] = await Promise.all([
+      page.waitForNavigation(),
+      page.getByRole('link', { name: 'Return home' }).click(),
+    ]);
+    expect(res.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
     await expect(page.locator('#buddy-face-svg')).toHaveAttribute('data-expression', 'happy');
+    expect(await page.evaluate((k) => localStorage.getItem(k), OUTCOME_KEY)).toBe(saved);
     await expect(page.locator('[data-talk-trigger]')).toHaveText('Stay with Buddy');
     const replayBtn = page.locator('[data-home-replay]');
     await expect(replayBtn).toBeVisible();
@@ -74,9 +86,12 @@ test.describe('Buddy-only root homepage (/) and corporate route removal', () => 
       await page.setViewportSize({ width: w, height: h });
       const res = await page.goto('/');
       expect(res?.status()).toBe(200);
-      await expect(page.locator('h1')).toHaveText('CONNECTION: OK');
+      await expect(page.locator('h1')).toHaveText('404: NOT FOUND');
       await expect(page.locator('[data-talk-trigger]')).toBeVisible();
-      expect((await page.locator('[data-talk-trigger]').boundingBox()).height).toBeGreaterThanOrEqual(44);
+      for (const control of ['[data-home-link]', '[data-talk-trigger]']) {
+        expect((await page.locator(control).boundingBox()).height).toBeGreaterThanOrEqual(44);
+      }
+      await expect(page).toHaveTitle('404: NOT FOUND — Demo');
       await expect(page.locator('[data-mobile-settings]')).toBeHidden();
       await expect(page.locator('[data-room-control="lamp"]')).toBeVisible();
       await expect(page.locator('[data-room-control="monitor"]')).toBeVisible();

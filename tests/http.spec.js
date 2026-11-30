@@ -11,8 +11,10 @@ test.describe('HTTP status and routing parity (GET and HEAD)', () => {
       expect(response.headers().location).toBeUndefined();
       expect(response.headers()['content-type']).toContain('text/html');
       const body = await response.text();
-      expect(body).toContain('CONNECTION: OK');
+      expect(body).toContain('404: NOT FOUND');
       expect(body).toContain('data-page-mode="home"');
+      expect(body).toContain('<title>404: NOT FOUND — Demo</title>');
+      expect(body).not.toContain('404 demo · HTTP 200');
     });
 
     test(`HEAD ${path} returns 200 OK without redirect`, async ({ request }) => {
