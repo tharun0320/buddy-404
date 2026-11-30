@@ -47,3 +47,9 @@
 | **jsfxr (`sfxr.me`)**<br>https://sfxr.me/ | Retro procedural sound effect generator (MIT / Unlicense; exported `.wav` audio is unrestricted). | Web / CLI tool | Unlicense (jsfxr) / MIT (sfxr) | **DEFERRED TO STAGE 4.** Runtime prefers native Web Audio API synthesis; `jsfxr` may optionally author static `.wav` cues in Stage 4. |
 | **Audacity**<br>https://www.audacityteam.org/ | Desktop audio editor for trimming/exporting static sound files. | Desktop application | GPLv2+ / GPLv3 (app; outputs unencumbered) | **DEFERRED TO STAGE 4.** Optional offline audio prep tool only; no runtime inclusion. |
 | **Route String Matcher (`Levenshtein`)** | Fuzzy route matching for `/pricng`, `/abut`, `/contat`. | N/A | Project native | **NATIVE VANILLA JS.** Implemented directly in ~25 lines of ES module Damerau-Levenshtein DP inside `site/assets/js/routes.js` instead of pulling an external package. |
+
+## Stage 4 actual tool use
+
+- **Sound:** native Web Audio API synthesis only (`OscillatorNode`, `BiquadFilterNode`, noise buffers). jsfxr and Audacity were evaluated in Stage 0 but **not used**; no `.wav` files ship.
+- **Testing and evidence:** `@playwright/test` with Microsoft Edge (fake clock, locale emulation, init-script stubs for missing or blocked APIs), curl for HTTP, the Claude desktop browser pane for live checks.
+- **No new dependencies** were installed.

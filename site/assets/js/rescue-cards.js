@@ -124,7 +124,7 @@ export function buildCopy(ids) {
 
 /** REASON.TXT: the frozen prompt, answered by Buddy before the visitor arrived. */
 export function buildReason({ requestedPath, timeline, traceCompletedAt }) {
-  const path = requestedPath.length > 24 ? `${requestedPath.slice(0, 23)}…` : requestedPath;
+  const path = requestedPath == null ? 'A MISSING PAGE' : requestedPath.length > 24 ? `${requestedPath.slice(0, 23)}…` : requestedPath;
   const pre = el('pre', 'bk-reason', [
     `REQUEST ...... ${path}`,
     'PAGE ......... NOT FOUND',

@@ -82,6 +82,14 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, Claude Opus 5.5 via Claude Code)** wrote `site/assets/js/backup.js` (capacity, ending resolution, outcome record), `site/assets/js/rescue-cards.js` (backup utility, memory previews, copy log, `REASON.TXT`, ending and returning screens), the Stage 3 extension of `story.js`, `main.js` storage and `?fresh` wiring, the Stage 3 CSS, `tests/stage3.spec.js`, `tests/stage3-logic.spec.js`, the capture script and documentation. The file names, sizes, capacity, the `CONTINUE? [Y/N]` prompt wording and the ending matrix come from the frozen docs; the memory previews, rescue lines and ending lines are new writing by Claude. No artwork, font, audio or third-party asset was added; the existing extracted floppy and desk patch are reused unchanged.
 - **Tools.** Playwright with Microsoft Edge (fake clock, screenshots, keyboard checks), Node.js and curl for HTTP and SHA-256 checks, and the Claude desktop browser pane for live inspection. Superpowers `verification-before-completion` guidance.
 
+### Stage 4 — Sound, terminal, translations and the line inspection
+
+- **Claude (Anthropic, Claude Opus 5.5 via Claude Code)** wrote `site/assets/js/audio.js` (all twelve cues and the fan hum are synthesized at runtime with the browser's Web Audio API; no audio files, samples, recordings or third-party sounds), `site/assets/js/side-quests.js` (terminal and Evergreen line inspection), the Stage 4 `i18n.js` strings, the `main.js` / `story.js` / `backup.js` changes, the Stage 4 CSS, `tests/stage4.spec.js`, the capture script and documentation.
+- **Translations.** The Tamil and Hindi recovery strings are AI-drafted by Claude, starting from the owner's suggested wording. "Buddy" is kept in Latin script in Tamil because the suggested "படி" also reads as a common Tamil word. **No native-speaker review has taken place.**
+- **Fonts.** No new font files. Tamil and Devanagari use system fonts named in CSS (for example Nirmala UI, Latha, Mangal, Noto Sans Tamil / Devanagari) when the visitor's device has them.
+- **Not used.** jsfxr, Audacity and any external sound, text-to-speech or translation service were not used.
+- **Stage prompts.** The stage briefs were supplied by the project owner; how they were drafted is for the owner to record.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

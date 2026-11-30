@@ -173,5 +173,66 @@
 #room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__face { left: calc(461 / 1024 * 100%); top: calc(146 / 576 * 100%); width: calc(106 / 1024 * 100%); height: calc((106 * 100 / 148) / 576 * 100%); }
 #room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__headline { top: calc(224 / 576 * 100%); }
 #room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__prompt { top: calc(250 / 576 * 100%); }
-[data-story-scene="returning"] .crt-interface { top: calc(270 / 576 * 100%); }
+[data-story-scene="returning"][data-crt-mode="opening"] .crt-interface { top: calc(270 / 576 * 100%); }
 .crt-interface .story-card[data-card="returning"] .bk-ending { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ==========================================================================
+   Stage 4 — Buddy Sound Card, language choice, terminal and line inspection.
+   ========================================================================== */
+.bk-returning { white-space: pre-line; }
+
+/* Secondary tools: one quiet row beside Readable view (desktop dock) or below the touch controls. */
+.safety__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: 18px; row-gap: 4px; }
+.safety__tools .readable-toggle { margin-inline-start: 0; }
+.sound-card {
+  min-height: 30px; border: 0; padding-inline: 4px; background: transparent; color: var(--ink-dim);
+  font: inherit; cursor: pointer;
+}
+.sound-card::after { content: " · OFF"; }
+.sound-card[data-state="on"] { color: var(--phosphor); }
+.sound-card[data-state="on"]::after { content: " · ON"; }
+.sound-card[data-state="unavailable"] { cursor: not-allowed; opacity: 0.7; }
+.sound-card[data-state="unavailable"]::after { content: " · UNAVAILABLE"; }
+.sound-card:hover:not(:disabled) { color: var(--phosphor); }
+.lang-select { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-dim); }
+.lang-select select { font: inherit; color: var(--ink); background: #1d140c; border: 1px solid #8a6a42; padding: 2px 6px; min-height: 28px; }
+
+/* Tamil and Devanagari: the bundled VT323 / IBM Plex Mono files are Latin-only, so name system fonts. */
+:lang(ta) { font-family: "IBM Plex Mono", "Nirmala UI", "Latha", "Noto Sans Tamil", "Tamil MN", sans-serif; }
+:lang(hi) { font-family: "IBM Plex Mono", "Nirmala UI", "Mangal", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; }
+.buddy-display :lang(ta) { font-family: "VT323", "Nirmala UI", "Latha", "Noto Sans Tamil", sans-serif; }
+.buddy-display :lang(hi) { font-family: "VT323", "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif; }
+.lang-select option:lang(ta), .lang-select option:lang(hi) { font-family: inherit; }
+.recovery__lang-note { color: var(--ink-dim); }
+
+/* Side panels: Buddy's phosphor DOS screens, in the glass or below it. */
+.side-slot[hidden] { display: none; }
+.side-panel { display: grid; gap: 0.3em; color: var(--phosphor-head, #96e27e); font-family: "VT323", "Courier New", monospace; text-align: left; }
+.side-panel p { margin: 0; }
+.terminal__title { color: #c7f9b6; }
+.terminal__log { display: grid; gap: 0.05em; max-height: 9.5em; overflow: auto; scrollbar-width: thin; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal__form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4em; }
+.terminal__input {
+  min-width: 0; font: inherit; color: #c7f9b6; background: #0b1208; border: 1px solid #526946;
+  padding: 0 0.3em; text-transform: uppercase; caret-color: #c7f9b6;
+}
+.terminal__shortcuts { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.side-panel button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #526946; background: #151f11; padding: 0 0.45em; }
+.side-panel button:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
+.side-panel__close { justify-self: start; }
+.line__evergreen { color: #e8d48f; }
+.line__plug { display: inline-flex; align-items: center; gap: 0.5em; justify-self: start; }
+.line__plug svg { width: 3.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; }
+.line__plug[hidden] { display: none; }
+.line__reply { color: #c7f9b6; }
+.line__note { color: #89c975; }
+.crt-interface .side-panel { justify-self: stretch; font-size: max(14px, calc(12 * var(--mpx))); line-height: 1.05; }
+.crt-interface .terminal__log { max-height: calc(58 * var(--mpx)); } /* keeps the command keys inside the curved glass */
+.crt-interface .side-panel { gap: calc(3 * var(--mpx)); }
+.safety .side-panel { padding: 10px 12px; border: 1px solid #3c5a33; background: #070b05; font-size: 21px; line-height: 1.15; }
+.safety .side-panel button, .safety .terminal__input { min-height: 44px; min-width: 44px; }
+
+@media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
+  .safety__tools { justify-content: space-between; }
+  .sound-card, .lang-select select { min-height: 44px; }
+}

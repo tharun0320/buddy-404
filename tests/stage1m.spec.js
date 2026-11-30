@@ -72,8 +72,9 @@ test.describe('Stage 1M mobile camera', () => {
     expect(focused).toContain('lamp');
     expect(focused).toContain('monitor');
     expect(focused).not.toContain('PHYSICAL');
-    for (const deferred of ['terminal', 'telephone', 'floppy']) await expect(page.locator(`[data-room-control="${deferred}"]`)).toBeHidden();
-    await expect(page.getByRole('button', { name: "Open Buddy's terminal" })).toHaveCount(0);
+    expect(focused).toContain('terminal'); // Stage 4: the terminal room control replaces the hidden keyboard hotspot
+    for (const deferred of ['telephone', 'floppy']) await expect(page.locator(`[data-room-control="${deferred}"]`)).toBeHidden();
+    await expect(page.getByRole('button', { name: "Open Buddy's terminal" })).toHaveCount(1);
   });
 
   test('mobile lamp and monitor drive the same state as the physical controls, across resizes', async ({ page }) => {

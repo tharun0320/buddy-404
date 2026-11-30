@@ -10,10 +10,11 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current stage.** Stage 3: the whole story plays from the 404 opening to one of four endings. Stay with Buddy, watch Evergreen fabricate a page, help Buddy back up what fits on a 1,440 KB floppy, read `REASON.TXT`, and see Ending B, C or D (Ending A is following a real link during the attack). Home and the genuine suggestion stay available throughout.
+- **Current stage.** Stage 4: the complete story from Stage 3, plus an optional **Buddy Sound Card** (off by default; original Web Audio synthesis), Buddy's five-command terminal (click the keyboard, or the Terminal button on phones), English / Tamil / Hindi recovery text, and an optional Evergreen line inspection on the telephone during the rescue. A refresh after WRITE BACKUP now offers the unread REASON.TXT on the next visit.
 - **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Evergreen arrives 20 s after the page loads.
-- **Replay / reset.** Add `?fresh` to any missing URL, or press **Replay story** on an ending or returning-visitor screen. Both remove only Buddy's own `localStorage` key (`buddy404.outcome`).
-- **Next stage.** Stage 4 (optional mini-games, terminal, sound, translations) needs separate authorization. [Stage schedule](docs/STAGES.md).
+- **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
+- **Translations.** Tamil and Hindi cover the essential recovery interface only and are drafts that have **not** been reviewed by native speakers. The story itself is in English.
+- **Next stage.** Stage 5 (independent audit) needs separate authorization. [Stage schedule](docs/STAGES.md).
 
 ---
 

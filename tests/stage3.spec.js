@@ -138,7 +138,7 @@ test('confirmation freezes the selection once, copies (fictionally) and offers R
   await page.locator('.bk-write').evaluate((b) => { b.click(); b.click(); b.click(); }); // triple activation
   expect(await page.evaluate(() => window.__steps)).toBe(1);
   expect(await scene(page)).toBe('copying');
-  expect(await stored(page)).toEqual({ schemaVersion: 1, completedEnding: 'C', selectedMemoryIds: ['PERSONALITY.SYS', 'JOKES.TXT'], hasCompletedRescue: true });
+  expect(await stored(page)).toMatchObject({ schemaVersion: 1, completedEnding: 'C', selectedMemoryIds: ['PERSONALITY.SYS', 'JOKES.TXT'], hasCompletedRescue: true, revealed: false });
   await expect(talk(page)).toBeHidden();
   await expect(card(page)).toContainText('COPYING 1 OF 2 · PERSONALITY.SYS');
   await page.clock.runFor(450);
@@ -238,7 +238,7 @@ test('Ending A only for an explicit departure during the attack; early leavers a
   await page.waitForFunction(() => window.BUDDY_STORY);
   expect(await state(page)).toMatchObject({ scene: 'returning', ending: 'A' });
   await expect(page.locator('#room-stage')).toHaveAttribute('data-lighting', 'silent');
-  await expect(card(page)).toContainText('THE LAST VISITOR WAS ROUTED HOME SAFELY');
+  await expect(card(page)).toContainText(['LAST OPERATION: SUCCESSFUL', 'VISITOR ROUTED HOME SAFELY.', 'BUDDY: OFFLINE.'].join(String.fromCharCode(10)));
   await expect(page.locator('.buddy-display__prompt')).toContainText("The page you're looking for isn't here.");
   await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
 });

@@ -64,7 +64,8 @@ test.describe('Stage 1L production assembly', () => {
     }
     expect(order).toContain('Monitor power');
     expect(order).toContain('Toggle desk lamp');
-    for (const deferred of ["Open Buddy's terminal", 'Inspect telephone connection', "Select Buddy's backup disk"]) {
+    expect(order).toContain("Open Buddy's terminal"); // Stage 4 ships the terminal
+    for (const deferred of ['Inspect telephone connection', "Select Buddy's backup disk"]) {
       expect(order).not.toContain(deferred);
       await expect(page.getByRole('button', { name: deferred })).toHaveCount(0); // hidden: not exposed until its stage ships
     }

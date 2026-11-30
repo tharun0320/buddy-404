@@ -33,7 +33,8 @@ export const TRANSITIONS = Object.freeze({
   'ending-b': 'opening',     // replay
   'ending-c': 'opening',
   'ending-d': 'opening',
-  returning: 'opening',
+  returning: ['opening', 'archive'], // replay, or read a REASON.TXT the visitor never opened
+  archive: 'returning',
 });
 // Ending A: an explicit departure (a real link) while Evergreen's attack is active and nothing is committed.
 const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready', 'rescue', 'backup']);
@@ -42,7 +43,7 @@ const REPLAY = 'Replay story';
 // view: buddy = face + line; takeover = Evergreen fills the glass; utility = Buddy's DOS screens fill the glass.
 // choice: the talk button label.
 const SCRIPT = Object.freeze({
-  opening: { mood: 'warm', led: 'normal', beats: [{ view: 'opening', choice: 'Stay with Buddy' }] },
+  opening: { mood: 'warm', led: 'normal', beats: [{ view: 'opening', choice: 'Stay with Buddy', i18n: 'stay' }] },
   conversation: { mood: 'warm', led: 'normal', beats: [
     // Approved Stage 1 introduction (wording unchanged)
     { expression: 'happy', choice: 'Ask about this room', line: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
@@ -83,20 +84,25 @@ const SCRIPT = Object.freeze({
   backup: { mood: 'dim', led: 'error', beats: [{ view: 'utility', card: 'utility', choice: null }] },
   copying: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'copy', choice: 'Open REASON.TXT' }] },
   revelation: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'reason', choice: 'Close REASON.TXT' }] },
-  'ending-b': { mood: 'morning', led: 'restored', beats: [{ expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, line: '…Hello? Oh—it’s you. You stayed.' }] },
-  'ending-c': { mood: 'morning', led: 'restored', beats: [{ expression: 'curious', wake: true, card: 'ending', realRoute: true, choice: REPLAY, line: 'Hello, stranger. Are you lost? The page you wanted isn’t here, but the real ones are.' }] },
+  'ending-b': { mood: 'morning', led: 'restored', beats: [{ expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: '…Hello? Oh—it’s you. You stayed.' }] },
+  'ending-c': { mood: 'morning', led: 'restored', beats: [{ expression: 'curious', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: 'Hello, stranger. Are you lost? The page you wanted isn’t here, but the real ones are.' }] },
   returning: { mood: 'warm', led: 'normal', beats: [] }, // beats come from RETURNING[ending]
-  'ending-d': { mood: 'silent', led: 'normal', beats: [{ view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY }] },
+  // A committed backup whose REASON.TXT was never opened (e.g. a refresh during the copy).
+  archive: { mood: 'dim', led: 'normal', beats: [{ view: 'utility', card: 'archive', choice: 'Close REASON.TXT' }] },
+  'ending-d': { mood: 'silent', led: 'normal', beats: [{ view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay' }] },
 });
 
 // Opening variations for a browser that finished the story before (docs/STORY.md §7).
 const RETURNING = Object.freeze({
-  A: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, text: 'LEGACY RECOVERY OFFLINE. THE LAST VISITOR WAS ROUTED HOME SAFELY.' },
-  B: { view: 'opening', expression: 'happy', wake: true, card: 'returning', choice: REPLAY, text: 'You came back. I remember you.' },
-  C: { view: 'opening', expression: 'curious', wake: true, card: 'returning', choice: REPLAY, text: 'Hello, stranger. Are you lost?' },
-  D: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, text: 'A:\\BUDDY.BAK · NO ONE ANSWERS' },
+  A: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, i18n: 'replay', text: 'LAST OPERATION: SUCCESSFUL\nVISITOR ROUTED HOME SAFELY.\nBUDDY: OFFLINE.' },
+  B: { view: 'opening', expression: 'happy', wake: true, card: 'returning', choice: REPLAY, i18n: 'replay', text: 'You came back. I remember you.' },
+  C: { view: 'opening', expression: 'curious', wake: true, card: 'returning', choice: REPLAY, i18n: 'replay', text: 'Hello, stranger. Are you lost?' },
+  D: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, i18n: 'replay', text: 'A:\\BUDDY.BAK · NO ONE ANSWERS' },
 });
 const EVERGREEN_CARDS = new Set(['notice', 'takeover', 'fake', 'log']);
+// Sound requests (Stage 4). The audio controller decides whether anything is heard.
+const SCENE_SOUND = Object.freeze({ disturbance: 'evergreen-notification', evergreen: 'evergreen-notification', removal: 'corruption', backup: 'floppy-select', 'ending-b': 'restore', 'ending-c': 'startup' });
+const SILENT = new Set(['revelation', 'archive', 'ending-d']); // let the log and the ghost be quiet
 
 const clock = (ms) => new Date(ms).toTimeString().slice(0, 8); // visitor's local HH:MM:SS
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
@@ -160,7 +166,8 @@ function buildCard(kind, { requestedPath, match, timeline, traceCompletedAt, now
  * @param {() => boolean} deps.monitorOn
  * @param {() => void} deps.render  main.js re-mounts the shared panel
  */
-export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now() }) {
+export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now(),
+  sound = { cue() {}, ambient() {} }, translate = () => '', locale = () => 'en' }) {
   const arrival = now();
   const timeline = Object.freeze({ arrival, intervention: arrival - INTERVENTION_OFFSET_MS, traceComplete: arrival + TRACE_MS });
   const timers = new Set();
@@ -178,7 +185,13 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   let copyDone = false;
   let returning = outcome; // saved record shown as an opening variation
 
-  const beat = () => (scene === 'returning' ? RETURNING[returning.completedEnding] : SCRIPT[scene].beats[beatIndex]);
+  // An unread recovered log is offered before replay; older records without a log simply replay.
+  const unreadLog = () => Boolean(returning?.log) && returning.revealed === false;
+  const beat = () => {
+    if (scene !== 'returning') return SCRIPT[scene].beats[beatIndex];
+    const b = RETURNING[returning.completedEnding];
+    return unreadLog() ? { ...b, choice: 'Read REASON.TXT', i18n: undefined } : b;
+  };
   const endingLetter = () => (scene.startsWith('ending-') ? scene.slice(-1).toUpperCase() : null);
   const later = (ms, fn) => {
     const token = gen;
@@ -203,7 +216,9 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   function updateChoice() {
     const b = beat();
     const waiting = b.choice === null && Boolean(b.interrupted);
-    talkBtn.textContent = buddy.speaking ? 'Finish line' : waiting ? '…' : (b.choice ?? '');
+    const translated = !buddy.speaking && b.i18n ? translate(b.i18n) : '';
+    talkBtn.textContent = buddy.speaking ? 'Finish line' : waiting ? '…' : (translated || b.choice || '');
+    if (translated && locale() !== 'en') talkBtn.lang = locale(); else talkBtn.removeAttribute('lang');
     talkBtn.toggleAttribute('aria-disabled', waiting && !buddy.speaking);
     if (waiting && !buddy.speaking) talkBtn.setAttribute('aria-label', 'Waiting for Buddy');
     else talkBtn.removeAttribute('aria-label');
@@ -223,6 +238,10 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
         return [utility.root];
       case 'copy': return [copyView().root];
       case 'reason': return buildReason({ requestedPath, timeline, traceCompletedAt });
+      case 'archive': { // the stored log of the earlier visit, never a new arrival time
+        const { intervention, arrival, trace } = returning.log;
+        return buildReason({ requestedPath: null, timeline: { intervention, arrival }, traceCompletedAt: trace });
+      }
       case 'ending': return buildEnding(endingLetter(), frozenIds);
       case 'returning': return buildReturning(returning.completedEnding, b.text);
       default: return buildCard(b.card, { requestedPath, match, timeline, traceCompletedAt, now: now() });
@@ -236,6 +255,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     copyDone = false;
     const step = () => {
       copy.reveal(++copied);
+      sound.cue('floppy-copy');
       if (copied >= copy.count) {
         copyDone = true;
         announce(copy.root.textContent.replace(/\s+/g, ' ').trim());
@@ -258,6 +278,15 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     updateChoice();
   }
 
+  /** Remember that REASON.TXT was shown, so a returning visit offers replay instead of the log. */
+  function markRevealed() {
+    const record = returning ?? (committed ? makeRecord(resolveEnding(frozenIds), frozenIds, { intervention: timeline.intervention, arrival: timeline.arrival, trace: traceCompletedAt }) : null);
+    if (!record || record.revealed === true) return;
+    const updated = { ...record, revealed: true };
+    if (returning) returning = updated;
+    writeOutcome(storage, updated);
+  }
+
   /** WRITE BACKUP: freeze the selection, persist the committed outcome, start the copy. Runs once. */
   function commitBackup() {
     if (scene !== 'backup' || committed || !monitorOn()) return;
@@ -266,7 +295,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     committed = true;
     frozenIds = status.ids;
     utility.freeze();
-    writeOutcome(storage, makeRecord(resolveEnding(frozenIds), frozenIds));
+    writeOutcome(storage, makeRecord(resolveEnding(frozenIds), frozenIds, { intervention: timeline.intervention, arrival: timeline.arrival, trace: traceCompletedAt }));
     move('copying', 0);
   }
 
@@ -287,6 +316,9 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     if (scene === 'disturbance') traceCompletedAt = now();
     if (scene === 'revelation' || scene === 'opening') floppy?.release();
     lighting.setMood(b.mood ?? SCRIPT[scene].mood);
+    if (scene !== previous) sound.cue(SCENE_SOUND[scene]);
+    sound.ambient(!SILENT.has(scene) && !b.ghost);
+    if (scene === 'revelation' && committed) markRevealed(); // the log has now been shown
     if (monitorOn()) setLed(SCRIPT[scene].led);
 
     const cardHadFocus = cardEl.contains(document.activeElement);
@@ -303,6 +335,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       if (b.card && b.card !== 'copy') announce(cardEl.textContent.replace(/\s+/g, ' ').trim());
     } else {
       if (b.wake) buddy.wake({ to: b.expression }); // restored from the backup disk
+      sound.cue('dialogue'); // one soft tone per line, never per character
       const line = buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter() });
       line.then((result) => {
         if (token !== gen || result === 'replaced' || result === 'cancelled') return;
@@ -334,7 +367,9 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       return true;
     }
     if (scene === 'copying' && !copyDone) return false;
-    if (TRANSITIONS[scene] === 'opening') { replay(); return true; }
+    if (scene === 'returning' && unreadLog()) return move('archive', 0);
+    if (scene === 'archive') { markRevealed(); return move('returning', 0); }
+    if ([].concat(TRANSITIONS[scene])[0] === 'opening') { replay(); return true; }
     if (scene === 'revelation') return move(`ending-${resolveEnding(frozenIds).toLowerCase()}`, 0);
     const next = beatIndex + 1 < SCRIPT[scene].beats.length ? [scene, beatIndex + 1] : [TRANSITIONS[scene], 0];
     if (next[0] === 'disturbance' || next[0] === null) return false; // only the trace gate (or Stage 3) moves on
@@ -373,7 +408,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     start() { go(scene, 0); },
     /** A genuine link was followed. Only an eligible attack-time departure records Ending A. */
     onDeparture() {
-      if (!ATTACK.has(scene) || committed || !monitorOn()) return false;
+      if (!ATTACK.has(scene) || committed) return false;
       return writeOutcome(storage, makeRecord('A'));
     },
     /** Monitor power: pause story timers in standby; restore LED and timers on power-on. */
@@ -390,6 +425,8 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     get floppyActive() { return Boolean(beat().floppy) && !buddy.speaking; },
     get ghost() { return Boolean(beat().ghost); },
     get scene() { return scene; },
+    /** Re-label the current choice after a language change. */
+    refresh() { updateChoice(); },
     getState: () => ({
       scene, beat: beatIndex, step, attackActive: ATTACK.has(scene) && !committed, interruptReady, timeline, traceCompletedAt,
       selection: utility && scene === 'backup' ? utility.selection() : [...frozenIds], committed, copyDone,

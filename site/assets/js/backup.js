@@ -41,16 +41,23 @@ export function resolveEnding(ids) {
 export const STORAGE_KEY = 'buddy404.outcome';
 export const SCHEMA_VERSION = 1;
 
+// Optional since Stage 4: the fictional REASON.TXT times of a committed backup, and whether it was read.
+const validLog = (l) => l && [l.intervention, l.arrival, l.trace].every(Number.isFinite) && l.intervention === l.arrival - 1000 && l.trace >= l.arrival;
+
 export function isValidRecord(r) {
   if (!r || typeof r !== 'object' || r.schemaVersion !== SCHEMA_VERSION || !ENDINGS.includes(r.completedEnding)) return false;
+  if ('log' in r && (r.completedEnding === 'A' || !validLog(r.log))) return false;
+  if ('revealed' in r && typeof r.revealed !== 'boolean') return false;
   if (!Array.isArray(r.selectedMemoryIds) || typeof r.hasCompletedRescue !== 'boolean') return false;
   if (r.completedEnding === 'A') return r.selectedMemoryIds.length === 0 && r.hasCompletedRescue === false;
   return r.hasCompletedRescue === true && resolveEnding(r.selectedMemoryIds) === r.completedEnding
     && r.selectedMemoryIds.every((id) => SIZE.has(id)) && new Set(r.selectedMemoryIds).size === r.selectedMemoryIds.length;
 }
 
-export function makeRecord(ending, ids = []) {
-  return { schemaVersion: SCHEMA_VERSION, completedEnding: ending, selectedMemoryIds: ending === 'A' ? [] : assess(ids).ids, hasCompletedRescue: ending !== 'A' };
+export function makeRecord(ending, ids = [], log = null) {
+  const record = { schemaVersion: SCHEMA_VERSION, completedEnding: ending, selectedMemoryIds: ending === 'A' ? [] : assess(ids).ids, hasCompletedRescue: ending !== 'A' };
+  if (log && ending !== 'A') Object.assign(record, { log: { intervention: log.intervention, arrival: log.arrival, trace: log.trace }, revealed: false });
+  return record;
 }
 
 /** Never throws: blocked or malformed storage simply means "no saved outcome". */

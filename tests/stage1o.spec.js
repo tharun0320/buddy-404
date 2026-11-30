@@ -99,7 +99,8 @@ test('the same focused Home and dialogue survive responsive and readable view mo
     await expect(page.locator(mount).getByRole('link', { name: 'Return home' })).toBeFocused({ timeout: 2000 });
     const dialogue = page.locator('[data-buddy-dialogue]');
     await expect(dialogue).toHaveText(intro[0][1]);
-    expect(await dialogue.evaluate((el) => Boolean(el.closest('.crt-screen-viewport')))).toBe(dialogueInGlass);
+    // the media-query change that re-mounts the line can land after the focus check
+    await expect.poll(() => dialogue.evaluate((el) => Boolean(el.closest('.crt-screen-viewport')))).toBe(dialogueInGlass);
     await expect(home).toHaveCount(1);
   }
   const toggle = page.getByRole('button', { name: 'Readable view' });

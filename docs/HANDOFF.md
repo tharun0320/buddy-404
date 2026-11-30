@@ -1,4 +1,15 @@
-# HANDOFF.md — Stage 3 → Stage 4
+# HANDOFF.md — Stage 4 → Stage 5
+
+**Stage 4 ready for final QA.** Built on `3b1408f` (187 tests). Final suite **204 passed**. Stage 5 has not started and needs separate authorization.
+
+- **Play it.** `py -3 preview.py` → [http://127.0.0.1:4040/pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Buddy Sound Card, Language and Readable view sit in the bottom row; click the keyboard for the terminal; click the telephone during the rescue.
+- **New files.** `site/assets/js/audio.js`, `site/assets/js/side-quests.js`, `tests/stage4.spec.js`, `references/analysis/stage4/`. Changed: `404.html`, `main.js`, `story.js`, `backup.js`, `rescue-cards.js`, `i18n.js`, `story.css`, `buddy.css` (standby dock row), and the Stage 1F/1L/1M/1O/3 tests noted in QA §23.
+- **For Stage 5.** Have native speakers review the Tamil and Hindi strings; run axe/Lighthouse; listen to the cues on real speakers; test on real phones. Defrag stays deferred unless the owner asks for it.
+- [ARCHITECTURE §9](ARCHITECTURE.md#9-stage-4-modules), [STORY §8](STORY.md#8-stage-4-additions-no-frozen-rule-changed), [ADR-030](DECISIONS.md#adr-030--stage-4-synthesized-sound-one-optional-panel-defrag-deferred).
+
+---
+
+## Stage 3 historical handoff
 
 **Stage 3 ready for end-to-end story approval.** Built on `f9dc84e` (163 tests). Final suite **187 passed**. Stage 4 has not started and needs separate authorization.
 

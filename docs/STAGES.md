@@ -72,6 +72,7 @@ The owner authorized a refinement of the unified CRT. Promote Buddy and the imme
   - Add English, Tamil, and Hindi essential error explanation, navigation, and preference strings (must undergo translation review).
 - **Dependencies:** Stage 3 approved.
 - **Acceptance Criteria:** Puzzles completable via keyboard, pointer, and touch at `360px`; audio silent until user interaction; translations reviewed.
+- **Status:** implemented on `3b1408f` — Buddy Sound Card, terminal (five commands), en/ta/hi recovery (translations **not yet reviewed**), telephone line inspection, interrupted-revelation recovery. Defragmentation deferred (ADR-030). Awaiting final QA. [QA](QA-REPORT.md#23-stage-4-sound-terminal-languages-and-side-quests).
 
 ---
 

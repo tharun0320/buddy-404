@@ -118,3 +118,13 @@ A discoverable retro prompt supporting five documented commands (plus accessible
 
 - **Persistence.** One key, `buddy404.outcome`: `{ schemaVersion: 1, completedEnding, selectedMemoryIds, hasCompletedRescue }`. B/C/D are written when WRITE BACKUP commits; A only by the departure above. Invalid records are removed and ignored; blocked storage only disables persistence.
 - **Reset.** `?fresh` (removed from the address after use) or *Replay story*. Both remove only `buddy404.outcome`.
+
+## 8. Stage 4 additions (no frozen rule changed)
+
+- **Sound** only follows the story: Evergreen chimes at the disturbance and takeover, a low distorted tone at the removal, floppy clicks at the backup and during the copy, a restored chord for Ending B and a neutral startup for Ending C. The fan hum stops for REASON.TXT, the recovered log and Ending D. Nothing depends on hearing it.
+- **Terminal** (opening, conversation, endings and returning screens only): `HELP`, `DIR`, `STATUS`, `ABOUT`, `RESET BUDDY` (asks for YES). It never mentions REASON.TXT until the visitor has read it, and it pauses the story while open.
+- **Telephone** (rescue and backup only): the inspection lists the desk telephone as idle and a separate Evergreen network line; *Disconnect Evergreen line* earns Buddy's thanks. It changes no ending.
+- **Interrupted revelation.** B–D records now carry the REASON.TXT times (`log`) and `revealed`. If the visitor leaves after WRITE BACKUP without opening the log, the next missing URL offers *Read REASON.TXT* (original times, requested page shown as "A MISSING PAGE") before *Replay story*.
+- **Ending A next visit:** "LAST OPERATION: SUCCESSFUL / VISITOR ROUTED HOME SAFELY. / BUDDY: OFFLINE." Navigation is still immediate.
+- **Languages.** Recovery essentials in English, Tamil and Hindi (drafts, unreviewed). Buddy's lines stay English and the Tamil/Hindi screens say so.
+- **Deferred:** the defragmentation mini-game (scope decision, ADR-030), guestbook and offline mode.
