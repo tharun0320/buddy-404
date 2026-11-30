@@ -1,17 +1,17 @@
 # Final screenplay
 
-The Stage 4.1 Director’s Cut governs dialogue, visible story copy and pacing in the production `404.html`. Return home is a real link on every screen. A matching real destination appears on 01, 06 and the endings, and remains available in Readable view. All other choices stay on the original missing URL. Sound starts off and all cues below require the Buddy Sound Card.
+The Director’s Cut governs both the production 404 and the cinematic demo at `/`. The demo returns HTTP 200 and identifies itself in the browser tab title. Return home reopens the demo. Story actions stay on the current URL. Sound starts off and all cues below require the Buddy Sound Card.
 
 ## Screen transitions
 
 | ID and screen | Speaker and expression | Light and LED | Cue | Action and destination | Physical target and mobile presentation |
 | --- | --- | --- | --- | --- | --- |
-| 01 The Visitor Arrives | System. Buddy wakes happy. | Warm, normal | Ambient hum after opt-in | Stay with Buddy → 02. Return home or a genuine suggestion leaves immediately. | Power and lamp available, keyboard opens the optional terminal. Opening in the mobile CRT, recovery beneath it. |
+| 01 The Visitor Arrives | System. Buddy wakes happy. | Warm, normal | Ambient hum after opt-in | Stay with Buddy → 02. Return home opens `/` immediately. | Power and lamp available, keyboard opens the optional terminal. Opening in the mobile CRT, recovery beneath it. |
 | 02 Someone Actually Stayed | Buddy, curious → happy | Warm, normal | Soft dialogue tone | Who are you? → 03 | Power, lamp and optional terminal. Mobile Buddy with readable native actions below. |
 | 03 Meet Buddy | Buddy, happy | Warm, normal | Soft dialogue tone | What do you do here? → 04 | Same room controls and responsive dialogue as 02. |
 | 04 Buddy’s Purpose | Buddy, neutral | Warm, normal | Soft dialogue tone | That's nice, Buddy. → 05 once 20 seconds of active trace have elapsed. | Power and terminal pause the trace, as does a hidden tab. The wait stays on 04 with Home available. |
 | 05 The Interruption | Buddy, worried | Dim, amber | Evergreen notification and soft dialogue tone | What's Evergreen? → 06 | No story hotspot. Mobile uses the same dialogue and notice. |
-| 06 Evergreen’s Perfect Recovery | Evergreen AI, Buddy hidden | Sterile, normal | Evergreen notification | Open recovered page → 07. The separately labeled real suggestion leaves. | Mobile simulation card and genuine actions below the CRT. |
+| 06 Evergreen’s Perfect Recovery | Evergreen AI, Buddy hidden | Sterile, normal | Evergreen notification | Open recovered page → 07. Return home remains the real way out. | Mobile simulation card and genuine actions below the CRT. |
 | 07 Buddy Interrupts | Buddy, worried | Dim, amber | Soft dialogue tone | Why would it do that? → 08 | No story hotspot. Brief placement returns to Buddy on both layouts. |
 | 08 Evergreen Detects Buddy | Evergreen, Buddy hidden | Sterile, red | Restrained corruption | Buddy? → 09 | Mobile maintenance card below the CRT. |
 | 09 The Unfinished Confession | Buddy, corrupted | Dim, red | Reduced hum and soft dialogue tone | It's okay, Buddy. → 10 | No story hotspot. Mobile Buddy and readable dialogue. |
@@ -22,16 +22,16 @@ The Stage 4.1 Director’s Cut governs dialogue, visible story copy and pacing i
 | 14 The Floppy Disk | Buddy, neutral | Dim, red | Soft dialogue tone, floppy cue on selection | Select backup disk → 15 | Desktop floppy and contextual action use the same event and lift the existing disk. Mobile has one Select backup disk control. |
 | 15 Buddy Backup Utility | System. Buddy’s file reactions appear in reversible previews. | Dim, red on selection, amber during copying | Floppy selection and copy cues | Write backup commits a valid selection and starts the copy in the same screen. Open REASON.TXT → 16. | No further physical target. The readable panel holds the six files, previews and capacity feedback on phones. |
 | 16 The Final Revelation | System, face absent | Dim, amber, or normal when reading the recovered archive | Silence | Close REASON.TXT → 17B/C/D. Closing a recovered log returns to the saved ending. | Mobile renders the read-only log in the readable panel. |
-| 17A Duty Completed | System, Buddy absent | Dim, normal | Silence | Return home or genuine suggestion navigates. Replay story → 01. | Shown on the next missing visit after eligible departure. The status log is readable below the CRT on phones. |
-| 17B You Stayed | Buddy, relieved → happy | Morning, restored | Gentle restoration and soft dialogue tone | Home, genuine suggestion or Replay story → 01 | Mobile retains Buddy and accessible recovery. An unread recovered log is offered before replay. |
-| 17C A New Beginning | Buddy, happy | Morning, restored | Startup and soft dialogue tone | Home, genuine suggestion or Replay story → 01 | Same recovery layout as 17B. Buddy greets the visitor as a stranger on return. |
-| 17D Memories Without Buddy | System, Buddy absent | Silent room lighting, normal | Silence | Home, genuine suggestion or Replay story → 01 | Actual saved files in the readable panel on phones. Returning visits show the same presentation. |
+| 17A Duty Completed | System, Buddy absent | Dim, normal | Silence | Return home navigates to `/`. Replay story → 01. | Shown on the next missing visit after eligible departure. The status log is readable below the CRT on phones. |
+| 17B You Stayed | Buddy, relieved → happy | Morning, restored | Gentle restoration and soft dialogue tone | Return home or Replay story → 01 | Mobile retains Buddy and accessible recovery. An unread recovered log is offered before replay. |
+| 17C A New Beginning | Buddy, happy | Morning, restored | Startup and soft dialogue tone | Return home or Replay story → 01 | Same recovery layout as 17B. Buddy greets the visitor as a stranger on return. |
+| 17D Memories Without Buddy | System, Buddy absent | Silent room lighting, normal | Silence | Return home or Replay story → 01 | Actual saved files in the readable panel on phones. Returning visits show the same presentation. |
 
 The monitor power control remains available. The keyboard terminal only opens outside the attack and rescue. Dialogues below are each one beat. Finish line completes typing, and the next activation advances. Reduced motion shows complete lines immediately. No scripted dialogue advances without the visitor’s action.
 
 ## 01–05
 
-**01** — `404: NOT FOUND` and `The page you're looking for isn't here.` The conservative matcher adds `Did you mean /pricing/?` for an applicable Pricing typo, with the corresponding genuine path for other matches.
+**01** — `404: NOT FOUND` and `The page you're looking for isn't here.` Buddy’s happy face, Return home and Stay with Buddy complete the opening on both entry points.
 
 **02** — “You stayed? Most people leave before I finish blinking.”
 
@@ -52,7 +52,7 @@ Good news!
 We've successfully recovered your missing page.
 ```
 
-Pricing variant adds `FREE PLAN`, `$49/month`, and `Free has never been more affordable.`. Other paths add `Your page has been successfully recovered.`, `Original source: unavailable.`, and `Confidence: 100%.`. Both show `Fictional Evergreen simulation · part of Buddy’s story`. The fictional button performs a local display transition.
+The homepage demo and pricing-like missing paths use the Pricing variant, which adds `FREE PLAN`, `$49/month`, and `Free has never been more affordable.`. Other paths add `Your page has been successfully recovered.`, `Original source: unavailable.`, and `Confidence: 100%.`. Both show `Fictional Evergreen simulation · part of Buddy’s story`. The fictional button performs a local display transition.
 
 **07** — “Don't click that! It made the whole page up. It's charging you for being free.” Outside the Pricing variant the last sentence is “Apparently, being wrong is fine if you sound confident.”
 
@@ -124,4 +124,4 @@ TRACE COMPLETE: [actual fictional time]
 
 **17D** — Commit any valid nonempty backup without `PERSONALITY.SYS`. The quiet terminal shows `BACKUP RECOVERED`, `MEMORY FILES AVAILABLE`, the actual saved file names, and `PERSONALITY.SYS — NOT RECOVERED`.
 
-Every ending keeps `404 · Page not found`, Return home, a genuine suggestion if applicable and Replay story. A refresh after commitment can offer Read REASON.TXT until the log has been shown.
+Every ending keeps `404 · Page not found`, Return home and Replay story. A refresh after commitment can offer Read REASON.TXT until the log has been shown.

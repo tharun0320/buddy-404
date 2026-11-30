@@ -218,7 +218,7 @@ function initPage() {
     cardEl: storyCard,
     liveEl: document.querySelector('[data-buddy-live]'),
     requestedPath: displayPath,
-    match,
+    isHome,
     typewriter: () => terminalFits.matches,
     monitorOn: () => stage.dataset.monitor === 'on' && !side, // an open side panel pauses the story like standby
     render: renderDisplay,

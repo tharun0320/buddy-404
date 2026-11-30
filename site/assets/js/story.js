@@ -120,7 +120,7 @@ function isPricingPath(path) {
   return /(?:^|\/)(?:pric\w*|plans?|cost|billing)(?:\/|\.html?)?$/i.test(String(path || ''));
 }
 
-function buildCard(kind, requestedPath, tr) {
+function buildCard(kind, pricingScene, tr) {
   const p = (className, text) => el('p', className, text);
   const simulation = () => p('eg-note', tr('s06SimNote'));
   if (kind === 'notice') return [p('eg-title', tr('s05Notice'))];
@@ -129,7 +129,7 @@ function buildCard(kind, requestedPath, tr) {
     p('eg-body', tr('s06Subtitle')),
     p('eg-title', tr('s06Title')),
     p('eg-body', tr('s06Body')),
-    ...(isPricingPath(requestedPath)
+    ...(pricingScene
       ? [p('eg-plan', tr('s06FreePlan')), p('eg-price', tr('s06FreePrice')), p('eg-body', tr('s06FreeTagline'))]
       : [p('eg-body', tr('s06OtherRecovered')), p('eg-body', tr('s06OtherSource')), p('eg-body', tr('s06OtherConfidence'))]),
     simulation(),
@@ -155,14 +155,15 @@ function buildCard(kind, requestedPath, tr) {
  * @param {HTMLElement} deps.cardEl
  * @param {HTMLElement} deps.liveEl
  * @param {string} deps.requestedPath  display path (query/hash already stripped)
- * @param {{path: string, label: string} | undefined} deps.match  allowlisted suggestion
+ * @param {boolean} deps.isHome  the HTTP 200 story demo
  * @param {() => boolean} deps.typewriter
  * @param {() => boolean} deps.monitorOn
  * @param {() => void} deps.render  main.js re-mounts the shared panel
  */
-export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now(),
+export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, isHome = false, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now(),
   sound = { cue() {}, ambient() {} }, translate = (key, vars) => i18nT(key, 'en', vars), locale = () => 'en' }) {
   const tr = (key, vars) => (key ? translate(key, vars) : '');
+  const pricingScene = isHome || isPricingPath(requestedPath);
   const arrival = now();
   const timeline = Object.freeze({ arrival, intervention: arrival - INTERVENTION_OFFSET_MS, traceComplete: arrival + TRACE_MS });
   const timers = new Set();
@@ -204,7 +205,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       if (scene === 'memory' && repaired.size === DAMAGED_BLOCKS.length) {
         return resolveBeat({ ...entry, lineKey: entry.replyKey, choiceKey: 's13ChoiceNext', skipKey: undefined });
       }
-      if (entry.pricingLineKey && isPricingPath(requestedPath)) {
+      if (entry.pricingLineKey && pricingScene) {
         return resolveBeat({ ...entry, lineKey: entry.pricingLineKey });
       }
       return resolveBeat(entry);
@@ -280,7 +281,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
       }
       case 'ending': return buildEnding(endingLetter(), frozenIds, tr);
       case 'returning': return buildReturning(returning.completedEnding, returning.selectedMemoryIds, b.text, tr);
-      default: return buildCard(b.card, requestedPath, tr);
+      default: return buildCard(b.card, pricingScene, tr);
     }
   }
 

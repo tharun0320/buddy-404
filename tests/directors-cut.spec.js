@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 const talk = (page) => page.locator('[data-talk-trigger]');
 const state = (page) => page.evaluate(() => window.BUDDY_STORY.getState());
 const dialogue = (page) => page.locator('[data-buddy-dialogue]');
-async function open(page, path = '/pricng?fresh', size = [1366, 768]) {
+async function open(page, path = '/pricng?fresh', size = [1366, 768], status = 404) {
   await page.clock.install();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: size[0], height: size[1] });
-  expect((await page.goto(path)).status()).toBe(404);
+  expect((await page.goto(path)).status()).toBe(status);
   await page.waitForFunction(() => window.BUDDY_STORY);
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 100));
 }
@@ -188,6 +188,27 @@ test('screen 16 reveals the real paused trace and screen 17 reflects the committ
   expect(await state(page)).toMatchObject({ screen: '01', ending: null });
 });
 
+
+test('the HTTP 200 homepage demo plays the original fictional pricing scene and warning', async ({ page }) => {
+  await open(page, '/', [1366, 768], 200);
+  await expect(page).toHaveTitle('404: NOT FOUND — Demo');
+  await expect(page.getByRole('heading', { name: '404: NOT FOUND' })).toBeVisible();
+  await expect(page.locator('[data-crt-error]')).toHaveText("The page you're looking for isn't here.");
+  await expect(page.locator('[data-buddy-face]')).toHaveAttribute('data-expression', 'happy');
+  await expect(talk(page)).toHaveText('Stay with Buddy');
+  await advanceTo(page, '06');
+  const card = page.locator('[data-story-card]');
+  for (const line of ['FREE PLAN', '$49/month', 'Free has never been more affordable.']) {
+    await expect(card).toContainText(line);
+  }
+  await expect(card.locator('a')).toHaveCount(0);
+  await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Return home' })).toHaveAttribute('href', '/');
+  await advanceTo(page, '07');
+  await expect(dialogue(page)).toHaveText("Don't click that! It made the whole page up. It's charging you for being free.");
+  await advanceTo(page, '08');
+  await expect(page).toHaveURL('http://127.0.0.1:4040/');
+});
 
 test('Evergreen preserves the pricing joke without linking deleted routes, and Return home restores Buddy root', async ({ page }) => {
   await open(page);
