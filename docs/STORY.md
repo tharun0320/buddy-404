@@ -92,3 +92,13 @@ A discoverable retro prompt supporting five documented commands (plus accessible
 3. `TYPE HIDDEN.SYS` — Reveals hidden lore/easter-egg diagnostics.
 4. `HOME` — Navigates safely to `/`.
 5. `RESET BUDDY` — Clears Buddy's `localStorage` story data and resets the experience.
+
+---
+
+## 6. Stage 2 implementation notes (documented additions, no frozen rule changed)
+
+- **Trace timing (new constant).** The frozen story set no duration. Stage 2 fixes the fictional trace at `arrivalTime + 20 s`. The takeover needs both conditions: the visitor stayed through the five conversation beats **and** the trace is complete. Waiting on the page, or one beat followed by idling, never starts it (§2 "never auto-triggered").
+- **Leaving before the takeover** records nothing (Stage 2 writes no storage), and the next visit is the normal opening.
+- **Ending A** is only flagged in memory (`attackActive` from `removal` onward). Recording it is Stage 3 work.
+- **New wording.** Intro beats 1–3 are unchanged. Stage 2 adds two conversation beats, the disturbance, the Evergreen screens, Buddy's warning, the removal beats, the decision line and the rescue-ready line. The confession reuses the frozen lines "I need to tell you something..." and "I'm sorry. I can't remember." All lines live in `SCRIPT` in `site/assets/js/story.js`.
+- **Kept for Stage 3.** Nothing on screen mentions `REASON.TXT`, `CONTINUE? [Y/N]`, the pre-arrival intervention or its `arrivalTime - 1 s` timestamp. The Evergreen log shows arrival, trace completion and the current time only.

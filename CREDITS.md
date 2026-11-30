@@ -72,6 +72,11 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Codex (OpenAI)** refined the existing phosphor hierarchy, enlarged the established SVG at its original aspect ratio, added recovery disclosure, and updated the regression coverage and QA evidence. It used the project-local `frontend-design` and `web-design-guidelines` skills and Superpowers planning, debugging, test-driven development and verification guidance.
 - **Verification tools.** Playwright, Microsoft Edge and Chrome DevTools Protocol for production browser and accessibility checks. Node.js and PowerShell for local HTTP and SHA-256 checks, and .NET System.Drawing for the screenshot comparison. The six locked files came from the existing project.
 
+### Stage 2 — Buddy's story and Evergreen's takeover
+
+- **Claude (Anthropic, Claude Opus 5.5 via Claude Code)** wrote `site/assets/js/story.js` (state machine, timeline, Stage 2 dialogue and Evergreen copy), `site/assets/css/story.css`, the `main.js`/`404.html` integration, `tests/stage2.spec.js`, the capture script and the Stage 2 documentation. The three approved introduction lines and the two frozen confession lines are reused verbatim; every other Stage 2 line is new writing by Claude. No artwork, font, audio or third-party asset was added: the Evergreen screens use the visitor's system sans-serif and monospace fonts.
+- **Tools.** Playwright with Microsoft Edge (fake clock, screenshots, keyboard checks), Node.js and curl for HTTP and SHA-256 checks, and the Claude desktop browser pane for live inspection. Superpowers `using-superpowers` and `verification-before-completion` guidance; the `frontend-design` and `web-design-guidelines` rules as written in `docs/DESIGN.md` and `AGENTS.md`.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

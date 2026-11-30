@@ -132,3 +132,9 @@ Chronological log of Stage 0 architectural and implementation decisions.
 - **Decision.** Enlarge the desktop face, shorten the opening to a welcome-sized 404 presentation with one genuine suggestion, and disclose the requested address and directory in the shared recovery panel.
 - **Reason.** Keeping the path and full directory beside the conversation choices made the first impression read like a sitemap. Each presentation gives Buddy and the immediate decision its own space.
 - **Recovery.** Readable view, native details and the static fallback preserve the real links. The single live region, hardware events and story mount remain in place.
+
+## ADR-028 — Stage 2 story is one table-driven controller over the existing CRT
+
+- **Decision.** `story.js` owns scene, beat and the dialogue script. One talk button carries every Buddy choice. Evergreen appears as a sterile card inside the same recovery panel, plus a decorative light screen in the glass. The trace completes 20 s after arrival, and only a visitor who stayed through the conversation reaches it. No reading timer advances a scene; the only automatic step is the interruption of Buddy's cut-off line.
+- **Reason.** Reusing the Stage 1O panel keeps Home, Readable view, standby and mobile placement working without a second interface. A single choice button keeps focus predictable and makes rapid input complete lines instead of skipping scenes. The 500 ms dark/light hold keeps the large glass below three luminance flips per second.
+- **Not done.** No storage, endings, floppy game, `REASON.TXT` or audio. The pre-arrival intervention timestamp is computed but never shown.

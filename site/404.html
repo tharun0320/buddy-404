@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="/assets/css/lighting.css" />
     <link rel="stylesheet" href="/assets/css/buddy-display.css" />
     <link rel="stylesheet" href="/assets/css/buddy.css" />
+    <link rel="stylesheet" href="/assets/css/story.css" />
     <script type="module" src="/assets/js/main.js"></script>
   </head>
   <body>
@@ -61,6 +62,7 @@
             <div class="crt-screen-viewport" data-crt-active="true">
               <div class="buddy-display" data-buddy-display>
                 <div class="buddy-display__canvas">
+                  <div class="crt-takeover" aria-hidden="true"><span>Evergreen</span></div>
                   <div class="buddy-display__face" data-buddy-face-slot>
                     <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
                   </div>
@@ -102,6 +104,7 @@
           <section class="recovery" id="recovery" aria-label="404 recovery" tabindex="-1">
             <p class="recovery__status" data-recovery-status hidden>404 · Page not found</p>
             <p class="recovery__dialogue" data-dialogue-line hidden><span aria-hidden="true">&gt; </span><span data-buddy-dialogue></span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
+            <div class="story-card" data-story-card hidden></div>
             <div class="recovery__actions">
               <a class="rec-btn rec-btn--primary" href="/" data-home-link>Return home</a>
               <button type="button" class="rec-btn" data-talk-trigger hidden>Stay with Buddy</button>

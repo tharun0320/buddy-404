@@ -7,13 +7,7 @@ import { createBuddyFace } from './buddy-face.js';
 import { initRoomHotspots } from './room-hotspots.js';
 import { initRoomLighting } from './room-lighting.js';
 import { initFloppy } from './floppy.js';
-
-// Existing approved Stage 1 introduction (wording unchanged). Stage 2 continues from buddy:stay-requested.
-const INTRO_BEATS = Object.freeze([
-  { expression: 'happy', buttonLabel: 'Ask about this room', dialogue: 'You stayed? Nobody ever stays on a 404 anymore. The pages people wrote on Evergreen are still real—stick to those.' },
-  { expression: 'curious', buttonLabel: 'Say hello again', dialogue: 'Everything down here still works the honest way. That 3.5-inch drive, the desk lamp, the old telephone line—all of it remembers what the web used to feel like.' },
-  { expression: 'relieved', buttonLabel: 'Stay with Buddy', dialogue: 'Thanks for stopping by, friend. Whenever you’re ready, the real Evergreen pages are right there whenever you need them.' },
-]);
+import { initStory } from './story.js';
 
 /** Requested path + conservative suggestions (textContent only; allowlisted routes only). */
 function renderRecovery() {
@@ -35,14 +29,15 @@ function renderRecovery() {
       textContent: `Open ${match.label}`,
     }));
   }
-  return { displayPath, hasMatch: Boolean(match) };
+  return { displayPath, match };
 }
 
 function initPage() {
   if (document.documentElement.dataset.buddyReady) return; // exactly once
   document.documentElement.dataset.buddyReady = 'true';
 
-  const { displayPath, hasMatch } = renderRecovery();
+  const { displayPath, match } = renderRecovery();
+  const hasMatch = Boolean(match);
   const stage = document.querySelector('[data-room-stage]');
   const controls = document.querySelector('[data-room-controls]');
   const viewport = stage.querySelector('.crt-screen-viewport');
@@ -61,6 +56,7 @@ function initPage() {
   const glassDialogue = document.querySelector('[data-crt-dialogue-slot]');
   const recoveryStatus = document.querySelector('[data-recovery-status]');
   const readableToggle = document.querySelector('[data-readable-toggle]');
+  const storyCard = panel.querySelector('[data-story-card]');
   // The CRT remains usable below these sizes through the same controls in the safety mount.
   const terminalFits = window.matchMedia('(min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine)');
   const dialogueFits = window.matchMedia('(min-width: 390px) and (min-height: 600px) and (orientation: portrait)');
@@ -82,8 +78,6 @@ function initPage() {
   const lighting = initRoomLighting(stage, { lampButton: lampBtns, eventRoot: page });
   const floppy = initFloppy(stage, { eventRoot: page }); // ready for Stage 3; its triggers stay hidden
 
-  let step = 0;
-  let mode = 'opening';
   let readable = false;
   let resumeExpression = opening;
   details.open = false;
@@ -92,8 +86,10 @@ function initPage() {
   function renderDisplay() {
     const on = stage.dataset.monitor === 'on';
     const inGlass = on && terminalFits.matches && !readable;
-    const talking = on && mode === 'conversation';
-    const separateGlassLine = talking && !inGlass && dialogueFits.matches && !readable;
+    const { view } = story; // opening | buddy | takeover
+    const talking = on && view !== 'opening';
+    const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover' }[view];
+    const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
     const panelMount = inGlass ? screenMount : safetyMount;
     const lineMount = separateGlassLine ? glassDialogue : panel;
     const focused = panel.contains(document.activeElement) ? document.activeElement : null;
@@ -102,19 +98,39 @@ function initPage() {
     if (dialogueLine.parentElement !== lineMount) lineMount.prepend(dialogueLine);
 
     stage.dataset.crtMode = on ? mode : 'standby';
+    stage.dataset.storyScene = story.scene;
+    stage.dataset.signal = story.signal;
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
     details.hidden = inGlass;
-    suggestions.hidden = !hasMatch || (talking && !readable);
-    talkBtn.hidden = !on;
-    dialogueLine.hidden = !talking;
+    suggestions.hidden = !hasMatch || (talking && !readable && !story.showRealRoute);
+    talkBtn.hidden = !on || !story.hasChoice;
+    dialogueLine.hidden = !(on && view === 'buddy');
+    storyCard.hidden = !on || !storyCard.dataset.card;
     readableToggle.hidden = !(on && (terminalFits.matches || dialogueFits.matches));
     readableToggle.setAttribute('aria-pressed', String(readable));
     if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
-      (focused.closest('[hidden]') ? homeLink : focused).focus();
+      // A story choice that disappears hands focus to the next choice, never to Home (no accidental exit).
+      const storyControl = focused === talkBtn || storyCard.contains(focused);
+      (focused.closest('[hidden]') ? (storyControl ? (talkBtn.hidden ? panel : talkBtn) : homeLink) : focused).focus();
     }
   }
+
+  const story = initStory({
+    buddy,
+    lighting,
+    setLed: (state) => { led.dataset.powerState = state; },
+    talkBtn,
+    cardEl: storyCard,
+    liveEl: document.querySelector('[data-buddy-live]'),
+    requestedPath: displayPath,
+    match,
+    typewriter: () => terminalFits.matches && !readable,
+    monitorOn: () => stage.dataset.monitor === 'on',
+    render: renderDisplay,
+    openingExpression: opening,
+  });
 
   const setMonitor = (on) => {
     if (on === (stage.dataset.monitor === 'on')) return;
@@ -125,9 +141,10 @@ function initPage() {
       buddy.sleep();
     }
     stage.dataset.monitor = on ? 'on' : 'standby';
-    led.dataset.powerState = on ? 'normal' : 'standby';
+    if (!on) led.dataset.powerState = 'standby';
     viewport.dataset.crtActive = String(on);
     for (const button of powerBtns) button.setAttribute('aria-pressed', String(on));
+    story.onMonitor(on); // pauses story timers in standby; restores the scene LED on power-on
     renderDisplay();
     if (on) buddy.wake({ to: resumeExpression });
   };
@@ -139,28 +156,15 @@ function initPage() {
     renderDisplay();
   });
 
-  // Completing a line is presentation only. Each new beat emits the existing story event once.
-  talkBtn.addEventListener('click', () => {
-    if (stage.dataset.monitor !== 'on') return;
-    if (buddy.speaking) { buddy.stopSpeaking(); return; }
-    const beat = INTRO_BEATS[step % INTRO_BEATS.length];
-    const beatNumber = ++step;
-    mode = 'conversation';
-    resumeExpression = beat.expression;
-    renderDisplay();
-    const line = buddy.speak(beat.dialogue, { expression: beat.expression, typewriter: terminalFits.matches && !readable });
-    talkBtn.textContent = buddy.speaking ? 'Finish line' : beat.buttonLabel;
-    line.then(() => {
-      if (step === beatNumber) talkBtn.textContent = beat.buttonLabel;
-    });
-    window.dispatchEvent(new CustomEvent('buddy:stay-requested', { detail: { step, requestedPath: displayPath } }));
-  });
+  // The story owns narrative state. A click completes a typing line first, then advances one beat.
+  talkBtn.addEventListener('click', () => story.advance());
 
   for (const el of [...powerBtns, ...lampBtns]) el.hidden = false;
   renderDisplay();
 
   window.BUDDY_STAGE1 = buddy; // character controller (tests + Stage 2 story controller)
   window.BUDDY_ROOM = Object.freeze({ lighting, floppy, setMonitor });
+  window.BUDDY_STORY = story; // narrative state + Stage 3 integration point (docs/ARCHITECTURE.md §7)
 }
 
 try {

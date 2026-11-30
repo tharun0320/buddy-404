@@ -53,7 +53,7 @@ Pure static multi-page architecture using semantic HTML5, modular CSS3, Vanilla 
 | `site/assets/js/main.js` | Bootstraps `404.html`, reads `window.location.pathname` (excluding search/hash), renders untrusted path text strictly via `textContent`, displays confident route suggestions or honest fallback copy. |
 
 ### Future Module Plan (Only Created in Their Respective Stages)
-- Stage 2: `story.js` (dialogue state machine, Evergreen intrusion view, opt-in trace timer, Decision A/stay)
+- Stage 2: `story.js` (implemented — see §7)
 - Stage 3: `floppy.js` (1,440 KB validator, `REASON.TXT` generator with `arrival - 1s` timestamp, endings A–D, `localStorage` + `?fresh=1` reset)
 - Stage 4: `defrag.js`, `modem.js`, `audio.js` (Web Audio API + permanent mute), `terminal.js` (5 commands), expanded `i18n.js` (`en`/`ta`/`hi`).
 
@@ -80,3 +80,33 @@ Pure static multi-page architecture using semantic HTML5, modular CSS3, Vanilla 
 The existing recovery panel now holds a native `details` element. It starts open in static HTML and collapses after successful initialization. The desktop CRT keeps it hidden and Readable view moves the same panel outside and opens it. The outside layout also gives touch and standby users a native summary. If a responsive move hides a focused detail, focus returns to the one Home link. The existing conservative matcher still supplies the ranked results. The opening presents its first result with one concise link label.
 
 The opening, conversation and standby use the same mounts and five existing event contracts. Conversation keeps the single active line and hides the suggestion in the primary view. A later story controller can use these mounts for an Evergreen interruption, a dedicated floppy file utility, a focused `REASON.TXT` log and minimal ending presentations.
+
+## 7. Stage 2 story controller (`site/assets/js/story.js`)
+
+**One authority.** `initStory()` holds the only narrative state (`scene`, `beat`, `step`) and the only dialogue source (`SCRIPT`). Buddy's face and dialogue (`initBuddy`), lighting (`setMood`) and the LED are called, never duplicated. `main.js` still does the mounting: `renderDisplay()` reads `story.view` and publishes `data-crt-mode` (`opening | conversation | takeover | standby`), `data-story-scene` and `data-signal` on `#room-stage`.
+
+| Scene | Beats | Mood / LED | Advances by |
+| :--- | :--- | :--- | :--- |
+| `opening` | Stage 1O.1 recovery | warm / normal | Stay with Buddy |
+| `conversation` | 3 approved + 2 new (the last is cut off) | warm / normal | talk choice; the cut-off line waits for the trace gate |
+| `disturbance` | Buddy line + Evergreen notice | dim / standby | talk choice |
+| `evergreen` | takeover card | sterile / normal | talk choice |
+| `fabricated` | fake page + real suggestion | sterile / normal | fake control **or** talk choice (no reading timer) |
+| `warning` | 2 Buddy beats + real suggestion | dim / standby | talk choice |
+| `removal` | Evergreen log, 2 Buddy beats | sterile / error | talk choice |
+| `confession` | 2 frozen lines | sterile / error | talk choice |
+| `decision` | plea; Return home (real link) or Help Buddy | sterile / error | Help Buddy (600 ms guard) or Home |
+| `rescue-ready` | acceptance line, no further choice | dim / error | Stage 3 |
+
+- **Transitions.** `TRANSITIONS` lists the only allowed next scene. `go()` throws on anything else, except `reset()` back to `opening`.
+- **Timeline.** `arrival = Date.now()` at init (local clock, memory only); `intervention = arrival - 1000`; `traceComplete = arrival + 20000`. The disturbance fires at `max(traceComplete, cut-off line done + 1200 ms)`.
+- **Timers.** Every story timer captures the generation token (`gen`); any transition, reset or destroy bumps it and clears the set. Standby and a hidden tab cancel the pending interruption; power-on or visibility re-arms it (at least 1.2 s later). The flip clock is not involved.
+- **Input safety.** A click while a line types completes it (no skip). Switching the glass between dark Buddy and light Evergreen holds the next choice for 500 ms (at most 2 luminance flips per second); the decision holds 600 ms. A replaced Evergreen control hands focus to the talk choice (or the panel), never to Home.
+- **Fictional content.** Evergreen cards are built with `textContent`. The fake control is a `<button>` with no navigation, network or storage. Real navigation stays the allowlisted Home and suggestion links.
+- **Events.** `buddy:stay-requested` keeps its `{ step, requestedPath }` payload, once per visitor-chosen beat. New: `buddy:story-scene` on `window` with `{ scene, previous, requestedPath, timeline }`.
+
+### Stage 3 integration contract
+
+- Listen for `buddy:story-scene` with `detail.scene === 'rescue-ready'`, or read `window.BUDDY_STORY.getState()`. `detail.timeline.intervention` is the `REASON.TXT` timestamp.
+- Add rescue scenes to `SCRIPT` and `TRANSITIONS` after `rescue-ready` (today `null`) and give `rescue-ready` a choice that enters them. Keep the floppy, `REASON.TXT` and endings in their own module; the story only calls it.
+- Ending A: Home activation while `getState().attackActive` is true. `BUDDY_STORY.reset()` is the replay and `?fresh=1` hook. Stage 2 stores nothing.

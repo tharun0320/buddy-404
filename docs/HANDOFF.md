@@ -1,4 +1,17 @@
-# HANDOFF.md — Stage 1O.1 → Stage 2
+# HANDOFF.md — Stage 2 → Stage 3
+
+**Stage 2 ready for story approval.** Built on `b131aff` (146 tests). Final suite **163 passed**. Stage 3 has not started and needs separate authorization.
+
+- **Story.** Opening (unchanged) → five-beat conversation → trace-gated disturbance → Evergreen takeover → fabricated page (`/pricng`: FREE PLAN at $49/month beside the real Pricing link) → Buddy's warning → removal log → unfinished confession → Return home or Help Buddy → stable `rescue-ready`.
+- **Files.** New: `site/assets/js/story.js`, `site/assets/css/story.css`, `tests/stage2.spec.js`, `references/analysis/stage2/`. Changed: `site/404.html` (story card, takeover screen, stylesheet link) and `site/assets/js/main.js` (the intro moved into the story; mounting reads `story.view`).
+- **Preview.** `py -3 preview.py --port 4040`, then [http://127.0.0.1:4040/pricng](http://127.0.0.1:4040/pricng). The takeover needs 20 s after arrival.
+- **Stage 3 starts at** the [ARCHITECTURE §7 contract](ARCHITECTURE.md#stage-3-integration-contract): `buddy:story-scene` (`rescue-ready`), `BUDDY_STORY.getState()`, `timeline.intervention`, `attackActive`, `reset()`.
+- **Preserve.** Locked artwork hashes, the five `buddy:*` events, the single recovery panel, the 20 s gate, the no-storage rule for early leavers, and the reserved Stage 3 reveal.
+- [QA §21](QA-REPORT.md#21-stage-2-story-evergreen-takeover-and-decision), [ADR-028](DECISIONS.md#adr-028--stage-2-story-is-one-table-driven-controller-over-the-existing-crt), [STORY §6](STORY.md#6-stage-2-implementation-notes-documented-additions-no-frozen-rule-changed).
+
+---
+
+## Stage 1O.1 historical handoff
 
 **Stage 1O.1 ready for visual approval.** The owner accepted the Stage 1O in-monitor architecture and requested a quieter opening that puts Buddy first. The Stage 1O.1 presentation awaits visual approval. Stage 2 requires separate authorization.
 

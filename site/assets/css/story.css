@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Stage 2 — Buddy's story inside the existing CRT.
+   Buddy keeps the phosphor world. Evergreen appears only inside the curved glass (or in the
+   readable panel below it) as a sterile light surface with precise sans typography.
+   No flashing: every change is a steady state, and reduced motion removes the fades.
+   ========================================================================== */
+
+.buddy-display { --eg-paper: #eceeea; --eg-ink: #17201b; --eg-muted: #4b5850; --eg-accent: #24503f; --eg-line: #c4cbc5; }
+.story-card { --eg-paper: #eceeea; --eg-ink: #17201b; --eg-muted: #4b5850; --eg-accent: #24503f; --eg-line: #c4cbc5; }
+
+/* ---- the sterile screen Evergreen paints over the glass (decorative) ---- */
+.crt-takeover {
+  position: absolute;
+  left: calc(378 / 1024 * 100%);
+  top: calc(137 / 576 * 100%);
+  width: calc(292 / 1024 * 100%);
+  height: calc(217 / 576 * 100%);
+  display: none;
+  place-items: center;
+  background: radial-gradient(ellipse 80% 70% at 50% 42%, #f3f4f1 0%, #e2e6e1 70%, #cfd5cf 100%);
+  font: 600 calc(18 * var(--mpx)) / 1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: calc(1.5 * var(--mpx));
+  text-transform: lowercase;
+  color: #6c7a72;
+}
+#room-stage[data-crt-mode="takeover"] .crt-takeover { display: grid; animation: eg-settle 600ms ease-out; }
+#room-stage[data-crt-mode="takeover"][data-terminal-placement="screen"] .crt-takeover span { visibility: hidden; }
+#room-stage[data-crt-mode="takeover"] .buddy-display__face,
+#room-stage[data-crt-mode="takeover"] .buddy-display__prompt { visibility: hidden; }
+#room-stage[data-crt-mode="takeover"] .buddy-display__headline { clip-path: inset(50%); }
+@keyframes eg-settle { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Evergreen card shared typography ---- */
+.story-card { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--eg-ink); text-align: left; }
+.story-card p { margin: 0; }
+.story-card .eg-brand { font-weight: 600; letter-spacing: 0.08em; text-transform: lowercase; color: var(--eg-accent); }
+.story-card .eg-title { font-weight: 600; }
+.story-card .eg-note { color: var(--eg-muted); }
+.story-card .eg-address { display: flex; justify-content: space-between; gap: 0.6em; border: 1px solid var(--eg-line); border-radius: 999px; padding: 0.15em 0.7em; color: var(--eg-muted); }
+.story-card .eg-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.story-card .eg-found { flex: none; color: #1f6b43; font-weight: 600; }
+.story-card .eg-plan { font-weight: 600; letter-spacing: 0.12em; color: var(--eg-accent); }
+.story-card .eg-price { font-weight: 600; font-size: 1.6em; line-height: 1.1; }
+.story-card .eg-cta {
+  justify-self: start;
+  border: 0;
+  border-radius: 4px;
+  background: var(--eg-accent);
+  color: #fff;
+  font: 600 1em/1.2 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.story-card .eg-cta:hover { background: #163a2c; }
+.story-card .eg-cta:focus-visible { outline: 2px solid #0b5cab; outline-offset: 2px; }
+.story-card .eg-log { margin: 0; padding: 0; list-style: none; font-family: ui-monospace, Consolas, "Courier New", monospace; }
+.story-card .eg-log li { display: grid; grid-template-columns: 8.5ch 1fr; gap: 0.6ch; }
+.story-card .eg-time { color: var(--eg-muted); }
+
+/* ---- inside the glass (desktop default) ---- */
+.crt-interface .story-card { display: grid; gap: calc(3 * var(--mpx)); justify-self: stretch; font-size: max(11px, calc(10 * var(--mpx))); line-height: 1.2; }
+.crt-interface .story-card .eg-brand { font-size: max(10px, calc(8 * var(--mpx))); }
+.crt-interface .story-card .eg-title { font-size: max(12px, calc(12.5 * var(--mpx))); }
+.crt-interface .story-card .eg-note { font-size: max(10px, calc(7.5 * var(--mpx))); }
+.crt-interface .story-card .eg-cta { padding: calc(3 * var(--mpx)) calc(7 * var(--mpx)); }
+.crt-interface .story-card .eg-log { font-size: max(10px, calc(8.5 * var(--mpx))); }
+/* the notice is a small sterile toast that cuts into Buddy's phosphor screen */
+.crt-interface .story-card[data-card="notice"] {
+  padding: calc(4 * var(--mpx)) calc(6 * var(--mpx));
+  border-radius: calc(2 * var(--mpx));
+  background: var(--eg-paper);
+  box-shadow: 0 calc(1 * var(--mpx)) calc(4 * var(--mpx)) rgba(0, 0, 0, 0.45);
+  animation: eg-settle 900ms ease-out;
+}
+[data-crt-mode="takeover"] .crt-interface { top: calc(151 / 576 * 100%); left: calc(399 / 1024 * 100%); width: calc(250 / 1024 * 100%); }
+[data-crt-mode="takeover"] .crt-interface .recovery { justify-items: stretch; gap: calc(6 * var(--mpx)); }
+[data-crt-mode="takeover"] .crt-interface .recovery__actions { justify-content: flex-start; }
+[data-crt-mode="takeover"] .crt-interface :is(.rec-btn, .suggestion-link) {
+  font: 600 max(11px, calc(9.5 * var(--mpx))) / 1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--eg-ink);
+}
+[data-crt-mode="takeover"] .crt-interface .rec-btn { min-height: calc(17 * var(--mpx)); border-color: #9aa59e; background: #fff; border-radius: 3px; }
+[data-crt-mode="takeover"] .crt-interface :is(a, button):is(:hover, :focus-visible) { color: var(--eg-ink); background: #dfe7e2; }
+[data-crt-mode="takeover"] .crt-interface .story-card .eg-cta:is(:hover, :focus-visible) { color: #fff; background: #163a2c; }
+/* the genuine route stays distinct from Evergreen's controls: Buddy's phosphor on a dark plate */
+[data-crt-mode="takeover"] .crt-interface .suggestion-link { justify-self: start; padding: calc(3 * var(--mpx)) calc(5 * var(--mpx)); color: var(--phosphor-head); background: #101a0d; border: 1px solid #526946; text-decoration: underline; }
+[data-crt-mode="takeover"] .crt-interface .suggestion-link::before { content: "Real page:\00a0"; text-decoration: none; }
+[data-crt-mode="takeover"] .crt-interface .suggestion-link:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
+
+/* talk button while Buddy is cut off mid-line */
+.rec-btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+
+/* Buddy's weakening signal: a steady offset ghost and wider tracking, never a flicker */
+[data-signal="weak"] .recovery__dialogue { text-shadow: 0.12em 0 0 rgba(150, 226, 126, 0.28); letter-spacing: 0.02em; }
+[data-signal="weaker"] .recovery__dialogue { text-shadow: 0.18em 0 0 rgba(150, 226, 126, 0.3), -0.1em 0.04em 0 rgba(150, 226, 126, 0.18); letter-spacing: 0.05em; opacity: 0.86; }
+
+/* ---- below the glass: mobile, standby-safe and Readable view ---- */
+.safety .story-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--eg-paper);
+  font-size: 16px;
+  line-height: 1.35;
+}
+.safety .story-card .eg-brand { font-size: 13px; }
+.safety .story-card .eg-title { font-size: 17px; }
+.safety .story-card .eg-note { font-size: 13px; }
+.safety .story-card .eg-cta { min-height: 44px; padding: 0 16px; }
+.safety .story-card .eg-log { font-size: 14px; }
+.safety .recovery:has([data-card="fake"]) .suggestion-link::before { content: "Real page:\00a0"; }
+
+@media (prefers-reduced-motion: reduce) {
+  #room-stage[data-crt-mode="takeover"] .crt-takeover,
+  .crt-interface .story-card[data-card="notice"] { animation: none; }
+}

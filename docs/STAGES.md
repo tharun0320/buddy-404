@@ -46,6 +46,7 @@ The owner authorized a refinement of the unified CRT. Promote Buddy and the imme
   - Implement Evergreen intrusion sequence (lighting shift to sterile 2094 contrast) and critical choice: **Return home during attack** (flags Ending A eligibility) vs **Stay and rescue Buddy**.
 - **Dependencies:** Stage 1 approved.
 - **Acceptance Criteria:** State transitions deterministic, keyboard-accessible, early departures before attack never trigger Ending A.
+- **Status:** implemented on `b131aff` — `story.js` state machine, 20 s trace gate, Evergreen takeover, fabricated page, warning, removal, confession, decision and a stable `rescue-ready` boundary. Awaiting story approval. [QA](QA-REPORT.md#21-stage-2-story-evergreen-takeover-and-decision), [Stage 3 contract](ARCHITECTURE.md#stage-3-integration-contract).
 
 ---
 
