@@ -115,8 +115,13 @@ body {
 /* The safety mount is also the progressively enhanced page's static home. */
 .safety {
   grid-row: 2;
-  padding: 0 max(16px, calc((100% - 1180px) / 2));
+  padding: 0 16px;
   background: var(--panel);
+}
+.safety > [data-safety-mount],
+.safety > .recovery__room-controls {
+  max-width: 1180px;
+  margin-inline: auto;
 }
 .safety:has(.recovery) { padding-block: 10px; }
 .safety .recovery { display: grid; gap: 8px; }
@@ -224,6 +229,7 @@ body {
   .safety:has(.recovery__status:not([hidden])):not(:has(.recovery__details[open])):has(.readable-toggle[aria-pressed="false"]) {
     padding-block: 0;
     display: flex; align-items: center; gap: 12px; /* recovery and the tools share one 30px row */
+    [data-safety-mount] { margin-inline: 0; }
     .safety__tools { margin-inline-start: auto; }
     .recovery { display: flex; align-items: center; gap: 12px; min-height: 30px; }
     .rec-btn, .suggestion-link { min-height: 26px; }
