@@ -141,17 +141,21 @@ test.describe('Stage 5.2 desktop visual parity across EN / TA / HI', () => {
   }
 
   test('Readable view stays an independent accessibility toggle in Tamil and Hindi', async ({ page }) => {
-    await open(page, '/pricng?fresh', { size: [1366, 768] });
+    await open(page, '/pricng?fresh', { size: [390, 844] });
+    await page.locator('[data-settings-toggle]').click();
     await selectLang(page, 'ta');
+    await talk(page).click();
     const toggle = page.locator('[data-readable-toggle]');
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.crt-screen-viewport #recovery')).toHaveCount(1);
+    await expect(page.locator('[data-crt-dialogue-slot] [data-buddy-dialogue]')).toBeVisible();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-safety-mount] #recovery')).toHaveCount(1);
+    await expect(page.locator('[data-safety-mount] [data-buddy-dialogue]')).toBeVisible();
+    await selectLang(page, 'hi');
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.locator('.crt-screen-viewport #recovery')).toHaveCount(1);
+    await expect(page.locator('[data-crt-dialogue-slot] [data-buddy-dialogue]')).toBeVisible();
   });
 });
 

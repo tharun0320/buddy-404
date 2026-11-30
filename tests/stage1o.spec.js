@@ -23,13 +23,13 @@ test('opening keeps Return home and discloses the pathname in Readable view with
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(glass.getByRole('link', { name: 'Return home' })).toBeFocused();
-  const readable = page.getByRole('button', { name: 'Readable view' });
-  await readable.click();
-  const outside = page.locator('[data-safety-mount]');
-  await expect(outside.locator('[data-requested-path]')).toHaveText('/pricng');
-  await expect(outside.locator('[data-requested-path]')).toBeVisible();
-  await expect(outside.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
-  await readable.click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-settings-toggle]').click();
+  await page.getByRole('button', { name: 'Readable view' }).click();
+  await expect(page.locator('[data-mobile-settings] [data-requested-path]')).toHaveText('/pricng');
+  await expect(page.locator('[data-mobile-settings] [data-requested-path]')).toBeVisible();
+  await expect(page.locator('[data-safety-mount]').locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
+  await page.setViewportSize({ width: 1366, height: 768 });
   const home = glass.getByRole('link', { name: 'Return home' });
   const [result] = await Promise.all([page.waitForNavigation(), home.click()]);
   expect(result.status()).toBe(200);
@@ -101,21 +101,29 @@ test('the same focused Home and dialogue survive responsive and readable view mo
     await expect.poll(() => dialogue.evaluate((el) => Boolean(el.closest('.crt-screen-viewport')))).toBe(dialogueInGlass);
     await expect(home).toHaveCount(1);
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-settings-toggle]').click();
   const toggle = page.getByRole('button', { name: 'Readable view' });
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-safety-mount] [data-buddy-dialogue]')).toHaveText(intro[0][1]);
-  await toggle.click();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(page.locator('[data-readable-toggle]')).toBeHidden();
   await expect(page.locator('[data-crt-interface] [data-buddy-dialogue]')).toHaveText(intro[0][1]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await toggle.click();
+  await expect(page.locator('[data-crt-dialogue-slot] [data-buddy-dialogue]')).toHaveText(intro[0][1]);
 });
 
 test('long missing paths stay intact in readable view and recovery stays real', async ({ page }) => {
-  await page.setViewportSize({ width: 1024, height: 576 });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/%ZZ/' + 'longsegment-'.repeat(40) + '?audit=secret#hidden');
   await expect(page.locator('[data-suggestions] a')).toHaveCount(0);
   const toggle = page.getByRole('button', { name: 'Readable view' });
+  await page.locator('[data-settings-toggle]').click();
   await toggle.click({ timeout: 2000 });
-  const requested = page.locator('[data-safety-mount] [data-requested-path]');
+  const requested = page.locator('[data-mobile-settings] [data-requested-path]');
   await expect(requested).toHaveText(/^\/%ZZ\/longsegment-.*…$/);
   expect((await requested.textContent()).length).toBe(120);
   expect(await requested.evaluate((el) => el.getBoundingClientRect().right <= el.parentElement.getBoundingClientRect().right)).toBe(true);

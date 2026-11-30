@@ -127,7 +127,7 @@ function initPage() {
   const lighting = initRoomLighting(stage, { lampButton: lampBtns, eventRoot: page });
   const floppy = initFloppy(stage, { eventRoot: page }); // lifted by the Stage 3 rescue
 
-  let readable = false;
+  let mobileReadable = false;
   let settingsOpen = false;
   let resumeExpression = opening;
   details.open = false;
@@ -141,6 +141,8 @@ function initPage() {
   /** The physical glass stays mounted across English, Tamil, and Hindi. */
   function renderDisplay() {
     const on = stage.dataset.monitor === 'on';
+    const isMobile = mobileLayout.matches;
+    const readable = isMobile && mobileReadable;
     const inGlass = on && terminalFits.matches && !readable;
     const { view } = story; // opening | buddy | takeover | utility
     const talking = on && view !== 'opening';
@@ -148,7 +150,6 @@ function initPage() {
     const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
     const panelMount = inGlass ? screenMount : safetyMount;
     const lineMount = storyCard.querySelector('[data-story-dialogue]') ?? (separateGlassLine ? glassDialogue : panel);
-    const isMobile = mobileLayout.matches;
     const detailsMount = isMobile ? settingsDetailsSlot : panel;
     const focused = (panel.contains(document.activeElement) || mobileSettings.contains(document.activeElement)) ? document.activeElement : null;
 
@@ -193,7 +194,7 @@ function initPage() {
     storyCard.hidden = !on || !storyCard.dataset.card || Boolean(side);
     sideSlot.hidden = !on || !side;
     langNote.hidden = true; // Complete story localization removes the English-only notice.
-    readableToggle.hidden = !(on && (terminalFits.matches || dialogueFits.matches));
+    readableToggle.hidden = !(on && isMobile);
     readableToggle.setAttribute('aria-pressed', String(readable));
     syncRoomControlStates();
     if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
@@ -213,7 +214,7 @@ function initPage() {
     liveEl: document.querySelector('[data-buddy-live]'),
     requestedPath: displayPath,
     match,
-    typewriter: () => terminalFits.matches && !readable,
+    typewriter: () => terminalFits.matches,
     monitorOn: () => stage.dataset.monitor === 'on' && !side, // an open side panel pauses the story like standby
     render: renderDisplay,
     openingExpression: opening,
@@ -349,8 +350,8 @@ function initPage() {
     }
   });
   readableToggle.addEventListener('click', () => {
-    readable = !readable;
-    details.open = readable;
+    mobileReadable = !mobileReadable;
+    details.open = mobileReadable;
     renderDisplay();
   });
 

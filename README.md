@@ -19,7 +19,7 @@ Stay to talk with him, inspect the hardware on his desk, and decide what happens
 - **Four endings with revisit memory:** Every playthrough resolves to one of four endings stored only in local browser storage (`buddy404.outcome`), resettable at any time via `?fresh`, **Replay story**, or `RESET BUDDY`.
 - **Full localization with visual parity:** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) render inside the same CRT and room layout using self-hosted SIL OFL 1.1 fonts (Tamil and Hindi dialogue are AI-assisted drafts awaiting native-speaker review).
 - **Opt-in 1995 hardware audio:** Starts silent on every visit with a permanent mute control; combines 18 lazy-loaded CC0 1.0 mechanical hardware recordings (`77.1 KiB` total) with original Web Audio synthesis.
-- **Accessibility & responsive layout:** Full keyboard navigation, `aria-live` updates, independent **Readable view**, `prefers-reduced-motion` support, and a compact monochrome mobile hardware toolbar + collapsible Settings panel (`320px`–`2560px`).
+- **Accessibility & responsive layout:** Full keyboard navigation, `aria-live` updates, **Readable view** in mobile Settings, `prefers-reduced-motion` support, and a compact monochrome mobile hardware toolbar + collapsible Settings panel (`320px`–`2560px`).
 
 ## Tech Stack
 

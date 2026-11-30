@@ -275,10 +275,13 @@ test('responsive moves keep one story state, readable cards and 44 px mobile con
       await expect(page.locator('.crt-takeover')).toBeVisible();
     }
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('[data-settings-toggle]').click();
   const readable = page.getByRole('button', { name: 'Readable view' });
   await readable.click();
   await expect(page.locator('[data-safety-mount] [data-story-card]')).toContainText('$49/month');
-  await readable.click();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(page.locator('[data-readable-toggle]')).toBeHidden();
   await expect(page.locator('[data-crt-interface] [data-story-card]')).toContainText('$49/month');
 });
 

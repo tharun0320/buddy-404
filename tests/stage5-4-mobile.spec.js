@@ -60,6 +60,7 @@ test.describe('Stage 5.4 mobile interface polish', () => {
       await expect(settingsClose(page)).toBeFocused();
       await expect(page.locator('[data-sound-card]')).toBeVisible();
       await expect(page.locator('[data-lang-select]')).toBeVisible();
+      await expect(settingsPanel(page).getByRole('button', { name: 'Readable view' })).toBeVisible();
       await expect(page.locator('[data-recovery-details]')).toBeVisible();
       const pos = await settingsPanel(page).evaluate((el) => getComputedStyle(el).position);
       expect(pos).not.toBe('fixed');
@@ -121,7 +122,7 @@ test.describe('Stage 5.4 mobile interface polish', () => {
     await expect(page.locator('[data-room-control="terminal"]')).toBeVisible();
   });
 
-  test('desktop layout remains 100% unchanged: toolbar hidden, Settings hidden, 30px bottom-right bar intact', async ({ page }) => {
+  test('desktop bar shows only sound and language with a 16px right inset', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto('/pricng?fresh');
     await page.waitForFunction(() => window.BUDDY_STORY);
@@ -130,7 +131,10 @@ test.describe('Stage 5.4 mobile interface polish', () => {
     await expect(page.locator('.mobile-settings__header')).toBeHidden();
     await expect(page.locator('[data-sound-card]')).toBeVisible();
     await expect(page.locator('[data-lang-select]')).toBeVisible();
-    await expect(page.locator('[data-readable-toggle]')).toBeVisible();
+    await expect(page.locator('[data-readable-toggle]')).toBeHidden();
+    await expect(page.locator('.safety__tools button:visible, .safety__tools select:visible')).toHaveCount(2);
+    const language = await page.locator('[data-lang-select]').boundingBox();
+    expect(1366 - language.x - language.width).toBeCloseTo(16, 0);
     const safety = await page.locator('.safety').boundingBox();
     expect(safety.height).toBeCloseTo(30, 0);
   });

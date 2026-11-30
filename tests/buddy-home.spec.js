@@ -18,7 +18,7 @@ test.describe('Buddy-only root homepage (/) and corporate route removal', () => 
     await expect(page.locator('[data-home-replay]')).toBeHidden();
     await expect(page.locator('[data-sound-card]')).toBeVisible();
     await expect(page.locator('[data-lang-select]')).toBeVisible();
-    await expect(page.locator('[data-readable-toggle]')).toBeVisible();
+    await expect(page.locator('[data-readable-toggle]')).toBeHidden();
     await expect(page.locator('a[href="/about/"], a[href="/pricing/"], a[href="/contact/"]')).toHaveCount(0);
 
     // Language switch keeps the original localized error prompt
