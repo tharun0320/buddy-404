@@ -77,6 +77,11 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
 - **Claude (Anthropic, Claude Opus 5.5 via Claude Code)** wrote `site/assets/js/story.js` (state machine, timeline, Stage 2 dialogue and Evergreen copy), `site/assets/css/story.css`, the `main.js`/`404.html` integration, `tests/stage2.spec.js`, the capture script and the Stage 2 documentation. The three approved introduction lines and the two frozen confession lines are reused verbatim; every other Stage 2 line is new writing by Claude. No artwork, font, audio or third-party asset was added: the Evergreen screens use the visitor's system sans-serif and monospace fonts.
 - **Tools.** Playwright with Microsoft Edge (fake clock, screenshots, keyboard checks), Node.js and curl for HTTP and SHA-256 checks, and the Claude desktop browser pane for live inspection. Superpowers `using-superpowers` and `verification-before-completion` guidance; the `frontend-design` and `web-design-guidelines` rules as written in `docs/DESIGN.md` and `AGENTS.md`.
 
+### Stage 3 — Floppy backup, REASON.TXT and the four endings
+
+- **Claude (Anthropic, Claude Opus 5.5 via Claude Code)** wrote `site/assets/js/backup.js` (capacity, ending resolution, outcome record), `site/assets/js/rescue-cards.js` (backup utility, memory previews, copy log, `REASON.TXT`, ending and returning screens), the Stage 3 extension of `story.js`, `main.js` storage and `?fresh` wiring, the Stage 3 CSS, `tests/stage3.spec.js`, `tests/stage3-logic.spec.js`, the capture script and documentation. The file names, sizes, capacity, the `CONTINUE? [Y/N]` prompt wording and the ending matrix come from the frozen docs; the memory previews, rescue lines and ending lines are new writing by Claude. No artwork, font, audio or third-party asset was added; the existing extracted floppy and desk patch are reused unchanged.
+- **Tools.** Playwright with Microsoft Edge (fake clock, screenshots, keyboard checks), Node.js and curl for HTTP and SHA-256 checks, and the Claude desktop browser pane for live inspection. Superpowers `verification-before-completion` guidance.
+
 ---
 
 ## 2. Open-Source Libraries & Tools

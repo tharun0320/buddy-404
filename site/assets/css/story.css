@@ -31,7 +31,7 @@
 @keyframes eg-settle { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- Evergreen card shared typography ---- */
-.story-card { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--eg-ink); text-align: left; }
+.story-card[data-theme="evergreen"] { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--eg-ink); text-align: left; }
 .story-card p { margin: 0; }
 .story-card .eg-brand { font-weight: 600; letter-spacing: 0.08em; text-transform: lowercase; color: var(--eg-accent); }
 .story-card .eg-title { font-weight: 600; }
@@ -58,7 +58,7 @@
 .story-card .eg-time { color: var(--eg-muted); }
 
 /* ---- inside the glass (desktop default) ---- */
-.crt-interface .story-card { display: grid; gap: calc(3 * var(--mpx)); justify-self: stretch; font-size: max(11px, calc(10 * var(--mpx))); line-height: 1.2; }
+.crt-interface .story-card[data-theme="evergreen"] { display: grid; gap: calc(3 * var(--mpx)); justify-self: stretch; font-size: max(11px, calc(10 * var(--mpx))); line-height: 1.2; }
 .crt-interface .story-card .eg-brand { font-size: max(10px, calc(8 * var(--mpx))); }
 .crt-interface .story-card .eg-title { font-size: max(12px, calc(12.5 * var(--mpx))); }
 .crt-interface .story-card .eg-note { font-size: max(10px, calc(7.5 * var(--mpx))); }
@@ -95,7 +95,7 @@
 [data-signal="weaker"] .recovery__dialogue { text-shadow: 0.18em 0 0 rgba(150, 226, 126, 0.3), -0.1em 0.04em 0 rgba(150, 226, 126, 0.18); letter-spacing: 0.05em; opacity: 0.86; }
 
 /* ---- below the glass: mobile, standby-safe and Readable view ---- */
-.safety .story-card {
+.safety .story-card[data-theme="evergreen"] {
   display: grid;
   gap: 6px;
   padding: 12px 14px;
@@ -115,3 +115,63 @@
   #room-stage[data-crt-mode="takeover"] .crt-takeover,
   .crt-interface .story-card[data-card="notice"] { animation: none; }
 }
+
+/* ==========================================================================
+   Stage 3 — Buddy's rescue screens: DOS-style phosphor utility, REASON.TXT and endings.
+   Same VT323 and phosphor tokens as the opening; no new fonts or artwork.
+   ========================================================================== */
+.story-card[data-theme="buddy"] { color: var(--phosphor-head, #96e27e); font-family: "VT323", "Courier New", monospace; text-align: left; }
+.story-card[data-theme="buddy"] p, .story-card[data-theme="buddy"] pre { margin: 0; }
+.bk { display: grid; gap: 0.25em; }
+.bk-files, .bk-preview { display: grid; gap: 0.2em; }
+.bk-files[hidden], .bk-preview[hidden], .bk [hidden] { display: none; }
+.bk-list { margin: 0; padding: 0; border: 0; display: grid; gap: 0.05em; min-width: 0; }
+.bk-title { padding: 0 0 0.1em; color: #c7f9b6; letter-spacing: 0.03em; }
+.bk-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.45em; }
+.bk-row input { margin: 0; accent-color: #5fb04b; }
+.bk-label { display: flex; justify-content: space-between; gap: 0.6em; cursor: pointer; }
+.bk-size { color: #89c975; }
+.story-card[data-theme="buddy"] button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #526946; background: #151f11; padding: 0 0.4em; }
+.story-card[data-theme="buddy"] button:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
+.story-card[data-theme="buddy"] button:disabled { opacity: 0.5; cursor: not-allowed; }
+.bk-meter { letter-spacing: 0.02em; white-space: pre; overflow: hidden; }
+.bk[data-over="true"] .bk-status, .bk[data-over="true"] .bk-meter { color: #ffcf7a; } /* plus the OVER CAPACITY text */
+.bk-warn { color: #e8d48f; }
+.bk-write, .bk-back { justify-self: start; }
+.bk-body, .bk-reason { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bk-reaction, .bk-returning { color: #c7f9b6; }
+.bk-ending { color: #89c975; letter-spacing: 0.06em; }
+.bk-done { color: #c7f9b6; }
+
+/* In the glass: Buddy steps aside and the utility fills the curved screen. */
+.crt-interface .story-card[data-theme="buddy"] { justify-self: stretch; font-size: max(14px, calc(12 * var(--mpx))); line-height: 1.02; }
+[data-crt-mode="utility"] .crt-interface { top: calc(146 / 576 * 100%); left: calc(396 / 1024 * 100%); width: calc(256 / 1024 * 100%); }
+[data-crt-mode="utility"] .crt-interface .recovery { justify-items: stretch; gap: calc(4 * var(--mpx)); }
+[data-crt-mode="utility"] .crt-interface .recovery__actions { justify-content: flex-start; }
+#room-stage[data-crt-mode="utility"][data-terminal-placement="screen"] .buddy-display__face,
+#room-stage[data-crt-mode="utility"] .buddy-display__prompt,
+#room-stage[data-ghost="true"] .buddy-display__face { visibility: hidden; }
+#room-stage[data-crt-mode="utility"] .buddy-display__headline { clip-path: inset(50%); }
+.crt-interface .bk-row input { width: calc(9 * var(--mpx)); height: calc(9 * var(--mpx)); min-width: 12px; min-height: 12px; }
+.crt-interface .story-card[data-card="reason"] { font-size: max(14px, calc(11.5 * var(--mpx))); }
+.crt-interface .story-card[data-card="returning"] { justify-self: center; text-align: center; }
+
+/* Below the glass (mobile, standby, Readable view): same controls, 44 px targets, larger type. */
+.safety .story-card[data-theme="buddy"] {
+  padding: 10px 12px;
+  border: 1px solid #3c5a33;
+  background: #070b05;
+  font-size: 21px;
+  line-height: 1.1;
+}
+.safety .bk-row { min-height: 44px; }
+.safety .bk-row input { width: 24px; height: 24px; }
+.safety .bk-label { min-height: 44px; align-items: center; flex-wrap: wrap; column-gap: 0.6em; }
+.safety .story-card[data-theme="buddy"] button { min-height: 44px; min-width: 44px; padding: 0 12px; }
+.safety .bk-meter { font-size: 18px; }
+/* Returning visitors in the glass: a slightly smaller face makes room for one line, Home, replay and the real suggestion. */
+#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__face { left: calc(461 / 1024 * 100%); top: calc(146 / 576 * 100%); width: calc(106 / 1024 * 100%); height: calc((106 * 100 / 148) / 576 * 100%); }
+#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__headline { top: calc(224 / 576 * 100%); }
+#room-stage[data-story-scene="returning"][data-terminal-placement="screen"] .buddy-display__prompt { top: calc(250 / 576 * 100%); }
+[data-story-scene="returning"] .crt-interface { top: calc(270 / 576 * 100%); }
+.crt-interface .story-card[data-card="returning"] .bk-ending { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

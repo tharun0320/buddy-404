@@ -110,3 +110,18 @@ The opening, conversation and standby use the same mounts and five existing even
 - Listen for `buddy:story-scene` with `detail.scene === 'rescue-ready'`, or read `window.BUDDY_STORY.getState()`. `detail.timeline.intervention` is the `REASON.TXT` timestamp.
 - Add rescue scenes to `SCRIPT` and `TRANSITIONS` after `rescue-ready` (today `null`) and give `rescue-ready` a choice that enters them. Keep the floppy, `REASON.TXT` and endings in their own module; the story only calls it.
 - Ending A: Home activation while `getState().attackActive` is true. `BUDDY_STORY.reset()` is the replay and `?fresh=1` hook. Stage 2 stores nothing.
+
+## 8. Stage 3 rescue, endings and persistence
+
+- **Modules.** `backup.js` is pure (no DOM): `FILES`, `CAPACITY_KB`, `assess()`, `resolveEnding()`, and the never-throwing `readOutcome / writeOutcome / clearOutcome` for `buddy404.outcome`. `rescue-cards.js` builds the phosphor screens with `textContent`. `story.js` stays the only scene authority.
+- **Scenes added.** `rescue-ready → rescue → backup → copying → revelation → ending-b | ending-c | ending-d`; endings and `returning` go back to `opening` only through replay. `rescue → backup` happens only on `buddy:floppy-requested` (the hotspot and mobile control dispatch it through `room-hotspots.js`; the CRT action dispatches the same event with the same detail). `backup → copying` only through a valid, once-only WRITE BACKUP. `revelation` resolves its next scene from the frozen selection.
+- **Views.** `data-crt-mode="utility"` gives Buddy's DOS screens the glass (face steps aside on desktop); `data-ghost` hides the face for Ending D and returning A/D. The utility lives in the shared recovery panel, so mobile, standby and Readable view show the same controls below the glass.
+- **Timers.** The copy uses the story's token-guarded timers (450 ms per file; instant with reduced motion). Standby or a hidden tab settles the copy to complete; the next step still needs a click. REASON.TXT and the endings never advance by time.
+- **Ending A** is `story.onDeparture()`, called from a click listener on the recovery panel for plain activations of real links while `getState().attackActive`.
+- **Public API.** `window.BUDDY_STORY`: `getState()` (adds `selection`, `committed`, `copyDone`, `ending`, `traceCompletedAt`), `reset()` (opening, keeps storage), `replay()` (clears `buddy404.outcome`, then opening).
+
+### Stage 4 integration points
+
+- Terminal `RESET BUDDY` → `window.BUDDY_STORY.replay()`. `HOME` → a real link to `/` (counts as a departure during the attack).
+- Defrag and modem games can be inserted as scenes between `rescue` and `backup` in `TRANSITIONS`; the main story must keep working without them. The keyboard and telephone hotspots remain hidden until those features exist.
+- `DIALUP.WAV` preview says "SOUND NOT AVAILABLE"; Stage 4 audio may add playback behind the permanent mute control.

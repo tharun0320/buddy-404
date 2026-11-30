@@ -8,6 +8,22 @@ import { initRoomHotspots } from './room-hotspots.js';
 import { initRoomLighting } from './room-lighting.js';
 import { initFloppy } from './floppy.js';
 import { initStory } from './story.js';
+import { readOutcome, clearOutcome } from './backup.js';
+
+/** localStorage can be missing or throw (privacy modes); the story then simply does not persist. */
+function getStorage() {
+  try { return window.localStorage; } catch { return null; }
+}
+
+/** ?fresh resets only Buddy's own record, once, then leaves the address as it was without it. */
+function takeFreshParam(storage) {
+  const params = new URLSearchParams(window.location.search);
+  if (!params.has('fresh')) return;
+  clearOutcome(storage);
+  params.delete('fresh');
+  const query = params.toString();
+  try { history.replaceState(history.state, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash); } catch { /* keep going */ }
+}
 
 /** Requested path + conservative suggestions (textContent only; allowlisted routes only). */
 function renderRecovery() {
@@ -57,6 +73,11 @@ function initPage() {
   const recoveryStatus = document.querySelector('[data-recovery-status]');
   const readableToggle = document.querySelector('[data-readable-toggle]');
   const storyCard = panel.querySelector('[data-story-card]');
+  // The floppy can be chosen only while the rescue asks for it (desktop hotspot or mobile room control).
+  const floppyControls = [controls.querySelector('.room-hotspot--floppy'), document.querySelector('[data-room-control="floppy"]')];
+  const storage = getStorage();
+  takeFreshParam(storage);
+  const outcome = readOutcome(storage);
   // The CRT remains usable below these sizes through the same controls in the safety mount.
   const terminalFits = window.matchMedia('(min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine)');
   const dialogueFits = window.matchMedia('(min-width: 390px) and (min-height: 600px) and (orientation: portrait)');
@@ -76,7 +97,7 @@ function initPage() {
   // Hotspot events come from the control stage or the mobile room controls; both live in main.page.
   initRoomHotspots(page);
   const lighting = initRoomLighting(stage, { lampButton: lampBtns, eventRoot: page });
-  const floppy = initFloppy(stage, { eventRoot: page }); // ready for Stage 3; its triggers stay hidden
+  const floppy = initFloppy(stage, { eventRoot: page }); // lifted by the Stage 3 rescue
 
   let readable = false;
   let resumeExpression = opening;
@@ -86,9 +107,9 @@ function initPage() {
   function renderDisplay() {
     const on = stage.dataset.monitor === 'on';
     const inGlass = on && terminalFits.matches && !readable;
-    const { view } = story; // opening | buddy | takeover
+    const { view } = story; // opening | buddy | takeover | utility
     const talking = on && view !== 'opening';
-    const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover' }[view];
+    const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover', utility: 'utility' }[view];
     const separateGlassLine = on && view === 'buddy' && !inGlass && dialogueFits.matches && !readable;
     const panelMount = inGlass ? screenMount : safetyMount;
     const lineMount = separateGlassLine ? glassDialogue : panel;
@@ -100,6 +121,8 @@ function initPage() {
     stage.dataset.crtMode = on ? mode : 'standby';
     stage.dataset.storyScene = story.scene;
     stage.dataset.signal = story.signal;
+    stage.dataset.ghost = String(story.ghost); // Ending D / returning A and D: no face on the glass
+    for (const control of floppyControls) control.hidden = !(on && story.floppyActive);
     stage.dataset.terminalPlacement = inGlass ? 'screen' : 'outside';
     stage.dataset.dialoguePlacement = inGlass || separateGlassLine ? 'screen' : 'outside';
     recoveryStatus.hidden = on;
@@ -130,6 +153,10 @@ function initPage() {
     monitorOn: () => stage.dataset.monitor === 'on',
     render: renderDisplay,
     openingExpression: opening,
+    floppy,
+    eventRoot: page,
+    storage,
+    outcome,
   });
 
   const setMonitor = (on) => {
@@ -157,9 +184,16 @@ function initPage() {
   });
 
   // The story owns narrative state. A click completes a typing line first, then advances one beat.
-  talkBtn.addEventListener('click', () => story.advance());
+  talkBtn.addEventListener('click', (event) => story.advance(event));
+  // Following a genuine link during Evergreen's attack is the explicit departure of Ending A.
+  panel.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!link.getAttribute('href').startsWith('#')) story.onDeparture();
+  });
 
   for (const el of [...powerBtns, ...lampBtns]) el.hidden = false;
+  story.start();
   renderDisplay();
 
   window.BUDDY_STAGE1 = buddy; // character controller (tests + Stage 2 story controller)

@@ -1,4 +1,16 @@
-# HANDOFF.md — Stage 2 → Stage 3
+# HANDOFF.md — Stage 3 → Stage 4
+
+**Stage 3 ready for end-to-end story approval.** Built on `f9dc84e` (163 tests). Final suite **187 passed**. Stage 4 has not started and needs separate authorization.
+
+- **Play it.** `py -3 preview.py` → [http://127.0.0.1:4040/pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Stay with Buddy through Evergreen (20 s gate), Help Buddy, select the Buddy v0.1 disk, choose files, WRITE BACKUP, open REASON.TXT, close it.
+- **Endings.** B = personality + visitor; C = personality without visitor; D = no personality; A = following a real link during the attack. Details: [STORY §7](STORY.md#7-stage-3-implementation-notes).
+- **Files.** New: `site/assets/js/backup.js`, `site/assets/js/rescue-cards.js`, `tests/stage3.spec.js`, `tests/stage3-logic.spec.js`, `references/analysis/stage3/`. Changed: `story.js`, `main.js`, `story.css`, `tests/stage2.spec.js` (rescue-ready is no longer the end).
+- **Stage 4 hooks.** `BUDDY_STORY.replay()` for `RESET BUDDY`; optional scenes between `rescue` and `backup`. [ARCHITECTURE §8](ARCHITECTURE.md#stage-4-integration-points).
+- **Preserve.** Locked artwork hashes, the frozen inventory and matrix, the one-key storage rule, the early-leaver rules and the single recovery panel.
+
+---
+
+## Stage 2 historical handoff
 
 **Stage 2 ready for story approval.** Built on `b131aff` (146 tests). Final suite **163 passed**. Stage 3 has not started and needs separate authorization.
 

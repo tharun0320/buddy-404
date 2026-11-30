@@ -1,0 +1,12 @@
+GET / 200  | HEAD 200
+GET /about/ 200  | HEAD 200
+GET /pricing/ 200  | HEAD 200
+GET /contact/ 200  | HEAD 200
+GET /pricng 404  | HEAD 404
+GET /pricng?fresh 404  | HEAD 404
+GET /nope 404  | HEAD 404
+GET /a/b/c 404  | HEAD 404
+GET /assets/js/backup.js 200  | HEAD 200
+GET /assets/js/rescue-cards.js 200  | HEAD 200
+GET /assets/js/story.js 200  | HEAD 200
+GET /assets/css/story.css 200  | HEAD 200

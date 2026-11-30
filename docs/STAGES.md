@@ -59,6 +59,7 @@ The owner authorized a refinement of the unified CRT. Promote Buddy and the imme
   - Implement `localStorage` progress (returning visitor behavior) + visible replay control + `?fresh=1` reset.
 - **Dependencies:** Stage 2 approved.
 - **Acceptance Criteria:** Exact file sizes & capacity math verified; abandoning unfinished sessions creates no permanent ending; `?fresh=1` resets only Buddy data.
+- **Status:** implemented on `f9dc84e` — floppy rescue, backup utility with previews, exact capacity, REASON.TXT, Endings A–D, `localStorage` outcome, returning visitors, `?fresh` and Replay story. Awaiting end-to-end story approval. [QA](QA-REPORT.md#22-stage-3-rescue-reasontxt-and-endings).
 
 ---
 

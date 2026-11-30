@@ -3,12 +3,16 @@
 // only calls them. Everything Evergreen "does" is a scripted local simulation: no network, no storage,
 // no visitor data. Story-owned timers carry the generation token they were created under, so a
 // timer from an older state can never overwrite a newer one.
+// Stage 3 extends the same table with the rescue, REASON.TXT, the endings and returning visitors.
+import { assess, resolveEnding, makeRecord, writeOutcome, clearOutcome } from './backup.js';
+import { buildUtility, buildCopy, buildReason, buildEnding, buildReturning } from './rescue-cards.js';
 
 export const TRACE_MS = 20_000;            // fictional trace completes 20 s after arrival
 export const INTERVENTION_OFFSET_MS = 1000; // Buddy's intervention: 1 s before arrival (revealed in Stage 3)
 export const INTERRUPT_PAUSE_MS = 1200;    // beat between Buddy's cut-off line and the disturbance
 export const DECISION_GUARD_MS = 600;      // a held/repeated key cannot choose for the visitor
 export const VIEW_SWITCH_GUARD_MS = 500;   // dark Buddy <-> light Evergreen glass: at most 2 flips per second
+export const COPY_STEP_MS = 450;           // fictional copy: one file per step (instant with reduced motion)
 
 /** Allowed transitions. Stage 3 adds its rescue scenes after `rescue-ready`. */
 export const TRANSITIONS = Object.freeze({
@@ -21,11 +25,22 @@ export const TRANSITIONS = Object.freeze({
   removal: 'confession',
   confession: 'decision',
   decision: 'rescue-ready',
-  'rescue-ready': null,
+  'rescue-ready': 'rescue',
+  rescue: 'backup',          // only through buddy:floppy-requested (hotspot, room control or CRT action)
+  backup: 'copying',         // only through a valid WRITE BACKUP
+  copying: 'revelation',
+  revelation: ['ending-b', 'ending-c', 'ending-d'], // resolved from the frozen selection, never random
+  'ending-b': 'opening',     // replay
+  'ending-c': 'opening',
+  'ending-d': 'opening',
+  returning: 'opening',
 });
-const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready']); // Ending A eligibility (Stage 3)
+// Ending A: an explicit departure (a real link) while Evergreen's attack is active and nothing is committed.
+const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready', 'rescue', 'backup']);
+const REPLAY = 'Replay story';
 
-// view: buddy = face + line; takeover = Evergreen fills the glass. choice: the talk button label.
+// view: buddy = face + line; takeover = Evergreen fills the glass; utility = Buddy's DOS screens fill the glass.
+// choice: the talk button label.
 const SCRIPT = Object.freeze({
   opening: { mood: 'warm', led: 'normal', beats: [{ view: 'opening', choice: 'Stay with Buddy' }] },
   conversation: { mood: 'warm', led: 'normal', beats: [
@@ -59,15 +74,35 @@ const SCRIPT = Object.freeze({
   ] },
   'rescue-ready': { mood: 'dim', led: 'error', beats: [
     // Stage 2 boundary: help is accepted; Stage 3 continues the rescue from here.
-    { expression: 'relieved', choice: null, line: 'You’d stay? …Okay. Then let’s try.' },
+    { expression: 'relieved', choice: 'What do we do?', line: 'You’d stay? …Okay. Then let’s try.' },
   ] },
+  rescue: { mood: 'dim', led: 'error', beats: [
+    { expression: 'curious', choice: 'Your backup?', line: 'See that little disk beside the keyboard? Buddy v0.1. That’s my backup.' },
+    { expression: 'neutral', choice: 'Select backup disk', floppy: true, line: 'I haven’t used it in years. There might still be room for some of me.' },
+  ] },
+  backup: { mood: 'dim', led: 'error', beats: [{ view: 'utility', card: 'utility', choice: null }] },
+  copying: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'copy', choice: 'Open REASON.TXT' }] },
+  revelation: { mood: 'dim', led: 'standby', beats: [{ view: 'utility', card: 'reason', choice: 'Close REASON.TXT' }] },
+  'ending-b': { mood: 'morning', led: 'restored', beats: [{ expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, line: '…Hello? Oh—it’s you. You stayed.' }] },
+  'ending-c': { mood: 'morning', led: 'restored', beats: [{ expression: 'curious', wake: true, card: 'ending', realRoute: true, choice: REPLAY, line: 'Hello, stranger. Are you lost? The page you wanted isn’t here, but the real ones are.' }] },
+  returning: { mood: 'warm', led: 'normal', beats: [] }, // beats come from RETURNING[ending]
+  'ending-d': { mood: 'silent', led: 'normal', beats: [{ view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY }] },
 });
+
+// Opening variations for a browser that finished the story before (docs/STORY.md §7).
+const RETURNING = Object.freeze({
+  A: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, text: 'LEGACY RECOVERY OFFLINE. THE LAST VISITOR WAS ROUTED HOME SAFELY.' },
+  B: { view: 'opening', expression: 'happy', wake: true, card: 'returning', choice: REPLAY, text: 'You came back. I remember you.' },
+  C: { view: 'opening', expression: 'curious', wake: true, card: 'returning', choice: REPLAY, text: 'Hello, stranger. Are you lost?' },
+  D: { view: 'opening', ghost: true, mood: 'silent', card: 'returning', choice: REPLAY, text: 'A:\\BUDDY.BAK · NO ONE ANSWERS' },
+});
+const EVERGREEN_CARDS = new Set(['notice', 'takeover', 'fake', 'log']);
 
 const clock = (ms) => new Date(ms).toTimeString().slice(0, 8); // visitor's local HH:MM:SS
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
 
 /** Fictional Evergreen screens. Untrusted path text is only ever written with textContent. */
-function buildCard(kind, { requestedPath, match, timeline, now }) {
+function buildCard(kind, { requestedPath, match, timeline, traceCompletedAt, now }) {
   const card = [el('p', 'eg-brand', 'Evergreen')];
   const note = (text) => el('p', 'eg-note', text);
   if (kind === 'notice') {
@@ -97,7 +132,7 @@ function buildCard(kind, { requestedPath, match, timeline, now }) {
     const log = el('ol', 'eg-log');
     for (const [time, text] of [
       [clock(timeline.arrival), `REQUEST ${requestedPath.length > 28 ? `${requestedPath.slice(0, 27)}…` : requestedPath}`],
-      [clock(timeline.traceComplete), 'TRACE COMPLETE'],
+      [clock(traceCompletedAt), 'TRACE COMPLETE'],
       [clock(now), 'SOURCE OF ANOMALY LOCATED'],
       ['', 'LEGACY RECOVERY SYSTEM DETECTED'],
       ['', 'REMOVAL SCHEDULED'],
@@ -125,18 +160,26 @@ function buildCard(kind, { requestedPath, match, timeline, now }) {
  * @param {() => boolean} deps.monitorOn
  * @param {() => void} deps.render  main.js re-mounts the shared panel
  */
-export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', now = () => Date.now() }) {
+export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now() }) {
   const arrival = now();
   const timeline = Object.freeze({ arrival, intervention: arrival - INTERVENTION_OFFSET_MS, traceComplete: arrival + TRACE_MS });
   const timers = new Set();
   let gen = 0;
-  let scene = 'opening';
+  let scene = outcome ? 'returning' : 'opening';
   let beatIndex = 0;
   let step = 0;
   let interruptReady = false; // the cut-off line is complete; waiting for the trace gate
   let choiceReadyAt = 0;
+  let traceCompletedAt = timeline.traceComplete; // replaced by the moment the trace actually completed
+  let utility = null;      // backup utility (selection survives standby, resizes and Readable view)
+  let frozenIds = [];      // the committed backup
+  let committed = false;
+  let copied = 0;
+  let copyDone = false;
+  let returning = outcome; // saved record shown as an opening variation
 
-  const beat = () => SCRIPT[scene].beats[beatIndex];
+  const beat = () => (scene === 'returning' ? RETURNING[returning.completedEnding] : SCRIPT[scene].beats[beatIndex]);
+  const endingLetter = () => (scene.startsWith('ending-') ? scene.slice(-1).toUpperCase() : null);
   const later = (ms, fn) => {
     const token = gen;
     const id = setTimeout(() => { timers.delete(id); if (token === gen) fn(); }, ms);
@@ -166,11 +209,72 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     else talkBtn.removeAttribute('aria-label');
   }
 
+  function cardNodes(b) {
+    switch (b.card) {
+      case undefined: return [];
+      case 'utility':
+        utility = buildUtility({
+          timeline,
+          onChange: (ids) => utility.update(assess(ids)),
+          onPreview: (id) => announce(utility.openPreview(id)),
+          onWrite: commitBackup,
+        });
+        utility.update(assess([]));
+        return [utility.root];
+      case 'copy': return [copyView().root];
+      case 'reason': return buildReason({ requestedPath, timeline, traceCompletedAt });
+      case 'ending': return buildEnding(endingLetter(), frozenIds);
+      case 'returning': return buildReturning(returning.completedEnding, b.text);
+      default: return buildCard(b.card, { requestedPath, match, timeline, traceCompletedAt, now: now() });
+    }
+  }
+
+  let copy = null;
+  const copyView = () => (copy = buildCopy(frozenIds));
+  function startCopy() {
+    copied = 0;
+    copyDone = false;
+    const step = () => {
+      copy.reveal(++copied);
+      if (copied >= copy.count) {
+        copyDone = true;
+        announce(copy.root.textContent.replace(/\s+/g, ' ').trim());
+        updateChoice();
+        render();
+        if ([document.body, talkBtn.closest('#recovery')].includes(document.activeElement)) talkBtn.focus();
+        return;
+      }
+      later(COPY_STEP_MS, step);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { copied = copy.count - 1; step(); return; }
+    later(COPY_STEP_MS, step);
+  }
+  function settleCopy() { // standby or a hidden tab: finish the fictional copy instead of pausing mid-file
+    if (scene !== 'copying' || copyDone) return;
+    cancelTimers();
+    copied = copy.count - 1;
+    copy.reveal(copy.count);
+    copyDone = true;
+    updateChoice();
+  }
+
+  /** WRITE BACKUP: freeze the selection, persist the committed outcome, start the copy. Runs once. */
+  function commitBackup() {
+    if (scene !== 'backup' || committed || !monitorOn()) return;
+    const status = assess(utility.selection());
+    if (!status.valid) return;
+    committed = true;
+    frozenIds = status.ids;
+    utility.freeze();
+    writeOutcome(storage, makeRecord(resolveEnding(frozenIds), frozenIds));
+    move('copying', 0);
+  }
+
   /** Enter scene/beat: one place applies mood, LED, card, line and choice. */
   function go(nextScene, nextBeat) {
     const previous = scene;
     const wasTakeover = beat().view === 'takeover';
-    if (nextScene !== scene && TRANSITIONS[scene] !== nextScene && nextScene !== 'opening') {
+    if (nextScene !== scene && ![].concat(TRANSITIONS[scene]).includes(nextScene) && nextScene !== 'opening') {
       throw new Error(`Story transition ${scene} -> ${nextScene} is not allowed`);
     }
     gen++;
@@ -180,27 +284,33 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     beatIndex = nextBeat;
     const b = beat();
     const token = gen;
-    lighting.setMood(SCRIPT[scene].mood);
+    if (scene === 'disturbance') traceCompletedAt = now();
+    if (scene === 'revelation' || scene === 'opening') floppy?.release();
+    lighting.setMood(b.mood ?? SCRIPT[scene].mood);
     if (monitorOn()) setLed(SCRIPT[scene].led);
 
     const cardHadFocus = cardEl.contains(document.activeElement);
-    cardEl.replaceChildren(...(b.card ? buildCard(b.card, { requestedPath, match, timeline, now: now() }) : []));
+    cardEl.replaceChildren(...cardNodes(b));
     cardEl.dataset.card = b.card ?? '';
+    cardEl.dataset.theme = EVERGREEN_CARDS.has(b.card) ? 'evergreen' : 'buddy';
     cardEl.hidden = !b.card;
+    if (b.card === 'copy') startCopy();
     cardEl.querySelector('[data-fake-control]')?.addEventListener('click', () => { if (scene === 'fabricated') move('warning', 0); });
 
-    if (b.view === 'takeover') {
+    if (!b.line) {
       buddy.stopSpeaking();
-      if (b.expression) buddy.setExpression(b.expression);
-      announce(cardEl.textContent.replace(/\s+/g, ' ').trim());
-    } else if (b.line) {
-      const line = buddy.speak(b.line, { expression: b.expression, typewriter: typewriter() });
+      if (b.wake) buddy.wake({ to: b.expression }); else if (b.expression) buddy.setExpression(b.expression);
+      if (b.card && b.card !== 'copy') announce(cardEl.textContent.replace(/\s+/g, ' ').trim());
+    } else {
+      if (b.wake) buddy.wake({ to: b.expression }); // restored from the backup disk
+      const line = buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter() });
       line.then((result) => {
         if (token !== gen || result === 'replaced' || result === 'cancelled') return;
         if (b.decision) choiceReadyAt = Math.max(choiceReadyAt, now() + DECISION_GUARD_MS);
         if (b.card) announce(`${b.line} ${cardEl.textContent.replace(/\s+/g, ' ').trim()}`);
         if (b.interrupted) { interruptReady = true; armInterrupt(); }
         updateChoice();
+        if (b.floppy) render(); // the physical floppy hotspot appears once the line is complete
       });
     }
     const flip = wasTakeover !== (b.view === 'takeover');
@@ -208,16 +318,24 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     updateChoice();
     render();
     // A replaced Evergreen control hands focus to the next story choice, never to Home or <body>.
-    if (cardHadFocus && !cardEl.contains(document.activeElement)) (talkBtn.hidden ? talkBtn.closest('#recovery') : talkBtn).focus();
+    if (b.card === 'utility') utility.root.querySelector('input').focus(); // the disk is in: start at the first file
+    else if (cardHadFocus && !cardEl.contains(document.activeElement)) (talkBtn.hidden ? talkBtn.closest('#recovery') : talkBtn).focus();
     if (scene !== previous) emit(previous);
   }
 
   /** The visitor's talk/choice button: complete the line first, then advance one beat. */
-  function advance() {
+  function advance(event) {
     if (!monitorOn()) return false;
     if (buddy.speaking) { buddy.stopSpeaking(); return false; } // .then() above settles the choice
     const b = beat();
     if (b.choice === null || now() < choiceReadyAt) return false;
+    if (b.floppy) { // same contract as the physical hotspot and the mobile room control
+      talkBtn.dispatchEvent(new CustomEvent('buddy:floppy-requested', { bubbles: true, detail: { hotspot: 'floppy', input: event?.detail === 0 ? 'keyboard' : 'pointer' } }));
+      return true;
+    }
+    if (scene === 'copying' && !copyDone) return false;
+    if (TRANSITIONS[scene] === 'opening') { replay(); return true; }
+    if (scene === 'revelation') return move(`ending-${resolveEnding(frozenIds).toLowerCase()}`, 0);
     const next = beatIndex + 1 < SCRIPT[scene].beats.length ? [scene, beatIndex + 1] : [TRANSITIONS[scene], 0];
     if (next[0] === 'disturbance' || next[0] === null) return false; // only the trace gate (or Stage 3) moves on
     return move(...next);
@@ -232,16 +350,35 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     return true;
   }
 
-  const onVisibility = () => { if (document.hidden) cancelTimers(); else if (interruptReady) armInterrupt(); };
+  /** Replay: forget only Buddy's own record and start again from the normal opening. */
+  function replay() {
+    clearOutcome(storage);
+    api.reset(); // leaves the returning variation first, then forgets it
+    returning = null;
+  }
+
+  const onFloppy = () => { if (scene === 'rescue' && beat().floppy && monitorOn() && !buddy.speaking) move('backup', 0); };
+  const onVisibility = () => {
+    if (document.hidden) { settleCopy(); cancelTimers(); } else if (interruptReady) armInterrupt();
+  };
   document.addEventListener('visibilitychange', onVisibility);
+  eventRoot.addEventListener('buddy:floppy-requested', onFloppy);
   updateChoice();
 
-  return {
+  const api = {
     advance,
+    replay,
     timeline,
+    /** First render, after main.js has its reference: the opening, or a returning visitor's variation. */
+    start() { go(scene, 0); },
+    /** A genuine link was followed. Only an eligible attack-time departure records Ending A. */
+    onDeparture() {
+      if (!ATTACK.has(scene) || committed || !monitorOn()) return false;
+      return writeOutcome(storage, makeRecord('A'));
+    },
     /** Monitor power: pause story timers in standby; restore LED and timers on power-on. */
     onMonitor(on) {
-      if (!on) { cancelTimers(); return; }
+      if (!on) { settleCopy(); cancelTimers(); return; }
       setLed(SCRIPT[scene].led);
       if (interruptReady) armInterrupt();
       updateChoice();
@@ -249,16 +386,30 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     get view() { return beat().view ?? 'buddy'; },
     get showRealRoute() { return Boolean(beat().realRoute); },
     get signal() { return beat().signal ?? ''; },
-    get hasChoice() { return beat().choice !== null || Boolean(beat().interrupted); },
+    get hasChoice() { return (beat().choice !== null && !(scene === 'copying' && !copyDone)) || Boolean(beat().interrupted); },
+    get floppyActive() { return Boolean(beat().floppy) && !buddy.speaking; },
+    get ghost() { return Boolean(beat().ghost); },
     get scene() { return scene; },
-    getState: () => ({ scene, beat: beatIndex, step, attackActive: ATTACK.has(scene), interruptReady, timeline }),
-    /** Back to the opening (Stage 3 replay/`?fresh=1` will call this). */
+    getState: () => ({
+      scene, beat: beatIndex, step, attackActive: ATTACK.has(scene) && !committed, interruptReady, timeline, traceCompletedAt,
+      selection: utility && scene === 'backup' ? utility.selection() : [...frozenIds], committed, copyDone,
+      ending: endingLetter() ?? (returning ? returning.completedEnding : null),
+    }),
+    /** Back to the opening in this page (replay and Stage 4's RESET BUDDY call replay()). */
     reset() {
       buddy.stopSpeaking({ complete: false });
       step = 0;
+      committed = false;
+      frozenIds = [];
+      utility = null;
       go('opening', 0);
       buddy.setExpression(openingExpression);
     },
-    destroy() { gen++; cancelTimers(); document.removeEventListener('visibilitychange', onVisibility); },
+    destroy() {
+      gen++; cancelTimers();
+      document.removeEventListener('visibilitychange', onVisibility);
+      eventRoot.removeEventListener('buddy:floppy-requested', onFloppy);
+    },
   };
+  return api;
 }

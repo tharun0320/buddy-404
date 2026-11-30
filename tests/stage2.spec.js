@@ -181,9 +181,10 @@ test('full story: takeover, fabricated page, warning, removal, confession and th
   await help.click();
   expect(await scene(page)).toBe('rescue-ready');
   await expect(page.locator('[data-buddy-dialogue]')).toHaveText('You’d stay? …Okay. Then let’s try.');
-  await expect(talk(page)).toBeHidden();
+  // Stage 3 continues from here: the next choice is offered on the same focused button, never Home.
+  await expect(talk(page)).toHaveText('What do we do?');
   await expect(talk(page)).not.toHaveAttribute('aria-disabled', /.*/);
-  await expect(page.locator('#recovery')).toBeFocused(); // the accepted choice hands focus to the panel, not Home
+  await expect(talk(page)).toBeFocused();
   await expect(page.getByRole('link', { name: 'Return home' })).toBeVisible();
   expect(await page.evaluate(() => window.__scenes)).toEqual(
     ['conversation', 'disturbance', 'evergreen', 'fabricated', 'warning', 'removal', 'confession', 'decision', 'rescue-ready'],
@@ -364,6 +365,6 @@ test('keyboard only: Enter on the one story choice walks every scene without eve
   }
   expect(await scene(page)).toBe('rescue-ready');
   await expect(page).toHaveURL(/\/pricng$/);
-  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
   await expect(page.getByRole('link', { name: 'Return home' })).toBeFocused();
 });

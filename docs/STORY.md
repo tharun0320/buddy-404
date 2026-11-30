@@ -102,3 +102,19 @@ A discoverable retro prompt supporting five documented commands (plus accessible
 - **Ending A** is only flagged in memory (`attackActive` from `removal` onward). Recording it is Stage 3 work.
 - **New wording.** Intro beats 1–3 are unchanged. Stage 2 adds two conversation beats, the disturbance, the Evergreen screens, Buddy's warning, the removal beats, the decision line and the rescue-ready line. The confession reuses the frozen lines "I need to tell you something..." and "I'm sorry. I can't remember." All lines live in `SCRIPT` in `site/assets/js/story.js`.
 - **Kept for Stage 3.** Nothing on screen mentions `REASON.TXT`, `CONTINUE? [Y/N]`, the pre-arrival intervention or its `arrivalTime - 1 s` timestamp. The Evergreen log shows arrival, trace completion and the current time only.
+
+## 7. Stage 3 implementation notes
+
+- **Inventory (unchanged, verified against §3 and CONCEPT §3).** `PERSONALITY.SYS` 400, `FIRST_OWNER.BMP` 480, `FIRST_BOOT.LOG` 160, `DIALUP.WAV` 320, `JOKES.TXT` 80, `VISITOR_0404.DAT` 640 = 2,080 KB on a 1,440 KB disk. Integer KB only. Personality + visitor = 1,040 KB; adding the owner = 1,520 KB (80 KB over).
+- **Rescue.** Help Buddy → "What do we do?" → Buddy points at the Buddy v0.1 disk → the visitor selects it (desk hotspot, mobile room control or the CRT's *Select backup disk*; all one `buddy:floppy-requested` event) → backup utility → WRITE BACKUP → fictional copy → *Open REASON.TXT* → *Close REASON.TXT* → ending.
+- **REASON.TXT** uses the frozen prompt: "PROTECTING THIS CONNECTION RISKS PERMANENT DECOMMISSION. CONTINUE? [Y/N] > Y". Timestamps: `arrival - 1 s` (Y pressed by Buddy), `arrival`, and the moment the trace actually completed (later than arrival + 20 s if standby or a hidden tab delayed it). It is read-only, costs no disk space and appears in every rescue outcome.
+
+| Ending | Exact condition | Presentation |
+| :--- | :--- | :--- |
+| A — The Last Visitor | A plain left-click/Enter on a genuine link (Home, suggestion, directory) during `removal` → `backup`, before WRITE BACKUP. Not on reload, tab close, new-tab clicks or earlier scenes. | Navigation proceeds immediately. Next missing URL: silent room, no face, "Legacy recovery offline. The last visitor was routed home safely." |
+| B — I Remember You | Valid backup with `PERSONALITY.SYS` **and** `VISITOR_0404.DAT` | Morning light, restored LED, Buddy wakes: "…Hello? Oh—it's you. You stayed." Return: "You came back. I remember you." |
+| C — Hello, Stranger | Valid backup with `PERSONALITY.SYS`, without `VISITOR_0404.DAT` | Morning light, Buddy wakes curious and treats the visitor as a stranger. Return: "Hello, stranger. Are you lost?" |
+| D — A Computer's Ghost | Valid backup without `PERSONALITY.SYS` | Silent light, no face, no speech: only the saved files listed. Return: "A:\BUDDY.BAK · NO ONE ANSWERS". |
+
+- **Persistence.** One key, `buddy404.outcome`: `{ schemaVersion: 1, completedEnding, selectedMemoryIds, hasCompletedRescue }`. B/C/D are written when WRITE BACKUP commits; A only by the departure above. Invalid records are removed and ignored; blocked storage only disables persistence.
+- **Reset.** `?fresh` (removed from the address after use) or *Replay story*. Both remove only `buddy404.outcome`.

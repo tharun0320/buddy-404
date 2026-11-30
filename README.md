@@ -10,10 +10,10 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 
 ## Project Status
 
-- **Current stage.** Stage 1O brings Buddy's dialogue, Home, genuine route suggestions and the directory into the curved CRT. Touch, browser zoom and Readable view use the same controls outside the glass. The blank monitor's standby dock and the JavaScript-disabled page keep real recovery available.
-- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng](http://127.0.0.1:4040/pricng).
-- **Next stage.** Stage 2 begins after visual approval and separate authorization. [Stage schedule](docs/STAGES.md), [visual evidence](docs/VISUAL-ACCEPTANCE.md#6-stage-1o-unified-crt).
-
+- **Current stage.** Stage 3: the whole story plays from the 404 opening to one of four endings. Stay with Buddy, watch Evergreen fabricate a page, help Buddy back up what fits on a 1,440 KB floppy, read `REASON.TXT`, and see Ending B, C or D (Ending A is following a real link during the attack). Home and the genuine suggestion stay available throughout.
+- **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Evergreen arrives 20 s after the page loads.
+- **Replay / reset.** Add `?fresh` to any missing URL, or press **Replay story** on an ending or returning-visitor screen. Both remove only Buddy's own `localStorage` key (`buddy404.outcome`).
+- **Next stage.** Stage 4 (optional mini-games, terminal, sound, translations) needs separate authorization. [Stage schedule](docs/STAGES.md).
 
 ---
 
