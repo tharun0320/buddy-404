@@ -198,6 +198,10 @@ function initPage() {
     sound: {
       cue: (name) => audio.cue(name),
       ambient: (...args) => audio.ambient(...args),
+      typeCluster: (ch) => audio.typeCluster(ch),
+      stopTyping: () => audio.stopTyping(),
+      stopTransient: () => audio.stopTransient(),
+      preload: (keys) => audio.preload(keys),
       mute: () => { audio.setEnabled(false); renderSound(); },
     },
     translate: tr,
@@ -236,11 +240,15 @@ function initPage() {
   langSelect.addEventListener('change', () => { locale = getLocale(langSelect.value); applyLocale(); });
 
   soundCard.addEventListener('click', () => { audio.toggle(); renderSound(); });
-  page.addEventListener('buddy:lamp-requested', () => { audio.cue('lamp'); syncRoomControlStates(); });
+  page.addEventListener('buddy:lamp-requested', () => {
+    audio.cue(lighting.getState().lamp ? 'lamp-on' : 'lamp-off');
+    syncRoomControlStates();
+  });
 
   /** The optional terminal pauses the story while open. */
   function openSide(opener) {
     if (side || stage.dataset.monitor !== 'on' || !TERMINAL_SCENES.has(story.scene)) return;
+    audio.cue('keyboard');
     const built = buildTerminal({
       translate: tr,
       getInfo: () => {
@@ -256,7 +264,7 @@ function initPage() {
       },
       onReset: () => { story.replay(); renderDisplay(); },
       onClose: closeSide,
-      onKey: () => audio.cue('keyboard'),
+      onKey: (kind = 'keyboard') => audio.cue(kind),
     });
     side = { kind: 'terminal', opener, built };
     sideSlot.replaceChildren(built.root);

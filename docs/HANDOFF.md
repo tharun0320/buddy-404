@@ -1,4 +1,17 @@
-# HANDOFF.md — Stage 5.2 release candidate
+# HANDOFF.md — Stage 5.3 release candidate
+
+**STAGE 5.3 CINEMATIC SOUND DESIGN COMPLETE — READY FOR PUBLIC DEPLOYMENT**
+
+Built on verified commit `6079c6a` (230 passing tests). Upgraded Buddy's single-`AudioContext` sound controller to a hybrid engine pairing `18` self-hosted, verified **CC0 1.0** mechanical hardware recordings (`78,994 B` / `77.1 KiB` total in `site/assets/audio/`) with existing original Web Audio synthesis.
+
+- **Zero initial load impact.** Sound stays OFF by default (`0` audio bytes and `0` `AudioContext` before explicit opt-in). Core samples lazy-load and decode once after opt-in; scene samples lazy-load as needed; missing samples fall back cleanly to Web Audio synthesis.
+- **Natural typing & emotional silence.** Dialogue typing uses 5 alternating Cherry keyboard recordings paced via `Intl.Segmenter` (~6.6–8.5 keys/sec, pausing on punctuation, silent under `prefers-reduced-motion`, immediate stop on finish/mute/language switch/scene change). Terminal typing ignores key repeats and paste bursts. `REASON.TXT` and Endings A/D enforce complete silence (`ambient: false, activeSources: 0`); Replay and `?fresh` reset sound to OFF.
+- **Verification.** `npm test -- --workers=2` passed **237/237** (7 new tests in `tests/stage5-3-audio.spec.js`), verified across Edge, Firefox, and WebKit (graceful unavailable fallback), HTTP `404` responses and all 6 locked artwork SHA-256 hashes confirmed unchanged. See [docs/SOUND-DESIGN.md](SOUND-DESIGN.md) and [CREDITS.md](../CREDITS.md).
+- **Human checks remaining.** Real-speaker and headphone listening review of the full playthrough remains pending; native Tamil/Hindi wording review and physical phone checks remain human checks. Stage 6 public deployment remains gated on explicit authorization; `.claude/launch.json` stays preserved and untracked.
+
+---
+
+## Stage 5.2 historical handoff
 
 **STAGE 5.2 MULTILINGUAL VISUAL PARITY COMPLETE — READY FOR PUBLIC DEPLOYMENT**
 

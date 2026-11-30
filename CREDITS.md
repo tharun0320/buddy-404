@@ -115,6 +115,12 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Authored complete AI-assisted Tamil (`ta`) and Hindi (`hi`) translations in `site/assets/js/i18n.js` covering all screenplay dialogue, Evergreen screens, games, file previews, `REASON.TXT`, endings, terminal, and accessible labels (preserving Buddy, Evergreen, filenames, URLs, terminal commands, and `404: NOT FOUND`). **Native-speaker review has not yet taken place.**
   - Updated `buddy-dialogue.js` for grapheme-cluster-safe typing (`Intl.Segmenter`), wired in-place live language switching across `story.js`, `rescue-cards.js`, `side-quests.js`, `buddy.js`, `main.js`, `404.html`, and CSS (`buddy-display.css`, `story.css`, `buddy.css`), added `tests/stage5-2-i18n.spec.js`, ran 27 rendered `axe-core` 4.14.1 scans (0 violations), and captured 11 side-by-side EN/TA/HI comparison plates (`references/analysis/stage5-language-parity/`).
 
+### Stage 5.3 — Cinematic Sound Design & Real Hardware Audio
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Researched and verified **CC0 1.0** third-party hardware audio recordings on OpenGameArt.org (without bypassing Freesound login restrictions), processed and encoded `18` mono MP3 samples (`78,994 B` / `77.1 KiB` total) using headless Microsoft Edge `OfflineAudioContext` and `lamejs` (outside project dependencies), and stored them in `site/assets/audio/`.
+  - Upgraded `site/assets/js/audio.js` into a hybrid single-`AudioContext` controller combining self-hosted recorded CC0 samples with existing original Web Audio synthesis, lazy on-demand decoding (`0` bytes before opt-in), grapheme-paced natural typing (`buddy-dialogue.js`), terminal input handling (`side-quests.js`), gameplay/Evergreen/silence cues (`story.js`, `main.js`), `docs/SOUND-DESIGN.md`, and `tests/stage5-3-audio.spec.js`.
+
 ---
 
 ## 2. Open-Source Libraries & Tools
@@ -153,6 +159,18 @@ Installed inside `.agents/skills/` and `.claude/skills/` (never shipped to `site
 ### Stage 5.2 (Self-Hosted Indic Font Subsets — Zero CDN)
 - **`Noto Sans Tamil`** (`site/assets/fonts/noto-sans-tamil-400.woff2`, `noto-sans-tamil-600.woff2`) by The Noto Project Authors — **SIL Open Font License 1.1** ([`site/assets/fonts/NOTO-SANS-TAMIL-OFL.txt`](site/assets/fonts/NOTO-SANS-TAMIL-OFL.txt), Tamil subset extracted from `@fontsource/noto-sans-tamil@5.3.0`, upstream [notofonts/tamil](https://github.com/notofonts/tamil)).
 - **`Noto Sans Devanagari`** (`site/assets/fonts/noto-sans-devanagari-400.woff2`, `noto-sans-devanagari-600.woff2`) by The Noto Project Authors — **SIL Open Font License 1.1** ([`site/assets/fonts/NOTO-SANS-DEVANAGARI-OFL.txt`](site/assets/fonts/NOTO-SANS-DEVANAGARI-OFL.txt), Devanagari subset extracted from `@fontsource/noto-sans-devanagari@5.3.0`, upstream [notofonts/devanagari](https://github.com/notofonts/devanagari)).
+### Stage 5.3 (Hybrid Audio: Third-Party CC0 Recordings + Original Web Audio Synthesis)
+- **Original Web Audio Synthesis (`site/assets/js/audio.js`):** Evergreen notification chimes, Buddy's Ending B restoration arpeggio, Ending C startup chime, memory repair confirmation/completion tones, subtle CRT power sweep, and synthesized fallbacks when samples are unavailable.
+- **Third-Party Recorded Audio (`site/assets/audio/*.mp3`, all verified CC0 1.0 Universal, creators credited voluntarily; full per-file provenance in [`docs/SOUND-DESIGN.md`](docs/SOUND-DESIGN.md)):**
+  - `key-01.mp3`–`key-05.mp3`, `enter.mp3` — *Keyboard Soundpack #1 [Typing and Single Keystrokes]* by **unicaegames** ([OpenGameArt](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), CC0 1.0).
+  - `floppy-select.mp3`, `floppy-write.mp3`, `floppy-done.mp3` — *Amiga 600 floppy drive sounds* by **asie** ([OpenGameArt](https://opengameart.org/content/amiga-600-floppy-drive-sounds), CC0 1.0).
+  - `lamp-on.mp3`, `lamp-off.mp3` — *Light Switch Turn On And Off SFX* by **FunnyDude** ([OpenGameArt](https://opengameart.org/content/light-switch-turn-on-and-off-sfx-0), CC0 1.0).
+  - `computer-hum.mp3` — *Electronic device loop* by **qubodup** ([OpenGameArt](https://opengameart.org/content/electronic-device-loop), CC0 1.0).
+  - `crt-static.mp3` — *Static* by **xhunterko** ([OpenGameArt](https://opengameart.org/content/static), CC0 1.0).
+  - `crt-on.mp3` — *SFX - Circuit breaker* by **CleytonKauffman** ([OpenGameArt](https://opengameart.org/content/sfx-circuit-breaker), CC0 1.0).
+  - `telephone-disconnect.mp3` — *Equipment Click* by **LFA** ([OpenGameArt](https://opengameart.org/content/equipment-click), CC0 1.0).
+  - `crt-off.mp3`, `telephone-pickup.mp3`, `mechanical-click.mp3` — *Click sounds(6)* by **pauliuw** ([OpenGameArt](https://opengameart.org/content/click-sounds6), CC0 1.0).
+- **Audio processing tool (dev-time only, outside repo dependencies):** `lamejs` (`1.2.1`, LGPL-3.0) run in scratch alongside Microsoft Edge `OfflineAudioContext` to trim, fade, normalize, and encode mono MP3 samples.
 ### Stage 1A–1B (Locked Master Visual Reference & Clean CRT Base Plate)
 - **`references/master-reference.png` & `references/master-reference-source.jpg`:** User-supplied approved master concept artwork (`1024 × 576`, `16:9`, original JPEG `SHA-256: C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5`, lossless PNG `SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`). **AI Disclosure:** Generated using **ChatGPT Image Generation** during concept development (exact underlying model version not invented or claimed).
 - **`references/analysis/master-annotated.png`, `crt-edit-mask.png`, `room-base-clean.png`, `crt-before-after.png`, `room-before-after.png`, `room-difference.png`, `crt-sticky-zoom.png`:** Derived technical production and verification assets produced locally using Windows `.NET System.Drawing` and Python 3 (analysis guides kept outside `site/`).

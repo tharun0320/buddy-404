@@ -15,7 +15,7 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 - **Storyboard.** Review the [production desktop and mobile captures](references/analysis/stage4-directors-cut/README.md).
 - **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
 - **Translations.** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) cover the complete 404 experience (opening, dialogue, Evergreen screens, telephone/memory/backup games, `REASON.TXT`, all four endings, terminal, and accessible labels) inside the same CRT layout, using self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` subsets. Tamil and Hindi dialogue remain AI-assisted drafts subject to native-speaker review.
-- **Release status.** The local Stage 5 audit, Stage 5.1 title refinement, and Stage 5.2 multilingual visual parity refinement passed. Stage 6 authorization is required for public deployment and live checks. [Release audit and Netlify setup](docs/STAGE5-FINAL-AUDIT.md).
+- **Release status.** Local Stage 5 audit, Stage 5.1 title refinement, Stage 5.2 multilingual parity, and Stage 5.3 hybrid hardware audio passed. Stage 6 authorization is required for public deployment and live checks. [Release audit](docs/STAGE5-FINAL-AUDIT.md) · [Sound design & licenses](docs/SOUND-DESIGN.md).
 
 ---
 

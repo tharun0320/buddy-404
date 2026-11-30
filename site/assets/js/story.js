@@ -96,8 +96,21 @@ const RETURNING = Object.freeze({
   D: { id: '17D', view: 'utility', ghost: true, mood: 'silent', card: 'returning', realRoute: true, choiceKey: 'replay' },
 });
 const EVERGREEN_CARDS = new Set(['notice', 'fake', 'log']);
-// Sound requests (Stage 4). The audio controller decides whether anything is heard.
-const SCENE_SOUND = Object.freeze({ disturbance: 'evergreen-notification', evergreen: 'evergreen-notification', removal: 'corruption', backup: 'floppy-select', 'ending-b': 'restore', 'ending-c': 'startup' });
+// Sound requests (Stage 4 / 5.3). The audio controller decides whether anything is heard.
+const SCENE_SOUND = Object.freeze({
+  disturbance: ['evergreen-notification', 'crt-static'],
+  evergreen: ['evergreen-notification'],
+  removal: ['corruption'],
+  connection: ['telephone-pickup'],
+  backup: ['floppy-select'],
+  'ending-b': ['restore'],
+  'ending-c': ['startup'],
+});
+const SCENE_PRELOAD = Object.freeze({
+  conversation: ['crt-static'],
+  'rescue-ready': ['telephone-pickup', 'telephone-disconnect'],
+  rescue: ['floppy-select', 'floppy-write', 'floppy-done'],
+});
 const SILENT = new Set(['revelation', 'archive', 'ending-d']); // let the log and the ghost be quiet
 
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
@@ -273,18 +286,20 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     copyDone = false;
     const step = () => {
       copy.reveal(++copied);
-      sound.cue('floppy-copy');
       if (copied >= copy.count) {
         copyDone = true;
+        sound.cue('floppy-done');
         announce(copy.root.textContent.replace(/\s+/g, ' ').trim());
         updateChoice();
         render();
         if ([document.body, talkBtn.closest('#recovery')].includes(document.activeElement)) talkBtn.focus();
         return;
       }
+      sound.cue('floppy-copy');
       later(COPY_STEP_MS, step);
     };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { copied = copy.count - 1; step(); return; }
+    sound.cue('floppy-copy');
     later(COPY_STEP_MS, step);
   }
   function settleCopy() { // standby or a hidden tab: finish the fictional copy instead of pausing mid-file
@@ -320,8 +335,13 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   function speakBeat(b) {
     const token = gen;
     if (b.wake) buddy.wake({ to: b.expression });
-    sound.cue('dialogue');
-    buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter(), locale: locale() }).then((result) => {
+    buddy.speak(b.line, {
+      expression: b.wake ? undefined : b.expression,
+      typewriter: typewriter(),
+      locale: locale(),
+      onType: (ch) => sound.typeCluster?.(ch),
+      onDone: () => sound.stopTyping?.(),
+    }).then((result) => {
       if (token !== gen || result === 'replaced' || result === 'cancelled') return;
       // Completing a line with the button must not immediately accept a repeated activation.
       if (b.decision && result === 'completed') choiceReadyAt = Math.max(choiceReadyAt, now() + DECISION_GUARD_MS);
@@ -337,9 +357,12 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     repaired.add(index);
     memoryView.update(repaired);
     if (repaired.size === DAMAGED_BLOCKS.length) {
+      sound.cue('memory-complete');
       speakBeat(beat());
       updateChoice();
       render();
+    } else {
+      sound.cue('memory-repair');
     }
   }
 
@@ -360,8 +383,13 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     if (scene === 'revelation' || scene === 'opening') floppy?.release();
     lighting.setMood(b.mood ?? SCRIPT[scene].mood);
     const silent = SILENT.has(scene) || Boolean(b.ghost);
-    sound.ambient(!silent, b.signal === 'weak' ? 0.35 : 1, silent);
-    if (scene !== previous) sound.cue(SCENE_SOUND[scene]);
+    const ambientLevel = b.view === 'takeover' ? 0.25 : b.signal === 'weak' ? 0.35 : 1;
+    if (scene !== previous) sound.stopTransient?.();
+    sound.ambient(!silent, ambientLevel, silent);
+    if (scene !== previous && SCENE_PRELOAD[scene]) sound.preload?.(SCENE_PRELOAD[scene]);
+    if (scene !== previous && SCENE_SOUND[scene]) {
+      for (const cueName of SCENE_SOUND[scene]) sound.cue(cueName);
+    }
     if (scene === 'revelation' && committed) markRevealed(); // the log has now been shown
     if (monitorOn()) setLed(b.led ?? SCRIPT[scene].led);
 

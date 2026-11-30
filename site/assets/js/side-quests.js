@@ -96,9 +96,9 @@ export function buildTerminal({ getInfo, onReset, onClose, onKey, translate = de
 
   let pendingReset = false;
   const print = (lines) => { for (const line of lines) log.append(el('p', 'terminal__line', line)); log.scrollTop = log.scrollHeight; };
-  function execute(raw) {
+  function execute(raw, { cue = 'enter' } = {}) {
     const text = String(raw).slice(0, 40);
-    onKey?.();
+    if (cue) onKey?.(cue);
     print([`A:\\> ${text}`]);
     const answer = text.trim().toUpperCase();
     if (pendingReset) {
@@ -110,8 +110,13 @@ export function buildTerminal({ getInfo, onReset, onClose, onKey, translate = de
     pendingReset = Boolean(result.confirmReset);
     print(result.lines);
   }
-  form.addEventListener('submit', (e) => { e.preventDefault(); execute(input.value); input.value = ''; });
-  shortcuts.addEventListener('click', (e) => { const c = e.target.closest('button')?.value; if (c) execute(c); });
+  input.addEventListener('keydown', (e) => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Backspace') onKey?.('backspace');
+    else if (e.key.length === 1) onKey?.('key');
+  });
+  form.addEventListener('submit', (e) => { e.preventDefault(); execute(input.value, { cue: 'enter' }); input.value = ''; });
+  shortcuts.addEventListener('click', (e) => { const c = e.target.closest('button')?.value; if (c) execute(c, { cue: 'click' }); });
   close.addEventListener('click', () => onClose());
 
   applyStatic();
