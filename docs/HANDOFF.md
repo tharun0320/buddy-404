@@ -1,4 +1,16 @@
-# HANDOFF.md — Stage 5.1 release candidate
+# HANDOFF.md — Stage 5.2 release candidate
+
+**STAGE 5.2 MULTILINGUAL VISUAL PARITY COMPLETE — READY FOR PUBLIC DEPLOYMENT**
+
+Built on verified Stage 5.1 commit `35fc42e` (213 passing tests). Switching between English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) now preserves exact photographic room, full-bleed camera, CRT, Buddy face, lighting, hotspot, and `30 px` bottom-dock geometry (`0.0 px` delta across `1024×576`, `1366×768`, `1917×918`, and `1920×1080`) without forcing Readable view or moving dialogue below the monitor.
+
+- **Root cause fixed.** Removed `&& locale === 'en'` from `inGlass` in `site/assets/js/main.js`, locked the desktop bottom dock to `30 px` across locales, added self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` WOFF2 subsets (`unicode-range` on-demand loading; `0` extra font bytes on English), switched `buddy-dialogue.js` to grapheme-cluster-safe typing via `Intl.Segmenter`, and wired complete EN/TA/HI localization across all screenplay beats, games, `REASON.TXT`, endings, terminal, and accessible labels with in-place live language switching that preserves every piece of state.
+- **Verification.** `npm test -- --workers=2` passed **230/230** (17 new Stage 5.2 tests in `tests/stage5-2-i18n.spec.js`), **27 rendered `axe-core` 4.14.1 scans** across EN/TA/HI reported **0 violations**, all **6 locked artwork SHA-256 checksums** matched, and 11 side-by-side comparison plates were inspected in [Stage 5.2 evidence](../references/analysis/stage5-language-parity/README.md).
+- **Remaining human checks.** Tamil and Hindi dialogue translations remain AI-assisted drafts subject to native-speaker review; physical phones, screen-reader speech, and real-speaker listening remain human checks. Stage 6 public deployment remains gated on explicit authorization; `.claude/launch.json` stays preserved and untracked.
+
+---
+
+## Stage 5.1 historical handoff
 
 **STAGE 5.1 TITLE REFINEMENT COMPLETE — READY FOR PUBLIC DEPLOYMENT**
 

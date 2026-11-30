@@ -1,0 +1,196 @@
+{
+  "axeVersion": "4.14.1",
+  "totalScans": 27,
+  "totalViolations": 0,
+  "scans": [
+    {
+      "label": "en-desktop-opening",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-terminal",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-takeover",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-decision",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-memory",
+      "violations": [],
+      "passes": 38,
+      "incomplete": 2
+    },
+    {
+      "label": "en-desktop-backup",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-reason",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "en-desktop-ending-b",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "en-mobile-opening",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-opening",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-terminal",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-takeover",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-decision",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-memory",
+      "violations": [],
+      "passes": 38,
+      "incomplete": 2
+    },
+    {
+      "label": "ta-desktop-backup",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-reason",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-desktop-ending-b",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "ta-mobile-opening",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-opening",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-terminal",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-takeover",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-decision",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-memory",
+      "violations": [],
+      "passes": 38,
+      "incomplete": 2
+    },
+    {
+      "label": "hi-desktop-backup",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-reason",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-desktop-ending-b",
+      "violations": [],
+      "passes": 35,
+      "incomplete": 1
+    },
+    {
+      "label": "hi-mobile-opening",
+      "violations": [],
+      "passes": 40,
+      "incomplete": 1
+    }
+  ],
+  "artworkAllMatch": true,
+  "artwork": {
+    "references/master-reference.png": {
+      "actual": "CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E",
+      "match": true
+    },
+    "references/master-reference-source.jpg": {
+      "actual": "C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5",
+      "match": true
+    },
+    "references/analysis/room-base-clean.png": {
+      "actual": "D455D9220BD5C52E80E6A2A06B1C23191CEA14BE65C804973B8B2E876D34110C",
+      "match": true
+    },
+    "site/assets/artwork/room-base.webp": {
+      "actual": "47AC6E00EF13860490AD5AD796A72A2113696D470CD9E395C78637F53E2ED9C4",
+      "match": true
+    },
+    "site/assets/objects/floppy-disk.webp": {
+      "actual": "1210A9A083224FAAB3DF967A83E3FB89219FFDC4B70D4B62E74AA2024B583DEC",
+      "match": true
+    },
+    "site/assets/artwork/desk-patch-floppy.webp": {
+      "actual": "A69E83A5B87398ED9C6CE028809C9537C80BA3B37B47B7C28F74C2AE7B25D922",
+      "match": true
+    }
+  }
+}

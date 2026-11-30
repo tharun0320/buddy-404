@@ -171,6 +171,7 @@ body {
 .room-control[aria-pressed="true"]::after { content: "ON"; color: var(--phosphor); }
 .room-control[aria-pressed="false"]::after { content: "OFF"; color: var(--ink-dim); }
 .room-control[data-room-control="monitor"][aria-pressed="false"]::after { content: "STANDBY"; }
+.room-control[data-state-label]::after { content: attr(data-state-label); }
 [hidden] { display: none !important; }
 
 /* Both cameras and their shared visual/physical alignment are carried forward from Stage 1M. */

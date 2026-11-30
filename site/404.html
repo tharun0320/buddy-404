@@ -66,7 +66,7 @@
                   <div class="buddy-display__face" data-buddy-face-slot>
                     <img class="buddy-face" src="/assets/character/buddy-face.svg" width="148" height="100" alt="" />
                   </div>
-                  <h1 id="error-heading" class="buddy-display__headline">404: NOT FOUND</h1>
+                  <h1 id="error-heading" class="buddy-display__headline" lang="en">404: NOT FOUND</h1>
                   <p class="buddy-display__prompt"><span aria-hidden="true">&gt; </span><span data-crt-error data-i18n="notFound">The page you're looking for isn't here.</span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
                   <div class="crt-interface" data-crt-interface></div>
                   <div class="crt-dialogue" data-crt-dialogue-slot></div>
@@ -101,7 +101,7 @@
       <!-- The same native controls mount in the glass or here. This is their static home. -->
       <div class="safety">
         <div data-safety-mount>
-          <section class="recovery" id="recovery" aria-label="404 recovery" tabindex="-1">
+          <section class="recovery" id="recovery" aria-label="404 recovery" data-i18n-label="recoveryLabel" tabindex="-1">
             <p class="recovery__status" data-recovery-status data-i18n="status" hidden>404 · Page not found</p>
             <p class="recovery__dialogue" data-dialogue-line hidden><span aria-hidden="true">&gt; </span><span data-buddy-dialogue></span><span class="buddy-display__cursor" aria-hidden="true"></span></p>
             <div class="story-card" data-story-card hidden></div>
@@ -128,13 +128,13 @@
             </details>
           </section>
         </div>
-        <div class="recovery__room-controls" aria-label="Room controls" role="group">
-          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" aria-pressed="true" hidden>Desk lamp</button>
-          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" aria-pressed="true" hidden>Monitor</button>
-          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" hidden>Terminal</button>
+        <div class="recovery__room-controls" aria-label="Room controls" data-i18n-label="roomControlsLabel" role="group">
+          <button type="button" class="room-control" data-room-control="lamp" data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Desk lamp" data-i18n="deskLamp" data-i18n-label="deskLamp" aria-pressed="true" hidden>Desk lamp</button>
+          <button type="button" class="room-control" data-room-control="monitor" data-monitor-power aria-label="Monitor power" data-i18n="monitor" data-i18n-label="monitorPower" aria-pressed="true" hidden>Monitor</button>
+          <button type="button" class="room-control" data-room-control="terminal" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n="terminal" data-i18n-label="openTerminal" hidden>Terminal</button>
         </div>
         <div class="safety__tools">
-          <button class="sound-card" type="button" data-sound-card aria-pressed="false" hidden>Buddy Sound Card</button>
+          <button class="sound-card" type="button" data-sound-card data-i18n="soundCard" aria-pressed="false" hidden>Buddy Sound Card</button>
           <label class="lang-select" data-lang-control hidden><span data-i18n="language">Language</span>
             <select data-lang-select>
               <option value="en" lang="en">English</option>
@@ -153,28 +153,28 @@
       <div class="scene scene--controls">
         <div class="crt-stage crt-stage--controls" data-room-controls>
           <div class="crt-controls-layer">
-            <button type="button" class="crt-hw-btn crt-hw-btn--power" data-monitor-power aria-label="Monitor power" aria-pressed="true" hidden></button>
+            <button type="button" class="crt-hw-btn crt-hw-btn--power" data-monitor-power aria-label="Monitor power" data-i18n-label="monitorPower" aria-pressed="true" hidden></button>
           </div>
           <div class="room-hotspots-layer">
-            <button type="button" class="room-hotspot room-hotspot--lamp" data-lamp-toggle data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Toggle desk lamp" aria-pressed="true" hidden>
+            <button type="button" class="room-hotspot room-hotspot--lamp" data-lamp-toggle data-hotspot="lamp" data-hotspot-event="buddy:lamp-requested" aria-label="Toggle desk lamp" data-i18n-label="toggleDeskLamp" aria-pressed="true" hidden>
               <svg class="room-hotspot__svg" viewBox="826 40 158 106" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <polygon class="room-hotspot__shape" points="826,117 833,104 843,81 862,58 884,46 889,40 948,40 954,48 972,74 980,104 983,137 978,143 930,145 884,137 842,126 829,120" />
               </svg>
             </button>
             <!-- Stage 4 terminal: remove `hidden` when the terminal exists (event buddy:terminal-requested) -->
-            <button type="button" class="room-hotspot room-hotspot--keyboard" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" hidden>
+            <button type="button" class="room-hotspot room-hotspot--keyboard" data-hotspot="keyboard" data-hotspot-event="buddy:terminal-requested" aria-label="Open Buddy's terminal" data-i18n-label="openTerminal" hidden>
               <svg class="room-hotspot__svg" viewBox="258 433 540 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <polygon class="room-hotspot__shape" points="292,434 746,433 795,503 795,527 263,530 262,505" />
               </svg>
             </button>
             <!-- Stage 4 connection inspection: remove `hidden` when it exists (event buddy:connection-requested) -->
-            <button type="button" class="room-hotspot room-hotspot--telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" hidden>
+            <button type="button" class="room-hotspot room-hotspot--telephone" data-hotspot="telephone" data-hotspot-event="buddy:connection-requested" aria-label="Inspect telephone connection" data-i18n-label="inspectPhone" hidden>
               <svg class="room-hotspot__svg" viewBox="846 302 178 135" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <polygon class="room-hotspot__shape" points="851,328 868,312 900,304 950,302 990,307 1023,318 1023,398 962,398 962,416 951,421 946,434 905,434 884,420 872,398 869,360 862,348 851,346" />
               </svg>
             </button>
             <!-- Stage 3 backup: remove `hidden` when the backup screen exists (event buddy:floppy-requested) -->
-            <button type="button" class="room-hotspot room-hotspot--floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" hidden>
+            <button type="button" class="room-hotspot room-hotspot--floppy" data-hotspot="floppy" data-hotspot-event="buddy:floppy-requested" aria-label="Select Buddy's backup disk" data-i18n-label="selectDisk" hidden>
               <svg class="room-hotspot__svg" viewBox="797 447 147 81" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <polygon class="room-hotspot__shape" points="828.3,448.7 934.8,464.1 940.5,468.4 942,476 918,526 798,512" />
               </svg>

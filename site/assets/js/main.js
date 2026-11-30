@@ -1,7 +1,7 @@
 // Production 404 composition. The room and character controllers keep their own state.
 // The same semantic terminal is moved between the CRT and the static safety mount.
 import { formatDisplayPath, suggestRoutes } from './routes.js';
-import { getLocale, t, pageName } from './i18n.js';
+import { getLocale, t } from './i18n.js';
 import { initBuddy } from './buddy.js';
 import { createBuddyFace } from './buddy-face.js';
 import { initRoomHotspots } from './room-hotspots.js';
@@ -45,11 +45,13 @@ function renderRecovery() {
   noteEl.hidden = Boolean(match);
   noteEl.textContent = t('noMatch', locale);
   if (match) {
-    box.append(Object.assign(document.createElement('a'), {
+    const link = Object.assign(document.createElement('a'), {
       href: match.path,
       className: 'suggestion-link',
-      textContent: locale === 'en' ? 'Did you mean ' + match.path + '?' : t('open', locale, { label: pageName(match.path, locale) }),
-    }));
+      textContent: t('suggest', locale, { path: match.path }),
+    });
+    link.dataset.realPrefix = t('realPagePrefix', locale);
+    box.append(link);
   }
   return { displayPath, match };
 }
@@ -67,6 +69,8 @@ function initPage() {
   const page = document.querySelector('main.page');
   const powerBtns = [...document.querySelectorAll('[data-monitor-power]')]; // physical button + mobile control
   const lampBtns = [controls.querySelector('[data-lamp-toggle]'), document.querySelector('[data-room-control="lamp"]')];
+  const mobileLamp = document.querySelector('[data-room-control="lamp"]');
+  const mobileMonitor = document.querySelector('[data-room-control="monitor"]');
   const talkBtn = document.querySelector('[data-talk-trigger]');
   const skipBtn = document.querySelector('[data-story-skip]');
   const panel = document.querySelector('#recovery');
@@ -94,6 +98,7 @@ function initPage() {
   const terminalControls = [controls.querySelector('.room-hotspot--keyboard'), document.querySelector('[data-room-control="terminal"]')];
   let locale = getLocale(navigator.language); // ta-* and hi-* browsers start in their language
   let side = null; // the open optional panel: { kind, opener, built }
+  const tr = (key, vars) => t(key, locale, vars);
   // The CRT remains usable below these sizes through the same controls in the safety mount.
   const terminalFits = window.matchMedia('(min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine)');
   const dialogueFits = window.matchMedia('(min-width: 390px) and (min-height: 600px) and (orientation: portrait)');
@@ -109,8 +114,7 @@ function initPage() {
   });
   buddy.wake({ to: opening });
 
-  // Room: hotspot events come from the control stage; lighting and floppy state live on the scene stage.
-  // Hotspot events come from the control stage or the mobile room controls; both live in main.page.
+  // Room: hotspot events come from the control stage or the mobile room controls; both live in main.page.
   initRoomHotspots(page);
   const lighting = initRoomLighting(stage, { lampButton: lampBtns, eventRoot: page });
   const floppy = initFloppy(stage, { eventRoot: page }); // lifted by the Stage 3 rescue
@@ -119,11 +123,16 @@ function initPage() {
   let resumeExpression = opening;
   details.open = false;
 
-  /** The physical glass stays mounted. Future story modes can replace terminal content here. */
+  /** Update localized ON/OFF/STANDBY badges on the mobile room controls. */
+  function syncRoomControlStates() {
+    if (mobileLamp) mobileLamp.dataset.stateLabel = tr(mobileLamp.getAttribute('aria-pressed') === 'true' ? 'stateOn' : 'stateOff');
+    if (mobileMonitor) mobileMonitor.dataset.stateLabel = tr(mobileMonitor.getAttribute('aria-pressed') === 'true' ? 'stateOn' : 'stateStandby');
+  }
+
+  /** The physical glass stays mounted across English, Tamil, and Hindi. */
   function renderDisplay() {
     const on = stage.dataset.monitor === 'on';
-    // Tamil and Hindi recovery uses the roomier panel below the glass so longer words never clip.
-    const inGlass = on && terminalFits.matches && !readable && locale === 'en';
+    const inGlass = on && terminalFits.matches && !readable;
     const { view } = story; // opening | buddy | takeover | utility
     const talking = on && view !== 'opening';
     const mode = { opening: 'opening', buddy: 'conversation', takeover: 'takeover', utility: 'utility' }[view];
@@ -153,13 +162,15 @@ function initPage() {
     suggestions.hidden = !hasMatch || Boolean(side) || (talking && !readable && !story.showRealRoute);
     talkBtn.hidden = !on || !story.hasChoice || Boolean(side);
     skipBtn.textContent = story.skipLabel ?? '';
+    setLang(skipBtn, locale);
     skipBtn.hidden = !on || !story.skipLabel || Boolean(side);
     dialogueLine.hidden = !on || !story.hasDialogue || Boolean(side);
     storyCard.hidden = !on || !storyCard.dataset.card || Boolean(side);
     sideSlot.hidden = !on || !side;
-    langNote.hidden = locale === 'en' || Boolean(side);
+    langNote.hidden = true; // Complete story localization removes the English-only notice.
     readableToggle.hidden = !(on && (terminalFits.matches || dialogueFits.matches));
     readableToggle.setAttribute('aria-pressed', String(readable));
+    syncRoomControlStates();
     if (focused && (document.activeElement !== focused || focused.closest('[hidden]'))) {
       // A story choice that disappears hands focus to the next choice, never to Home (no accidental exit).
       const storyControl = focused === talkBtn || focused === skipBtn || storyCard.contains(focused);
@@ -189,38 +200,49 @@ function initPage() {
       ambient: (...args) => audio.ambient(...args),
       mute: () => { audio.setEnabled(false); renderSound(); },
     },
-    translate: (key) => t(key, locale),
+    translate: tr,
     locale: () => locale,
   });
 
-  /** Essential recovery text only; the story itself stays in English (and says so). */
+  // Buddy Sound Card: off on every load; only this button turns it on.
+  const renderSound = () => {
+    const state = audio.available ? (audio.enabled ? 'on' : 'off') : 'unavailable';
+    soundCard.setAttribute('aria-pressed', String(audio.enabled));
+    soundCard.dataset.state = state;
+    soundCard.dataset.stateLabel = tr(state === 'on' ? 'stateOn' : state === 'off' ? 'stateOff' : 'stateUnavailable');
+    soundCard.disabled = !audio.available;
+  };
+
+  /** Full UI + story localization without resetting state, camera, or progress. */
   function applyLocale() {
-    for (const el of document.querySelectorAll('[data-i18n]')) { el.textContent = t(el.dataset.i18n, locale); setLang(el, locale); }
-    for (const el of document.querySelectorAll('[data-i18n-label]')) { el.setAttribute('aria-label', t(el.dataset.i18nLabel, locale)); setLang(el, locale); }
+    document.documentElement.lang = locale;
+    for (const el of document.querySelectorAll('[data-i18n]')) { el.textContent = tr(el.dataset.i18n); setLang(el, locale); }
+    for (const el of document.querySelectorAll('[data-i18n-label]')) { el.setAttribute('aria-label', tr(el.dataset.i18nLabel)); setLang(el, locale); }
     const link = suggestions.querySelector('a');
-    if (link) { link.textContent = locale === 'en' ? 'Did you mean ' + match.path + '?' : t('open', locale, { label: pageName(match.path, locale) }); setLang(link, locale); }
+    if (link) {
+      link.textContent = tr('suggest', { path: match.path });
+      link.dataset.realPrefix = tr('realPagePrefix');
+      setLang(link, locale);
+    }
     const note = panel.querySelector('[data-fallback-note]');
-    note.textContent = t('noMatch', locale);
+    note.textContent = tr('noMatch');
     setLang(note, locale);
     langSelect.value = locale;
+    renderSound();
     story.refresh();
+    side?.built?.localize?.(tr);
     renderDisplay();
   }
   langSelect.addEventListener('change', () => { locale = getLocale(langSelect.value); applyLocale(); });
 
-  // Buddy Sound Card: off on every load; only this button turns it on.
-  const renderSound = () => {
-    soundCard.setAttribute('aria-pressed', String(audio.enabled));
-    soundCard.dataset.state = audio.available ? (audio.enabled ? 'on' : 'off') : 'unavailable';
-    soundCard.disabled = !audio.available;
-  };
   soundCard.addEventListener('click', () => { audio.toggle(); renderSound(); });
-  page.addEventListener('buddy:lamp-requested', () => audio.cue('lamp'));
+  page.addEventListener('buddy:lamp-requested', () => { audio.cue('lamp'); syncRoomControlStates(); });
 
   /** The optional terminal pauses the story while open. */
   function openSide(opener) {
     if (side || stage.dataset.monitor !== 'on' || !TERMINAL_SCENES.has(story.scene)) return;
     const built = buildTerminal({
+      translate: tr,
       getInfo: () => {
         const record = readOutcome(storage);
         const state = story.getState();
@@ -236,7 +258,7 @@ function initPage() {
       onClose: closeSide,
       onKey: () => audio.cue('keyboard'),
     });
-    side = { kind: 'terminal', opener };
+    side = { kind: 'terminal', opener, built };
     sideSlot.replaceChildren(built.root);
     story.onMonitor(false);
     renderDisplay();
@@ -292,7 +314,6 @@ function initPage() {
   });
 
   for (const el of [...powerBtns, ...lampBtns, soundCard, langControl]) el.hidden = false;
-  renderSound();
   story.start();
   applyLocale();
 

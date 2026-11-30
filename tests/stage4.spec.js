@@ -56,7 +56,7 @@ test.describe('pure side-quest rules', () => {
     expect(getLocale('fr-FR')).toBe('en');
     expect(t('open', 'hi', { label: 'मूल्य' })).toBe('मूल्य पेज खोलें');
     expect(t('status', 'ta')).toBe('404 · பக்கம் கிடைக்கவில்லை');
-    for (const locale of ['ta', 'hi']) expect(t('storyNote', locale)).not.toBe('');
+    for (const locale of ['en', 'ta', 'hi']) expect(t('storyNote', locale)).toBe('');
   });
 });
 
@@ -231,9 +231,9 @@ test('mobile terminal: room control, touch command keys, same panel across resiz
   await expect(control).toBeFocused();
 });
 
-for (const [locale, home, prompt, openLabel, note] of [
-  ['ta', 'முகப்புக்குத் திரும்பவும்', 'பக்கம் கிடைக்கவில்லை.', 'விலை பக்கத்தைத் திறக்கவும்', 'ஆங்கிலத்தில்'],
-  ['hi', 'मुखपृष्ठ पर जाएँ', 'पेज नहीं मिला।', 'मूल्य पेज खोलें', 'अंग्रेज़ी'],
+for (const [locale, home, prompt, suggestLabel, s02Snippet] of [
+  ['ta', 'முகப்புக்குத் திரும்பவும்', 'நீங்கள் தேடும் பக்கம் இங்கே இல்லை.', '/pricing/ பக்கமா?', 'நீங்கள் நின்றீர்களா?'],
+  ['hi', 'मुखपृष्ठ पर जाएँ', 'आप जो पेज खोज रहे हैं, वह यहाँ नहीं है।', 'क्या आप /pricing/ खोज रहे थे?', 'आप रुक गए?'],
 ]) {
   test(`${locale} recovery: translated essentials, accurate lang attributes, real navigation, no overflow`, async ({ page }) => {
     for (const [w, h] of [[1917, 918], [360, 740], [320, 568]]) {
@@ -243,10 +243,10 @@ for (const [locale, home, prompt, openLabel, note] of [
       await expect(homeLink).toHaveAttribute('href', '/');
       await expect(homeLink).toHaveAttribute('lang', locale);
       await expect(page.locator('[data-crt-error]')).toHaveText(prompt);
-      await expect(page.locator('.recovery__lang-note')).toContainText(note);
-      await expect(page.getByRole('link', { name: openLabel })).toHaveAttribute('href', '/pricing/');
+      await expect(page.locator('.recovery__lang-note')).toBeHidden();
+      await expect(page.getByRole('link', { name: suggestLabel })).toHaveAttribute('href', '/pricing/');
       await expect(talk(page)).toHaveAttribute('lang', locale);
-      expect(await page.evaluate(() => document.documentElement.lang)).toBe('en'); // the story stays English
+      expect(await page.evaluate(() => document.documentElement.lang)).toBe(locale);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       for (const control of await page.locator('#recovery a, #recovery button, #recovery summary').all()) {
         if (!(await control.isVisible())) continue;
@@ -254,9 +254,9 @@ for (const [locale, home, prompt, openLabel, note] of [
       }
       await expect(homeLink).toBeInViewport();
     }
-    await page.getByRole('link', { name: openLabel }).click({ trial: true }); // the translated real suggestion is clickable
-    await talk(page).click(); // the story itself continues in English
-    await expect(page.locator('[data-buddy-dialogue]')).toContainText('You stayed?');
+    await page.getByRole('link', { name: suggestLabel }).click({ trial: true }); // the translated real suggestion is clickable
+    await talk(page).click(); // the story continues in the selected language
+    await expect(page.locator('[data-buddy-dialogue]')).toContainText(s02Snippet);
     const [response] = await Promise.all([page.waitForNavigation(), page.getByRole('link', { name: home }).click()]);
     expect(response.status()).toBe(200);
   });

@@ -65,6 +65,7 @@
 /* the genuine route stays distinct from Evergreen's controls: Buddy's phosphor on a dark plate */
 [data-crt-mode="takeover"] .crt-interface .suggestion-link { justify-self: start; padding: calc(3 * var(--mpx)) calc(5 * var(--mpx)); color: var(--phosphor-head); background: #101a0d; border: 1px solid #526946; text-decoration: underline; }
 [data-crt-mode="takeover"] .crt-interface .suggestion-link::before { content: "Real page:\00a0"; text-decoration: none; }
+[data-crt-mode="takeover"] .crt-interface .suggestion-link[data-real-prefix]::before { content: attr(data-real-prefix); text-decoration: none; }
 [data-crt-mode="takeover"] .crt-interface .suggestion-link:is(:hover, :focus-visible) { color: #c7f9b6; background: #273e1e; }
 
 /* The trace status stays in the same focus position as the preceding choice. */
@@ -88,6 +89,7 @@
 .safety .story-card .eg-note { font-size: 13px; }
 .safety .recovery:has([data-card="fake"]) .suggestion-link { display: block; align-content: center; }
 .safety .recovery:has([data-card="fake"]) .suggestion-link::before { content: "Real page:\00a0"; }
+.safety .recovery:has([data-card="fake"]) .suggestion-link[data-real-prefix]::before { content: attr(data-real-prefix); }
 
 @media (prefers-reduced-motion: reduce) {
   #room-stage[data-crt-mode="takeover"] .crt-takeover,
@@ -164,17 +166,196 @@
 .sound-card[data-state="on"]::after { content: " · ON"; }
 .sound-card[data-state="unavailable"] { cursor: not-allowed; opacity: 0.7; }
 .sound-card[data-state="unavailable"]::after { content: " · UNAVAILABLE"; }
+.sound-card[data-state-label]::after { content: " · " attr(data-state-label); }
 .sound-card:hover:not(:disabled) { color: var(--phosphor); }
 .lang-select { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-dim); }
 .lang-select select { font: inherit; color: var(--ink); background: #1d140c; border: 1px solid #8a6a42; padding: 2px 6px; min-height: 28px; }
 
-/* Tamil and Devanagari: the bundled VT323 / IBM Plex Mono files are Latin-only, so name system fonts. */
-:lang(ta) { font-family: "IBM Plex Mono", "Nirmala UI", "Latha", "Noto Sans Tamil", "Tamil MN", sans-serif; }
-:lang(hi) { font-family: "IBM Plex Mono", "Nirmala UI", "Mangal", "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; }
-.buddy-display :lang(ta) { font-family: "VT323", "Nirmala UI", "Latha", "Noto Sans Tamil", sans-serif; }
-.buddy-display :lang(hi) { font-family: "VT323", "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif; }
+/* Stage 5.2 — Script-aware typography and visual parity for Tamil and Devanagari.
+   Uses self-hosted SIL OFL 1.1 Noto Sans subsets (loaded on-demand via unicode-range)
+   while keeping "404: NOT FOUND" in VT323 and preserving exact desktop CRT & room geometry. */
+html[lang="ta"], :lang(ta) {
+  font-family: "Noto Sans Tamil", "IBM Plex Mono", "Nirmala UI", "Latha", "Tamil MN", sans-serif;
+}
+html[lang="hi"], :lang(hi) {
+  font-family: "Noto Sans Devanagari", "IBM Plex Mono", "Nirmala UI", "Mangal", "Kohinoor Devanagari", sans-serif;
+}
+html[lang="ta"] .buddy-display__headline,
+html[lang="hi"] .buddy-display__headline {
+  font-family: "VT323", "Courier New", monospace;
+}
+html[lang="ta"] .buddy-display :is(.buddy-display__prompt, .crt-interface, .crt-dialogue, .story-card[data-theme="buddy"], .side-panel) {
+  font-family: "Noto Sans Tamil", "IBM Plex Mono", "Nirmala UI", "Latha", sans-serif;
+}
+html[lang="hi"] .buddy-display :is(.buddy-display__prompt, .crt-interface, .crt-dialogue, .story-card[data-theme="buddy"], .side-panel) {
+  font-family: "Noto Sans Devanagari", "IBM Plex Mono", "Nirmala UI", "Mangal", sans-serif;
+}
+html[lang="ta"] .story-card[data-theme="evergreen"],
+html[lang="ta"] [data-crt-mode="takeover"] .crt-interface :is(.rec-btn, .suggestion-link) {
+  font-family: "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[lang="hi"] .story-card[data-theme="evergreen"],
+html[lang="hi"] [data-crt-mode="takeover"] .crt-interface :is(.rec-btn, .suggestion-link) {
+  font-family: "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
 .lang-select option:lang(ta), .lang-select option:lang(hi) { font-family: inherit; }
 .recovery__lang-note { color: var(--ink-dim); }
+
+/* Keep the desktop bottom dock identically 30px tall across EN/TA/HI so .scene and CRT geometry never shift. */
+@media (min-width: 960px) and (min-height: 560px) and (orientation: landscape) and (pointer: fine) {
+  .safety:not(:has(.recovery)) .safety__tools {
+    flex-wrap: nowrap;
+    height: 30px;
+    min-height: 30px;
+    line-height: 1.2;
+  }
+  .safety:not(:has(.recovery)) :is(.sound-card, .readable-toggle, .lang-select) {
+    height: 30px;
+    min-height: 30px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .safety:not(:has(.recovery)) .lang-select select {
+    height: 26px;
+    min-height: 26px;
+    padding-block: 0;
+    line-height: 1.2;
+  }
+}
+
+/* Proportional Indic script sizing inside the CRT glass: crisp readability, unclipped vowel marks, zero overflow. */
+html:is([lang="ta"], [lang="hi"]) .buddy-display__prompt {
+  font-size: calc(10 * var(--mpx));
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+html:is([lang="ta"], [lang="hi"]) #room-stage[data-terminal-placement="screen"] .buddy-display__prompt {
+  top: calc(269 / 576 * 100%);
+  font-size: calc(9 * var(--mpx));
+  line-height: 1.28;
+  white-space: normal;
+  text-align: center;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface,
+html:is([lang="ta"], [lang="hi"]) .crt-dialogue {
+  font-size: calc(10 * var(--mpx));
+  line-height: 1.32;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .recovery {
+  gap: calc(5 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="conversation"] .crt-interface .recovery {
+  gap: calc(3 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .recovery__actions {
+  gap: calc(5 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .rec-btn {
+  min-height: calc(18 * var(--mpx));
+  padding: calc(2 * var(--mpx)) calc(4 * var(--mpx));
+  font-size: calc(8.4 * var(--mpx));
+  line-height: 1.28;
+  white-space: normal;
+  text-align: center;
+}
+html[lang="ta"] .crt-interface .rec-btn {
+  font-size: calc(7.6 * var(--mpx));
+  padding-inline: calc(3.2 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .suggestion-link {
+  font-size: calc(9.2 * var(--mpx));
+  line-height: 1.3;
+  text-align: center;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .recovery__dialogue,
+html:is([lang="ta"], [lang="hi"]) .crt-dialogue .recovery__dialogue {
+  font-size: max(12px, calc(10.2 * var(--mpx)));
+  line-height: 1.36;
+  padding-block: 1px;
+  max-height: calc(76 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) .crt-dialogue .recovery__dialogue {
+  max-height: calc(108 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface .story-card[data-theme="evergreen"] {
+  font-size: max(10px, calc(8.6 * var(--mpx)));
+  line-height: 1.3;
+  gap: calc(2.5 * var(--mpx));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface .story-card .eg-brand {
+  font-size: max(9.5px, calc(7.8 * var(--mpx)));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface .story-card .eg-title {
+  font-size: max(11px, calc(10 * var(--mpx)));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface .story-card .eg-note {
+  font-size: max(9px, calc(7.2 * var(--mpx)));
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface :is(.rec-btn, .suggestion-link) {
+  font-size: max(10px, calc(8.4 * var(--mpx)));
+  line-height: 1.25;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .story-card[data-theme="buddy"],
+html:is([lang="ta"], [lang="hi"]) .crt-interface .side-panel {
+  font-size: max(10.5px, calc(8.4 * var(--mpx)));
+  line-height: 1.28;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .story-card[data-card="reason"],
+html:is([lang="ta"], [lang="hi"]) .crt-interface .story-card[data-card="archive"] {
+  font-size: max(10px, calc(8.1 * var(--mpx)));
+  line-height: 1.26;
+}
+html:is([lang="ta"], [lang="hi"]) .crt-interface .bk { gap: calc(2.5 * var(--mpx)); }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .bk-row { gap: calc(4 * var(--mpx)); }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .bk-label { gap: calc(4 * var(--mpx)); }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .bk-name,
+html:is([lang="ta"], [lang="hi"]) .crt-interface .bk-size { white-space: nowrap; }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .memory-grid { width: min(100%, 20em); }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .memory-grid .memory-block { height: 1.35em; }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .line,
+html:is([lang="ta"], [lang="hi"]) .crt-interface .memory { gap: calc(2.5 * var(--mpx)); }
+html:is([lang="ta"], [lang="hi"]) .crt-interface .line__diagram svg { width: 8.5em; }
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="utility"] .crt-interface .recovery {
+  gap: calc(3 * var(--mpx));
+  max-height: calc(196 * var(--mpx));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+html:is([lang="ta"], [lang="hi"]) [data-crt-mode="takeover"] .crt-interface .recovery {
+  gap: calc(4 * var(--mpx));
+  max-height: calc(192 * var(--mpx));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+/* Mobile & Readable view Indic readability */
+html:is([lang="ta"], [lang="hi"]) .safety .story-card[data-theme="buddy"],
+html:is([lang="ta"], [lang="hi"]) .safety .side-panel {
+  font-size: 16px;
+  line-height: 1.42;
+}
+html:is([lang="ta"], [lang="hi"]) .safety .rec-btn,
+html:is([lang="ta"], [lang="hi"]) .safety .suggestion-link,
+html:is([lang="ta"], [lang="hi"]) .safety .room-control {
+  font-family: inherit;
+  line-height: 1.35;
+}
+@media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
+  html:is([lang="ta"], [lang="hi"]) .buddy-display__prompt {
+    top: calc(306 / 576 * 100%);
+    font-size: max(12.5px, calc(12 * var(--mpx)));
+    line-height: 1.32;
+  }
+}
+@media (max-width: 1200px), (max-height: 660px) {
+  html:is([lang="ta"], [lang="hi"]) .crt-interface .story-card:is([data-card="memory"], [data-card="archive"], [data-card="reason"], [data-card="utility"]) {
+    font-size: max(9.5px, calc(7.8 * var(--mpx)));
+    line-height: 1.24;
+  }
+  html:is([lang="ta"], [lang="hi"]) .crt-interface .recovery__dialogue {
+    font-size: max(10.5px, calc(9.5 * var(--mpx)));
+    line-height: 1.3;
+  }
+}
 
 /* Side panels: Buddy's phosphor DOS screens, in the glass or below it. */
 .side-slot[hidden] { display: none; }

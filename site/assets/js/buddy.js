@@ -97,13 +97,18 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
   }
 
   /** Show a dialogue line; mouth moves only while the line is being typed. */
-  async function speak(text, { expression, typewriter = true } = {}) {
+  async function speak(text, { expression, typewriter = true, locale = 'en' } = {}) {
     if (!dialogue) return 'no-dialogue';
     if (expression) setExpression(expression);
     faceEl.classList.toggle('is-speaking', typewriter && !reduced());
-    const result = await dialogue.show(text, { typewriter });
+    const result = await dialogue.show(text, { typewriter, locale });
     if (result !== 'replaced') faceEl.classList.remove('is-speaking');
     return result;
+  }
+  function setDialogueText(text) {
+    if (!dialogue) return;
+    dialogue.replaceText(text);
+    faceEl.classList.remove('is-speaking');
   }
   function stopSpeaking({ complete = true } = {}) {
     if (!dialogue) return;
@@ -131,6 +136,7 @@ export function initBuddy(faceEl, { dialogueEl = null, liveEl = null, initialExp
     blink,
     glitch,
     speak,
+    setDialogueText,
     stopSpeaking,
     get speaking() { return Boolean(dialogue?.typing); },
     /** Cancel every timer and line, restore the initial expression and dialogue text. */

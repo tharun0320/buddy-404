@@ -4,6 +4,7 @@
 import { assess, resolveEnding, makeRecord, writeOutcome, clearOutcome } from './backup.js';
 import { buildMemory, DAMAGED_BLOCKS, buildUtility, buildCopy, buildReason, buildEnding, buildReturning } from './rescue-cards.js';
 import { buildLineInspection } from './side-quests.js';
+import { t as i18nT } from './i18n.js';
 
 export const TRACE_MS = 20_000;            // 20 s of active time, plus the visitor’s acknowledgement
 export const INTERVENTION_OFFSET_MS = 1000; // Buddy's intervention: 1 s before arrival (revealed in Stage 3)
@@ -36,66 +37,63 @@ export const TRANSITIONS = Object.freeze({
 });
 // Ending A: an explicit departure (a real link) while Evergreen's attack is active and nothing is committed.
 const ATTACK = new Set(['removal', 'confession', 'decision', 'rescue-ready', 'connection', 'memory', 'rescue', 'backup']);
-const REPLAY = 'Replay story';
 
 // view: buddy = face + line; takeover = Evergreen fills the glass; utility = Buddy's DOS screens fill the glass.
-// choice: the talk button label.
+// All visitor-facing text is resolved through shared translation keys in i18n.js.
 const SCRIPT = Object.freeze({
-  opening: { mood: 'warm', led: 'normal', beats: [{ id: '01', view: 'opening', choice: 'Stay with Buddy', i18n: 'stay' }] },
+  opening: { mood: 'warm', led: 'normal', beats: [{ id: '01', view: 'opening', choiceKey: 'stay' }] },
   conversation: { mood: 'warm', led: 'normal', beats: [
-    { id: '02', expression: 'curious', afterExpression: 'happy', choice: 'Who are you?', line: "You stayed? Most people leave before I finish blinking." },
-    { id: '03', expression: 'happy', choice: 'What do you do here?', line: "I'm Buddy. I've been here since 1995. My last update came on a floppy disk." },
-    { id: '04', expression: 'neutral', choice: "That's nice, Buddy.", traceGate: true, line: 'I help lost visitors find their way home. I leave the lamp on, just in case someone takes a wrong turn.' },
+    { id: '02', expression: 'curious', afterExpression: 'happy', choiceKey: 's02Choice', lineKey: 's02Line' },
+    { id: '03', expression: 'happy', choiceKey: 's03Choice', lineKey: 's03Line' },
+    { id: '04', expression: 'neutral', choiceKey: 's04Choice', traceGate: true, lineKey: 's04Line' },
   ] },
   disturbance: { mood: 'dim', led: 'standby', beats: [
-    { id: '05', expression: 'worried', card: 'notice', choice: "What's Evergreen?", line: "Wait... That's not supposed to happen." },
+    { id: '05', expression: 'worried', card: 'notice', choiceKey: 's05Choice', lineKey: 's05Line' },
   ] },
   evergreen: { mood: 'sterile', led: 'normal', beats: [
-    { id: '06', view: 'takeover', card: 'fake', realRoute: true, choice: 'Open recovered page' },
+    { id: '06', view: 'takeover', card: 'fake', realRoute: true, choiceKey: 's06Choice' },
   ] },
   warning: { mood: 'dim', led: 'standby', beats: [
-    { id: '07', expression: 'worried', choice: 'Why would it do that?',
-      line: "Don't click that! It made the whole page up. Apparently, being wrong is fine if you sound confident.",
-      pricingLine: "Don't click that! It made the whole page up. It's charging you for being free." },
+    { id: '07', expression: 'worried', choiceKey: 's07Choice', lineKey: 's07OtherLine', pricingLineKey: 's07PricingLine' },
   ] },
   removal: { mood: 'sterile', led: 'error', beats: [
-    { id: '08', view: 'takeover', card: 'log', choice: 'Buddy?' },
+    { id: '08', view: 'takeover', card: 'log', choiceKey: 's08Choice' },
   ] },
   confession: { mood: 'dim', led: 'error', beats: [
-    { id: '09', expression: 'corrupted', signal: 'weak', choice: "It's okay, Buddy.", line: "I need to tell you something... I'm sorry. I can't remember." },
+    { id: '09', expression: 'corrupted', signal: 'weak', choiceKey: 's09Choice', lineKey: 's09Line' },
   ] },
   decision: { mood: 'dim', led: 'error', beats: [
-    { id: '10', expression: 'worried', choice: 'Help Buddy', decision: true, line: "You should go home now. The real pages still work. Don't save me." },
+    { id: '10', expression: 'worried', choiceKey: 's10Choice', decision: true, lineKey: 's10Line' },
   ] },
   'rescue-ready': { mood: 'dim', led: 'error', beats: [
-    { id: '11', expression: 'worried', afterExpression: 'relieved', telephone: true, choice: 'Inspect connection', skip: 'Skip to memory repair', line: "Okay. First, we need to get Evergreen off my connection. See that telephone? Apparently, I'm still on dial-up. Don't laugh." },
+    { id: '11', expression: 'worried', afterExpression: 'relieved', telephone: true, choiceKey: 's11Choice', skipKey: 's11Skip', lineKey: 's11Line' },
   ] },
   connection: { mood: 'dim', led: 'error', beats: [
-    { id: '12', view: 'utility', card: 'line', choice: 'Disconnect Evergreen', skip: 'Skip', reply: "Ha! Let's see it hallucinate without an internet connection." },
+    { id: '12', view: 'utility', card: 'line', choiceKey: 's12ChoiceDisconnect', skipKey: 's12Skip', replyKey: 's12Reply' },
   ] },
   memory: { mood: 'dim', led: 'error', beats: [
-    { id: '13', view: 'utility', card: 'memory', choice: null, skip: 'Skip repair', line: "Some of my memory is damaged. Could you fix those blocks? I'd do it myself, but... no hands.", reply: "Wow. You're better than my entire IT department." },
+    { id: '13', view: 'utility', card: 'memory', choiceKey: null, skipKey: 's13Skip', lineKey: 's13Line', replyKey: 's13Reply' },
   ] },
   rescue: { mood: 'dim', led: 'error', beats: [
-    { id: '14', expression: 'neutral', choice: 'Select backup disk', floppy: true, line: "See that floppy disk? My whole life, and only 1.44 megabytes. We didn't have cloud storage back then. Just optimism." },
+    { id: '14', expression: 'neutral', choiceKey: 's14Choice', floppy: true, lineKey: 's14Line' },
   ] },
-  backup: { mood: 'dim', led: 'error', beats: [{ id: '15', view: 'utility', card: 'utility', choice: null }] },
-  copying: { mood: 'dim', led: 'standby', beats: [{ id: '15', view: 'utility', card: 'copy', choice: 'Open REASON.TXT' }] },
-  revelation: { mood: 'dim', led: 'standby', beats: [{ id: '16', view: 'utility', card: 'reason', choice: 'Close REASON.TXT' }] },
-  'ending-b': { mood: 'morning', led: 'restored', beats: [{ id: '17B', expression: 'relieved', afterExpression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: "...Hello? Oh. It's you. You stayed." }] },
-  'ending-c': { mood: 'morning', led: 'restored', beats: [{ id: '17C', expression: 'happy', wake: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay', line: "Hello, stranger! I'm Buddy. Can I help you find your way home?" }] },
+  backup: { mood: 'dim', led: 'error', beats: [{ id: '15', view: 'utility', card: 'utility', choiceKey: null }] },
+  copying: { mood: 'dim', led: 'standby', beats: [{ id: '15', view: 'utility', card: 'copy', choiceKey: 'bkOpenReason' }] },
+  revelation: { mood: 'dim', led: 'standby', beats: [{ id: '16', view: 'utility', card: 'reason', choiceKey: 'reasonClose' }] },
+  'ending-b': { mood: 'morning', led: 'restored', beats: [{ id: '17B', expression: 'relieved', afterExpression: 'happy', wake: true, card: 'ending', realRoute: true, choiceKey: 'replay', lineKey: 'endBLine' }] },
+  'ending-c': { mood: 'morning', led: 'restored', beats: [{ id: '17C', expression: 'happy', wake: true, card: 'ending', realRoute: true, choiceKey: 'replay', lineKey: 'endCLine' }] },
   returning: { mood: 'warm', led: 'normal', beats: [] }, // beats come from RETURNING[ending]
   // A committed backup whose REASON.TXT was never opened (e.g. a refresh during the copy).
-  archive: { mood: 'dim', led: 'normal', beats: [{ id: '16', view: 'utility', card: 'archive', choice: 'Close REASON.TXT' }] },
-  'ending-d': { mood: 'silent', led: 'normal', beats: [{ id: '17D', view: 'utility', ghost: true, card: 'ending', realRoute: true, choice: REPLAY, i18n: 'replay' }] },
+  archive: { mood: 'dim', led: 'normal', beats: [{ id: '16', view: 'utility', card: 'archive', choiceKey: 'reasonClose' }] },
+  'ending-d': { mood: 'silent', led: 'normal', beats: [{ id: '17D', view: 'utility', ghost: true, card: 'ending', realRoute: true, choiceKey: 'replay' }] },
 });
 
 // Opening variations for a browser that finished the story before (docs/STORY.md §7).
 const RETURNING = Object.freeze({
-  A: { id: '17A', view: 'utility', ghost: true, mood: 'dim', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', text: 'LAST OPERATION: SUCCESSFUL\nVISITOR ROUTED HOME SAFELY.\nBUDDY: OFFLINE.' },
-  B: { id: '17B', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', line: 'You came back. I remember you.' },
-  C: { id: '17C', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay', line: "Hello, stranger! I'm Buddy. Can I help you find your way home?" },
-  D: { id: '17D', view: 'utility', ghost: true, mood: 'silent', card: 'returning', realRoute: true, choice: REPLAY, i18n: 'replay' },
+  A: { id: '17A', view: 'utility', ghost: true, mood: 'dim', card: 'returning', realRoute: true, choiceKey: 'replay', textKey: 'endAText' },
+  B: { id: '17B', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choiceKey: 'replay', lineKey: 'endBReturn' },
+  C: { id: '17C', expression: 'happy', wake: true, mood: 'morning', led: 'restored', card: 'returning', realRoute: true, choiceKey: 'replay', lineKey: 'endCLine' },
+  D: { id: '17D', view: 'utility', ghost: true, mood: 'silent', card: 'returning', realRoute: true, choiceKey: 'replay' },
 });
 const EVERGREEN_CARDS = new Set(['notice', 'fake', 'log']);
 // Sound requests (Stage 4). The audio controller decides whether anything is heard.
@@ -104,27 +102,27 @@ const SILENT = new Set(['revelation', 'archive', 'ending-d']); // let the log an
 
 const el = (tag, className, text) => Object.assign(document.createElement(tag), className ? { className } : {}, text != null ? { textContent: text } : {});
 
-function buildCard(kind, match) {
+function buildCard(kind, match, tr) {
   const p = (className, text) => el('p', className, text);
-  const simulation = () => p('eg-note', 'Fictional Evergreen simulation · part of Buddy’s story');
-  if (kind === 'notice') return [p('eg-title', 'INCOMING CONNECTION: EVERGREEN')];
+  const simulation = () => p('eg-note', tr('s06SimNote'));
+  if (kind === 'notice') return [p('eg-title', tr('s05Notice'))];
   if (kind === 'fake') return [
-    p('eg-brand', 'EVERGREEN AI'),
-    p('eg-body', 'Automated Recovery System'),
-    p('eg-title', 'Good news!'),
-    p('eg-body', "We've successfully recovered your missing page."),
+    p('eg-brand', tr('s06Brand')),
+    p('eg-body', tr('s06Subtitle')),
+    p('eg-title', tr('s06Title')),
+    p('eg-body', tr('s06Body')),
     ...(match?.path === '/pricing/'
-      ? [p('eg-plan', 'FREE PLAN'), p('eg-price', '$49/month'), p('eg-body', 'Free has never been more affordable.')]
-      : [p('eg-body', 'Your page has been successfully recovered.'), p('eg-body', 'Original source: unavailable.'), p('eg-body', 'Confidence: 100%.')]),
+      ? [p('eg-plan', tr('s06FreePlan')), p('eg-price', tr('s06FreePrice')), p('eg-body', tr('s06FreeTagline'))]
+      : [p('eg-body', tr('s06OtherRecovered')), p('eg-body', tr('s06OtherSource')), p('eg-body', tr('s06OtherConfidence'))]),
     simulation(),
   ];
   if (kind === 'log') return [
-    p('eg-brand', 'EVERGREEN — SYSTEM MAINTENANCE'),
-    p('eg-title', 'A legacy system has been detected.'),
-    p('eg-system', 'SYSTEM: BUDDY v0.1'),
-    p('eg-system', 'ISSUE: INTERFERING WITH RECOVERY'),
-    p('eg-system', 'ACTION: PERMANENT DECOMMISSION'),
-    p('eg-body', 'Thank you for your patience.'),
+    p('eg-brand', tr('s08Brand')),
+    p('eg-title', tr('s08Title')),
+    p('eg-system', tr('s08System')),
+    p('eg-system', tr('s08Issue')),
+    p('eg-system', tr('s08Action')),
+    p('eg-body', tr('s08Thanks')),
     simulation(),
   ];
   return [];
@@ -145,7 +143,8 @@ function buildCard(kind, match) {
  * @param {() => void} deps.render  main.js re-mounts the shared panel
  */
 export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, requestedPath, match, typewriter, monitorOn, render, openingExpression = 'curious', floppy = null, eventRoot = document, storage = null, outcome = null, now = () => Date.now(),
-  sound = { cue() {}, ambient() {} }, translate = () => '', locale = () => 'en' }) {
+  sound = { cue() {}, ambient() {} }, translate = (key, vars) => i18nT(key, 'en', vars), locale = () => 'en' }) {
+  const tr = (key, vars) => (key ? translate(key, vars) : '');
   const arrival = now();
   const timeline = Object.freeze({ arrival, intervention: arrival - INTERVENTION_OFFSET_MS, traceComplete: arrival + TRACE_MS });
   const timers = new Set();
@@ -162,7 +161,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   let memoryView;
   let lineDisconnected = false;
   const repaired = new Set();
-  let utility = null;      // backup utility (selection survives standby, resizes and Readable view)
+  let utility = null;      // backup utility (selection survives standby, resizes, Readable view and language switches)
   let frozenIds = [];      // the committed backup
   let committed = false;
   let copied = 0;
@@ -171,15 +170,29 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
 
   // An unread recovered log is offered before replay; older records without a log simply replay.
   const unreadLog = () => Boolean(returning?.log) && returning.revealed === false;
+  const resolveBeat = (entry) => ({
+    ...entry,
+    choice: entry.choiceKey ? tr(entry.choiceKey) : null,
+    skip: entry.skipKey ? tr(entry.skipKey) : undefined,
+    line: entry.lineKey ? tr(entry.lineKey) : undefined,
+    text: entry.textKey ? tr(entry.textKey) : undefined,
+  });
   const beat = () => {
     if (scene !== 'returning') {
       const entry = SCRIPT[scene].beats[beatIndex];
-      if (scene === 'connection' && lineDisconnected) return { ...entry, line: entry.reply, choice: 'Repair memory' };
-      if (scene === 'memory' && repaired.size === DAMAGED_BLOCKS.length) return { ...entry, line: entry.reply, choice: 'Create backup', skip: undefined };
-      return entry.pricingLine && match?.path === '/pricing/' ? { ...entry, line: entry.pricingLine } : entry;
+      if (scene === 'connection' && lineDisconnected) {
+        return resolveBeat({ ...entry, lineKey: entry.replyKey, choiceKey: 's12ChoiceNext' });
+      }
+      if (scene === 'memory' && repaired.size === DAMAGED_BLOCKS.length) {
+        return resolveBeat({ ...entry, lineKey: entry.replyKey, choiceKey: 's13ChoiceNext', skipKey: undefined });
+      }
+      if (entry.pricingLineKey && match?.path === '/pricing/') {
+        return resolveBeat({ ...entry, lineKey: entry.pricingLineKey });
+      }
+      return resolveBeat(entry);
     }
     const b = RETURNING[returning.completedEnding];
-    return unreadLog() ? { ...b, choice: 'Read REASON.TXT', i18n: undefined } : b;
+    return resolveBeat(unreadLog() ? { ...b, choiceKey: 'reasonRead' } : b);
   };
   const endingLetter = () => (scene.startsWith('ending-') ? scene.slice(-1).toUpperCase() : null);
   const later = (ms, fn) => {
@@ -214,9 +227,8 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
   function updateChoice() {
     const b = beat();
     const waiting = interruptReady;
-    const translated = !buddy.speaking && b.i18n ? translate(b.i18n) : '';
-    talkBtn.textContent = buddy.speaking ? 'Finish line' : waiting ? 'Checking connection...' : (translated || b.choice || '');
-    if (translated && locale() !== 'en') talkBtn.lang = locale(); else talkBtn.removeAttribute('lang');
+    talkBtn.textContent = buddy.speaking ? tr('finishLine') : waiting ? tr('checkingConnection') : (b.choice || '');
+    if (locale() !== 'en') talkBtn.lang = locale(); else talkBtn.removeAttribute('lang');
     if (waiting && !buddy.speaking) talkBtn.setAttribute('aria-disabled', 'true');
     else talkBtn.removeAttribute('aria-disabled');
   }
@@ -225,16 +237,17 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     switch (b.card) {
       case undefined: return [];
       case 'line':
-        lineView = buildLineInspection();
+        lineView = buildLineInspection(tr);
         lineView.update(lineDisconnected);
         return [lineView.root];
       case 'memory':
-        memoryView = buildMemory(repairBlock);
+        memoryView = buildMemory(repairBlock, tr);
         memoryView.update(repaired);
         return [memoryView.root];
       case 'utility':
         utility = buildUtility({
           timeline,
+          translate: tr,
           onChange: (ids) => utility.update(assess(ids)),
           onPreview: (id) => announce(utility.openPreview(id)),
           onWrite: commitBackup,
@@ -242,19 +255,19 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
         utility.update(assess([]));
         return [utility.root];
       case 'copy': return [copyView().root];
-      case 'reason': return buildReason({ timeline, traceCompletedAt });
+      case 'reason': return buildReason({ timeline, traceCompletedAt }, tr);
       case 'archive': { // the stored log of the earlier visit, never a new arrival time
         const { intervention, arrival, trace } = returning.log;
-        return buildReason({ timeline: { intervention, arrival }, traceCompletedAt: trace });
+        return buildReason({ timeline: { intervention, arrival }, traceCompletedAt: trace }, tr);
       }
-      case 'ending': return buildEnding(endingLetter(), frozenIds);
-      case 'returning': return buildReturning(returning.completedEnding, returning.selectedMemoryIds, b.text);
-      default: return buildCard(b.card, match);
+      case 'ending': return buildEnding(endingLetter(), frozenIds, tr);
+      case 'returning': return buildReturning(returning.completedEnding, returning.selectedMemoryIds, b.text, tr);
+      default: return buildCard(b.card, match, tr);
     }
   }
 
   let copy = null;
-  const copyView = () => (copy = buildCopy(frozenIds));
+  const copyView = () => (copy = buildCopy(frozenIds, tr));
   function startCopy() {
     copied = 0;
     copyDone = false;
@@ -308,7 +321,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     const token = gen;
     if (b.wake) buddy.wake({ to: b.expression });
     sound.cue('dialogue');
-    buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter() }).then((result) => {
+    buddy.speak(b.line, { expression: b.wake ? undefined : b.expression, typewriter: typewriter(), locale: locale() }).then((result) => {
       if (token !== gen || result === 'replaced' || result === 'cancelled') return;
       // Completing a line with the button must not immediately accept a repeated activation.
       if (b.decision && result === 'completed') choiceReadyAt = Math.max(choiceReadyAt, now() + DECISION_GUARD_MS);
@@ -374,6 +387,21 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     if (scene !== previous) emit(previous);
   }
 
+  /** Live language switch: update visible localized copy in-place without resetting or advancing state. */
+  function refresh() {
+    const b = beat();
+    if (b.line) buddy.setDialogueText(b.line);
+    switch (b.card) {
+      case 'line': lineView?.localize(tr); break;
+      case 'memory': memoryView?.localize(tr); break;
+      case 'utility': utility?.localize(tr); break;
+      case 'copy': copy?.localize(tr); break;
+      case undefined: break;
+      default: cardEl.replaceChildren(...cardNodes(b)); break;
+    }
+    updateChoice();
+  }
+
   /** The visitor's talk/choice button: complete the line first, then advance one beat. */
   function advance(event) {
     if (!monitorOn()) return false;
@@ -383,7 +411,7 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     if (b.traceGate) {
       interruptReady = true;
       updateChoice();
-      if (traceRemaining() > 0) announce('Checking connection...');
+      if (traceRemaining() > 0) announce(tr('checkingConnection'));
       armInterrupt();
       return true;
     }
@@ -481,8 +509,8 @@ export function initStory({ buddy, lighting, setLed, talkBtn, cardEl, liveEl, re
     get ghost() { return Boolean(beat().ghost); },
     get scene() { return scene; },
     get screen() { return beat().id; },
-    /** Re-label the current choice after a language change. */
-    refresh() { updateChoice(); },
+    /** Re-localize active dialogue, card, and choices after a language change without resetting progress. */
+    refresh,
     getState: () => ({
       scene, screen: beat().id, beat: beatIndex, step, traceRemaining: traceRemaining(), attackActive: ATTACK.has(scene) && !committed, interruptReady, timeline, traceCompletedAt,
       lineDisconnected, repairedCount: repaired.size,

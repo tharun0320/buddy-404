@@ -14,8 +14,8 @@ In 2094, a generative AI web platform called **Evergreen** replaces broken links
 - **Preview.** Run `py -3 preview.py` and open [the production 404 at /pricng?fresh](http://127.0.0.1:4040/pricng?fresh). Acknowledge Buddy’s purpose to let the 20-second active trace finish. Home and any genuine route suggestion are usable from the opening.
 - **Storyboard.** Review the [production desktop and mobile captures](references/analysis/stage4-directors-cut/README.md).
 - **Replay / reset.** `?fresh`, **Replay story**, or the terminal's `RESET BUDDY` (asks first). All remove only Buddy's own `localStorage` key (`buddy404.outcome`). Sound always starts off.
-- **Translations.** Tamil and Hindi cover the essential recovery interface only and are drafts that have **not** been reviewed by native speakers. The story itself is in English.
-- **Release status.** The local Stage 5 audit and Stage 5.1 title refinement passed. Stage 6 authorization is required for public deployment and live checks. [Release audit and Netlify setup](docs/STAGE5-FINAL-AUDIT.md).
+- **Translations.** English, Tamil (`தமிழ்`), and Hindi (`हिन्दी`) cover the complete 404 experience (opening, dialogue, Evergreen screens, telephone/memory/backup games, `REASON.TXT`, all four endings, terminal, and accessible labels) inside the same CRT layout, using self-hosted SIL OFL 1.1 `Noto Sans Tamil` and `Noto Sans Devanagari` subsets. Tamil and Hindi dialogue remain AI-assisted drafts subject to native-speaker review.
+- **Release status.** The local Stage 5 audit, Stage 5.1 title refinement, and Stage 5.2 multilingual visual parity refinement passed. Stage 6 authorization is required for public deployment and live checks. [Release audit and Netlify setup](docs/STAGE5-FINAL-AUDIT.md).
 
 ---
 

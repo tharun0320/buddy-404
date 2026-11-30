@@ -108,6 +108,13 @@ This project follows the **haX.baby 404 Hackathon** mandatory disclosure policy:
   - Updated the CRT opening heading in `site/404.html` to `404: NOT FOUND`, the HTML document title to `404 – Not Found`, and public-facing project title references in `README.md`, `package.json`, host pages, and current project documentation while preserving Screen 10 dialogue, historical development records, and all six locked artwork files.
   - Updated affected Playwright assertions and added `document.title` checks across opening, dialogue, games, and endings; ran `npm test -- --workers=2` (213 passed), verified direct HTTP `404`/`200` responses and artwork SHA-256 checksums, and captured desktop and mobile opening verification screenshots (`references/analysis/stage5-1/`).
 
+### Stage 5.2 — Multilingual Visual Parity & Complete Localization
+
+- **Antigravity (Google Deepmind agentic coding assistant):**
+  - Fixed the desktop CRT visual parity regression in `site/assets/js/main.js` (removed the `locale === 'en'` glass exclusion and locked `30 px` desktop dock height across locales) so English, Tamil, and Hindi share identical photographic room, camera, CRT, face, lighting, and hotspot geometry while keeping Readable view independent.
+  - Authored complete AI-assisted Tamil (`ta`) and Hindi (`hi`) translations in `site/assets/js/i18n.js` covering all screenplay dialogue, Evergreen screens, games, file previews, `REASON.TXT`, endings, terminal, and accessible labels (preserving Buddy, Evergreen, filenames, URLs, terminal commands, and `404: NOT FOUND`). **Native-speaker review has not yet taken place.**
+  - Updated `buddy-dialogue.js` for grapheme-cluster-safe typing (`Intl.Segmenter`), wired in-place live language switching across `story.js`, `rescue-cards.js`, `side-quests.js`, `buddy.js`, `main.js`, `404.html`, and CSS (`buddy-display.css`, `story.css`, `buddy.css`), added `tests/stage5-2-i18n.spec.js`, ran 27 rendered `axe-core` 4.14.1 scans (0 violations), and captured 11 side-by-side EN/TA/HI comparison plates (`references/analysis/stage5-language-parity/`).
+
 ---
 
 ## 2. Open-Source Libraries & Tools
@@ -143,6 +150,9 @@ Installed inside `.agents/skills/` and `.claude/skills/` (never shipped to `site
 - **Self-Hosted Fonts (Zero CDN):**
   - **`VT323`** (`site/assets/fonts/vt323-latin-400.woff2`) by Peter Hull — **SIL Open Font License 1.1** ([`site/assets/fonts/VT323-OFL.txt`](site/assets/fonts/VT323-OFL.txt), source: [google/fonts/ofl/vt323](https://github.com/google/fonts/tree/main/ofl/vt323)).
   - **`IBM Plex Mono`** (`site/assets/fonts/ibm-plex-mono-latin-400.woff2`, `ibm-plex-mono-latin-600.woff2`) by IBM Corp. (Mike Abbink & Bold Monday) — **SIL Open Font License 1.1** ([`site/assets/fonts/IBM-PLEX-OFL.txt`](site/assets/fonts/IBM-PLEX-OFL.txt), source: [IBM/plex](https://github.com/IBM/plex)).
+### Stage 5.2 (Self-Hosted Indic Font Subsets — Zero CDN)
+- **`Noto Sans Tamil`** (`site/assets/fonts/noto-sans-tamil-400.woff2`, `noto-sans-tamil-600.woff2`) by The Noto Project Authors — **SIL Open Font License 1.1** ([`site/assets/fonts/NOTO-SANS-TAMIL-OFL.txt`](site/assets/fonts/NOTO-SANS-TAMIL-OFL.txt), Tamil subset extracted from `@fontsource/noto-sans-tamil@5.3.0`, upstream [notofonts/tamil](https://github.com/notofonts/tamil)).
+- **`Noto Sans Devanagari`** (`site/assets/fonts/noto-sans-devanagari-400.woff2`, `noto-sans-devanagari-600.woff2`) by The Noto Project Authors — **SIL Open Font License 1.1** ([`site/assets/fonts/NOTO-SANS-DEVANAGARI-OFL.txt`](site/assets/fonts/NOTO-SANS-DEVANAGARI-OFL.txt), Devanagari subset extracted from `@fontsource/noto-sans-devanagari@5.3.0`, upstream [notofonts/devanagari](https://github.com/notofonts/devanagari)).
 ### Stage 1A–1B (Locked Master Visual Reference & Clean CRT Base Plate)
 - **`references/master-reference.png` & `references/master-reference-source.jpg`:** User-supplied approved master concept artwork (`1024 × 576`, `16:9`, original JPEG `SHA-256: C4AD7CFABB2D029EB6D0A72A9E856D2CE260E4EE6723B8F013C3595DC2AE44B5`, lossless PNG `SHA-256: CA97503117D9C6F53450D5C701A442196DFEB5432B0250FFA135B8ECD8AC2B2E`). **AI Disclosure:** Generated using **ChatGPT Image Generation** during concept development (exact underlying model version not invented or claimed).
 - **`references/analysis/master-annotated.png`, `crt-edit-mask.png`, `room-base-clean.png`, `crt-before-after.png`, `room-before-after.png`, `room-difference.png`, `crt-sticky-zoom.png`:** Derived technical production and verification assets produced locally using Windows `.NET System.Drawing` and Python 3 (analysis guides kept outside `site/`).
